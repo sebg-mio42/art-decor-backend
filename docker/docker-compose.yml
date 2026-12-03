@@ -1,0 +1,119 @@
+# ART-DECOR Release 3 server: eXist-db backend, HTTP proxy and VUE frontend.
+# Setup follows https://docs.art-decor.org/administration/setupmaintain/
+#
+#   cd docker
+#   cp .env.example .env      # set EXIST_ADMIN_PASSWORD, check the URL settings
+#   docker compose up -d --build
+# or with Podman (podman-compose ignores the builds' "network: host" below):
+#   podman-compose --podman-build-args="--network host" up -d --build
+# or build the images (art-decor-exist, -proxy, -web) separately and start them:
+#   sh build.sh && podman-compose up -d
+#
+# The site runs below ARTDECOR_BASE_PATH behind another nginx that does TLS,
+# e.g. https://dev.mio42.de/ad-dev/ (see nginx/host-nginx-location.conf).
+# Website:            http://<host>:8080/ad-dev/        (HTTP_PORT, for the nginx in front)
+# eXist-db dashboard: https://dev.mio42.de/ad-dev/exist/, or on the host itself
+#                     http://127.0.0.1:8877/exist/      (EXIST_PORT)
+#
+# The ART-DECOR packages are installed into the exist image when it is built.
+# On first start the database is copied into the exist-data volume, the admin
+# password is set to EXIST_ADMIN_PASSWORD and the ART-DECOR server URLs to
+# ARTDECOR_ORIGIN + ARTDECOR_BASE_PATH. From then on the volume keeps the
+# database: change the password or update packages in the eXist-db dashboard,
+# and the URLs in ART-DECOR server management; a rebuild does not touch them.
+
+name: art-decor
+
+# Proxy for the image builds only (BUILD_*_PROXY in .env; empty = direct).
+# Replaces any proxy settings the docker client passes to builds. The builds
+# use the host network, so a proxy on the build host's 127.0.0.1 works
+# (podman-compose: only with --podman-build-args="--network host").
+x-build-proxy-args: &build-proxy-args
+  http_proxy: ${BUILD_HTTP_PROXY:-}
+  HTTP_PROXY: ${BUILD_HTTP_PROXY:-}
+  https_proxy: ${BUILD_HTTPS_PROXY:-}
+  HTTPS_PROXY: ${BUILD_HTTPS_PROXY:-}
+  no_proxy: ${BUILD_NO_PROXY:-}
+  NO_PROXY: ${BUILD_NO_PROXY:-}
+
+services:
+  exist:
+    image: art-decor-exist
+    build:
+      context: .
+      target: exist
+      network: host
+      args:
+        <<: *build-proxy-args
+        ARTDECOR_REPOSITORY:
+        ARTDECOR_PACKAGES:
+    restart: unless-stopped
+    # the containers use no proxy
+    environment:
+      - "EXIST_ADMIN_PASSWORD=${EXIST_ADMIN_PASSWORD:?set EXIST_ADMIN_PASSWORD in .env}"
+      - "ARTDECOR_PUBLIC_URL=${ARTDECOR_ORIGIN:-http://localhost:8080}${ARTDECOR_BASE_PATH:-}"
+      - "JAVA_OPTS=${EXIST_JAVA_OPTS:--Xmx4g -Dorg.exist.db-connection.cacheSize=1280M -Dorg.exist.db-connection.collectionCache=640M}"
+      - "http_proxy="
+      - "https_proxy="
+      - "HTTP_PROXY="
+      - "HTTPS_PROXY="
+    ports:
+      - "127.0.0.1:${EXIST_PORT:-8877}:8877"
+    volumes:
+      - exist-data:/opt/exist/data
+      - exist-logs:/opt/exist/logs
+    # give eXist-db time to shut the database down cleanly
+    stop_grace_period: 2m
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8877/exist/apps/api/server"]
+      interval: 30s
+      timeout: 10s
+      start_period: 3m
+      retries: 5
+
+  proxy:
+    image: art-decor-proxy
+    build:
+      context: .
+      target: proxy
+      network: host
+      args: *build-proxy-args
+    restart: unless-stopped
+    environment:
+      - "TARGET_BASE_URL=http://exist:8877"
+      - "CORS_ORIGIN=${ARTDECOR_ORIGIN:-http://localhost:8080}"
+      - "LOG_LEVEL=info"
+      - "http_proxy="
+      - "https_proxy="
+      - "HTTP_PROXY="
+      - "HTTPS_PROXY="
+    depends_on:
+      exist:
+        condition: service_healthy
+
+  web:
+    image: art-decor-web
+    build:
+      context: .
+      target: web
+      network: host
+      args:
+        <<: *build-proxy-args
+        ARTDECOR_BASE_PATH: ${ARTDECOR_BASE_PATH:-}
+    restart: unless-stopped
+    environment:
+      - "http_proxy="
+      - "https_proxy="
+      - "HTTP_PROXY="
+      - "HTTPS_PROXY="
+    # all interfaces: the nginx in front runs in a container and reaches the
+    # host through host.containers.internal, not through 127.0.0.1
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    depends_on:
+      - exist
+      - proxy
+
+volumes:
+  exist-data:
+  exist-logs:

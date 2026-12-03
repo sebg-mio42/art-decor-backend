@@ -1,0 +1,59 @@
+#!/usr/bin/expect -f
+#
+# Unattended run of the ART-DECOR eXist-db installer jar in console mode.
+# The dialog is the one from install_exist.sh in
+# https://repository.art-decor.org/installers/art-decor-exist-db-installer.tar.gz
+#
+# Usage: EXIST_ADMIN_PASSWORD=... expect install-exist.exp <installer.jar> <install dir>
+
+set jar [lindex $argv 0]
+set dir [lindex $argv 1]
+set password $env(EXIST_ADMIN_PASSWORD)
+
+spawn java -jar $jar -console
+
+# fail instead of hanging when the installer dialog changes
+# (after spawn: expect_after applies to the spawn id current at this point)
+set timeout 300
+expect_after {
+    timeout { puts stderr "\nInstaller prompt not seen within $timeout s"; exit 1 }
+    eof     { puts stderr "\nInstaller ended unexpectedly"; exit 1 }
+}
+
+expect "?redisplay\r"
+send "1\r"
+expect "?elect the installation path:*?\r"
+send "$dir\r"
+expect "Press 1 to continue*?\r"
+send "1\r"
+# data dir: accept the default ($dir/data)
+expect "Data dir:*?\r"
+send "\r"
+expect "Press 1 to continue*?\r"
+send "1\r"
+# keep the admin password out of the build log
+expect "Enter password:*?\r"
+log_user 0
+send "$password\r"
+expect "Retype password:*?\r"
+send "$password\r"
+expect "Press 1 to continue*?\r"
+log_user 1
+send "1\r"
+expect "Please select which packs you want to install.\r"
+send "10\r"
+expect "Please select which packs you want to install.\r"
+send "11\r"
+expect "Please select which packs you want to install.\r"
+send "0\r"
+expect "Press 1 to continue*?\r"
+send "1\r"
+# no shortcuts (installer 6.4.1 asks twice; install_exist.sh expects three times)
+expect {
+    "Enter Y for Yes*?\r"    { send "N\r"; exp_continue }
+    "Press 1 to continue*?\r" { send "1\r" }
+}
+expect eof
+
+catch wait result
+exit [lindex $result 3]

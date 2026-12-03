@@ -1,0 +1,63 @@
+        <!-- ============ ART-DECOR Release 3 Jobs BEGIN ========== -->
+        <!--
+            Replaces the job block of the installer's etc/conf.xml when the image is built.
+            See https://docs.art-decor.org/administration/setupmaintain/scheduler/
+            Backups and exports are written below /opt/exist/data (the exist-data volume).
+        -->
+
+        <!-- Required: process project requests such as compilation every 20 seconds -->
+        <job type="user" name="scheduled-tasks" xquery="/db/apps/api/modules/library/scheduled-tasks.xql"
+             period="20000" unschedule-on-exception="false"/>
+
+        <!-- Cache refresh every 6 hours, unschedule if it fails -->
+        <job type="user" name="scheduled-refreshs" xquery="/db/apps/api/modules/library/scheduled-refreshs.xql"
+             cron-trigger="0 0 0/6 * * ?" unschedule-on-exception="true">
+            <parameter name="topic" value="cache"/>
+            <parameter name="format" value="decor"/>
+        </job>
+
+        <!-- Zipped backup of the database files every night at 1:00, in data/backup -->
+        <job type="system" name="databackup" class="org.exist.storage.DataBackup"
+             cron-trigger="0 0 1 * * ?">
+            <parameter name="output-dir" value="backup"/>
+            <parameter name="zip-files-max" value="10"/>
+        </job>
+
+        <!-- Consistency check every 3 hours, in data/export; backup only if inconsistencies are found -->
+        <job type="system" name="check" class="org.exist.storage.ConsistencyCheckTask"
+             cron-trigger="0 0 0/3 * * ?">
+            <parameter name="output" value="export"/>
+            <parameter name="backup" value="no"/>
+            <parameter name="zip" value="yes"/>
+        </job>
+
+        <!-- Consistency check and full export every night at 2:00, in data/export -->
+        <job type="system" name="check-backup" class="org.exist.storage.ConsistencyCheckTask"
+             cron-trigger="0 0 2 * * ?">
+            <parameter name="output" value="export"/>
+            <parameter name="backup" value="yes"/>
+            <parameter name="zip" value="yes"/>
+            <parameter name="incremental" value="no"/>
+            <parameter name="incremental-check" value="no"/>
+            <parameter name="max" value="4"/>
+        </job>
+
+        <!--
+            E-mail notifications. eXist-db sends mail through a local sendmail binary,
+            which this image does not have, so these jobs are off. To use them, add an
+            MTA to the image, set your sender addresses and server URL, and uncomment.
+
+        <job type="user" name="periodic-notifier" xquery="/db/apps/api/modules/library/periodic-notifier.xql"
+             period="600000" unschedule-on-exception="true">
+            <parameter name="sendmail" value="true"/>
+            <parameter name="mysender" value="ART-DECOR Notifier &lt;reply.not.possible@example.org>"/>
+        </job>
+        <job type="user" name="scheduled-notifier" xquery="/db/apps/api/modules/library/scheduled-notifier.xql"
+             period="720000" unschedule-on-exception="true">
+            <parameter name="sendmail" value="true"/>
+            <parameter name="mysender" value="ART-DECOR Notifier &lt;reply.not.possible@example.org>"/>
+            <parameter name="accounting" value="ART-DECOR Accounts &lt;accounts@example.org>"/>
+            <parameter name="myserverurl" value="https://art-decor.example.org"/>
+        </job>
+        -->
+        <!-- ============ ART-DECOR Release 3 Jobs END ============ -->
