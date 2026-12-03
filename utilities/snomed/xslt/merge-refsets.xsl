@@ -89,11 +89,13 @@
 
 
 
-         <!-- DHD DT refset -->
-         <xsl:variable name="refsetsNL" select="doc('../XML/RF2-DHD-refsets/refsets.xml')/refsets"/>
-         <xsl:for-each select="$refsetsNL/refset">
-            <xsl:copy-of select="."/>
-         </xsl:for-each>
+         <!-- DHD DT refset (NL only; not created with Saxon HE, which lacks the Java extension dhd-text-to-refsets.xsl uses) -->
+         <xsl:if test="doc-available('../XML/RF2-DHD-refsets/refsets.xml')">
+            <xsl:variable name="refsetsNL" select="doc('../XML/RF2-DHD-refsets/refsets.xml')/refsets"/>
+            <xsl:for-each select="$refsetsNL/refset">
+               <xsl:copy-of select="."/>
+            </xsl:for-each>
+         </xsl:if>
 
          <xsl:variable name="concepts" select="doc('../concepts_en-US_sorted_closed.xml')/concepts"/>
          <xsl:for-each select="$concepts/concept">

@@ -84,11 +84,14 @@
       </xsl:choose>
    </xsl:variable>
    <xsl:template match="/list">
-      <xsl:variable name="snomedBase" select="$fileList//file[starts-with(., 'SnomedCT_ManagedServiceNL') or starts-with(., 'SnomedCT_InternationalRF2')]/@baseName"/>
-      <xsl:variable name="snomedTimeStamp" select="$fileList//file[starts-with(., 'SnomedCT_ManagedServiceNL') or starts-with(., 'SnomedCT_InternationalRF2')]/@timestamp"/>
-      <xsl:variable name="snomedDate" select="$fileList//file[starts-with(., 'SnomedCT_ManagedServiceNL') or starts-with(., 'SnomedCT_InternationalRF2')]/@date"/>
+      <xsl:variable name="snomedBase" select="$fileList//file[starts-with(., 'SnomedCT_ManagedServiceNL') or starts-with(., 'SnomedCT_InternationalRF2') or starts-with(., 'SnomedCT_Germany-EditionRelease')]/@baseName"/>
+      <xsl:variable name="snomedTimeStamp" select="$fileList//file[starts-with(., 'SnomedCT_ManagedServiceNL') or starts-with(., 'SnomedCT_InternationalRF2') or starts-with(., 'SnomedCT_Germany-EditionRelease')]/@timestamp"/>
+      <xsl:variable name="snomedDate" select="$fileList//file[starts-with(., 'SnomedCT_ManagedServiceNL') or starts-with(., 'SnomedCT_InternationalRF2') or starts-with(., 'SnomedCT_Germany-EditionRelease')]/@date"/>
       <xsl:variable name="releaseType">
          <xsl:choose>
+            <xsl:when test="contains($snomedBase, 'Germany')">
+               <xsl:value-of select="'DE'"/>
+            </xsl:when>
             <xsl:when test="contains($snomedBase, 'NL')">
                <xsl:value-of select="'NL'"/>
             </xsl:when>
@@ -99,6 +102,9 @@
       </xsl:variable>
       <xsl:variable name="fileSuffix">
          <xsl:choose>
+            <xsl:when test="$releaseType = 'DE'">
+               <xsl:value-of select="'GermanyEdition_'"/>
+            </xsl:when>
             <xsl:when test="contains($snomedBase, 'NL')">
                <xsl:value-of select="'NL1000146_'"/>
             </xsl:when>
@@ -109,22 +115,22 @@
       </xsl:variable>
 
       <list base="{$snomedBase}" releaseType="{$releaseType}" date="{$snomedDate}">
-         <!-- Always get International core release files -->
+         <!-- International core release files (Germany Edition: its own core files, which contain the International content) -->
          <xsl:comment>International release core files</xsl:comment>
-         <xsl:for-each select="snomedCore/file[@type = 'INT']">
-            <file name="{concat(./@name,$fileSuffix,$snomedDate)}" path="{concat(./@base,$snomedTimeStamp,./@path)}" rows="{./@rows}" file="{./@file}"/>
+         <xsl:for-each select="snomedCore/file[@type = (if ($releaseType = 'DE') then 'DE' else 'INT')]">
+            <file name="{concat(./@name,$fileSuffix,$snomedDate)}" path="{concat($snomedBase,$snomedTimeStamp,./@path)}" rows="{./@rows}" file="{./@file}"/>
          </xsl:for-each>
          <!-- Get NL files for NL core edition -->
          <xsl:comment>NL release core files</xsl:comment>
          <xsl:if test="$releaseType = 'NL'">
             <xsl:for-each select="snomedCore/file[@type = 'NL']">
-               <file name="{concat(./@name,$fileSuffix,$snomedDate)}" path="{concat(./@base,$snomedTimeStamp,./@path)}" rows="{./@rows}" file="{./@file}"/>
+               <file name="{concat(./@name,$fileSuffix,$snomedDate)}" path="{concat($snomedBase,$snomedTimeStamp,./@path)}" rows="{./@rows}" file="{./@file}"/>
             </xsl:for-each>
          </xsl:if>
-         
-         <!-- Refsets -->
+
+         <!-- Refsets (not for the Germany Edition: the external refset packages are not part of its release) -->
          <xsl:comment>International edition external refset files</xsl:comment>
-         <xsl:for-each select="external/file[@type = 'INT']">
+         <xsl:for-each select="external/file[@type = 'INT'][$releaseType != 'DE']">
             <xsl:variable name="fileBase" select="./@base"/>
             <xsl:variable name="refsetFile" select="$fileList//file[@baseName=$fileBase]"/>
             <xsl:copy-of select="."/>

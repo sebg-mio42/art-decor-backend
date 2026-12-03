@@ -26,6 +26,16 @@ The following directories are in the root:
 - meta
   Output directory for DHD-ICD10 mapping file for use in AD2 browser. This file should be placed in the meta directory of the AD2 xar package.
 
+#### Germany Edition and packaging
+
+The Germany Edition (`SnomedCT_Germany-EditionRelease_PRODUCTION_<date>T120000Z`) is converted like the International release: put the unpacked release directory (only `Snapshot` is needed) next to `RF2-DHD-refsets` in `input`, and run `convert-files.sh`. Its German language reference set (31000274107) becomes language `de-DE`; the external refset packages listed in baseFileListSnapshot.xml are not used. The conversion needs about 12 GB of Java heap and takes some hours. With Saxon HE, `dhd-text-to-refsets.xsl` reports a static error (it uses a Java extension function); the DHD refsets are only used for the Dutch edition.
+
+`make-xar.py` packages the result as `terminology-stable-snomed-data-<date>-<build>.xar` for `terminology-data/codesystem-stable-data/external/snomed`:
+
+    python make-xar.py <conversion dir> <extra files dir> [<output dir>]
+
+The extra files dir holds `icon.png` and `meta/` (refsetsDisplay.xml etc.), which the conversion does not create; take them from an installed package.
+
 **Important** If there are new releases for any external refset or mapping the baseFileListSnapshot.xml must be edited manually. This cannot be done automatically because the release date and the dates of the individual file do not match so there's no way to automatically extract the dates from the release. The dates of the main Snomed release are extracted automatically.
 
  

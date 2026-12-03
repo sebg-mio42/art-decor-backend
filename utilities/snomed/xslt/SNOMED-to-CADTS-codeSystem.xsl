@@ -46,6 +46,7 @@
             <language complete="true">en-US</language>
             <language complete="true">en-GB</language>
             <language complete="false">nl-NL</language>
+            <language complete="false">de-DE</language>
             <identifier>
                 <xsl:attribute name="system">
                     <xsl:value-of select="Identifier/@authority"/>
@@ -65,6 +66,9 @@
                         </xsl:when>
                         <xsl:when test="@languageCode = 'en' and @languageRefsetId = '900000000000508004'">
                             <xsl:value-of select="'en-GB'"/>
+                        </xsl:when>
+                        <xsl:when test="@languageCode = 'de'">
+                            <xsl:value-of select="'de-DE'"/>
                         </xsl:when>
                         <xsl:when test="@languageCode = 'nl'">
                             <xsl:value-of select="'nl-NL'"/>
@@ -189,6 +193,9 @@
                         <xsl:when test="@languageCode = 'en' and @languageRefsetId = '900000000000508004'">
                             <xsl:value-of select="'en-GB'"/>
                         </xsl:when>
+                        <xsl:when test="@languageCode = 'de'">
+                            <xsl:value-of select="'de-DE'"/>
+                        </xsl:when>
                         <xsl:when test="@languageCode = 'nl'">
                             <xsl:value-of select="'nl-NL'"/>
                         </xsl:when>
@@ -254,6 +261,9 @@
                         </xsl:when>
                         <xsl:when test="@languageCode = 'en' and @languageRefsetId = '900000000000508004'">
                             <xsl:value-of select="'en-GB'"/>
+                        </xsl:when>
+                        <xsl:when test="@languageCode = 'de'">
+                            <xsl:value-of select="'de-DE'"/>
                         </xsl:when>
                         <xsl:when test="@languageCode = 'nl'">
                             <xsl:value-of select="'nl-NL'"/>
@@ -329,6 +339,9 @@
                                 <xsl:when test="@languageCode = 'en' and @languageRefsetId = '900000000000508004'">
                                     <xsl:value-of select="'en-GB'"/>
                                 </xsl:when>
+                                <xsl:when test="@languageCode = 'de'">
+                                    <xsl:value-of select="'de-DE'"/>
+                                </xsl:when>
                                 <xsl:when test="@languageCode = 'nl' and @languageRefsetId = '31000146106'">
                                     <xsl:value-of select="'nl-NL'"/>
                                 </xsl:when>
@@ -354,6 +367,9 @@
                                 </xsl:when>
                                 <xsl:when test="@languageCode = 'en' and @languageRefsetId = '900000000000508004'">
                                     <xsl:value-of select="'en-GB'"/>
+                                </xsl:when>
+                                <xsl:when test="@languageCode = 'de'">
+                                    <xsl:value-of select="'de-DE'"/>
                                 </xsl:when>
                                 <xsl:when test="@languageCode = 'nl' and @languageRefsetId = '31000146106'">
                                     <xsl:value-of select="'nl-NL'"/>
@@ -407,6 +423,9 @@
                                         <xsl:when test="@languageCode = 'en' and @languageRefsetId = '900000000000508004'">
                                             <xsl:value-of select="'en-GB'"/>
                                         </xsl:when>
+                                        <xsl:when test="@languageCode = 'de'">
+                                            <xsl:value-of select="'de-DE'"/>
+                                        </xsl:when>
                                         <xsl:when test="@languageCode = 'nl' and @languageRefsetId = '31000146106'">
                                             <xsl:value-of select="'nl-NL'"/>
                                         </xsl:when>
@@ -429,6 +448,9 @@
                                         </xsl:when>
                                         <xsl:when test="@languageCode = 'en' and @languageRefsetId = '900000000000508004'">
                                             <xsl:value-of select="'en-GB'"/>
+                                        </xsl:when>
+                                        <xsl:when test="@languageCode = 'de'">
+                                            <xsl:value-of select="'de-DE'"/>
                                         </xsl:when>
                                         <xsl:when test="@languageCode = 'nl' and @languageRefsetId = '31000146106'">
                                             <xsl:value-of select="'nl-NL'"/>
@@ -479,6 +501,9 @@
                                 <xsl:when test="@languageCode = 'en' and @languageRefsetId = '900000000000508004'">
                                     <xsl:value-of select="'en-GB'"/>
                                 </xsl:when>
+                                <xsl:when test="@languageCode = 'de'">
+                                    <xsl:value-of select="'de-DE'"/>
+                                </xsl:when>
                                 <xsl:when test="@languageCode = 'nl' and @languageRefsetId = '31000146106'">
                                     <xsl:value-of select="'nl-NL'"/>
                                 </xsl:when>
@@ -499,6 +524,9 @@
                                 </xsl:when>
                                 <xsl:when test="@languageCode = 'en' and @languageRefsetId = '900000000000508004'">
                                     <xsl:value-of select="'en-GB'"/>
+                                </xsl:when>
+                                <xsl:when test="@languageCode = 'de'">
+                                    <xsl:value-of select="'de-DE'"/>
                                 </xsl:when>
                                 <xsl:when test="@languageCode = 'nl' and @languageRefsetId = '31000146106'">
                                     <xsl:value-of select="'nl-NL'"/>
@@ -527,6 +555,9 @@
                                 <xsl:when test="@languageCode = 'en' and @languageRefsetId = '900000000000508004'">
                                     <xsl:value-of select="'en-GB'"/>
                                 </xsl:when>
+                                <xsl:when test="@languageCode = 'de'">
+                                    <xsl:value-of select="'de-DE'"/>
+                                </xsl:when>
                                 <xsl:when test="@languageCode = 'nl' and @languageRefsetId = '31000146106'">
                                     <xsl:value-of select="'nl-NL'"/>
                                 </xsl:when>
@@ -546,6 +577,9 @@
                                 </xsl:when>
                                 <xsl:when test="@languageCode = 'en' and @languageRefsetId = '900000000000508004'">
                                     <xsl:value-of select="'en-GB'"/>
+                                </xsl:when>
+                                <xsl:when test="@languageCode = 'de'">
+                                    <xsl:value-of select="'de-DE'"/>
                                 </xsl:when>
                                 <xsl:when test="@languageCode = 'nl' and @languageRefsetId = '31000146106'">
                                     <xsl:value-of select="'nl-NL'"/>

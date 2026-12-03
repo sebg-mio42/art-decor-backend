@@ -41,6 +41,9 @@
 						<xsl:when test="$languageRefsetId = '900000000000508004'">
 							<xsl:value-of select="'en'"/>
 						</xsl:when>
+						<xsl:when test="$languageRefsetId = '31000274107'">
+							<xsl:value-of select="'de'"/>
+						</xsl:when>
 						<xsl:when test="$languageRefsetId = '31000146106'">
 							<xsl:value-of select="'nl'"/>
 						</xsl:when>
@@ -66,6 +69,9 @@
 							</xsl:when>
 							<xsl:when test="$languageRefsetId = '900000000000508004'">
 								<xsl:value-of select="'en'"/>
+							</xsl:when>
+							<xsl:when test="$languageRefsetId = '31000274107'">
+								<xsl:value-of select="'de'"/>
 							</xsl:when>
 							<xsl:when test="$languageRefsetId = '31000146106'">
 								<xsl:value-of select="'nl'"/>
