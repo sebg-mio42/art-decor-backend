@@ -1,0 +1,1 @@
+This directory is created by the tools/oids package, and contains registry/lookup data

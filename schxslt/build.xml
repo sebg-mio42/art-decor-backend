@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project default="xar" name="schxslt">
+    <property name="project.title" value="eXist Module for Schematron validation with SchXslt"/>
+    <property name="project.app" value="schxslt-exist"/>
+    <!--  should really match expath-pkg.xml/package/@version but don't know howto -->
+    <property name="project.version" value="1.7.1"/>
+    <property name="build.dir" value="build"/>
+    <property name="deployDir" value="sources"/>
+    <target name="xar">
+        <copy file="expath-pkg.xml.tmpl" tofile="expath-pkg.xml" overwrite="true"/>
+        <copy file="repo.xml.tmpl" tofile="repo.xml" overwrite="true"/>
+        <zip basedir="." destfile="${build.dir}/${project.app}-${project.version}.xar" excludes="${build.dir}/** ${deployDir}/** ${build.dir} ${deployDir} build.xml .travis.yml"/>
+    </target>
+    
+    <target name="update" description="Run this task to update this package from github">
+        <delete quiet="true" dir="${deployDir}"/>
+        <mkdir dir="${deployDir}"/>
+        <exec executable="git">
+            <arg value="clone" />
+            <arg value="--recursive" />
+            <arg value="https://github.com/schxslt/schxslt.git" />
+            <arg value="${deployDir}" />
+        </exec>
+        <exec executable="mvn">
+            <arg value="-f"/>
+            <arg value="${deployDir}/pom.xml" />
+            <arg value="package" />
+        </exec>
+        <delete quiet="true" dir="contents"/>
+        <copy todir=".">  
+            <fileset dir="${deployDir}/exist/target/classes" includes="**"/>
+        </copy>
+        <copy file="expath-pkg.xml.tmpl" tofile="expath-pkg.xml.tmpl" overwrite="true"/>
+        <copy file="repo.xml" tofile="repo.xml.tmpl" overwrite="true"/>
+        <delete quiet="true" dir="${deployDir}"/>
+    </target>
+</project>

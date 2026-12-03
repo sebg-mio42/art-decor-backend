@@ -1,0 +1,979 @@
+<?xml-model href="../../../core/DECOR.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<decor xmlns:ext="urn:hl7-org:v3/ext" xmlns:sdtc="urn:hl7-org:sdtc" xmlns:hl7nl="urn:hl7-nl:v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pharm="urn:ihe:pharm:medication" xsi:noNamespaceSchemaLocation="../../../core/DECOR.xsd" ext:dummy-1="urn:hl7-org:v3/ext" hl7nl:dummy-2="urn:hl7-nl:v3" sdtc:dummy-3="urn:hl7-org:sdtc" pharm:dummy-4="urn:ihe:pharm:medication">
+    <project id="2.16.840.1.113883.3.1937.99.62.3" prefix="demo1-" experimental="true" defaultLanguage="en-US">
+        <name language="nl-NL">Demo 1: Measurements by patient</name>
+        <name language="en-US">Demo 1: Measurements by patient</name>
+        <desc language="nl-NL">Patiëntmetingen</desc>
+        <desc language="en-US">Patient measurements</desc>
+        <copyright years="2012-" by="The ART-DECOR Expert Group" type="author" logo="art-decor-logo2.png">
+            <addrLine>The ART-DECOR Expert Group</addrLine>
+            <addrLine type="email">info@art-decor.org</addrLine>
+            <addrLine type="email">contact@art-decor.org</addrLine>
+            <addrLine type="uri">https://art-decor.org</addrLine>
+            <addrLine type="linkedin">https://www.linkedin.com/company/art-decor-org</addrLine>
+            <addrLine type="twitter">https://twitter.com/artdecortool</addrLine>
+        </copyright>
+        <copyright years="2019-" by="ART-DECOR Open Tools GmbH" type="reviewer" logo="art-decor-open-tools.jpg">
+            <addrLine>ART-DECOR Open Tools GmbH</addrLine>
+            <addrLine type="email">info@art-decor-open-tools.net</addrLine>
+            <addrLine type="uri">https://art-decor-open-tools.net</addrLine>
+            <addrLine type="linkedin">https://www.linkedin.com/company/art-decor-open-tools</addrLine>
+        </copyright>
+        <author id="1" username="marc" notifier="off">Marc de Graauw</author>
+        <author id="2" username="admin" notifier="off">Admin</author>
+        <author id="3" username="maarten" notifier="off">Maarten Ligtvoet</author>
+        <author id="4" username="gerrit" notifier="off">Gerrit Boers</author>
+        <author id="5" username="kai" notifier="off">dr Kai U. Heitmann</author>
+        <author id="6" username="alexander" notifier="off">Alexander Henket</author>
+        <author id="7" username="rogier" notifier="off">Rogier Wiertz</author>
+        <author id="8" username="annemarievandenboogaard" notifier="off">Anne-Marie van den Boogaard</author>
+        <reference url="https://examples.art-decor.pub/demo1/"/>
+        <restURI for="DS" format="HTML">https://art-decor.org/decor/services/RetrieveTransaction?id=__ID__&amp;effectiveDate=__ED__&amp;format=html</restURI>
+        <restURI for="VS" format="XML">https://art-decor.org/decor/services/RetrieveValueSet?id=__ID__&amp;effectiveDate=__ED__&amp;language=__LANG__&amp;prefix=__PFX__&amp;format=xml</restURI>
+        <restURI for="FHIR" format="1.0">https://art-decor.org/fhir/1.0/</restURI>
+        <restURI for="FHIR" format="3.0">https://art-decor.org/fhir/3.0/</restURI>
+        <restURI for="FHIR" format="4.0">https://art-decor.org/fhir/4.0/</restURI>
+        <defaultElementNamespace ns="hl7:"/>
+        <buildingBlockRepository url="https://stu3.simplifier.net/" ident="NictizSTU3-Zib2017" format="fhir"/>
+        <release date="2013-10-15T13:48:44" by="marc" statusCode="active" versionLabel="1.2">
+            <note language="en-US"/>
+        </release>
+        <release date="2013-10-15T09:34:32" by="marc" statusCode="active" versionLabel="1.1">
+            <note language="en-US"/>
+        </release>
+        <release date="2013-08-14T12:00:00" by="marc" statusCode="active" versionLabel="0.1">
+            <note language="en-US"/>
+        </release>
+    </project>
+    <datasets>
+        <dataset id="2.16.840.1.113883.3.1937.99.62.3.1.1" statusCode="draft" effectiveDate="2012-05-30T11:32:36">
+            <name language="nl-NL">Decor 1 Demo dataset</name>
+            <name language="en-US">Decor 1 Demo dataset</name>
+            <desc language="nl-NL">Decor 1 Demo omschrijving</desc>
+            <desc language="en-US">Decor 1 Demo description</desc>
+            <publishingAuthority id="2.16.840.1.113883.3.1937" name="The ART-DECOR expert group">
+                <addrLine type="email">info@art-decor.org</addrLine>
+                <addrLine type="email">contact@art-decor.org</addrLine>
+            </publishingAuthority>
+            <copyright language="en-US" lastTranslated="2021-07-21T11:32:36">Dataset: Example copyright statement: This standard is copyrighted. It may not be altered, sold, translated into another language or adapted for another medium (e.g., computer, internet) without authors permission.</copyright>
+            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.1" statusCode="draft" effectiveDate="2012-05-30T11:32:36" type="group" lastModifiedDate="2023-05-09T22:12:47">
+                <name language="nl-NL">Meetwaarden</name>
+                <name language="en-US">Measurement</name>
+                <desc language="nl-NL">Metingen die op locatie bij de patiënt, veelal door de patiënt zelf, worden uitgevoerd.</desc>
+                <desc language="en-US">Measurement of body weight on a specific date</desc>
+                <concept id="2.16.840.1.113883.3.1937.99.62.3.2.3" statusCode="draft" effectiveDate="2011-01-28T00:00:00" type="item">
+                    <name language="nl-NL">Gewicht</name>
+                    <name language="en-US">Weight</name>
+                    <desc language="nl-NL">Lichaamsgewicht</desc>
+                    <desc language="en-US">Weight measurement</desc>
+                    <valueDomain type="quantity">
+                        <property unit="kg" minInclude="25" maxInclude="240"/>
+                        <example type="valid">25kg</example>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.62.3.2.13" type="item" statusCode="draft" effectiveDate="2011-01-28T00:00:00">
+                    <name language="nl-NL">Gewichtstoename</name>
+                    <name language="en-US">Weight gain</name>
+                    <desc language="nl-NL">Is er sprake van gewichtstoename?</desc>
+                    <desc language="en-US">Is there a weight gain?</desc>
+                    <valueDomain type="boolean">
+                        <example>true</example>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.62.3.2.18" type="group" statusCode="draft" effectiveDate="2011-01-28T00:00:00">
+                    <name language="nl-NL">Gegevens gewichtstoename</name>
+                    <name language="en-US">Weight gain data</name>
+                    <desc language="nl-NL">Gegevens gewichtstoename</desc>
+                    <desc language="en-US">Weight gain data</desc>
+                    <concept id="2.16.840.1.113883.3.1937.99.62.3.2.19" type="item" statusCode="draft" effectiveDate="2011-01-28T00:00:00">
+                        <name language="nl-NL">Grootte gewichtstoename</name>
+                        <name language="en-US">Size weight gain</name>
+                        <desc language="nl-NL">-</desc>
+                        <desc language="en-US">-</desc>
+                        <valueDomain type="quantity">
+                            <property unit="g"/>
+                            <property unit="kg"/>
+                        </valueDomain>
+                    </concept>
+                    <concept id="2.16.840.1.113883.3.1937.99.62.3.2.20" type="item" statusCode="draft" effectiveDate="2011-01-28T00:00:00">
+                        <name language="nl-NL">Oorzaak gewichtstoename</name>
+                        <name language="en-US">Cause weight gain</name>
+                        <desc language="nl-NL">-</desc>
+                        <desc language="en-US">-</desc>
+                        <valueDomain type="string"/>
+                    </concept>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.62.3.2.15" statusCode="draft" effectiveDate="2011-01-28T00:00:00" type="item">
+                    <name language="nl-NL">Lengte</name>
+                    <name language="en-US">Length</name>
+                    <desc language="nl-NL">Lichaamslengte</desc>
+                    <desc language="en-US">Body length</desc>
+                    <valueDomain type="quantity">
+                        <property unit="m" minInclude="0" maxInclude="3" fractionDigits="2"/>
+                        <property unit="cm" minInclude="0" maxInclude="300" fractionDigits="0!"/>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.62.3.2.2" type="item" statusCode="draft" effectiveDate="2011-01-28T00:00:00">
+                    <name language="en-US">Datetime</name>
+                    <name language="nl-NL">Datum en tijd meting</name>
+                    <desc language="en-US">Date of the measurement</desc>
+                    <desc language="nl-NL">Datum meting lichaamsgewicht</desc>
+                    <valueDomain type="datetime"/>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5" type="item" statusCode="draft" effectiveDate="2011-01-28T00:00:00">
+                    <name language="nl-NL">Meting door</name>
+                    <name language="en-US">Measured by</name>
+                    <desc language="nl-NL">Persoon die de meting verricht heeft</desc>
+                    <desc language="en-US">Person who performed the measurement</desc>
+                    <valueDomain type="code">
+                        <conceptList id="2.16.840.1.113883.3.1937.99.62.3.2.5.0">
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5.1" level="0" type="L">
+                                <name language="en-US">Patient</name>
+                                <name language="nl-NL">Patiënt</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5.2" level="0" type="A">
+                                <name language="en-US">Care Provider</name>
+                                <name language="nl-NL">Zorgaanbieder</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5.3" level="1" type="L">
+                                <name language="en-US">Home care provider</name>
+                                <name language="nl-NL">Thuiszorg</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5.4" level="0" type="A">
+                                <name language="en-US">Physician</name>
+                                <name language="nl-NL">Zorgverlener</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5.5" level="1" type="L">
+                                <name language="en-US">General Practitioner</name>
+                                <name language="nl-NL">Huisarts</name>
+                                <synonym language="en-US">Family Doctor</synonym>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5.6" level="0" type="S">
+                                <name language="en-US">Personal network</name>
+                                <name language="nl-NL">Mantelzorg</name>
+                                <desc language="en-US">This could be anyone e.g. <ul>
+                                        <li>a family member</li>
+                                        <li>a neighbour</li>
+                                        <li>a friend</li>
+                                        <li>religious affiliation</li>
+                                    </ul> etc.</desc>
+                                <desc language="nl-NL">Dit zou iedereen kunnen zijn, bijv: <ul>
+                                        <li>een familielid</li>
+                                        <li>een buurman/-vrouw</li>
+                                        <li>een vriend(in)</li>
+                                        <li>geloofsgemeenschap</li>
+                                    </ul> etc.</desc>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5.7" level="1" type="D" exception="true">
+                                <name language="en-US">Other</name>
+                                <name language="nl-NL">Anders</name>
+                            </concept>
+                        </conceptList>
+                        <example>GP</example>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.62.3.2.17" statusCode="draft" effectiveDate="2012-09-09T16:06:28" type="item">
+                    <name language="nl-NL">Opmerkingen</name>
+                    <name language="en-US">Comments</name>
+                    <desc language="nl-NL">-</desc>
+                    <desc language="en-US">-</desc>
+                    <valueDomain type="text">
+                        <example>Basic remarks</example>
+                    </valueDomain>
+                </concept>
+            </concept>
+            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.6" type="group" statusCode="draft" effectiveDate="2012-05-30T14:18:23">
+                <name language="en-US">Person</name>
+                <name language="nl-NL">Persoon</name>
+                <desc language="en-US">Person</desc>
+                <desc language="nl-NL">Persoon</desc>
+                <concept id="2.16.840.1.113883.3.1937.99.62.3.2.4" type="item" statusCode="draft" effectiveDate="2012-05-30T14:18:23">
+                    <name language="en-US">Name</name>
+                    <name language="nl-NL">Naam</name>
+                    <desc language="en-US">Name of the person</desc>
+                    <desc language="nl-NL">Naam van de persoon</desc>
+                    <valueDomain type="complex"/>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.62.3.2.16" statusCode="draft" effectiveDate="2012-09-09T16:06:28" type="item">
+                    <name language="nl-NL">Adres</name>
+                    <name language="en-US">Address</name>
+                    <desc language="nl-NL">Omschrijving</desc>
+                    <desc language="en-US">Description</desc>
+                    <valueDomain type="complex">
+                        <property/>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.62.3.2.7" type="item" statusCode="draft" effectiveDate="2012-05-30T14:18:23">
+                    <name language="en-US">BSN</name>
+                    <name language="nl-NL">BSN</name>
+                    <desc language="en-US">Dutch Social Security Number</desc>
+                    <desc language="nl-NL">Burgerservicenummer</desc>
+                    <valueDomain type="identifier">
+                        <example>123456782</example>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.62.3.2.8" type="item" statusCode="draft" effectiveDate="2012-05-30T14:18:23">
+                    <name language="en-US">Date of birth</name>
+                    <name language="nl-NL">Geboortedatum</name>
+                    <desc language="en-US">Date of birth of the person</desc>
+                    <desc language="nl-NL">Geboortedatum van de persoon</desc>
+                    <valueDomain type="date">
+                        <example>08-09-1973</example>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.62.3.2.14" type="item" statusCode="draft" effectiveDate="2012-05-30T14:18:23">
+                    <name language="en-US">Number of children</name>
+                    <name language="nl-NL">Aantal kinderen</name>
+                    <desc language="en-US">Number of children</desc>
+                    <desc language="nl-NL">Aantal kinderen</desc>
+                    <valueDomain type="count">
+                        <example>2</example>
+                    </valueDomain>
+                </concept>
+            </concept>
+        </dataset>
+    </datasets>
+    <scenarios>
+        <actors>
+            <actor id="2.16.840.1.113883.3.1937.99.62.3.7.1" type="person">
+                <name language="nl-NL">Patiënt</name>
+                <name language="en-US">Patient</name>
+            </actor>
+            <actor id="2.16.840.1.113883.3.1937.99.62.3.7.2" type="organization">
+                <name language="en-US">Weight Registry</name>
+                <name language="nl-NL">Gewicht register</name>
+            </actor>
+            <actor id="2.16.840.1.113883.3.1937.99.62.3.7.3" type="person">
+                <name language="nl-NL">Arts</name>
+                <name language="en-US">Physician</name>
+            </actor>
+        </actors>
+        <scenario id="2.16.840.1.113883.3.1937.99.62.3.3.1" effectiveDate="2012-09-05T16:59:35" statusCode="draft">
+            <name language="nl-NL">Metingen door patiënt</name>
+            <name language="en-US">Measurements by patient</name>
+            <desc language="nl-NL">Omschrijving van dit scenario</desc>
+            <desc language="en-US">Description of this scenario</desc>
+            <publishingAuthority id="2.16.840.1.113883.3.1937" name="The ART-DECOR expert group">
+                <addrLine type="email">info@art-decor.org</addrLine>
+                <addrLine type="email">contact@art-decor.org</addrLine>
+            </publishingAuthority>
+            <copyright language="en-US" lastTranslated="2021-07-21T11:32:36">Scenario: Example copyright statement: This standard is copyrighted. It may not be altered, sold, translated into another language or adapted for another medium (e.g., computer, internet) without authors permission.</copyright>
+            <transaction id="2.16.840.1.113883.3.1937.99.62.3.4.1" effectiveDate="2012-09-05T16:59:35" statusCode="draft" type="group">
+                <name language="en-US">Measurement</name>
+                <name language="nl-NL">Meting</name>
+                <desc language="en-US">A patient measures his or her own weight and length periodically and submits the results to a registry.</desc>
+                <desc language="nl-NL">Een patiënt voert metingen uit en verzend deze periodiek naar een register.</desc>
+                <publishingAuthority id="2.16.840.1.113883.3.1937" name="The ART-DECOR expert group">
+                    <addrLine type="email">info@art-decor.org</addrLine>
+                    <addrLine type="email">contact@art-decor.org</addrLine>
+                </publishingAuthority>
+                <copyright language="en-US" lastTranslated="2021-07-21T11:32:36">Transaction group .1: Example copyright statement: This standard is copyrighted. It may not be altered, sold, translated into another language or adapted for another medium (e.g., computer, internet) without authors permission.</copyright>
+                <transaction id="2.16.840.1.113883.3.1937.99.62.3.4.2" type="initial" label="m" model="POCD_MT000040NL" effectiveDate="2012-09-05T16:59:35" statusCode="draft">
+                    <name language="en-US">Measurement message</name>
+                    <name language="nl-NL">Meting bericht</name>
+                    <desc language="en-US">Measurement message test</desc>
+                    <desc language="nl-NL">Omschrijving bij het meting bericht</desc>
+                    <actors>
+                        <actor id="2.16.840.1.113883.3.1937.99.62.3.7.1" role="sender"/>
+                        <actor id="2.16.840.1.113883.3.1937.99.62.3.7.2" role="receiver"/>
+                    </actors>
+                    <representingTemplate sourceDataset="2.16.840.1.113883.3.1937.99.62.3.1.1" sourceDatasetFlexibility="2012-05-30T11:32:36" ref="2.16.840.1.113883.3.1937.99.62.3.10.16" flexibility="dynamic">
+                        <!--group 1 :: Meetwaarden-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.1" flexibility="2012-05-30T11:32:36" minimumMultiplicity="0" maximumMultiplicity="*"/>
+                        <!--item 3 :: Gewicht-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.3" flexibility="2011-01-28T00:00:00" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true"/>
+                        <!--item 13 :: Gewichtstoename-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.13" flexibility="2011-01-28T00:00:00" minimumMultiplicity="0" maximumMultiplicity="1"/>
+                        <!--group 18 :: Gegevens gewichtstoename-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.18" flexibility="2011-01-28T00:00:00" conformance="C">
+                            <context language="nl-NL">Extra contextinformatie</context>
+                            <context language="en-US">Extra context information</context>
+                            <condition minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true">
+                                <desc language="en-US">If there is weight gain</desc>
+                                <desc language="nl-NL">Bij gewichtstoename</desc>
+                            </condition>
+                            <condition minimumMultiplicity="0" maximumMultiplicity="0" conformance="NP">
+                                <desc language="en-US">Otherwise</desc>
+                                <desc language="nl-NL">Anders</desc>
+                            </condition>
+                        </concept>
+                        <!--item 19 :: Grootte gewichtstoename-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.19" flexibility="2011-01-28T00:00:00" minimumMultiplicity="0" maximumMultiplicity="1"/>
+                        <!--item 20 :: Oorzaak gewichtstoename-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.20" flexibility="2011-01-28T00:00:00" conformance="C" enableBehavior="any">
+                            <context language="nl-NL">Indien gewichtstoename groter dan 3 kg of kleiner/gelijk 3 kg graag de reden aangeven</context>
+                            <context language="en-US">If weight gain is more than 3 kg or less than/equal 3 kg please state the reason</context>
+                            <condition minimumMultiplicity="0" maximumMultiplicity="1">
+                                <desc language="en-US" lastTranslated="2023-03-22T16:10:20">Weight gain &gt; 3 kg</desc>
+                            </condition>
+                            <condition minimumMultiplicity="0" maximumMultiplicity="1">
+                                <desc language="en-US" lastTranslated="2023-03-22T16:10:20">Weight gain &lt;= 3 kg</desc>
+                            </condition>
+                            <condition minimumMultiplicity="0" maximumMultiplicity="0" conformance="NP">
+                                <desc language="en-US" lastTranslated="2023-05-19T11:42:29">Otherwise</desc>
+                            </condition>
+                            <enableWhen question="2.16.840.1.113883.3.1937.99.62.3.2.19" operator="&gt;">
+                                <answerQuantity unit="kg" value="3.0"/>
+                            </enableWhen>
+                            <enableWhen question="2.16.840.1.113883.3.1937.99.62.3.2.19" operator="&lt;=">
+                                <answerQuantity unit="kg" value="3.0"/>
+                            </enableWhen>
+                        </concept>
+                        <!--item 15 :: Lengte-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.15" flexibility="2011-01-28T00:00:00" minimumMultiplicity="0" maximumMultiplicity="1"/>
+                        <!--item 2 :: Datetime-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.2" flexibility="2011-01-28T00:00:00" minimumMultiplicity="0" maximumMultiplicity="1"/>
+                        <!--item 5 :: Meting door-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.5" flexibility="2011-01-28T00:00:00" minimumMultiplicity="0" maximumMultiplicity="1">
+                            <context language="nl-NL">Code hier is MD2 i.p.v. MD</context>
+                            <context language="en-US">Code here is MD2 instead of MD</context>
+                            <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5" code="MD2" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.2" displayName="Meting door2"/>
+                        </concept>
+                        <!--item 17 :: Opmerkingen-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.17" flexibility="2012-09-09T16:06:28" minimumMultiplicity="0" maximumMultiplicity="*"/>
+                        <!--group 6 :: Person-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.6" flexibility="2012-05-30T14:18:23" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true"/>
+                        <!--item 4 :: Name-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.4" flexibility="2012-05-30T14:18:23" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true"/>
+                        <!--item 7 :: BSN-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.7" flexibility="2012-05-30T14:18:23" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true">
+                            <context language="nl-NL">Identificatiesysteem hier is 2.16.840.1.113883.4.1 (US SSN) i.p.v. 2.16.840.1.113883.2.4.6.3 (BSN) </context>
+                            <context language="en-US">Identification system here is 2.16.840.1.113883.4.1 (US SSN) instead of 2.16.840.1.113883.2.4.6.3 (BSN)</context>
+                            <identifierAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.7" conceptFlexibility="2012-05-30T14:18:23" ref="2.16.840.1.113883.4.1"/>
+                        </concept>
+                        <!--item 8 :: Date of birth-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.8" flexibility="2012-05-30T14:18:23" minimumMultiplicity="0" maximumMultiplicity="1"/>
+                        <!--item 14 :: Number of children-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.14" flexibility="2012-05-30T14:18:23" minimumMultiplicity="0" maximumMultiplicity="1"/>
+                    </representingTemplate>
+                </transaction>
+                <transaction id="2.16.840.1.113883.3.1937.99.62.3.4.3" type="back" label="m-ack" effectiveDate="2012-09-05T16:59:35" statusCode="draft">
+                    <name language="nl-NL">Bevestiging</name>
+                    <name language="en-US">Ack</name>
+                    <desc language="en-US">-</desc>
+                    <desc language="nl-NL">-</desc>
+                    <actors>
+                        <actor id="2.16.840.1.113883.3.1937.99.62.3.7.2" role="sender"/>
+                        <actor id="2.16.840.1.113883.3.1937.99.62.3.7.1" role="receiver"/>
+                    </actors>
+                </transaction>
+            </transaction>
+            <transaction id="2.16.840.1.113883.3.1937.99.62.3.4.4" effectiveDate="2012-09-05T16:59:35" statusCode="draft" type="group">
+                <name language="en-US">Measurement with BSN</name>
+                <name language="nl-NL">Meting op BSN</name>
+                <desc language="en-US">A patient measures his or her own weight and length periodically and submits the results to a registry.</desc>
+                <desc language="nl-NL">Een patiënt voert metingen uit en verzend deze periodiek naar een register.</desc>
+                <publishingAuthority id="2.16.840.1.113883.3.1937" name="The ART-DECOR expert group">
+                    <addrLine type="email">info@art-decor.org</addrLine>
+                    <addrLine type="email">contact@art-decor.org</addrLine>
+                </publishingAuthority>
+                <copyright language="en-US" lastTranslated="2021-07-21T11:32:36">Transaction group .2: Example copyright statement: This standard is copyrighted. It may not be altered, sold, translated into another language or adapted for another medium (e.g., computer, internet) without authors permission.</copyright>
+                <transaction id="2.16.840.1.113883.3.1937.99.62.3.4.5" type="initial" label="m-bsn" model="POCD_MT000041NL" effectiveDate="2012-09-05T16:59:35" statusCode="draft">
+                    <name language="en-US">Measurement message op BSN</name>
+                    <name language="nl-NL">Meting op BSN</name>
+                    <desc language="en-US">Measurement message</desc>
+                    <desc language="nl-NL">Meting bericht</desc>
+                    <publishingAuthority id="2.16.840.1.113883.3.1937" name="The ART-DECOR expert group">
+                        <addrLine type="email">info@art-decor.org</addrLine>
+                        <addrLine type="email">contact@art-decor.org</addrLine>
+                    </publishingAuthority>
+                    <copyright language="en-US" lastTranslated="2021-07-21T11:32:36">Transaction initial .5: Example copyright statement: This standard is copyrighted. It may not be altered, sold, translated into another language or adapted for another medium (e.g., computer, internet) without authors permission.</copyright>
+                    <actors>
+                        <actor id="2.16.840.1.113883.3.1937.99.62.3.7.1" role="sender"/>
+                        <actor id="2.16.840.1.113883.3.1937.99.62.3.7.2" role="receiver"/>
+                    </actors>
+                    <representingTemplate ref="2.16.840.1.113883.3.1937.99.62.3.10.11" flexibility="dynamic" sourceDataset="2.16.840.1.113883.3.1937.99.62.3.1.1" sourceDatasetFlexibility="2012-05-30T11:32:36">
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.6" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true"/>
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.7" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true"/>
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.1" minimumMultiplicity="0" maximumMultiplicity="*"/>
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.3" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true"/>
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.15" minimumMultiplicity="0" maximumMultiplicity="1"/>
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.2" minimumMultiplicity="0" maximumMultiplicity="1"/>
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.13" minimumMultiplicity="0" maximumMultiplicity="1"/>
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.5" minimumMultiplicity="0" maximumMultiplicity="1"/>
+                    </representingTemplate>
+                </transaction>
+                <transaction id="2.16.840.1.113883.3.1937.99.62.3.4.6" type="back" label="m-bsn-ack" effectiveDate="2012-09-05T16:59:35" statusCode="draft">
+                    <name language="nl-NL">Bevestiging</name>
+                    <name language="en-US">Ack</name>
+                    <desc language="en-US">-</desc>
+                    <desc language="nl-NL">-</desc>
+                    <actors>
+                        <actor id="2.16.840.1.113883.3.1937.99.62.3.7.2" role="sender"/>
+                        <actor id="2.16.840.1.113883.3.1937.99.62.3.7.1" role="receiver"/>
+                    </actors>
+                </transaction>
+            </transaction>
+        </scenario>
+    </scenarios>
+    <ids>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.1" type="DS" prefix="demo1-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.2" type="DE" prefix="demo1-dataelement-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.3" type="SC" prefix="demo1-scenario-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.4" type="TR" prefix="demo1-transactions-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.5" type="CS" prefix="demo1-codesystem-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.6" type="IS" prefix="demo1-issue-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.7" type="AC" prefix="demo1-actors-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.8" type="CL" prefix="demo1-conceptlist-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.9" type="EL" prefix="demo1-element-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.10" type="TM" prefix="demo1-template-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.11" type="VS" prefix="demo1-valueset-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.12" type="RL" prefix="demo1-regel-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.17" type="SX" prefix="demo1-example-scenario-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.18" type="TX" prefix="demo1-example-transaction-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.19" type="EX" prefix="demo1-example-instance-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.20" type="QX" prefix="demo1-qualification-test-instances-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.22" type="CM" prefix="demo1-mycommunity-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.24" type="MP" prefix="demo1-mp-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.26" type="SD" prefix="demo1-structuredefinition-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.27" type="QQ" prefix="demo1-questionnaire-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.28" type="QR" prefix="demo1-questionnaireresponse-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.62.3.29" type="IG" prefix="demo1-implementationguide-"/>
+        <!-- base id voor instances (examples and/or tests) toegevoegd -->
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.1" type="DS"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.2" type="DE"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.3" type="SC"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.4" type="TR"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.5" type="CS"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.6" type="IS"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.7" type="AC"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.8" type="CL"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.9" type="EL"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.10" type="TM"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.11" type="VS"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.12" type="RL"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.17" type="SX"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.18" type="TX"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.19" type="EX"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.20" type="QX"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.22" type="CM"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.24" type="MP"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.26" type="SD"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.27" type="QQ"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.28" type="QR"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.62.3.29" type="IG"/>
+        <id root="2.16.840.1.113883.2.4.6.3">
+            <designation language="nl-NL" type="preferred" displayName="Burgerservicenummer BSN">Nederlands Burgerservicenummer</designation>
+            <designation language="en-US" type="preferred" displayName="Dutch National Person ID">Dutch National Person ID</designation>
+        </id>
+        <id root="2.16.840.1.113883.6.1">
+            <designation language="nl-NL" type="preferred" displayName="LOINC">Logical Observation Identifiers Names and Codes</designation>
+            <designation language="en-US" type="preferred" displayName="LOINC">Logical Observation Identifiers Names and Codes</designation>
+        </id>
+        <id root="2.16.840.1.113883.3.1937.99.62.3.5.1">
+            <designation language="nl-NL" type="preferred" displayName="cs-meting-door">Meting door (codesysteem)</designation>
+            <designation language="en-US" type="preferred" displayName="cs-measured-by">Measured by (code system)</designation>
+        </id>
+        <id root="2.16.840.1.113883.3.1937.99.62.3.5.2">
+            <designation language="nl-NL" type="preferred" displayName="cs-meting-door">Meting type (code system)</designation>
+            <designation language="en-US" type="preferred" displayName="cs-measured-by">Measurement type (code system)</designation>
+        </id>
+        <identifierAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.7" conceptFlexibility="2012-05-30T14:18:23" ref="2.16.840.1.113883.2.4.6.3"/>
+    </ids>
+    <terminology>
+        <!-- demo concepten waarvoor een code nodig is in de instance -->
+        <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.2" code="DM" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.2" displayName="Datum meting"/>
+        <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5" code="MD" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.2" displayName="Meting door"/>
+        <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.3" code="27113001" codeSystem="2.16.840.1.113883.6.96" displayName="Body weight"/>
+
+        <!-- koppeling van de concept list aan de valueset -->
+        <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.0" valueSet="2.16.840.1.113883.3.1937.99.62.3.11.5" flexibility="dynamic"/>
+
+        <!-- koppeling van concepten uit conceptList aan codes en codeSystem uit de valueSet -->
+        <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.1" code="P" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Patiënt"/>
+        <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.2" code="ZA" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Zorgaanbieder"/>
+        <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.3" code="T" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Thuiszorg"/>
+        <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.4" code="ZV" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Zorgverlener"/>
+        <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.5" code="H" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Huisarts"/>
+        <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.6" code="M" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Mantelzorg"/>
+        <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.7" code="OTH" codeSystem="2.16.840.1.113883.5.1008" displayName="Anders"/>
+        <codeSystem id="2.16.840.1.113883.3.1937.99.62.3.5.1" name="cs-measured-by" displayName="Measured by" effectiveDate="2011-07-25T15:22:56" statusCode="draft">
+            <conceptList>
+                <codedConcept code="P" level="0" type="L" statusCode="draft">
+                    <designation displayName="Patiënt" language="nl-NL" type="preferred"/>
+                    <designation displayName="Patient" language="en-US" type="preferred"/>
+                </codedConcept>
+                <codedConcept code="ZA" level="0" type="A" statusCode="draft">
+                    <designation displayName="Zorgaanbieder" language="nl-NL" type="preferred"/>
+                    <designation displayName="Care Provider" language="en-US" type="preferred"/>
+                </codedConcept>
+                <codedConcept code="T" level="1" type="L" statusCode="draft">
+                    <designation displayName="Thuiszorg" language="nl-NL" type="preferred"/>
+                    <designation displayName="Homecare" language="en-US" type="preferred"/>
+                    <parent code="ZA"/>
+                </codedConcept>
+                <codedConcept code="ZV" level="0" type="A" statusCode="draft">
+                    <designation displayName="Zorgverlener" language="nl-NL" type="preferred"/>
+                    <designation displayName="Physician" language="en-US" type="preferred"/>
+                </codedConcept>
+                <codedConcept code="H" level="1" type="L" statusCode="draft">
+                    <designation displayName="Huisarts" language="nl-NL" type="preferred"/>
+                    <designation displayName="General Practitioner" language="en-US" type="preferred"/>
+                    <parent code="ZV"/>
+                </codedConcept>
+                <codedConcept code="M" level="0" type="S" statusCode="draft">
+                    <designation displayName="Mantelzorg" language="nl-NL" type="preferred"/>
+                    <designation displayName="Family care" language="en-US" type="preferred"/>
+                </codedConcept>
+            </conceptList>
+        </codeSystem>
+        <codeSystem id="2.16.840.1.113883.3.1937.99.62.3.5.2" name="cs-measurement-type" displayName="Measurement type" effectiveDate="2011-07-25T15:22:56" statusCode="draft">
+            <conceptList>
+                <codedConcept code="DM" level="0" type="L" statusCode="draft">
+                    <designation displayName="Datum meting" language="nl-NL" type="preferred"/>
+                    <designation displayName="Date measurement" language="en-US" type="preferred"/>
+                </codedConcept>
+                <codedConcept code="MD" level="0" type="L" statusCode="draft">
+                    <designation displayName="Meting door" language="nl-NL" type="preferred"/>
+                    <designation displayName="Measured by" language="en-US" type="preferred"/>
+                </codedConcept>
+                <codedConcept code="MD2" level="0" type="L" statusCode="draft">
+                    <designation displayName="Meting door 2" language="nl-NL" type="preferred"/>
+                    <designation displayName="Measured by 2" language="en-US" type="preferred"/>
+                </codedConcept>
+            </conceptList>
+        </codeSystem>
+        <codeSystem ref="2.16.840.1.113883.6.1" name="LOINC" displayName="LOINC"/>
+        <codeSystem ref="2.16.840.1.113883.5.1008" name="NullFlavor" displayName="NullFlavor (HL7)"/>
+
+        <!-- codesystem voor demo: 2.16.840.1.113883.3.1937.99.62.3.5.1 -->
+        <!-- oude valueset -->
+        <valueSet id="2.16.840.1.113883.3.1937.99.62.3.11.5" effectiveDate="2011-07-25T15:22:56" name="vs-measured-by" displayName="vs-measured-by" statusCode="draft">
+            <conceptList>
+                <concept code="P" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Patiënt" level="0" type="L"/>
+                <concept code="T" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Thuiszorg" level="0" type="L"/>
+                <concept code="H" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Huisarts" level="0" type="L"/>
+            </conceptList>
+        </valueSet>
+
+        <!-- codesystem voor demo: 2.16.840.1.113883.3.1937.99.62.3.5.1 -->
+        <valueSet id="2.16.840.1.113883.3.1937.99.62.3.11.5" effectiveDate="2012-07-25T15:22:56" name="vs-measured-by" displayName="vs-measured-by" statusCode="draft">
+            <conceptList>
+                <concept code="P" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Patiënt" level="0" type="L">
+                    <designation displayName="Patient" language="en-US" type="preferred"/>
+                </concept>
+                <concept code="ZA" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Zorgaanbieder" level="0" type="A">
+                    <designation displayName="Care Provider" language="en-US" type="preferred"/>
+                </concept>
+                <concept code="T" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Thuiszorg" level="1" type="L">
+                    <designation displayName="Homecare" language="en-US" type="preferred"/>
+                </concept>
+                <concept code="ZV" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Zorgverlener" level="0" type="A">
+                    <designation displayName="Physician" language="en-US" type="preferred"/>
+                </concept>
+                <concept code="H" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Huisarts" level="1" type="L">
+                    <designation displayName="General Practitioner" language="en-US" type="preferred"/>
+                </concept>
+                <concept code="M" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Mantelzorg" level="0" type="S">
+                    <designation displayName="Family care" language="en-US" type="preferred"/>
+                </concept>
+                <exception code="OTH" codeSystem="2.16.840.1.113883.5.1008" displayName="Anders" level="0" type="D">
+                    <designation displayName="Other" language="en-US" type="preferred"/>
+                </exception>
+            </conceptList>
+        </valueSet>
+        <valueSet id="2.16.840.1.113883.3.1937.99.62.3.11.6" effectiveDate="2012-07-25T15:22:56" name="vs-demo1-meting-type" displayName="demo1-meting-type" statusCode="draft">
+            <conceptList>
+                <concept code="DM" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.2" displayName="Datum meting" level="0" type="L"/>
+                <concept code="MD" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.2" displayName="Meting door" level="0" type="L"/>
+            </conceptList>
+        </valueSet>
+        <valueSet id="2.16.840.1.113883.3.1937.99.62.3.11.7" effectiveDate="2012-07-25T15:22:56" name="vs-demo1-all-types" displayName="demo1-all-types" statusCode="draft">
+            <completeCodeSystem codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC"/>
+            <completeCodeSystem codeSystem="2.16.840.1.113883.6.256" codeSystemName="RadLex" type="D"/>
+            <conceptList>
+                <concept code="level0A" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.999" displayName="level 0 A" level="0" type="A">
+                    <designation type="preferred" language="nl-NL" displayName="level 0 A"/>
+                    <designation type="synonym" language="nl-NL" displayName="niveau 0 A"/>
+                    <desc language="en-US">Some description</desc>
+                </concept>
+                <concept code="level1S" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.999" displayName="level 1 S" level="1" type="S"/>
+                <concept code="level1D" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.999" displayName="level 1 D" level="1" type="D"/>
+                <concept code="level2L" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.999" displayName="level 1 L" level="2" type="L"/>
+                <include code="105590001" codeSystem="2.16.840.1.113883.6.96" displayName="Substance" op="is-a"/>
+                <exclude code="260769002" codeSystem="2.16.840.1.113883.6.96" displayName="Material" op="is-a"/>
+                <exception code="NI" codeSystem="2.16.840.1.113883.5.1008" displayName="no information" level="0" type="A"/>
+                <exception code="PINF" codeSystem="2.16.840.1.113883.5.1008" displayName="positive infinity" level="0" type="S"/>
+                <exception code="UNK" codeSystem="2.16.840.1.113883.5.1008" displayName="unknown" level="0" type="D"/>
+                <exception code="OTH" codeSystem="2.16.840.1.113883.5.1008" displayName="other" level="0" type="L"/>
+            </conceptList>
+        </valueSet>
+    </terminology>
+    <rules>
+        <!--<structuredefinition url="http://nictiz.nl/fhir/StructureDefinition/zib-AllergyIntolerance" publicationurl="https://simplifier.net/fhir/Nictiz/StructureDefinition/Nictiz-zib-AllergyIntolerance" id="Nictiz-zib-AllergyIntolerance" displayName="Nictiz-zib-AllergyIntolerance">
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.572" effectiveDate="2016-06-13T08:39:32" elementId="AllergyIntolerance"/>
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.576" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.onset.BeginDatumTijd"/>
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.1" effectiveDate="2016-06-12T00:00:00" elementId="AllergyIntolerance.patient"/>
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.2783" effectiveDate="2016-06-13T08:54:17" elementId="AllergyIntolerance.reporter"/>
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.573" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.substance.VeroorzakendeStof"/>
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.575" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.status.AllergieStatus"/>
+              <!-\-<concept ref="2.16.840.1.113883.3.1937.99.62.3.2.1.1" effectiveDate="2012-05-30T11:32:36" elementId="AllergyIntolerance.status.extension"/>
+              <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.1.1" effectiveDate="2012-05-30T11:32:36" elementId="AllergyIntolerance.status.extension.status-code-specification"/>-\->
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.577" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.criticality.MateVanKritiekZijn"/>
+              <!-\-<concept ref="2.16.840.1.113883.3.1937.99.62.3.2.1.1" effectiveDate="2012-05-30T11:32:36" elementId="AllergyIntolerance.criticality.extension"/>
+              <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.1.1" effectiveDate="2012-05-30T11:32:36" elementId="AllergyIntolerance.criticality.extension.criticality-code-specif"/>-\->
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.574" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.category.AllergieCategorie"/>
+              <!-\-<concept ref="2.16.840.1.113883.3.1937.99.62.3.2.1.1" effectiveDate="2012-05-30T11:32:36" elementId="AllergyIntolerance.category.extension"/>
+              <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.1.1" effectiveDate="2012-05-30T11:32:36" elementId="AllergyIntolerance.category.extension.category-code-specificatio"/>-\->
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.578" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.lastOccurence.LaatsteReactieDatumTijd"/>
+              <!-\-<concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.1" effectiveDate="2012-05-30T11:32:36" elementId="AllergyIntolerance.note.Notitie"/>-\->
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.2783" effectiveDate="2016-06-13T08:54:17" elementId="AllergyIntolerance.note.author"/>
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.579" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.note.text.Toelichting"/>
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.580" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.reaction.Reactie"/>
+              <!-\-<concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.1" effectiveDate="2012-05-30T11:32:36" elementId="AllergyIntolerance.reaction.extension"/>-\->
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.588" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.reaction.extension.ReactieDuur"/>
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.582" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.reaction.substance.SpecifiekeStof"/>
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.583" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.reaction.certainty.Waarschijnlijkheid"/>
+              <!-\-<concept ref="2.16.840.1.113883.3.1937.99.62.3.2.1.1" effectiveDate="2012-05-30T11:32:36" elementId="AllergyIntolerance.reaction.certainty.extension"/>
+              <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.1.1" effectiveDate="2012-05-30T11:32:36" elementId="AllergyIntolerance.reaction.certainty.extension.certainty-code-s"/>-\->
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.581" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.reaction.manifestation.Symptoom"/>
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.584" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.reaction.description.ReactieBeschrijving"/>
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.587" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.reaction.onset.ReactieTijdstip"/>
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.585" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.reaction.severity.Ernst"/>
+              <concept ref="2.16.840.1.113883.2.4.3.11.60.41.2.586" effectiveDate="2016-06-13T08:39:48" elementId="AllergyIntolerance.reaction.exposureRoute.WijzeVanBlootstelling"/>
+          </structuredefinition>
+          <structuredefinition url="http://nictiz.nl/fhir/StructureDefinition/zib-Patient" publicationurl="https://simplifier.net/fhir/Nictiz/StructureDefinition/Nictiz-zib-Patient" id="Nictiz-zib-Patient" displayName="Nictiz-zib-Patient"/>-->
+        <!-- master template -->
+        <template id="2.16.840.1.113883.3.1937.99.62.3.10.11" name="tm-meting-met-bsn" displayName="Meting met BSN" effectiveDate="2012-03-11T00:00:00" statusCode="draft">
+            <desc language="nl-NL">Meting met BSN</desc>
+            <desc language="en-US">Measurement including BSN</desc>
+            <classification type="messagelevel"/>
+            <context path="/"/>
+            <example>
+                <registrationProcess moodCode="EVN">
+                    <!-- todo -->
+                </registrationProcess>
+            </example>
+            <element name="hl7:registrationProcess" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true" id="2.16.840.1.113883.3.1937.99.62.3.9.3">
+                <include ref="2.16.840.1.113883.3.1937.99.62.3.10.13" flexibility="dynamic" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true"/>
+                <include ref="2.16.840.1.113883.3.1937.99.62.3.10.12" flexibility="dynamic" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true"/>
+            </element>
+        </template>
+
+        <!-- master template -->
+        <template id="2.16.840.1.113883.3.1937.99.62.3.10.16" name="tm-meting-met-naam-en-bsn" displayName="Meting met naam en BSN" effectiveDate="2012-03-11T00:00:00" statusCode="draft">
+            <desc language="nl-NL">Meting met naam en BSN</desc>
+            <desc language="en-US">Measurement including name and BSN</desc>
+            <classification type="messagelevel"/>
+            <context path="/"/>
+            <example>
+                <registrationProcess moodCode="EVN">
+                    <!-- todo -->
+                </registrationProcess>
+            </example>
+            <element name="hl7:registrationProcess" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true" id="2.16.840.1.113883.3.1937.99.62.3.9.4">
+                <include ref="2.16.840.1.113883.3.1937.99.62.3.10.14" flexibility="dynamic" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true"/>
+                <include ref="2.16.840.1.113883.3.1937.99.62.3.10.12" flexibility="dynamic" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true"/>
+            </element>
+        </template>
+
+        <!-- Meting -->
+        <templateAssociation templateId="2.16.840.1.113883.3.1937.99.62.3.10.12" effectiveDate="2012-03-11T00:00:00">
+            <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.1" effectiveDate="2012-05-30T11:32:36" elementId="2.16.840.1.113883.3.1937.99.62.3.11.12.1"/>
+        </templateAssociation>
+        <template id="2.16.840.1.113883.3.1937.99.62.3.10.12" name="tm-meting" displayName="Meting" effectiveDate="2012-03-11T00:00:00" statusCode="draft" isClosed="true">
+            <desc language="nl-NL">Meting</desc>
+            <desc language="en-US">Measurement</desc>
+            <classification type="clinicalstatementlevel"/>
+            <example>
+                <organizer>
+                    <!-- .. -->
+                </organizer>
+            </example>
+            <element name="hl7:organizer" id="2.16.840.1.113883.3.1937.99.62.3.11.12.1">
+                <include ref="2.16.840.1.113883.3.1937.99.62.3.10.4" flexibility="dynamic"/>
+                <include ref="2.16.840.1.113883.3.1937.99.62.3.10.5" flexibility="dynamic"/>
+                <element name="hl7:component" contains="2.16.840.1.113883.3.1937.99.62.3.10.1" flexibility="dynamic" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true">
+                    <attribute name="typeCode" value="COMP"/>
+                </element>
+                <element name="hl7:component" contains="2.16.840.1.113883.3.1937.99.62.3.10.2" flexibility="dynamic" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true">
+                    <attribute name="typeCode" value="COMP"/>
+                </element>
+            </element>
+        </template>
+
+        <!-- Persoon -->
+        <templateAssociation templateId="2.16.840.1.113883.3.1937.99.62.3.10.13" effectiveDate="2012-03-11T00:00:00">
+            <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.6" effectiveDate="2012-05-30T14:18:23" elementId="2.16.840.1.113883.3.1937.99.62.3.11.6.1"/>
+        </templateAssociation>
+        <template id="2.16.840.1.113883.3.1937.99.62.3.10.13" name="tm-persoon" displayName="Persoon" effectiveDate="2012-03-11T00:00:00" statusCode="draft">
+            <desc language="nl-NL">Persoon</desc>
+            <desc language="en-US">Person</desc>
+            <classification type="clinicalstatementlevel"/>
+            <example>
+                <person classCode="PSN">
+                    <!-- .. -->
+                </person>
+            </example>
+            <element name="hl7:person" id="2.16.840.1.113883.3.1937.99.62.3.11.6.1">
+                <attribute name="classCode" value="PSN"/>
+                <include ref="2.16.840.1.113883.3.1937.99.62.3.10.6" flexibility="dynamic" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R"/>
+            </element>
+        </template>
+
+        <!-- Persoon met naam -->
+        <templateAssociation templateId="2.16.840.1.113883.3.1937.99.62.3.10.14" effectiveDate="2012-03-11T00:00:00">
+            <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.6" effectiveDate="2012-05-30T14:18:23" elementId="2.16.840.1.113883.3.1937.99.62.3.9.1"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.8" effectiveDate="2012-05-30T14:18:23" elementId="2.16.840.1.113883.3.1937.99.62.3.9.2"/>
+        </templateAssociation>
+        <template id="2.16.840.1.113883.3.1937.99.62.3.10.14" name="tm-persoon-met-naam" displayName="Persoon met naam" effectiveDate="2012-03-11T00:00:00" statusCode="draft">
+            <desc language="nl-NL">Persoon</desc>
+            <desc language="en-US">Person</desc>
+            <classification type="clinicalstatementlevel"/>
+            <example>
+                <person>
+                    <!-- ... -->
+                </person>
+            </example>
+            <element name="hl7:person" id="2.16.840.1.113883.3.1937.99.62.3.9.1">
+                <include ref="2.16.840.1.113883.3.1937.99.62.3.10.6" flexibility="dynamic" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R"/>
+                <include ref="2.16.840.1.113883.3.1937.99.62.3.10.15" flexibility="dynamic" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true"/>
+                <element name="hl7:birthTime" datatype="TS" minimumMultiplicity="0" maximumMultiplicity="1" id="2.16.840.1.113883.3.1937.99.62.3.9.2"/>
+            </element>
+        </template>
+
+        <!-- Lichaamsgewicht -->
+        <templateAssociation templateId="2.16.840.1.113883.3.1937.99.62.3.10.1" effectiveDate="2011-01-28T00:00:00">
+            <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.3" effectiveDate="2011-01-28T00:00:00" elementId="2.16.840.1.113883.3.1937.99.62.3.11.1.1"/>
+        </templateAssociation>
+        <template id="2.16.840.1.113883.3.1937.99.62.3.10.1" name="tm-lichaamsgewicht" displayName="Lichaamsgewicht" effectiveDate="2011-01-28T00:00:00" statusCode="draft">
+            <desc language="en-US">Body Weight</desc>
+            <desc language="nl-NL">Lichaamsgewicht</desc>
+            <classification type="clinicalstatementlevel"/>
+            <context id="**"/>
+            <element name="hl7:observation">
+                <example>
+                    <observation classCode="OBS" moodCode="EVN">
+                        <templateId root="2.16.840.1.113883.3.1937.99.62.3.10.1"/>
+                        <code code="27113001" codeSystem="2.16.840.1.113883.6.96" displayName="Body weight"/>
+                        <value xsi:type="PQ" value="81" unit="kg"/>
+                        <entryRelationship typeCode="COMP">
+                            <!-- .. -->
+                        </entryRelationship>
+                    </observation>
+                </example>
+                <attribute name="classCode" value="OBS"/>
+                <attribute name="moodCode" value="EVN"/>
+                <element name="hl7:templateId" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true" datatype="II">
+                    <attribute name="root" value="2.16.840.1.113883.3.1937.99.62.3.10.1"/>
+                </element>
+                <element name="hl7:code" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true" datatype="CD">
+                    <vocabulary code="27113001" codeSystem="2.16.840.1.113883.6.96"/>
+                </element>
+                <element name="hl7:value" minimumMultiplicity="1" maximumMultiplicity="1" datatype="PQ" id="2.16.840.1.113883.3.1937.99.62.3.11.1.1">
+                    <property minInclude="0"/>
+                    <property maxInclude="249.9"/>
+                    <attribute name="value" datatype="real"/>
+                    <attribute name="unit" value="kg"/>
+                </element>
+                <element name="hl7:entryRelationship" contains="2.16.840.1.113883.3.1937.99.62.3.10.3" flexibility="dynamic">
+                    <attribute name="typeCode" value="COMP"/>
+                </element>
+            </element>
+        </template>
+
+        <!-- Gewichtstoename -->
+        <templateAssociation templateId="2.16.840.1.113883.3.1937.99.62.3.10.3" effectiveDate="2011-01-28T00:00:00">
+            <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.13" effectiveDate="2011-01-28T00:00:00" elementId="2.16.840.1.113883.3.1937.99.62.3.11.3.1"/>
+        </templateAssociation>
+        <template id="2.16.840.1.113883.3.1937.99.62.3.10.3" name="tm-gewichtstoename" displayName="Gewichtstoename" effectiveDate="2011-01-28T00:00:00" statusCode="draft">
+            <desc language="nl-NL">Gewichtstoename</desc>
+            <desc language="en-US">Weight gain</desc>
+            <classification type="clinicalstatementlevel"/>
+            <example>
+                <ext:weightGain value="false"/>
+            </example>
+            <element name="ext:weightGain" datatype="BL" id="2.16.840.1.113883.3.1937.99.62.3.11.3.1"/>
+        </template>
+
+        <!-- Lichaamslengte -->
+        <templateAssociation templateId="2.16.840.1.113883.3.1937.99.62.3.10.2" effectiveDate="2011-01-28T00:00:00">
+            <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.15" effectiveDate="2011-01-28T00:00:00" elementId="2.16.840.1.113883.3.1937.99.62.3.11.2.1"/>
+        </templateAssociation>
+        <template id="2.16.840.1.113883.3.1937.99.62.3.10.2" name="tm-lichaamslengte" displayName="Lichaamslengte" effectiveDate="2011-01-28T00:00:00" statusCode="draft">
+            <desc language="nl-NL">Lichaamslengte</desc>
+            <desc language="en-US">Body Height</desc>
+            <classification type="clinicalstatementlevel"/>
+            <context id="**"/>
+            <element name="hl7:observation">
+                <example>
+                    <observation classCode="OBS" moodCode="EVN">
+                        <templateId root="2.16.840.1.113883.3.1937.99.62.3.10.2"/>
+                        <code code="3137-7" codeSystem="2.16.840.1.113883.6.1" displayName="Body height"/>
+                        <value xsi:type="PQ" value="174" unit="cm"/>
+                    </observation>
+                </example>
+                <attribute name="classCode" value="OBS"/>
+                <attribute name="moodCode" value="EVN"/>
+                <element name="hl7:templateId" minimumMultiplicity="1" maximumMultiplicity="1" datatype="II">
+                    <attribute name="root" value="2.16.840.1.113883.3.1937.99.62.3.10.2"/>
+                </element>
+                <element name="hl7:code" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true" datatype="CE">
+                    <vocabulary code="3137-7" codeSystem="2.16.840.1.113883.6.1"/>
+                </element>
+                <element name="hl7:value" minimumMultiplicity="1" maximumMultiplicity="1" datatype="PQ" id="2.16.840.1.113883.3.1937.99.62.3.11.2.1">
+                    <property minInclude="0"/>
+                    <property maxInclude="270"/>
+                    <attribute name="value" datatype="real"/>
+                    <attribute name="unit" value="cm"/>
+                </element>
+            </element>
+        </template>
+
+        <!-- Datum meting -->
+        <templateAssociation templateId="2.16.840.1.113883.3.1937.99.62.3.10.4" effectiveDate="2009-10-01T00:00:00">
+            <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.2" effectiveDate="2011-01-28T00:00:00" elementId="2.16.840.1.113883.3.1937.99.62.3.11.4.1"/>
+        </templateAssociation>
+        <template id="2.16.840.1.113883.3.1937.99.62.3.10.4" name="tm-datum-meting" displayName="Datum meting" effectiveDate="2009-10-01T00:00:00" statusCode="draft">
+            <desc language="nl-NL">Datum meting</desc>
+            <desc language="en-US">Measured date</desc>
+            <classification type="clinicalstatementlevel"/>
+            <example>
+                <observation classCode="VERIF" moodCode="EVN">
+                    <templateId root="2.16.840.1.113883.3.1937.99.62.3.10.4"/>
+                    <code code="DM" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.2"/>
+                    <value xsi:type="TS" value="20100509"/>
+                </observation>
+            </example>
+            <element name="hl7:observation">
+                <attribute name="classCode" value="VERIF"/>
+                <attribute name="moodCode" value="EVN"/>
+                <element name="hl7:templateId" minimumMultiplicity="1" maximumMultiplicity="1" datatype="II">
+                    <attribute name="root" value="2.16.840.1.113883.3.1937.99.62.3.10.4"/>
+                </element>
+                <element name="hl7:code" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true" datatype="CV">
+                    <vocabulary code="DM" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.2"/>
+                </element>
+                <element name="hl7:value" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R" datatype="TS.DATE.MIN" id="2.16.840.1.113883.3.1937.99.62.3.11.4.1"/>
+            </element>
+        </template>
+        <templateAssociation templateId="2.16.840.1.113883.3.1937.99.62.3.10.4" effectiveDate="2012-10-01T00:00:00">
+            <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.2" effectiveDate="2011-01-28T00:00:00" elementId="2.16.840.1.113883.3.1937.99.62.3.11.4.1"/>
+        </templateAssociation>
+        <template id="2.16.840.1.113883.3.1937.99.62.3.10.4" name="tm-datum-meting" displayName="Datum meting" effectiveDate="2012-10-01T00:00:00" statusCode="draft">
+            <desc language="nl-NL">Datum meting</desc>
+            <desc language="en-US">Measured date</desc>
+            <classification type="clinicalstatementlevel"/>
+            <example>
+                <effectiveTime value="20100509"/>
+            </example>
+            <element name="hl7:effectiveTime" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R" datatype="TS.DATE.MIN" id="2.16.840.1.113883.3.1937.99.62.3.11.4.1"/>
+        </template>
+
+        <!-- Meting door -->
+        <templateAssociation templateId="2.16.840.1.113883.3.1937.99.62.3.10.5" effectiveDate="2011-01-28T00:00:00">
+            <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.5" effectiveDate="2011-01-28T00:00:00" elementId="2.16.840.1.113883.3.1937.99.62.3.11.5.1"/>
+        </templateAssociation>
+        <template id="2.16.840.1.113883.3.1937.99.62.3.10.5" name="tm-meting-door" displayName="Meting door" effectiveDate="2011-01-28T00:00:00" statusCode="draft">
+            <desc language="nl-NL">Meting door</desc>
+            <desc language="en-US">Measured by</desc>
+            <classification type="clinicalstatementlevel"/>
+            <example>
+                <author typeCode="AUT">
+                    <code code="P" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1"/>
+                </author>
+            </example>
+            <element name="hl7:author">
+                <attribute name="typeCode" value="AUT"/>
+                <element name="hl7:code" minimumMultiplicity="1" maximumMultiplicity="1" isMandatory="true" datatype="CE" strength="CWE" id="2.16.840.1.113883.3.1937.99.62.3.11.5.1">
+                    <vocabulary valueSet="2.16.840.1.113883.3.1937.99.62.3.11.5" flexibility="dynamic"/>
+                </element>
+            </element>
+        </template>
+
+        <!-- Burgerservicenummer -->
+        <templateAssociation templateId="2.16.840.1.113883.3.1937.99.62.3.10.6" effectiveDate="2009-10-01T00:00:00">
+            <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.7" effectiveDate="2012-05-30T14:18:23" elementId="2.16.840.1.113883.3.1937.99.62.3.11.7.1"/>
+        </templateAssociation>
+        <template id="2.16.840.1.113883.3.1937.99.62.3.10.6" name="tm-burgerservicenummer" displayName="Burgerservicenummer" effectiveDate="2009-10-01T00:00:00" statusCode="draft">
+            <desc language="nl-NL">Template: Uniek identificatienummer voor iedereen die een meervoudige relatie met de Nederlandse overheid heeft, goed te identificeren is en opgenomen is in de Basisregistratie Personen (BRP voorheen GBA) of in de Registratie Niet Ingezetenen (RNI). </desc>
+            <desc language="en-US">Template: Unique identification for everyone with multiple relationships to the Dutch government, is identifiyable, and registered in the Basisregistratie Personen (BRP formerly known as GBA) or the Registratie Niet Ingezetenen (RNI). </desc>
+            <classification type="clinicalstatementlevel"/>
+            <example caption="BSN">
+                <id root="2.16.840.1.113883.2.4.6.3" extension="100202020"/>
+            </example>
+            <element name="hl7:id" datatype="II.NL.BSN" id="2.16.840.1.113883.3.1937.99.62.3.11.7.1">
+                <attribute name="root" value="2.16.840.1.113883.2.4.6.3"/>
+                <attribute name="extension">
+                    <desc language="nl-NL">Burgerservicenummer</desc>
+                </attribute>
+            </element>
+        </template>
+
+        <!-- Naam -->
+        <templateAssociation templateId="2.16.840.1.113883.3.1937.99.62.3.10.15" effectiveDate="2009-10-01T00:00:00">
+            <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.4" effectiveDate="2012-05-30T14:18:23" elementId="2.16.840.1.113883.3.1937.99.62.3.11.15.1"/>
+        </templateAssociation>
+        <template id="2.16.840.1.113883.3.1937.99.62.3.10.15" name="tm-naam" displayName="Naam" effectiveDate="2009-10-01T00:00:00" statusCode="draft">
+            <desc language="nl-NL">Naam van de persoon</desc>
+            <desc language="en-US">Person name</desc>
+            <classification type="clinicalstatementlevel"/>
+            <example>
+                <name>
+                    <given>Marc</given>
+                    <family>Meter</family>
+                </name>
+            </example>
+            <element name="hl7:name" datatype="PN" id="2.16.840.1.113883.3.1937.99.62.3.11.15.1"/>
+        </template>
+    </rules>
+    <issues>
+        <labels>
+            <label code="DISC" name="For discussion" color="#2AC8B8">
+                <desc language="en-US">For discussion</desc>
+                <desc language="nl-NL">Ter discussie</desc>
+            </label>
+            <label code="TODO" name="Todo" color="#EFBE43">
+                <desc language="en-US">Todo</desc>
+                <desc language="nl-NL">Todo</desc>
+            </label>
+        </labels>
+        <issue id="2.16.840.1.113883.3.1937.99.62.3.6.4" priority="L" displayName="Low prio" type="RFC">
+            <object id="2.16.840.1.113883.3.1937.99.62.3.2.6" type="DE" effectiveDate="2012-05-30T14:18:23"/>
+            <tracking effectiveDate="2012-09-09T14:03:35" statusCode="open">
+                <author id="4">Gerrit Boers</author>
+                <desc language="en-US" lastTranslated="2026-04-10T17:08:18">
+                    <p>The dataset concept is linked to a non-existing template element.</p>
+                </desc>
+                <desc language="nl-NL" lastTranslated="2026-04-10T17:08:18">Het dataset concept is gekoppeld aan een niet-bestaand template element.</desc>
+            </tracking>
+            <assignment effectiveDate="2012-09-09T15:32:27" to="4" name="Gerrit Boers">
+                <author id="4">Gerrit Boers</author>
+                <desc language="en-US" lastTranslated="2026-04-10T17:07:37">
+                    <p>Please change this item</p>
+                </desc>
+                <desc language="nl-NL" lastTranslated="2026-04-10T17:07:37">Graag wijzigen</desc>
+            </assignment>
+            <tracking effectiveDate="2026-04-10T17:04:25" labels="DISC TODO" statusCode="open">
+                <author id="4">Gerrit Boers</author>
+                <desc language="en-US" lastTranslated="2026-04-10T17:04:25"> -&gt; DISC TODO</desc>
+            </tracking>
+        </issue>
+        <issue id="2.16.840.1.113883.3.1937.99.62.3.6.5" priority="N" displayName="Usage unclear" type="CLF">
+            <object id="2.16.840.1.113883.3.1937.99.62.3.2.1" type="DE" effectiveDate="2012-05-30T11:32:36"/>
+            <tracking effectiveDate="2012-09-09T14:10:58" statusCode="open">
+                <author id="4">Gerrit Boers</author>
+                <desc language="en-US">Test</desc>
+                <desc language="nl-NL">Test</desc>
+            </tracking>
+            <assignment to="4" name="Gerrit Boers" effectiveDate="2012-09-09T14:51:39">
+                <author id="4">Gerrit Boers</author>
+                <desc language="en-US">Assigned</desc>
+                <desc language="nl-NL">Toegewezen</desc>
+            </assignment>
+            <tracking effectiveDate="2012-09-09T14:52:51" statusCode="inprogress">
+                <author id="4">Gerrit Boers</author>
+                <desc language="en-US" lastTranslated="2013-04-10T17:10:05">Let's start work on this ticket</desc>
+                <desc language="nl-NL">Aan de slag</desc>
+            </tracking>
+        </issue>
+        <issue id="2.16.840.1.113883.3.1937.99.62.3.6.6" priority="N" displayName="Limit length to one unit" type="RFC">
+            <object id="2.16.840.1.113883.3.1937.99.62.3.2.15" type="DE" effectiveDate="2011-01-28T00:00:00"/>
+            <tracking effectiveDate="2012-09-09T15:54:28" statusCode="open">
+                <author id="4">Gerrit Boers</author>
+                <desc language="en-US" lastTranslated="2026-04-10T17:10:05">The choice only leads to confusion.</desc>
+                <desc language="nl-NL" lastTranslated="2026-04-10T17:10:05">Keuze leidt alleen maar tot verwarring.</desc>
+            </tracking>
+        </issue>
+    </issues>
+</decor>

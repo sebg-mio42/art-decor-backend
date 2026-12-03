@@ -1,0 +1,32 @@
+<ada xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../ada/core/ada.xsd">
+    <project prefix="demo1-" language="en-US" versionDate="">
+        <release baseUri="https://art-decor.org/decor/services/RetrieveTransaction"/>
+    </project>
+    <applications>
+        <application version="1">
+            <views>
+                <view id="1" type="index" target="xforms">
+                    <name>Measurement Index</name>
+                    <indexOf ref="2"/>
+                </view>
+                <view id="2" type="crud" target="xforms" transactionId="2.16.840.1.113883.3.1937.99.62.3.4.2" transactionEffectiveDate="2012-09-05T16:59:35">
+                    <name>Measurement Form</name>
+                    <concepts include="all">
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.1" widget="collapse" initial="open">
+                            <!--<concept id="test-01" isMandatory="yes" minimumMultiplicity="1" maximumMultiplicity="1" type="item">
+                                <implementation shortName="test"/>
+                                <name>Test</name>
+                                <valueDomain type="string"/>
+                            </concept>-->
+                        </concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.6" widget="collapse" initial="open"/>
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.3" widget="radio"/>
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.5" widget="radio" default="4"/>
+                        <concept ref="2.16.840.1.113883.3.1937.99.62.3.2.4" default="Marc"/>
+                        <concept notPresentWhen="../weight_gain/@value='false'" ref="2.16.840.1.113883.3.1937.99.62.3.2.18"/>
+                    </concepts>
+                </view>
+            </views>
+        </application>
+    </applications>
+</ada>

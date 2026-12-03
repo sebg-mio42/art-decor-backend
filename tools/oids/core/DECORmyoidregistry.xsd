@@ -1,0 +1,646 @@
+<!-- 
+    
+    DECOR my OID registry schema
+    Copyright (C) 2013-2015 Dr. Kai U. Heitmann
+    
+    This program is free software; you can redistribute it and/or modify it under the terms 
+    of the GNU General Public License as published by the Free Software Foundation; 
+    either version 3 of the License, or (at your option) any later version.
+    
+    This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; 
+    without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. 
+    See the GNU General Public License for more details.
+    
+    See http://www.gnu.org/licenses/gpl.html
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:sch="http://purl.oclc.org/dsdl/schematron" xmlns:xforms="http://www.w3.org/2002/xforms" elementFormDefault="qualified">
+    
+    <!-- include DECOR datatype defintions -->
+    <!--<xs:include schemaLocation="../../../decor/core/DECOR-datatypes.xsd"/>-->
+    <xs:include schemaLocation="iso-13582-2015.xsd"/>
+    <xs:element name="myoidregistry">
+        <xs:annotation>
+            <xs:appinfo>
+                <sch:pattern id="AdditionalProperty">
+                    <sch:let name="scopedTypes" value="/myoidregistry/scopedAdditionalProperties/scopedAdditionalProperty/@code"/>
+                    <sch:rule context="registry/oid/additionalProperty">
+                        <sch:assert id="ap-ty-in-sty" role="warning" test="attribute/@value=$scopedTypes">in-sty: An additional property type SHOULD be declared in the registry scoped property types. (Found <sch:value-of select="attribute/@value"/>)</sch:assert>
+                    </sch:rule>
+                </sch:pattern>
+            </xs:appinfo>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="access"/>
+                <xs:element ref="scopedAdditionalProperties" minOccurs="0" maxOccurs="1"/>
+                <xs:element ref="registry"/>
+            </xs:sequence>
+            <xs:attribute name="name" use="required" type="ShortDescriptiveName"/>
+        </xs:complexType>
+        
+        <xs:unique name="uniqueAdditionalPropertyCodes">
+            <xs:selector xpath="scopedAdditionalProperties"/>
+            <xs:field xpath="@code"/>
+        </xs:unique>
+    </xs:element>
+    <xs:element name="access">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" ref="author"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="author">
+        <xs:complexType>
+            <xs:attribute name="rights" use="required" type="CommunityRightsType"/>
+            <xs:attribute name="username" use="required" type="NonEmptyString"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="scopedAdditionalProperties">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">List of types to use in additional property type, i.e. the types of additional properties this registry handles. This administration aids in preventing mispellings. You are encouraged to make property types self-explanatory</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="scopedAdditionalProperty" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="scopedAdditionalProperty">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="name" type="BusinessNameWithLanguage" minOccurs="1" maxOccurs="unbounded"/>
+                <xs:element name="desc" type="FreeFormMarkupWithLanguage" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element name="valueDomain" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">Value domain containing allowable values for this additional property/@code. Allowable values MAY be coded in which case the conceptList SHALL hold all allowables codes.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:choice minOccurs="0" maxOccurs="1">
+                            <xs:element name="property" type="DataSetValueProperty" minOccurs="0" maxOccurs="unbounded"/>
+                            <xs:element name="conceptList" minOccurs="0" maxOccurs="1">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="concept" minOccurs="0" maxOccurs="unbounded">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="name" type="BusinessNameWithLanguage" minOccurs="1" maxOccurs="unbounded"/>
+                                                    <xs:element name="desc" type="FreeFormMarkupWithLanguage" minOccurs="0" maxOccurs="unbounded"/>
+                                                </xs:sequence>
+                                                <xs:attribute name="code" type="xs:string" use="required"/>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                                <xs:unique name="uniqueAdditionalPropertyValues">
+                                    <xs:selector xpath="concept"/>
+                                    <xs:field xpath="@code"/>
+                                </xs:unique>
+                            </xs:element>
+                        </xs:choice>
+                        <xs:attribute name="type" type="DataSetValueType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="code" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:complexType name="BusinessNameWithLanguage" mixed="true">
+        <xs:annotation>
+            <xs:documentation>A name for the artifact that will be meaningful to business or domain experts. One artifact may have different business name translations for each realm and/or
+                language.</xs:documentation>
+            <xs:documentation>UML: tagged value on ModelElement</xs:documentation>
+            <xs:documentation>DublinCore: Maps to 'Alternative'</xs:documentation>
+            <xs:appinfo>
+                <sch:pattern>
+                    <sch:title>Validate BusinessNameWithLanguage type</sch:title>
+                    <sch:rule abstract="true" id="BusinessNameWithLanguage">
+                        <sch:report role="warning" test="count(preceding-sibling::*[name(.)=name(current())][@language=current()/@language or ((@language='EN' or not(@language)) and (current()/@language='EN' or not(current()/@language)))])!=0"> ERROR: Each repetition of complex markup with language SHALL be a different langage (no language is equivalent to 'EN').</sch:report>
+                    </sch:rule>
+                </sch:pattern>
+            </xs:appinfo>
+        </xs:annotation>
+        <xs:simpleContent>
+            <xs:extension base="xs:string">
+                <xs:attribute name="language" type="xs:language" use="optional" default="en-US">
+                    <xs:annotation>
+                        <xs:documentation>Indicates the language in which the business name is expressed</xs:documentation>
+                        <xs:documentation>UML: Part of a complex tag value</xs:documentation>
+                        <xs:documentation>DublinCore: Language</xs:documentation>
+                        <xs:documentation>Alpha</xs:documentation>
+                    </xs:annotation>
+                </xs:attribute>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+    <xs:complexType name="FreeFormMarkupWithLanguage" mixed="true">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">Allows unconstrained markup to identify the language in which it is expressed and when it was last translated</xs:documentation>
+            <xs:documentation xml:lang="en-US">UML: Handled as 'mixed text' stored as a string, but with parallel tags identifying language</xs:documentation>
+            <xs:appinfo>
+                <sch:pattern>
+                    <sch:title>Validate FreeFormMarkupWithLanguage type</sch:title>
+                    <sch:rule context="                         desc[not(ancestor::example)][not(ancestor::history)][not(ancestor::*/@statusCode=('deprecated','cancelled','inactive','rejected','retired','final','active'))] |                          release/note[not(ancestor::example)][not(ancestor::history)][not(ancestor::*/@statusCode=('deprecated','cancelled','inactive','rejected','retired','final','active'))] |                          concept/source[not(ancestor::example)][not(ancestor::history)][not(ancestor::*/@statusCode=('deprecated','cancelled','inactive','rejected','retired','final','active'))] |                          concept/rationale[not(ancestor::example)][not(ancestor::history)][not(ancestor::*/@statusCode=('deprecated','cancelled','inactive','rejected','retired','final','active'))] |                          concept/operationalization[not(ancestor::example)][not(ancestor::history)][not(ancestor::*/@statusCode=('deprecated','cancelled','inactive','rejected','retired','final','active'))] |                          transaction/trigger[not(ancestor::example)][not(ancestor::history)][not(ancestor::*/@statusCode=('deprecated','cancelled','inactive','rejected','retired','final','active'))] |                          transaction/condition[not(ancestor::example)][not(ancestor::history)][not(ancestor::*/@statusCode=('deprecated','cancelled','inactive','rejected','retired','final','active'))] |                          transaction/dependencies[not(ancestor::example)][not(ancestor::history)][not(ancestor::*/@statusCode=('deprecated','cancelled','inactive','rejected','retired','final','active'))] |                          transaction/constraint[not(ancestor::example)][not(ancestor::history)][not(ancestor::*/@statusCode=('deprecated','cancelled','inactive','rejected','retired','final','active'))]">
+                        <sch:assert role="error" test="not(preceding-sibling::*[name()=name(current())][@language=current()/@language])">ERROR: Each repetition of <sch:name path=".."/>/<sch:name/> with language SHALL be a different language</sch:assert>
+                        <sch:assert role="warning" test="@language">WARNING: Each repetition of <sch:name path=".."/>/<sch:name/> SHOULD be qualified with @language</sch:assert>
+                    </sch:rule>
+                </sch:pattern>
+            </xs:appinfo>
+        </xs:annotation>
+        <xs:complexContent mixed="true">
+            <xs:extension base="VariousMixedContent">
+                <xs:attribute name="language" type="LanguageCode" use="optional">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">Indicates the language in which the marked up text is expressed</xs:documentation>
+                        <xs:documentation xml:lang="en-US">UML: part of a complex stereotype tag</xs:documentation>
+                    </xs:annotation>
+                </xs:attribute>
+                <xs:attribute name="lastTranslated" type="TimeStampNoTimezone" use="optional">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">Indicates when this languages rendition was last translated from the original.</xs:documentation>
+                        <xs:documentation xml:lang="en-US">UML: part of a complex stereotype tag</xs:documentation>
+                    </xs:annotation>
+                </xs:attribute>
+                <xs:attribute name="mimeType" type="MimeType" use="optional">
+                    <xs:annotation>
+                        <xs:documentation xml:lang="en-US">Indicates the mime type in which the data is expressed. If not specified, applications SHALL interpret the content based on other context or
+                            specific application rules. Applications that do not recognize content SHALL retain it unchanged.</xs:documentation>
+                        <xs:documentation xml:lang="en-US">UML: Part of a complex tag</xs:documentation>
+                    </xs:annotation>
+                </xs:attribute>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+    <xs:complexType name="VariousMixedContent" mixed="true">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">A type that allows unconstrained mixed-text markup</xs:documentation>
+        </xs:annotation>
+        <xs:sequence minOccurs="0" maxOccurs="unbounded">
+            <xs:any processContents="skip"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DataSetValueProperty">
+        <xs:attribute name="unit" type="NonEmptyString">
+            <xs:annotation>
+                <xs:appinfo>
+                    <xforms:label xml:lang="nl-NL">Eenheid</xforms:label>
+                    <xforms:label xml:lang="en-US">Unit</xforms:label>
+                    <xforms:label xml:lang="de-DE">Einheit</xforms:label>
+                </xs:appinfo>
+                <xs:documentation>unit for quantities</xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="currency" type="NonEmptyString">
+            <xs:annotation>
+                <xs:appinfo>
+                    <xforms:label xml:lang="nl-NL">Valuta</xforms:label>
+                    <xforms:label xml:lang="en-US">Currency</xforms:label>
+                    <xforms:label xml:lang="de-DE">Währung</xforms:label>
+                </xs:appinfo>
+                <xs:documentation>unit for monetary quantities</xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="minInclude" type="IntegerOrDecimalRange">
+            <xs:annotation>
+                <xs:appinfo>
+                    <xforms:label xml:lang="nl-NL">Minimum</xforms:label>
+                    <xforms:label xml:lang="en-US">Minimum</xforms:label>
+                    <xforms:label xml:lang="de-DE">Minimum</xforms:label>
+                </xs:appinfo>
+                <xs:documentation>range min include for quantities</xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="maxInclude" type="IntegerOrDecimalRange">
+            <xs:annotation>
+                <xs:appinfo>
+                    <xforms:label xml:lang="nl-NL">Maximum</xforms:label>
+                    <xforms:label xml:lang="en-US">Maximum</xforms:label>
+                    <xforms:label xml:lang="de-DE">Maximum</xforms:label>
+                </xs:appinfo>
+                <xs:documentation>range max include for quantities</xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="fractionDigits" type="FractionDigitsType">
+            <xs:annotation>
+                <xs:appinfo>
+                    <xforms:label xml:lang="nl-NL">Decimalen</xforms:label>
+                    <xforms:label xml:lang="en-US">Digits</xforms:label>
+                    <xforms:label xml:lang="de-DE">Ziffern</xforms:label>
+                </xs:appinfo>
+                <xs:documentation>fraction digits for quantities, e.g. "1" for at least 1 or "1!" for exactly 1</xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="timeStampPrecision" type="DataSetTimeStampPrecision">
+            <xs:annotation>
+                <xs:appinfo>
+                    <xforms:label xml:lang="nl-NL">Tijdstempelprecisie</xforms:label>
+                    <xforms:label xml:lang="en-US">Timestamp precision</xforms:label>
+                    <xforms:label xml:lang="de-DE">Genauigkeit Zeitangabe</xforms:label>
+                </xs:appinfo>
+                <xs:documentation>precisions for timing specs</xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="default" type="NonEmptyString">
+            <xs:annotation>
+                <xs:appinfo>
+                    <xforms:label xml:lang="nl-NL">Standard</xforms:label>
+                    <xforms:label xml:lang="en-US">Default</xforms:label>
+                    <xforms:label xml:lang="de-DE">Standard</xforms:label>
+                </xs:appinfo>
+                <xs:documentation>default value</xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="fixed" type="NonEmptyString">
+            <xs:annotation>
+                <xs:appinfo>
+                    <xforms:label xml:lang="nl-NL">Vast</xforms:label>
+                    <xforms:label xml:lang="en-US">Fixed</xforms:label>
+                    <xforms:label xml:lang="de-DE">Fest</xforms:label>
+                </xs:appinfo>
+                <xs:documentation>fixed value</xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="minLength" type="SmallNonNegativeInteger">
+            <xs:annotation>
+                <xs:appinfo>
+                    <xforms:label xml:lang="nl-NL">Minimumlengte</xforms:label>
+                    <xforms:label xml:lang="en-US">Minimum length</xforms:label>
+                    <xforms:label xml:lang="de-DE">Minimum länge</xforms:label>
+                </xs:appinfo>
+                <xs:documentation>min length for strings</xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="maxLength" type="SmallNonNegativeInteger">
+            <xs:annotation>
+                <xs:appinfo>
+                    <xforms:label xml:lang="nl-NL">Maximumlengte</xforms:label>
+                    <xforms:label xml:lang="en-US">Maximum length</xforms:label>
+                    <xforms:label xml:lang="de-DE">Maximum länge</xforms:label>
+                </xs:appinfo>
+                <xs:documentation>max length for strings</xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+    </xs:complexType>
+    <xs:simpleType name="LanguageCode">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">Allows both a choice out of the list of selected languages or a language patterend ss-CC</xs:documentation>
+        </xs:annotation>
+        <xs:union memberTypes="LanguageCodePattern LanguageCodeEnum"/>
+    </xs:simpleType>
+    <xs:simpleType name="LanguageCodeEnum">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">A list of some selected languages</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:language">
+            <xs:enumeration value="en-US">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">en-US</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="nl-NL">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">nl-NL</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="de-DE">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">de-DE</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="LanguageCodePattern">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">A pattern for languages ss-CC</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:language">
+            <xs:pattern value="[a-z][a-z]-[A-Z][A-Z]">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">other</xs:documentation>
+                </xs:annotation>
+            </xs:pattern>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TimeStampNoTimezone">
+        <xs:restriction base="xs:dateTime">
+            <xs:pattern value="\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="MimeType">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">Used to filter MIME type names</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:token">
+            <xs:maxLength value="40"/>
+            <xs:pattern value="[a-z]+/[a-z0-9\-]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="CommunityRightsType">
+        <xs:restriction base="EnumerationToken">
+            <xs:enumeration value="r"/>
+            <xs:enumeration value="rw"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="EnumerationToken">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">Used as the base class for all 'codes' which qualify or SHALL be handled as NMTOKEN</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:NMTOKEN">
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="NonEmptyString">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">Used as the base for most string datatypes. (Ensures that empty strings are not allowed.). Should never be implemented directly because it has no length
+                limits.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:token">
+            <xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ShortDescriptiveName">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">Used when descriptions are intended to be very short</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="NonEmptyString">
+            <xs:maxLength value="80"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="DataSetValueType">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">Value Domain Types</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="EnumerationToken">
+            <xs:enumeration value="count">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">Aantal</xforms:label>
+                        <xforms:label xml:lang="en-US">Count</xforms:label>
+                        <xforms:label xml:lang="de-DE">Count</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">Countable (non-monetary) quantities. Used for countable types such as pregnancies, steps (taken by a physiotherapy patient), number of cigarettes
+                        smoked in a day.</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="code">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">Code</xforms:label>
+                        <xforms:label xml:lang="en-US">Code</xforms:label>
+                        <xforms:label xml:lang="de-DE">Kode</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">A system of valid symbols that substitute for specified concepts e.g. alpha, numeric, symbols and/or combinations, usually defined by a formal
+                        reference to a terminology or ontology, but may also be defined by the provision of text.</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="ordinal">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">Ordinaal</xforms:label>
+                        <xforms:label xml:lang="en-US">Ordinal</xforms:label>
+                        <xforms:label xml:lang="de-DE">Ordinal</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">Models rankings and scores, e.g. pain, Apgar, reflex, ASA, Tanner values, etc, where there is a) implied ordering, b) no implication that the
+                        distance between each value is con- stant, and c) the total number of values is finite. Note that although the term ‘ordinal’ in mathematics means natural numbers only, here
+                        any integer is allowed, since negative and zero values are often used by medical professionals for values around a neutral point.</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="identifier">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">Identificatie</xforms:label>
+                        <xforms:label xml:lang="en-US">Identifier</xforms:label>
+                        <xforms:label xml:lang="de-DE">Identifier</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">Type for representing identifiers of real-world entities. Typical identifiers include drivers licence number, social security number,
+                        prescription id, order id, and so on.</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="string">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">String</xforms:label>
+                        <xforms:label xml:lang="en-US">String</xforms:label>
+                        <xforms:label xml:lang="de-DE">String</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">Plain text without markup</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="text">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">Tekst</xforms:label>
+                        <xforms:label xml:lang="en-US">Text</xforms:label>
+                        <xforms:label xml:lang="de-DE">Text</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">A text item, which may contain any amount of legal characters arranged as e.g. words, sentences etc. Visual formatting and hyperlinks may be
+                        included.</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="date">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">Datum</xforms:label>
+                        <xforms:label xml:lang="en-US">Date</xforms:label>
+                        <xforms:label xml:lang="de-DE">Datum</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">Represents an absolute point in time, as measured on the Gregorian calendar, and specified only to the day. Semantics defined by ISO 8601. Used
+                        for recording dates in real world time. The partial form is used for approximate birth dates, dates of death, etc.</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="datetime">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">Datum+tijd</xforms:label>
+                        <xforms:label xml:lang="en-US">Date+time</xforms:label>
+                        <xforms:label xml:lang="de-DE">Datum+Zeit</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">Represents an absolute point in time, specified to the second. Semantics defined by ISO 8601. Used for recording a precise point in real world
+                        time, e.g. the exact date and time of the birth of a baby, and for approximate time stamps, e.g. the origin of an history observation which is only partially
+                        known.</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="complex">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">Samengestelde gegevens</xforms:label>
+                        <xforms:label xml:lang="en-US">Collection of data</xforms:label>
+                        <xforms:label xml:lang="de-DE">Zusammenstellung von Daten</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">collection of data, e.g. complex specification as part of dosage instructions, a person's name (if not further specified)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="quantity">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">Hoeveelheid</xforms:label>
+                        <xforms:label xml:lang="en-US">Quantity</xforms:label>
+                        <xforms:label xml:lang="de-DE">Anzahl</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">Quantitified type representing "scientific" quantities, i.e. quantities expressed as a magnitude and units. For time durations duration shall be
+                        used; for monetary amounts currency shall be used (not yet available, currently use 'quantity')</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="duration">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">Tijdsduur</xforms:label>
+                        <xforms:label xml:lang="en-US">Duration</xforms:label>
+                        <xforms:label xml:lang="de-DE">Zeitraum</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">Is a quantity, represents a period of time with respect to a notional point in time, which is not specified. A sign may be used to indicate the
+                        duration is “backwards” in time rather than forwards.</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="boolean">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">Boolean</xforms:label>
+                        <xforms:label xml:lang="en-US">Boolean</xforms:label>
+                        <xforms:label xml:lang="de-DE">Boolean</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">Items which are truly boolean data, such as true/false or yes/no answers.</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="blob">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">Binair</xforms:label>
+                        <xforms:label xml:lang="en-US">Binary</xforms:label>
+                        <xforms:label xml:lang="de-DE">Binary</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">Things that are typically stored as binary objects in the computer world and need to be rendered appropriately, e.g. images: like X-rays,
+                        computertomographic images and scans.</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="decimal">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">Decimaal getal</xforms:label>
+                        <xforms:label xml:lang="en-US">Decimal number</xforms:label>
+                        <xforms:label xml:lang="de-DE">Dezimalzahl</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">Decimal number (rarely used, in most cases a decimal number is actually a quantity).</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="IntegerOrDecimalRange">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">An integer or decimal range</xs:documentation>
+        </xs:annotation>
+        <xs:union memberTypes="IntegerRange DecimalRange"/>
+    </xs:simpleType>
+    <xs:simpleType name="DecimalRange">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">A real number that is restricted to a maximum of 10 characters, and may have no more than 5 decimal places.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:decimal">
+            <xs:maxExclusive value="1000000000"/>
+            <xs:minInclusive value="-1000000000"/>
+            <xs:fractionDigits value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="IntegerRange">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">An integer number that is restricted to a maximum of 10 characters</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:integer">
+            <xs:maxExclusive value="1000000000"/>
+            <xs:minInclusive value="-1000000000"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="FractionDigitsType">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">Data Set Value Domain Decimal Precision. "1" is minimum of 1 fraction digits, "1!" is exactly 1 fraction digits, "1." is maximum of 1 fraction digits</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{1,4}[!\.]{0,1}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="DataSetTimeStampPrecision">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">Data Set Value Domain Time Stamp Precision</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Y">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">tenminste jaar (JJJJ)</xforms:label>
+                        <xforms:label xml:lang="en-US">at least year (YYYY)</xforms:label>
+                        <xforms:label xml:lang="de-DE">mindestens Jahr (JJJJ)</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">at least year (YYYY)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="Y!">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">jaar (JJJJ)</xforms:label>
+                        <xforms:label xml:lang="en-US">year (YYYY)</xforms:label>
+                        <xforms:label xml:lang="de-DE">Jahr (JJJJ)</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">year (YYYY)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="YM">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">tenminste maand (MM) en jaar (JJJJ)</xforms:label>
+                        <xforms:label xml:lang="en-US">at least month (MM) and year (YYYY)</xforms:label>
+                        <xforms:label xml:lang="de-DE">mindestens Jahr (JJJJ) und Monat (MM)</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">at least month (MM) and year (YYYY)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="YM!">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">maand (MM) en jaar (JJJJ)</xforms:label>
+                        <xforms:label xml:lang="en-US">month (MM) and year (YYYY)</xforms:label>
+                        <xforms:label xml:lang="de-DE">Monat (MM) und Jahr (JJJJ)</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">month (MM) and year (YYYY)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="YMD">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">tenminste dag (DD), maand (MM) en jaar (JJJJ)</xforms:label>
+                        <xforms:label xml:lang="en-US">at least day (DD), month (MM) and year (YYYY)</xforms:label>
+                        <xforms:label xml:lang="de-DE">mindestens Tag (TT), Monat (MM) und Jahr (JJJJ)</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">at least day (DD), month (MM) and year (YYYY)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="YMD!">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">dag (DD), maand (MM) en jaar (JJJJ)</xforms:label>
+                        <xforms:label xml:lang="en-US">day (DD), month (MM) and year (YYYY)</xforms:label>
+                        <xforms:label xml:lang="de-DE">Tag (TT), Monat (MM) und Jahr (JJJJ)</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">day (DD), month (MM) and year (YYYY)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="YMDHM">
+                <xs:annotation>
+                    <xs:appinfo>
+                        <xforms:label xml:lang="nl-NL">tenminste dag (DD), maand (MM) en jaar (JJJJ), uur (uu) en minuut (mm)</xforms:label>
+                        <xforms:label xml:lang="en-US">at least day (DD), month (MM) and year (YYYY), hour (hh) and minute (mm)</xforms:label>
+                        <xforms:label xml:lang="de-DE">mindestens Tag (TT), Monat (MM) und Jahr (JJJJ), Stunde (ss) und Minute (mm)</xforms:label>
+                    </xs:appinfo>
+                    <xs:documentation xml:lang="en-US">at least day (DD), month (MM) and year (YYYY), hour (hh) and minute (mm)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="SmallNonNegativeInteger">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">An integer that is greater than or equal to zero, with a maximum length of 6 characters</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:nonNegativeInteger">
+            <xs:maxExclusive value="1000000"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

@@ -1,0 +1,2236 @@
+<!--
+    Copyright © ART-DECOR Expert Group and ART-DECOR Open Tools
+    see https://docs.art-decor.org/copyright and https://docs.art-decor.org/licenses
+
+    This program is free software; you can redistribute it and/or modify it under the terms of the
+    GNU Lesser General Public License as published by the Free Software Foundation; either version
+    2.1 of the License, or (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+    without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    See the GNU Lesser General Public License for more details.
+
+    The full text of the license is available at http://www.gnu.org/copyleft/lesser.html
+--><?xml-model href="http://www.oxygenxml.com/1999/xhtml/xhtml-xforms.nvdl" schematypens="http://purl.oclc.org/dsdl/nvdl/ns/structure/1.0"?>
+<xhtml:html xmlns:xforms="http://www.w3.org/2002/xforms" xmlns:xi="http://www.w3.org/2001/XInclude" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:f="http://hl7.org/fhir" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:fr="http://orbeon.org/oxf/xml/form-runner" xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <xhtml:head>
+        <xhtml:title>
+            <xforms:output ref="if (instance('project-instance')/name[@language=$resources/@xml:lang]) then (instance('project-instance')/name[@language=$resources/@xml:lang]) else (instance('project-instance')/name[1])"/> - <xforms:output ref="$resources/templates"/>
+        </xhtml:title>
+        <xhtml:style type="text/css">
+            .xforms-select1-appearance-full span { display: block; clear: both; }
+            .labelouterboxitem {
+                background-color: white;
+                color: black;
+                font-weight: bold;
+                font-size: smaller;
+                border: 1px solid grey;
+                margin: 0px;
+                padding: 0px;
+                display: inline;
+            }
+            .alreadyrefed {
+                color: grey !important;
+                font-style: italic;
+            }
+            .spinner   {padding-left:10px; padding-right:10px;}
+        </xhtml:style>
+        <xhtml:style type="text/css">
+            .CodeMirror { width: 100% !important; height: 100% !important; }
+        </xhtml:style>
+        <xhtml:script type="text/javascript">
+            /* reset spinner visibility when needed */
+            function showSpinner() {
+                $('.spinner').show();
+            }
+            function showspinnerStrucDefDetails() {
+                $('.spinnerStrucDefDetails').show();
+            }
+            /* reset spinner visibility when needed */
+            function hideSpinner() {
+                $('.spinner').hide();
+            }
+            function hidespinnerStrucDefDetails() {
+                $('.spinnerStrucDefDetails').hide();
+            }
+            /* http://www.dyn-web.com/tutorials/iframes/height/demo.php */
+            function setIframeHeight(ifrm) {
+                ifrm.style.visibility   = 'visible';
+                ifrm.style.height       = (window.innerHeight - 240) + 'px';
+                if ( $('.navigate') != null ) { $('.navigate').attr('style','height: ' + (window.innerHeight - 233) + 'px') };
+            }
+            function getDocHeight(doc) {
+                doc = doc || document;
+                // stackoverflow.com/questions/1145850/
+                var body                = doc.body, html = doc.documentElement;
+                
+                /* somehow the document comes out twice the size of the only table in the 
+                    document body, so use the table height if that is the only element in the body */
+                var height              = 
+                    Math.max( 10, body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight );
+                
+                return height;
+            }
+            function refreshFrame() {
+                showSpinner();
+                $('.templateframe').attr("src", $('.templateframe').attr("src"));
+                //hideSpinner();
+            }
+            function refreshStrucDefFrame() {
+                showspinnerStrucDefDetails();
+                $('.structuredefinitionframe').attr("src", $('.structuredefinitionframe').attr("src"));
+                //hidespinnerStrucDefDetails();
+            }
+        </xhtml:script>
+        <xforms:model>
+             <!-- Variable with path to art-exist for use by form -->
+            <xxforms:variable name="art-exist" select="xxforms:property('art.exist.url')"/>
+             <!-- Variable with path to art-external-exist for use by clients -->
+            <xxforms:variable name="art-external-exist" select="xxforms:property('art.external.exist.url')"/>
+             <!-- Variable with path to decor-eXist used to pass to client as link for services (Diagrams in new window) -->
+            <xxforms:variable name="decor-exist" select="xxforms:property('decor.exist.url')"/>
+             <!-- Variable with path to decor-external-exist used to pass to client as link for services (Diagrams in new window) -->
+            <xxforms:variable name="decor-external-exist" select="xxforms:property('decor.external.exist.url')"/>
+            <!-- Variable with path to fhir-exist for use by form -->
+            <xxforms:variable name="fhir-exist" select="xxforms:property('fhir.exist.url')"/>
+            <!-- Variable with path to fhir-external-exist for use by form -->
+            <xxforms:variable name="fhir-external-exist" select="xxforms:property('fhir.external.exist.url')"/>
+            <!-- Variable with path to temple-external-exist used to pass to client as link for services (Diagrams in new window) -->
+            <xxforms:variable name="temple-external-exist" select="xxforms:property('temple.external.exist.url')"/>
+            <!-- instance for user-agent, used to check if SVG links should be available -->
+            <xforms:instance id="user-agent">
+                <agent/>
+            </xforms:instance>
+            <!-- resources for internationalization -->
+            <xforms:instance id="resources-instance">
+                <dummy/>
+            </xforms:instance>
+            <!-- submission for loading resources -->
+            <xforms:submission id="get-resources-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-form-resources.xquery" replace="instance" instance="resources-instance"/>
+            
+            <!-- logo -->
+            <xforms:instance id="logo">
+                <logo/>
+            </xforms:instance>
+            
+            <!-- language -->
+            <xforms:instance id="language">
+                <language/>
+            </xforms:instance>
+            
+            <!-- instance for project prefix -->
+            <xforms:instance id="document">
+                <name/>
+            </xforms:instance>
+            
+            <!-- instance for DECOR Schema types -->
+            <xforms:instance id="decor-types">
+                <dummy/>
+            </xforms:instance>
+            <!-- get decor types submission -->
+            <xforms:submission id="get-decor-types" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-schema-types.xquery" replace="instance" instance="decor-types" xxforms:readonly="true"/>
+            
+            <!-- instance for project information -->
+            <xforms:instance id="project-instance">
+                <dummy/>
+            </xforms:instance>
+            <!-- get decor project submission -->
+            <xforms:submission id="get-decor-project-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-project.xq?project={instance('document')}" replace="instance" instance="project-instance" xxforms:readonly="true">
+                <xforms:setvalue ev:event="xforms-submit-done" ref="instance('logo')" value="instance('project-instance')/reference/@logosrc"/>
+            </xforms:submission>
+            
+            <!-- visibility, determines visibility for elements based on their id
+                example call: <xforms:group ref=".[instance('visibility')/id[@id='...']='true']">...</xforms:group>
+            -->
+            <xforms:instance id="visibility">
+                <visibility>
+                    <element id="templatetree">true</element>
+                    <element id="templateshow">false</element>
+                    <element id="strucdeftree">true</element>
+                    <element id="strudefshow">false</element>
+                </visibility>
+            </xforms:instance>
+            
+            <!-- ***************** -->
+            <!-- *** TEMPLATES *** -->
+            <!-- ***************** -->
+            <!-- navigation the attribute @ref is boolean that indicates whether or not we are at a ref or an id. in the template list
+            there may be a mix of @id|@ref matching our instance('template-navigation') -->
+            <xforms:instance id="template-navigation">
+                <id/>
+            </xforms:instance>
+            <xforms:instance id="template-isref-navigation">
+                <ref/>
+            </xforms:instance>
+            <xforms:action ev:event="xforms-insert xforms-delete xxforms-value-changed" ev:observer="template-navigation">
+                <xxforms:variable name="last-template" value="instance('decor-template-list')//*[@uuid = instance('template-navigation')][template]"/>
+                <xforms:action if="$last-template[self::template][not((@id|@ref) = instance('last-id')/@id)]">
+                    <xforms:setvalue ref="instance('last-id')/@id" value="$last-template/(@id|@ref)"/>
+                    <xforms:setvalue ref="instance('last-id')/@effectiveDate" value="$last-template/template[@effectiveDate][not(@statusCode=tokenize(instance('hide-templatestatuses'),'\s'))][1]/@effectiveDate"/>
+                </xforms:action>
+                <!-- If we landed on a class, we need to trigger iframe refresh because otherwise a template may stay in view -->
+                <xforms:setvalue if="not($last-template[self::template])" ref="instance('version-navigation')" value="''"/>
+                <xforms:action if="$last-template[self::template]">
+                    <xxforms:variable name="last-template-version" value="$last-template/template[@effectiveDate = instance('last-id')/@effectiveDate]/@uuid"/>
+                    <xforms:action if="instance('version-navigation') = $last-template-version">
+                        <xforms:dispatch name="xxforms-value-changed" target="version-navigation"/>
+                    </xforms:action>
+                    <xforms:action if="not(instance('version-navigation') = $last-template-version)">
+                        <xforms:setvalue ref="instance('version-navigation')" value="if ($last-template-version) then $last-template-version else $last-template/template[@effectiveDate][1]/@uuid"/>
+                    </xforms:action>
+                </xforms:action>
+            </xforms:action>
+            
+            <!-- version navigation -->
+            <xforms:instance id="version-navigation">
+                <uuid/>
+            </xforms:instance>
+            <!-- event observer for template version changes -->
+            <xforms:action ev:observer="version-navigation" ev:event="xxforms-value-changed">
+                <xxforms:variable name="last-template-version" value="instance('decor-template-list')//template[@uuid = instance('version-navigation')]"/>
+                <xforms:setvalue ref="instance('last-id')/@effectiveDate" value="$last-template-version/@effectiveDate"/>
+                <xforms:setvalue ref="instance('template-isref-navigation')" value="exists($last-template-version[@url])"/>
+                <xforms:action if="exists($last-template-version)">
+                    <xxforms:script>refreshFrame();</xxforms:script>
+                    <!-- reenabled, as we need the info for determining whether or a template/@ref may be deleted AH 2017-07-02 -->
+                    <xforms:send submission="get-template-associations"/>
+                    <xforms:send submission="get-issues-submission"/>
+                    <xforms:action if="instance('decor-template-list')//template[@uuid=instance('template-navigation')]/(@id|@ref)">
+                        <xforms:send submission="get-history-submission"/>
+                    </xforms:action>
+                    <!-- disabled, as this is also part of new rendering method through RetrieveTemplate KH 2016-07-21 -->
+                    <!--<xforms:setvalue ref="instance('template-usage-instance')/@ref" value="''"/>
+                    <xforms:send submission="get-template-usage"/>-->
+                </xforms:action>
+            </xforms:action>
+            <!-- store the literal template we were called with  -->
+            <xforms:instance id="template-in-parameter">
+                <ref/>
+            </xforms:instance>
+            <xforms:instance id="last-id">
+                <template id="" effectiveDate=""/>
+            </xforms:instance>
+            <!-- instance for status filtering -->
+            <xforms:instance id="hide-templatestatuses">
+                <status>cancelled rejected retired</status>
+            </xforms:instance>
+            <!-- instance for DECOR templates list -->
+            <xforms:instance id="decor-template-list">
+                <dummy/>
+            </xforms:instance>
+            <!-- get decor templates submission -->
+            <xforms:submission id="get-decor-template-list" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-template-list.xquery?project={instance('document')}&amp;classified=true" replace="instance" instance="decor-template-list">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done" if="string-length(instance('last-id')/@id) gt 0">
+                    <xxforms:variable name="last-template" select="instance('decor-template-list')//template[template[(@id | @ref | @name) = instance('last-id')/@id]]"/>
+                    <xforms:setvalue if="$last-template/@uuid" ref="instance('template-navigation')" value="$last-template/@uuid"/>
+                </xforms:action>
+                <xforms:action ev:event="xforms-submit-done" if="string-length(instance('last-id')/@id) = 0">
+                    <xforms:setvalue ref="instance('template-navigation')" value="instance('decor-template-list')//*[@uuid][.//template[@statusCode][not(@statusCode=tokenize(instance('hide-templatestatuses'),'\s'))]][1]/@uuid"/>
+                </xforms:action>
+            </xforms:submission>
+            
+            <!-- instance for edit mode -->
+            <xforms:instance id="edit-mode">
+                <mode/>
+            </xforms:instance>
+            <!-- instance for determining what the editor should be temple|art -->
+            <xforms:instance id="editor-instance">
+                <editor>art</editor>
+            </xforms:instance>
+            
+            <!-- ********************* -->
+            <!-- *** STATUS CHANGE *** -->
+            <!-- ********************* -->
+            <!-- instance for setting statusCode -->
+            <xforms:instance id="status-change">
+                <statusChange prefix="" ref="" effectiveDate="" statusCode="" versionLabel="" expirationDate="" actionText="" recurse="false" list="true" readonly="false"/>
+            </xforms:instance>
+            <xforms:bind nodeset="instance('status-change')" readonly="@readonly='true'"/>
+            <xforms:bind nodeset="instance('status-change')">
+                <xforms:bind nodeset="@expirationDate" type="xforms:date"/>
+                <xforms:bind nodeset="@recurse" type="xs:boolean"/>
+                <xforms:bind nodeset="@list" type="xs:boolean"/>
+            </xforms:bind>
+            <!-- instance for statusCode change response -->
+            <xforms:instance id="status-response">
+                <dummy/>
+            </xforms:instance>
+            <!-- set statusCode, expirationDate, versionLabel -->
+            <xforms:submission id="set-decor-object-status" ref="instance('status-change')" method="post" xxforms:instance="status-response" resource="{$art-exist}/modules/set-decor-object-status.xquery" replace="instance" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done" if="not(instance('status-change')/@list = 'true')">
+                    <xforms:action if="instance('status-response')/*[.='OK']">
+                        <xforms:send submission="get-decor-template-list"/>
+                    </xforms:action>
+                    <xforms:action if="empty(instance('status-response')/*[not(.='OK')])">
+                        <xxforms:hide dialog="status-dialog"/>
+                    </xforms:action>
+                    <!--<xforms:message if="instance('status-response')/*[not(.='OK')][not(*)]" level="modal" close="true">
+                        <xforms:output value="instance('status-response')"/>
+                    </xforms:message>
+                    <xforms:action if="instance('status-response')/*[not(.='OK')][*]">
+                        <xxforms:show dialog="lock-status-dialog"/>
+                    </xforms:action>-->
+                </xforms:action>
+            </xforms:submission>
+            
+            <!-- ************** -->
+            <!-- *** ISSUES *** -->
+            <!-- ************** -->
+            <!-- instance for existing issues -->
+            <xforms:instance id="templates-issues">
+                <dummy/>
+            </xforms:instance>
+            <xforms:instance id="issue-navigation">
+                <issue id="" currentUserIsSubscribed=""/>
+            </xforms:instance>
+            <xforms:bind nodeset="instance('templates-issues')">
+                <xforms:bind nodeset="issue/@currentUserIsSubscribed" type="xs:boolean"/>
+            </xforms:bind>
+            <xforms:submission id="update-decor-issue-subscription" resource="{$art-exist}/modules/update-decor-issue-subscription.xquery?id={instance('issue-navigation')/@id}&amp;action={if (instance('issue-navigation')/@currentUserIsSubscribed='true') then 'add' else 'delete'}" method="post" replace="none" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            <!-- get issues submission -->
+            <xforms:submission id="get-issues-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-object-issues.xquery?id={instance('decor-template-list')//template[@uuid=instance('template-navigation')]/(@id|@ref)}&amp;effectiveDate={instance('decor-template-list')//template[@uuid = instance('version-navigation')]/@effectiveDate}" replace="instance" instance="templates-issues">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            <!-- instance for holding newly created issues -->
+            <xforms:instance id="issue-instance">
+                <issues>
+                    <issue id="" priority="N" displayName="" type="RFC" project="">
+                        <object id="" type="TM" effectiveDate=""/>
+                        <tracking effectiveDate="" statusCode="new" labels="" to="">
+                            <author id=""/>
+                            <desc language=""/>
+                        </tracking>
+                    </issue>
+                </issues>
+            </xforms:instance>
+            <!-- instance for holding newly created issues -->
+            <xforms:instance id="issues-instance">
+                <issues>
+                    <issue/>
+                </issues>
+            </xforms:instance>
+            <!-- save issue submission -->
+            <xforms:submission id="save-decor-issue-submission" ref="instance('issues-instance')/issue[object[@id=instance('decor-template-list')//template[@uuid = instance('template-navigation')]/(@id|@ref)]]" action="{$art-exist}/modules/save-decor-issue.xq" method="post" replace="none" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <!-- send a note if one submitted an issue for an object that is referenced only -->
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:message ev:event="xforms-submit-done" level="modal" close="true" if="instance('issues-instance')/issue[object[@id=instance('decor-template-list')//template[@uuid = instance('template-navigation')]/@ref]]">
+                    <xforms:output ref="$resources/issue-for-ref"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:delete nodeset="instance('issues-instance')/issue[object[@id=instance('decor-template-list')//template[@uuid = instance('template-navigation')]/(@id|@ref)]]"/>
+                </xforms:action>
+            </xforms:submission>
+            
+            <!-- template history -->
+            <xforms:instance id="template-history">
+                <dummy/>
+            </xforms:instance>
+            <!--
+                <histories type="TM" project="*">
+                    <history date="2017-01-01T14:05:13.414+01:00" author="dr Kai U. Heitmann" id="d8e37309-493a-4a46-8aae-962cf4a97534" intention="version"
+                        artefactId="2.16.840.1.113883.3.1937.99.60.5.10.3001"
+                        artefactEffectiveTime="2014-07-08T00:00:00"
+                        artefactStatusCode="draft"/>
+                    <history date="2017-01-29T14:05:13.414+01:00" author="dr Kai U. Heitmann" id="e8e37309-493a-4a46-8aae-962cf4a97534" intention="version"
+                        artefactId="2.16.840.1.113883.3.1937.99.60.5.10.3001"
+                        artefactEffectiveTime="2014-07-08T00:00:00"
+                        artefactStatusCode="draft"/>
+                </histories>
+             -->
+            <xforms:submission id="get-history-submission" mode="asynchronous" method="get" resource="{$art-exist}/modules/get-decor-object-history.xquery?artefact=TM&amp;prefix={instance('document')}&amp;id={instance('decor-template-list')//template[@uuid=instance('template-navigation')]/(@id|@ref)}&amp;effectiveDate={instance('decor-template-list')//template[@uuid = instance('version-navigation')]/@effectiveDate}" replace="instance" instance="template-history">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            
+            <!-- instance for decor-template-associations -->
+            <xforms:instance id="decor-template-associations">
+                <dummy/>
+            </xforms:instance>
+            <!-- get decor template associations -->
+            <xforms:submission id="get-template-associations" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-template-associations.xquery?project={instance('document')}&amp;ref={instance('decor-template-list')//template[@uuid=instance('template-navigation')]/(@id|@ref)}&amp;effectiveDate={instance('decor-template-list')//template[@uuid = instance('version-navigation')]/@effectiveDate}" replace="instance" instance="decor-template-associations"/>
+            
+            <!-- *********************** -->
+            <!-- *** SEARCH TEMPLATE *** -->
+            <!-- *********************** -->
+            <!-- instance for selected template in search resultset -->
+            <xforms:instance id="selected-template">
+                <id/>
+            </xforms:instance>
+            <!-- instance for search string -->
+            <xforms:instance id="template-search-instance">
+                <search/>
+            </xforms:instance>
+            <!-- instance for selected in search resultset -->
+            <xforms:instance id="search-selected-template">
+                <id/>
+            </xforms:instance>
+            <!-- instance for itemset -->
+            <xforms:instance id="template-itemset-instance">
+                <result>
+                    <concept/>
+                </result>
+            </xforms:instance>
+            <xforms:submission id="update-template-search" ref="instance('template-search-instance')" resource="{$art-exist}/modules/search-decor-template.xquery?project={instance('document')}&amp;searchString={instance('template-search-instance')}" method="get" instance="template-itemset-instance" replace="instance">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            
+            <!-- REPOSITORY TEMPLATES -->
+            <!-- instance for search string -->
+            <xforms:instance id="repo-search">
+                <search/>
+            </xforms:instance>
+            <!-- instance for repo itemset -->
+            <xforms:instance id="repo-search-result">
+                <result>
+                    <concept/>
+                </result>
+            </xforms:instance>
+            <xforms:bind nodeset="instance('repo-search-result')" readonly="not(instance('repo-search-result')//class/template[@uuid=instance('selected-repo-template')]/template[not(@alreadyrefed)])"/>
+            <xforms:submission id="search-repo-templates" ref="instance('repo-search')" resource="{$art-exist}/modules/search-repo-templates.xquery?project={instance('document')}&amp;searchString={instance('repo-search')}" method="get" instance="repo-search-result" replace="instance">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:setvalue ref="instance('selected-repo-template')" value="(instance('repo-search-result')/class/template[template]/@uuid)[1]"/>
+                </xforms:action>
+            </xforms:submission>
+            
+            <!-- ************ -->
+            <!-- TEMPLATE REF -->
+            <!-- ************ -->
+            <xforms:instance id="template-ref">
+                <template projectPrefix="" ref="" name="" displayName=""/>
+            </xforms:instance>
+            <xforms:instance id="template-ref-result">
+                <response/>
+            </xforms:instance>
+            <!-- create template ref -->
+            <xforms:submission id="create-template-ref" ref="instance('template-ref')" method="post" resource="{$art-exist}/modules/create-decor-template-ref.xquery" replace="instance" instance="template-ref-result" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:message level="modal" close="true" if="instance('template-ref-result')[not(.='OK')]">
+                        A submission error occurred: <xforms:output ref="instance('template-ref-result')"/>
+                    </xforms:message>
+                    <xforms:action if="instance('template-ref-result')[.='OK']">
+                        <xforms:send submission="get-decor-template-list"/>
+                        <xforms:setvalue ref="instance('template-navigation')" value="(instance('decor-template-list')//template[(@id|@ref)=instance('template-ref')/@ref]/@uuid)[1]"/>
+                    </xforms:action>
+                </xforms:action>
+            </xforms:submission>
+            <!-- delete template ref -->
+            <xforms:submission id="delete-template-ref" method="post" resource="{$art-exist}/modules/delete-decor-template-ref.xquery?prefix={instance('document')}&amp;ref={instance('decor-template-list')//template[@uuid=instance('template-navigation')]/(@id|@ref)}" replace="instance" instance="template-ref-result" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:message level="modal" close="true" if="instance('template-ref-result')[not(.='OK')]">
+                        A submission error occurred: <xforms:output ref="instance('template-ref-result')"/>
+                    </xforms:message>
+                    <xforms:action if="instance('template-ref-result')[.='OK']">
+                        <xforms:send submission="get-decor-template-list"/>
+                        <xforms:setvalue ref="instance('template-navigation')" value="(instance('decor-template-list')//*[.//template[@statusCode][not(@statusCode=tokenize(instance('hide-templatestatuses'),'\s'))]]/@uuid)[1]"/>
+                    </xforms:action>
+                </xforms:action>
+            </xforms:submission>
+            <xforms:instance id="selected-repo-template">
+                <uuid/>
+            </xforms:instance>
+            
+            <!-- ********************** -->
+            <!-- *** TEMPLATE USAGE *** -->
+            <!-- ********************** -->
+            <!-- instance for template usage -->
+            <xforms:instance id="template-usage-instance">
+                <dummy/>
+            </xforms:instance>
+            <!-- get template-usage submission -->
+            <!-- disabled, as this is also part of new rendering method through RetrieveTemplate KH 2016-07-21 -->
+            <!--<xforms:submission id="get-template-usage" mode="asynchronous" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-template-usage.xquery?type=concept&project={instance('document')}&ref={instance('decor-template-list')//template[@uuid=instance('template-navigation')]/(@id|@ref)}&effectiveDate={instance('decor-template-list')//template[@uuid = instance('version-navigation')]/@effectiveDate}" replace="instance" instance="template-usage-instance">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>-->
+            
+            <!-- ********************* -->
+            <!-- *** ID MANAGEMENT *** -->
+            <!-- ********************* -->
+            <xforms:instance id="id-management">
+                <id-management valid="false">
+                    <old/>
+                    <new/>
+                    <effectiveDate/>
+                </id-management>
+            </xforms:instance>
+            <xforms:instance id="id-management-valid">
+                <dummy/>
+            </xforms:instance>
+            <xforms:submission id="set-decor-template-id" ref="instance('id-management')" method="post" xxforms:instance="status-response" resource="{$art-exist}/modules/set-decor-template-id.xquery" replace="instance" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:send submission="get-decor-template-list"/>
+                    <xforms:setvalue ref="instance('template-navigation')" value="(instance('decor-template-list')//template[(@id|@ref)=instance('id-management')/new]/@uuid)[1]"/>
+                    <xforms:setvalue ref="instance('id-management')/new" value="''"/>
+                    <xforms:setvalue ref="instance('id-management')/old" value="''"/>
+                    <xforms:setvalue ref="instance('id-management')/effectiveDate" value="''"/>
+                    <xforms:setvalue ref="instance('id-management')/@valid" value="false()"/>
+                </xforms:action>
+            </xforms:submission>
+            <xforms:bind nodeset="instance('id-management')">
+                <xforms:bind nodeset="new" required="true()" constraint="matches(.,'^[0-2](\.(0|[1-9][0-9]*))*$')"/>
+                <xforms:bind nodeset="old" required="true()" constraint="matches(.,'^[0-2](\.(0|[1-9][0-9]*))*$')"/>
+                <xforms:bind nodeset="effectiveDate" required="true()"/>
+            </xforms:bind>
+            <xforms:bind nodeset="instance('id-management-valid')" readonly="instance('id-management')/old=instance('id-management')/new and instance('decor-template-list')//template[(@id|@ref)=instance('id-management')/new][@effectiveDate=instance('id-management')/effectiveDate]"/>
+            
+            <!-- **** STRUCTUREDEFINITIONS **** -->
+            <!-- instance for StructureDefinition list from a repository -->
+            <xforms:instance id="repo-structuredefinition-search-result">
+                <dummy/>
+            </xforms:instance>
+            <!-- instance for DECOR structuredefinition list -->
+            <xforms:instance id="decor-structuredefinition-list">
+                <dummy/>
+            </xforms:instance>
+            <!-- selected structuredefinition -->
+            <xforms:instance id="selected-repo-structuredefinition">
+                <uuid/>
+            </xforms:instance>
+            <!-- get StructureDefinition list submission -->
+            <xforms:submission id="get-decor-structuredefinition-list" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-structuredefinition-list.xquery?project={instance('document')}&amp;classified=true" replace="instance" instance="decor-structuredefinition-list">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xxforms:variable name="strucdef-list-item" select="instance('decor-structuredefinition-list')/repository[@id=instance('structuredefinition-navigation')] | instance('decor-structuredefinition-list')/repository/structuredefinition[@id=instance('structuredefinition-navigation')]"/>
+                    <xforms:action if="not($strucdef-list-item)">
+                        <!-- <xforms:setvalue ref="instance('structuredefinition-navigation')" value="instance('decor-structuredefinition-list')//structuredefinition[@id=instance('structuredefinition-navigation')]/@id"/>-->
+                        <xforms:insert nodeset="instance('selected-structuredefinition')" origin="instance('decor-structuredefinition-list')/repository[1]"/>
+                        <xforms:setvalue ref="instance('structuredefinition-navigation')" value="instance('selected-structuredefinition')/@id"/>
+                    </xforms:action>
+                    <xforms:action if="$strucdef-list-item">
+                        <xforms:insert nodeset="instance('selected-structuredefinition')" origin="($strucdef-list-item/self::repository | $strucdef-list-item/f:StructureDefinition)[1]"/>
+                    </xforms:action>
+                </xforms:action>
+            </xforms:submission>
+            <xforms:submission id="search-repo-structuredefinition" ref="instance('repo-search')" resource="{$art-exist}/modules/search-repo-structuredefinitions.xquery?project={instance('document')}&amp;searchString={instance('repo-search')}&amp;returntype=meta" method="get" instance="repo-structuredefinition-search-result" replace="instance">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <!--<xforms:setvalue ref="instance('selected-repo-template')" value="(instance('repo-search-result')/class/template[template]/@uuid)[1]"/>-->
+                </xforms:action>
+            </xforms:submission>
+            <xforms:submission id="search-all-repo-structuredefinition" mode="asynchronous" ref="instance('repo-search')" resource="{$art-exist}/modules/search-repo-structuredefinitions.xquery?project={instance('document')}&amp;searchString={instance('repo-search')}" method="get" instance="repo-structuredefinition-search-result" replace="instance">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <!--<xforms:setvalue ref="instance('selected-repo-template')" value="(instance('repo-search-result')/class/template[template]/@uuid)[1]"/>-->
+                </xforms:action>
+            </xforms:submission>
+            <!-- creation of a structuredefinition ref -->
+            <xforms:instance id="structuredefinition-ref">
+                <structuredefinition referencedFrom="" canonicalUri="" publicationUrl="" id="" displayName="" projectPrefix=""/>
+            </xforms:instance>
+            <xforms:instance id="structuredefinition-ref-result">
+                <response/>
+            </xforms:instance>
+            <!-- create template ref -->
+            <xforms:submission id="create-structuredefinition-ref" ref="instance('structuredefinition-ref')" method="post" resource="{$art-exist}/modules/create-decor-structuredefinition-ref.xquery" replace="instance" instance="structuredefinition-ref-result" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:message level="modal" close="true" if="instance('structuredefinition-ref-result')[not(.='OK')]">
+                        A submission error occurred: <xforms:output ref="instance('template-ref-result')"/>
+                    </xforms:message>
+                    <xforms:action if="instance('structuredefinition-ref-result')[.='OK']">
+                        <xforms:send submission="get-decor-structuredefinition-list"/>
+                        <!--<xforms:setvalue ref="instance('structuredefinition-navigation')" value="(instance('decor-structuredefinition-list')"/>-->
+                    </xforms:action>
+                </xforms:action>
+            </xforms:submission>
+            
+            <!-- instance for StructureDefinition navigation -->
+            <xforms:instance id="structuredefinition-navigation">
+                <dummy/>
+            </xforms:instance>
+            <xforms:action ev:observer="structuredefinition-navigation" ev:event="xforms-insert xforms-delete xxforms-value-changed">
+                <xxforms:variable name="last-structuredefinition" value="instance('decor-structuredefinition-list')//repository[@id = instance('structuredefinition-navigation')]|instance('decor-structuredefinition-list')//structuredefinition[@id = instance('structuredefinition-navigation')]/f:StructureDefinition"/>
+                <xforms:action if="instance('structuredefinition-navigation') castable as xs:anyURI">
+                    <xforms:insert nodeset="instance('selected-structuredefinition')" origin="$last-structuredefinition"/>
+                </xforms:action>
+                <xxforms:script>refreshStrucDefFrame();</xxforms:script>
+            </xforms:action>
+            <!-- instance for selected StructureDefinition -->
+            <xforms:instance id="selected-structuredefinition">
+                <dummy/>
+            </xforms:instance>
+            <xforms:instance id="selected-structuredefinition-serialized">
+                <dummy/>
+            </xforms:instance>
+            <xforms:bind nodeset="instance('selected-structuredefinition-serialized')" readonly="true()"/>
+            <!-- get structuredefinition submission -->
+            <xforms:submission id="get-structuredefinition" serialization="none" method="get" resource="{$fhir-exist}/StructureDefinition?url={encode-for-uri(instance('decor-structuredefinition-list')//*[@publicationUrl=instance('structuredefinition-navigation')]/@publicationUrl)}&amp;publicationUrl={encode-for-uri(instance('structuredefinition-navigation'))}&amp;_format=application/xml" replace="instance" instance="selected-structuredefinition">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:setvalue ev:event="xforms-submit-done" ref="instance('selected-structuredefinition-serialized')" value="xxforms:serialize(instance('selected-structuredefinition'),'html')"/>
+            </xforms:submission>
+            <!-- instance for selected StructureDefinition associations -->
+            <xforms:instance id="structuredefinition-associations">
+                <dummy/>
+            </xforms:instance>
+            <!-- get structuredefinition submission -->
+            <xforms:submission id="get-structuredefinition-associations" serialization="none" method="get" resource="{$art-exist}/modules/get-structuredefinition-associations.xquery?project={instance('document')}&amp;publicationUrl={encode-for-uri(instance('structuredefinition-navigation'))}" replace="instance" instance="structuredefinition-associations">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            
+            <!-- ******************** -->
+            <!-- **** INITIALIZE **** -->
+            <!-- ******************** -->
+            <xforms:action ev:event="xforms-model-construct-done">
+                <xforms:send submission="get-resources-submission"/>
+                <xforms:send submission="get-decor-project-submission"/>
+                <xforms:setvalue ref="instance('language')" value="if (xxforms:get-request-parameter('language')[string-length(.) gt 0]) then xxforms:get-request-parameter('language')[1] else if (string-length(xxforms:get-session-attribute('language'))&gt;0) then (xxforms:get-session-attribute('language')) else (instance('project-instance')/@defaultLanguage/string())"/>
+                <xforms:send submission="get-decor-types"/>
+                <!-- 
+                    handle request parameters id and effectiveDate
+                    for both templates / structuredefinitions
+                -->
+                <xxforms:variable name="tm-id" select="(xxforms:get-request-parameter('id')[string-length() &gt; 0], xxforms:get-request-parameter('templateRef')[string-length() &gt; 0], xxforms:get-request-parameter('templateName')[string-length() &gt; 0])[1]"/>
+                <xxforms:variable name="tm-ed" select="(xxforms:get-request-parameter('effectiveDate')[. castable as xs:dateTime], xxforms:get-request-parameter('templateEffectiveDate')[. castable as xs:dateTime])[1]"/>
+                <!-- 
+                
+                -->
+                <xforms:setvalue ref="instance('template-in-parameter')" value="$tm-id"/>
+                <xforms:setvalue if="xxforms:get-request-parameter('section')='structuredefinitions'" ref="instance('structuredefinition-navigation')" value="$tm-id"/>
+                <!-- By setting this here, we will trigger the usage/issues to be retrieved for the right 
+                    version after the observer on valueset-navigation has retrieved the valueset -->
+                <xforms:setvalue ref="instance('last-id')/@id" value="$tm-id"/>
+                <xforms:setvalue ref="instance('last-id')/@effectiveDate" value="$tm-ed"/>
+                <xforms:send submission="get-decor-template-list"/>
+                <!--<xforms:action if="instance('last-id')[string-length(@id)>0]">
+                    <xforms:action if="not(instance('decor-template-list')//template[(@id | @ref | @name) = instance('last-id')/@id])">
+                        <xforms:setvalue ref="instance('template-navigation')" value="''"/>
+                    </xforms:action>
+                </xforms:action-->
+                <xforms:setvalue ref="instance('user-agent')" value="xxforms:get-request-header('User-Agent')"/>
+                <xforms:send submission="get-decor-structuredefinition-list"/>
+                <xforms:send submission="search-all-repo-structuredefinition"/>
+            </xforms:action>
+            <xforms:instance id="url-scheme">
+                <scheme>https:</scheme>
+            </xforms:instance>
+            <xforms:action ev:event="xforms-ready">
+                <xxforms:script>
+                    ORBEON.xforms.Document.setValue("url-scheme-input", document.location.protocol);
+                </xxforms:script>
+                <xforms:dispatch if="xxforms:get-request-parameter('section')='templates' or instance('template-navigation')[string-length() &gt; 0]" name="fr-toggle" target="templatesTab"/>
+                <xforms:dispatch if="xxforms:get-request-parameter('section')='structuredefinitions'" name="fr-toggle" target="strucdefsTab"/>
+                
+                <!--<xforms:dispatch if="xxforms:get-request-parameter('subsection')='sdoverview'" name="fr-toggle" target="strucdefDetailTab"/>
+                <xforms:dispatch if="xxforms:get-request-parameter('subsection')='sdtable'" name="fr-toggle" target="strucdefTableTab"/>
+                <xforms:dispatch if="xxforms:get-request-parameter('subsection')='sdxml'" name="fr-toggle" target="strucdefXMLTab"/>-->
+            </xforms:action>
+            
+            <!-- relevant language is returned as first node, rest should be empty -->
+            <xxforms:variable name="resources" select="instance('resources-instance')//resources[1]"/>
+            <xxforms:variable name="author" select="instance('project-instance')/author[not(@active = 'false')][@username = xxforms:get-session-attribute('username')]"/>
+            <xxforms:variable name="editor" select="tokenize(xxforms:get-session-attribute('groups'), '\s') = 'editor' and $author"/>
+            <!--<xxforms:variable name="admin" select="($editor and tokenize(xxforms:get-session-attribute('groups'), '\s') = 'decor-admin') or tokenize(xxforms:get-session-attribute('groups'), '\s') = 'dba'"/>-->
+            <xxforms:variable name="issueCreator" select="(tokenize(xxforms:get-session-attribute('groups'), '\s') = 'issues' and $author) or tokenize(xxforms:get-session-attribute('groups'), '\s') = 'dba'"/>
+            
+            <!-- ================================================================================================ -->
+            <!-- suppress warnings in log by adding these in the form, even though they do not serve purpose here -->
+            <!-- ================================================================================================ -->
+            <xforms:instance id="dataset-instance">
+                <dummy/>
+            </xforms:instance>
+            <xforms:instance id="dataset-navigation">
+                <dummy/>
+            </xforms:instance>
+            <xforms:instance id="concept-navigation">
+                <dummy/>
+            </xforms:instance>
+            <xforms:instance id="concept-navigation-ids">
+                <dummy/>
+            </xforms:instance>
+            <xforms:instance id="scenario-navigation">
+                <dummy/>
+            </xforms:instance>
+            <!--<xforms:instance id="logo">
+                <dummy/>
+            </xforms:instance>-->
+        </xforms:model>
+    </xhtml:head>
+    <xhtml:body>
+        <xforms:input ref="instance('url-scheme')" id="url-scheme-input" class="hidden">
+            <xforms:label ref="'url-scheme'" class="hidden"/>
+        </xforms:input>
+        <xxforms:variable name="selectedItemGroup" select="(instance('decor-template-list')//(class|template)[@uuid=instance('template-navigation')])[1]"/>
+        <xxforms:variable name="selectedItems" select="$selectedItemGroup/template[@effectiveDate][not(@statusCode=tokenize(instance('hide-templatestatuses'),'\s'))]"/>
+        <xxforms:variable name="selectedItem" select="if ($selectedItemGroup) then $selectedItemGroup/template[@uuid = instance('version-navigation')][1] else ()"/>
+        <xxforms:variable name="selectedId" select="$selectedItem/(@id|@ref)"/>
+        <xxforms:variable name="selectedVersion" select="if ($selectedItem[string-length(@effectiveDate)&gt;0]) then $selectedItem/@effectiveDate else ('dynamic')"/>
+        <xxforms:variable name="selectedSDItemGroup" select="(instance('decor-structuredefinition-list')//(repository|structuredefinition)[@id=instance('structuredefinition-navigation')])[1]"/>
+        
+        <!-- dialog for lock message -->
+        <xxforms:dialog id="lock-status-dialog" appearance="full" level="modeless" close="true" draggable="true" visible="false">
+            <xforms:action ev:event="xxforms-dialog-open">
+                <xforms:setfocus control="close-lock-status"/>
+            </xforms:action>
+            <xforms:label ref="$resources/template-locked"/>
+            <xhtml:div>
+                <xforms:output ref="$resources/object-locked-no-changes-applied"/>
+            </xhtml:div>
+            <xhtml:table class="zebra-table detail spaced" width="100%">
+                <xhtml:tr>
+                    <xhtml:td class="item-label-var">
+                        <xforms:output ref="$resources/user" class="auto-width"/>
+                    </xhtml:td>
+                    <xhtml:td class="item-label-var">
+                        <xforms:output ref="$resources/starting-from" class="auto-width"/>
+                    </xhtml:td>
+                    <xhtml:td class="item-label-var">
+                        <xforms:output ref="$resources/template" class="auto-width"/>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xforms:repeat nodeset="instance('status-response')//lock">
+                    <xhtml:tr class="not-selectable zebra-row-{if (position() mod 2 = 0) then 'even' else 'odd'}">
+                        <xhtml:td>
+                            <xforms:output ref="@userName" class="auto-width"/>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xforms:output ref="@since" class="auto-width"/>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xxforms:variable name="teff" select="if (@effectiveDate castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(@effectiveDate),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (@effectiveDate)"/>
+                            <xforms:trigger appearance="minimal">
+                                <xforms:label>
+                                    <xforms:output ref="concat(@ref,' ',@displayName,' (',$teff,')')"/>
+                                </xforms:label>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xforms:load resource="/decor-templates--{instance('document')}?id={context()/@ref}&amp;effectiveDate={context()/@effectiveDate}" show="new"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                        </xhtml:td>
+                    </xhtml:tr>
+                </xforms:repeat>
+            </xhtml:table>
+            <xhtml:div class="buttons">
+                <xforms:trigger appearance="compact" id="close-lock-status">
+                    <xforms:label ref="$resources/close"/>
+                    <xforms:action ev:event="DOMActivate">
+                        <xxforms:hide dialog="lock-status-dialog"/>
+                    </xforms:action>
+                </xforms:trigger>
+            </xhtml:div>
+        </xxforms:dialog>
+        <!-- dialog edit warning -->
+        <xxforms:dialog id="edit-warning-dialog" appearance="full" level="modal" close="false" draggable="true" visible="false">
+            <xhtml:table width="100%">
+                <xhtml:tr>
+                    <xhtml:td>
+                        <xhtml:div class="h2">
+                            <xforms:output ref="$resources/edit-warning-1"/>
+                        </xhtml:div>
+                        <xhtml:p>
+                            <xforms:output ref="$resources/edit-warning-2"/>
+                        </xhtml:p>
+                        <xhtml:ul>
+                            <xhtml:li>
+                                <xforms:output ref="$resources/edit-warning-3"/>
+                            </xhtml:li>
+                            <xhtml:li>
+                                <xforms:output ref="$resources/edit-warning-4"/>
+                            </xhtml:li>
+                        </xhtml:ul>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td>
+                        <xhtml:div class="buttons">
+                            <xforms:trigger appearance="compact">
+                                <xforms:label ref="$resources/cancel"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xxforms:hide dialog="edit-warning-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                            <xforms:trigger appearance="compact">
+                                <xforms:label ref="$resources/create-new-version"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xforms:setvalue ref="instance('edit-mode')" value="'version'"/>
+                                    <xforms:action if="instance('editor-instance')='art'">
+                                        <xforms:load resource="/decor-template-editor--{instance('document')}?id={$selectedId}&amp;effectiveDate={$selectedVersion}&amp;mode={instance('edit-mode')}" show="new"/>
+                                    </xforms:action>
+                                    <xforms:action if="instance('editor-instance')='temple'">
+                                        <xforms:load resource="{$temple-external-exist}/views/temple.html?id={$selectedId}&amp;effectiveDate={$selectedVersion}&amp;prefix={instance('document')}&amp;language={$resources/@xml:lang}&amp;mode={instance('edit-mode')}" show="new"/>
+                                    </xforms:action>
+                                    <xxforms:hide dialog="edit-warning-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                            <xforms:trigger appearance="compact">
+                                <xforms:label ref="$resources/create-adaptation"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xforms:setvalue ref="instance('edit-mode')" value="'adapt'"/>
+                                    <xforms:action if="instance('editor-instance')='art'">
+                                        <xforms:load resource="/decor-template-editor--{instance('document')}?id={$selectedId}&amp;effectiveDate={$selectedVersion}&amp;mode={instance('edit-mode')}" show="new"/>
+                                    </xforms:action>
+                                    <xforms:action if="instance('editor-instance')='temple'">
+                                        <xforms:load resource="{$temple-external-exist}/views/temple.html?id={$selectedId}&amp;effectiveDate={$selectedVersion}&amp;prefix={instance('document')}&amp;language={$resources/@xml:lang}&amp;mode={instance('edit-mode')}" show="new"/>
+                                    </xforms:action>
+                                    <xxforms:hide dialog="edit-warning-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                            <xforms:group ref=".[instance('editor-instance')='temple']">
+                                <xforms:trigger appearance="compact">
+                                    <xforms:label ref="$resources/readonly"/>
+                                    <xforms:action ev:event="DOMActivate">
+                                        <xforms:setvalue ref="instance('edit-mode')" value="'readonly'"/>
+                                        <xforms:load resource="{$temple-external-exist}/views/temple.html?id={$selectedId}&amp;effectiveDate={$selectedVersion}&amp;prefix={instance('document')}&amp;language={$resources/@xml:lang}&amp;mode={instance('edit-mode')}" show="new"/>
+                                        <xxforms:hide dialog="edit-warning-dialog"/>
+                                    </xforms:action>
+                                </xforms:trigger>
+                            </xforms:group>
+                        </xhtml:div>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+        </xxforms:dialog>
+        <!-- status change dialog -->
+        <xxforms:dialog id="status-dialog" appearance="full" level="modal" close="true" resizable="true" draggable="true" visible="false">
+            <xforms:label ref="instance('status-change')/@actionText"/>
+            <xforms:action ev:event="xxforms-dialog-open">
+                <xforms:setvalue ref="instance('status-change')/@prefix" value="instance('document')"/>
+                <xforms:setvalue ref="instance('status-change')/@ref" value="$selectedId"/>
+                <xforms:setvalue ref="instance('status-change')/@effectiveDate" value="$selectedVersion"/>
+                <xforms:setvalue ref="instance('status-change')/@versionLabel" value="$selectedItem/@versionLabel"/>
+                <xforms:setvalue ref="instance('status-change')/@expirationDate" value="$selectedItem/@expirationDate"/>
+                <xforms:setvalue ref="instance('status-change')/@readonly" value="'false'"/>
+            </xforms:action>
+            <xhtml:table width="100%" class="spaced">
+                <xhtml:tr>
+                    <xhtml:td colspan="2">
+                        <xforms:output ref="$resources/status-final-issaved"/>
+                    </xhtml:td>
+                </xhtml:tr>
+                <!-- version label -->
+                <xhtml:tr>
+                    <xhtml:td class="item-label-var">
+                        <xforms:output ref="$resources/versionLabel"/>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xforms:input ref="instance('status-change')/@versionLabel" incremental="true">
+                            <xforms:label ref="$resources/versionLabel" class="hidden"/>
+                        </xforms:input>
+                    </xhtml:td>
+                </xhtml:tr>
+                <!-- expirationDate -->
+                <xforms:group ref="instance('status-change')[@statusCode='active']">
+                    <xhtml:tr>
+                        <xhtml:td class="item-label-var">
+                            <xforms:output ref="$resources/expiration-date"/>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xforms:input ref="@expirationDate" incremental="true">
+                                <xforms:label ref="$resources/expiration-date" class="hidden"/>
+                            </xforms:input>
+                        </xhtml:td>
+                    </xhtml:tr>
+                </xforms:group>
+                <!-- recurse status -->
+                <xhtml:tr>
+                    <xhtml:td class="item-label-var">
+                        <xforms:output ref="$resources/recurse"/>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xforms:input ref="instance('status-change')/@recurse" class="auto-width">
+                            <xforms:label ref="$resources/recurse" class="hidden"/>
+                            <xforms:help ref="$resources/template-status-recurse-help"/>
+                        </xforms:input>
+                        <xforms:output ref="$resources/apply-status-properties" class="auto-width"/>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+            <xhtml:div class="buttons" style="margin: 10px 0;">
+                <xforms:trigger appearance="compact">
+                    <xforms:label ref="$resources/cancel"/>
+                    <xforms:action ev:event="DOMActivate">
+                        <xxforms:hide dialog="status-dialog"/>
+                    </xforms:action>
+                </xforms:trigger>
+                <xforms:trigger ref="instance('status-change')" appearance="compact">
+                    <xforms:label ref="$resources/test-status-change"/>
+                    <xforms:hint ref="$resources/template-status-listonly-help"/>
+                    <xforms:action ev:event="DOMActivate">
+                        <xforms:setvalue ref="instance('status-change')/@list" value="'true'"/>
+                        <xforms:send submission="set-decor-object-status"/>
+                    </xforms:action>
+                </xforms:trigger>
+                <xforms:trigger ref="instance('status-change')" appearance="compact">
+                    <xforms:label ref="instance('status-change')/@actionText"/>
+                    <xforms:action ev:event="DOMActivate">
+                        <xforms:setvalue ref="instance('status-change')/@list" value="'false'"/>
+                        <xforms:setvalue ref="instance('status-change')/@readonly" value="'true'"/>
+                        <xforms:send submission="set-decor-object-status"/>
+                    </xforms:action>
+                </xforms:trigger>
+            </xhtml:div>
+            <xxforms:variable name="templateList" select="instance('status-response')[concat(@ref, @effectiveDate) = instance('status-change')/concat(@ref, @effectiveDate)]"/>
+            <xforms:group ref="$templateList">
+                <xhtml:div style="width: 100%; max-height: 300px; overflow-x: auto; overflow-y: auto;">
+                    <xhtml:table width="650" class="zebra-table spaced">
+                        <xhtml:tr class="heading">
+                            <xhtml:td class="heading" colspan="4">
+                                <xhtml:div class="heading">
+                                    <xforms:output ref="$resources/templates"/>
+                                </xhtml:div>
+                            </xhtml:td>
+                        </xhtml:tr>
+                        <xforms:repeat nodeset="$templateList/*">
+                            <xxforms:variable name="zebra-row-class" select="if (position() mod 2 = 0) then 'zebra-row-even' else 'zebra-row-odd'"/>
+                            <xhtml:tr class="not-selectable {$zebra-row-class}">
+                                <xhtml:td>
+                                    <xforms:trigger appearance="minimal">
+                                        <xforms:label>
+                                            <xforms:output ref="@id"/>
+                                        </xforms:label>
+                                        <xforms:action ev:event="DOMActivate">
+                                            <xforms:load resource="/decor-templates--{instance('document')}?id={context()/@id}&amp;effectiveDate={context()/@effectiveDate}" show="new"/>
+                                        </xforms:action>
+                                    </xforms:trigger>
+                                </xhtml:td>
+                                <xhtml:td>
+                                    <xforms:output ref="@effectiveDate" xxforms:format="if (. castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(.),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (.)"/>
+                                </xhtml:td>
+                                <xhtml:td>
+                                    <xxforms:variable name="statusCode" select="@statusCode"/>
+                                    <xforms:output ref="if (@displayName) then @displayName else @name" class="node-s{$statusCode}"/>
+                                </xhtml:td>
+                                <xhtml:td>
+                                    <xforms:group ref=".[. = 'OK']">
+                                        <xhtml:img src="img/check.png" alt="OK" style="width: 16px; height: 16px;"/>
+                                    </xforms:group>
+                                    <xforms:group ref=".[not(. = 'OK')]">
+                                        <xhtml:img src="img/exclamation.png" alt="Not OK" title="{text()}" style="width: 16px; height: 16px;"/>
+                                    </xforms:group>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <xforms:repeat nodeset="lock">
+                                <xhtml:tr class="not-selectable {$zebra-row-class}" style="font-style: italic;">
+                                    <xhtml:td style="text-align: right; font-weight: bold;">
+                                        <xforms:output ref="$resources/template-locked"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:output ref="@userName" class="auto-width"/>
+                                    </xhtml:td>
+                                    <xhtml:td colspan="2">
+                                        <xforms:output ref="@since" class="auto-width"/>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                            </xforms:repeat>
+                        </xforms:repeat>
+                    </xhtml:table>
+                </xhtml:div>
+            </xforms:group>
+        </xxforms:dialog>
+        <!-- repo template select dialog -->
+        <xxforms:dialog id="repobbr-template-dialog" appearance="full" level="modal" close="false" resizable="true" draggable="true" visible="false">
+            <xforms:action ev:event="xxforms-dialog-open">
+                <xforms:setfocus control="search-repo"/>
+                <xforms:dispatch if="instance('repo-search')[not(.='')]" name="xforms-value-changed" target="search-repo"/>
+            </xforms:action>
+            <xforms:label ref="concat($resources/templates, ' (', $resources/server-external-bbrs, ')')"/>
+            <xhtml:table>
+                <xhtml:tr>
+                    <xhtml:td>
+                        <xhtml:table class="detail spaced" style="width:350px;">
+                            <xhtml:tr class="acco">
+                                <!-- search term field and filter -->
+                                <xhtml:td class="item-label" style="padding-right: 10px;padding-left: 10px;">
+                                    <xhtml:img src="/img/search16.png" alt="" align="right" title="{$resources/search}"/>
+                                </xhtml:td>
+                                <xhtml:td>
+                                    <xforms:input class="top" ref="instance('repo-search')" id="search-repo" incremental="true">
+                                        <xforms:label ref="$resources/search" class="hidden"/>
+                                        <xforms:action ev:event="xforms-value-changed">
+                                            <xxforms:variable name="search-value" select="."/>
+                                            <xxforms:variable name="make-suggestion" select="string-length($search-value) &gt;= 2"/>
+                                            <xforms:action if="$make-suggestion">
+                                                <xforms:send submission="search-repo-templates"/>
+                                            </xforms:action>
+                                        </xforms:action>
+                                    </xforms:input>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <xhtml:tr class="heading">
+                                <xhtml:td class="heading" colspan="2">
+                                    <xhtml:div class="heading">
+                                        <xforms:output ref="concat($resources/results, ' (', if (instance('repo-search-result')/@count) then instance('repo-search-result')/@count else '0', ')')"/>
+                                    </xhtml:div>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- navigation -->
+                            <xhtml:tr>
+                                <xhtml:td colspan="2">
+                                    <xhtml:div class="navigate-seven">
+                                        <xforms:select1 ref="instance('selected-repo-template')" appearance="xxforms:tree" id="repoTemplates">
+                                            <xforms:label ref="$resources/templates" class="hidden"/>
+                                            <xforms:itemset nodeset="instance('repo-search-result')/class/template[template]|instance('repo-search-result')/class" class="{if (self::template[template/representingTemplate]) then concat('node-reptemplate-', template[1]/@statusCode) else if (self::template) then concat('node-template-', template[1]/@statusCode) else ''}{if (template/@alreadyrefed='true') then ' alreadyrefed' else ''}" xxforms:open="true">
+                                                <xforms:label>
+                                                    <xforms:output ref="if (name()='template') then (if (template[1]/@displayName) then template[1]/@displayName else template[1]/@name) else (label[@language=$resources/@xml:lang])"/>
+                                                </xforms:label>
+                                                <xforms:value ref="if (name()='template') then @uuid else concat('class-', @type)"/>
+                                            </xforms:itemset>
+                                        </xforms:select1>
+                                    </xhtml:div>
+                                </xhtml:td>
+                            </xhtml:tr>
+                        </xhtml:table>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xxforms:variable name="selectedObject" select="instance('repo-search-result')//*[@uuid=instance('selected-repo-template')]"/>
+                        <xhtml:table class="detail spaced" style="width:650px;">
+                            <!-- BBR list -->
+                            <xhtml:tr>
+                                <xhtml:td>
+                                    <fr:accordion class="fr-accordion-lnf">
+                                        <fr:case>
+                                            <fr:label ref="concat(instance('decor-types')/buildingBlockRepository/label[@language=$resources/@xml:lang],' (',count(instance('project-instance')/buildingBlockRepository[@format='decor']),')')"/>
+                                            <xhtml:div class="detail zebra-table">
+                                                <xforms:repeat nodeset="instance('project-instance')/buildingBlockRepository[@format='decor']">
+                                                    <xhtml:div class="not-selectable zebra-row-{if (position() mod 2 = 0) then 'even' else 'odd'}">
+                                                        <xforms:trigger appearance="minimal">
+                                                            <xforms:label ref="concat(@url,' ',@ident)"/>
+                                                            <xforms:action ev:event="DOMActivate">
+                                                                <xforms:load resource="{concat(@url,'TemplateIndex?prefix=',@ident)}" show="new"/>
+                                                            </xforms:action>
+                                                        </xforms:trigger>
+                                                    </xhtml:div>
+                                                </xforms:repeat>
+                                            </xhtml:div>
+                                        </fr:case>
+                                    </fr:accordion>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- detail header -->
+                            <xhtml:tr class="heading">
+                                <xhtml:td class="heading">
+                                    <xhtml:div class="heading">
+                                        <xforms:output ref="$resources/details"/>
+                                    </xhtml:div>
+                                    <xhtml:div class="buttons">
+                                        <xforms:trigger appearance="compact">
+                                            <xforms:label ref="$resources/cancel"/>
+                                            <xforms:action ev:event="DOMActivate">
+                                                <xxforms:hide dialog="repobbr-template-dialog"/>
+                                            </xforms:action>
+                                        </xforms:trigger>
+                                        <xforms:trigger appearance="compact" ref="instance('repo-search-result')">
+                                            <xforms:label ref="$resources/select"/>
+                                            <xforms:action ev:event="DOMActivate">
+                                                <xxforms:variable name="selectedItem" select="$selectedObject/template[@id][1]"/>
+                                                <xforms:setvalue ref="instance('template-ref')/@ref" value="$selectedItem/@id"/>
+                                                <xforms:setvalue ref="instance('template-ref')/@name" value="$selectedItem/@name"/>
+                                                <xforms:setvalue ref="instance('template-ref')/@displayName" value="$selectedItem/@displayName"/>
+                                                <xforms:setvalue ref="instance('template-ref')/@projectPrefix" value="instance('document')"/>
+                                                <xforms:send submission="create-template-ref"/>
+                                                <!-- empty search results and terms -->
+                                                <xforms:insert nodeset="xxforms:element('search','')" origin="instance('repo-search-empty')"/>
+                                                <xforms:insert nodeset="xxforms:element('result','')" origin="instance('repo-search-result-empty')"/>
+                                                <xxforms:hide dialog="repobbr-template-dialog"/>
+                                            </xforms:action>
+                                        </xforms:trigger>
+                                    </xhtml:div>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- details -->
+                            <xhtml:tr>
+                                <xhtml:td>
+                                    <xhtml:div style="width: 100%; max-height: 480px; overflow-x: auto; overflow-y: auto;">
+                                        <xforms:repeat nodeset="instance('repo-search-result')//class/template[@uuid=instance('selected-repo-template')]/template">
+                                            <xhtml:table width="100%" class="spaced zebra-table not-selectable">
+                                                <!-- id / effectiveDate -->
+                                                <xhtml:tr>
+                                                    <!-- id -->
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="$resources/id"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td>
+                                                        <xforms:output ref="@id"/>
+                                                    </xhtml:td>
+                                                    <!-- effectiveDate -->
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="$resources/version"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td>
+                                                        <xforms:output ref="@effectiveDate" xxforms:format="if (. castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(.),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (.)"/>
+                                                        <xforms:output ref="if (parent::*/@fromRepository) then concat(' (', $resources/source, ': ', parent::*/@fromRepository, ')') else ()"/>
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                                <!-- status / versionLabel -->
+                                                <xhtml:tr>
+                                                    <!-- status -->
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="$resources/status"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td>
+                                                        <xxforms:variable name="statusCode" select="@statusCode"/>
+                                                        <xxforms:variable name="repTemp" select="exists(representingTemplate)"/>
+                                                        <xforms:output ref="instance('decor-types')/TemplateStatusCodeLifeCycle/enumeration[@value=$statusCode]/label[@language=$resources/@xml:lang]" class="{concat(if ($repTemp) then 'node-reptemplate-' else 'node-template-', $statusCode)}"/>
+                                                    </xhtml:td>
+                                                    <!-- versionLabel -->
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="$resources/versionLabel"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td>
+                                                        <xforms:output ref="@versionLabel"/>
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                                <!-- name / displayName -->
+                                                <xhtml:tr>
+                                                    <!-- name -->
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="$resources/name"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td>
+                                                        <xforms:output ref="@name"/>
+                                                    </xhtml:td>
+                                                    <!-- displayName -->
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="$resources/display-name"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td>
+                                                        <xforms:output ref="@displayName"/>
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                                <!-- description -->
+                                                <xhtml:tr>
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="$resources/description"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td colspan="3">
+                                                        <fr:accordion class="fr-accordion-lnf">
+                                                            <fr:case selected="false">
+                                                                <fr:label ref="$resources/description"/>
+                                                                <xforms:output mediatype="text/html" ref="if (desc[@language=instance('language')]) then desc[@language=instance('language')] else desc[1]"/>
+                                                            </fr:case>
+                                                        </fr:accordion>
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                            </xhtml:table>
+                                            <xhtml:hr style="margin: 5px;"/>
+                                        </xforms:repeat>
+                                    </xhtml:div>
+                                </xhtml:td>
+                            </xhtml:tr>
+                        </xhtml:table>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+        </xxforms:dialog>
+        <!-- id management dialog -->
+        <xxforms:dialog id="id-management-dialog" appearance="full" level="modal" close="false" draggable="true" visible="false">
+            <xxforms:variable name="alreadytemplate" select="instance('decor-template-list')//template[(@id|@ref)=instance('id-management')/new][@effectiveDate=instance('id-management')/effectiveDate]"/>
+            <xhtml:table width="100%">
+                <xhtml:tr class="heading">
+                    <xhtml:td class="heading" colspan="2">
+                        <xhtml:div class="heading">
+                            <xforms:output ref="$resources/id-management"/>
+                            <xforms:output ref="$selectedId"/>
+                            <xhtml:i>
+                                <xforms:output ref="instance('decor-template-list')//template[(@id|@ref)=instance('id-management')/old][@effectiveDate=instance('id-management')/effectiveDate]/@displayName"/>
+                            </xhtml:i>
+                            <xforms:output ref="concat(' (', instance('id-management')/effectiveDate, ')')"/>
+                        </xhtml:div>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <!-- template new id -->
+                    <xhtml:td class="item-label-var">
+                        <xforms:output ref="$resources/new-id"/>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xforms:input ref="instance('id-management')/new">
+                            <xforms:label ref="$resources/new-id" class="hidden"/>
+                        </xforms:input>
+                        <xforms:group ref=".[$alreadytemplate]">
+                            <xhtml:img src="/img/exclamation.gif" alt="Warning"/>
+                            <xhtml:i>
+                                <xforms:output ref="$alreadytemplate/@displayName"/>
+                            </xhtml:i>
+                        </xforms:group>
+                        <xforms:group ref=".[not($alreadytemplate)]">
+                            <xhtml:img src="/img/tick.png" alt="Ok"/>
+                        </xforms:group>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xforms:group ref=".[$alreadytemplate and not(instance('id-management')/new=instance('id-management')/old)]">
+                    <xhtml:tr>
+                        <xhtml:td colspan="2">
+                            <xhtml:img src="/img/exclamation.gif" alt="Warning"/>
+                            <xforms:output ref="concat($resources/already-exists, ': ')"/>
+                            <xforms:output ref="$alreadytemplate/@id"/>
+                            <xforms:output ref="$alreadytemplate/@ref"/>
+                            <xhtml:i>
+                                <xforms:output ref="$alreadytemplate/@displayName"/>
+                            </xhtml:i>
+                            <xforms:output ref="concat(' (', $alreadytemplate/@effectiveDate, ')')"/>
+                        </xhtml:td>
+                    </xhtml:tr>
+                </xforms:group>
+                <xhtml:tr>
+                    <xhtml:td colspan="2">
+                        <xhtml:div class="buttons">
+                            <xforms:trigger appearance="compact">
+                                <xforms:label ref="$resources/cancel"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xxforms:hide dialog="id-management-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                            <xforms:trigger appearance="compact" ref="instance('id-management-valid')">
+                                <xforms:label>
+                                    <xforms:output ref="$resources/change-id"/>
+                                </xforms:label>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xforms:send submission="set-decor-template-id"/>
+                                    <xxforms:hide dialog="id-management-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                        </xhtml:div>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+        </xxforms:dialog>
+        <!-- status filtering -->
+        <xi:include href="/db/apps/art/resources/xform-parts.xml" xpointer="xpointer(//part[@id='hide-templatestatus-dialog']/node())">
+            <xi:fallback>
+                <xhtml:p>Included document /db/apps/art/resources/xform-parts.xml not found!</xhtml:p>
+            </xi:fallback>
+        </xi:include>
+        
+        <!-- ************ -->
+        <!-- form content -->
+        <!-- ************ -->
+        <fr:tabview id="alltabs">
+            <!-- templates tab -->
+            <fr:tab id="templatesTab">
+                <fr:label ref="$resources/templates"/>
+                <xhtml:table width="100%">
+                    <xhtml:tr>
+                        <!-- navigation -->
+                        <xforms:group ref=".[instance('visibility')/element[@id='templateshow']='true']">
+                            <xhtml:td style="width: 50px;">
+                                <xforms:trigger appearance="compact">
+                                    <xforms:label>
+                                        <xhtml:img src="/img/collapse_east.png" alt=""/>
+                                    </xforms:label>
+                                    <xforms:hint ref="$resources/collapse-east"/>
+                                    <xforms:action ev:event="DOMActivate">
+                                        <xforms:setvalue ref="instance('visibility')/element[@id='templatetree']">true</xforms:setvalue>
+                                        <xforms:setvalue ref="instance('visibility')/element[@id='templateshow']">false</xforms:setvalue>
+                                    </xforms:action>
+                                </xforms:trigger>
+                            </xhtml:td>
+                        </xforms:group>
+                        <xforms:group ref=".[instance('visibility')/element[@id='templatetree']='true']">
+                            <xhtml:td style="width: 20%;">
+                                <xhtml:table class="detail spaced" width="100%">
+                                    <!-- row with heading and edit buttons -->
+                                    <xhtml:tr class="heading">
+                                        <xhtml:td class="heading" colspan="2">
+                                            <!--<xhtml:div class="heading">
+                                                <xforms:output ref="$resources/templates"/>
+                                            </xhtml:div>-->
+                                            <!-- div with buttons -->
+                                            <xhtml:div class="buttons">
+                                                <!-- refresh -->
+                                                <xforms:trigger appearance="compact">
+                                                    <xforms:label>
+                                                        <xhtml:img src="/img/arrow_refresh.png" alt=""/>
+                                                    </xforms:label>
+                                                    <xforms:hint ref="$resources/refresh"/>
+                                                    <xforms:action ev:event="DOMActivate">
+                                                        <xforms:setvalue ref="instance('last-id')/@id" value="$selectedId"/>
+                                                        <xforms:setvalue ref="instance('last-id')/@effectiveDate" value="$selectedVersion"/>
+                                                        <xforms:send submission="get-decor-template-list"/>
+                                                        <xforms:send submission="get-decor-structuredefinition-list"/>
+                                                        <xforms:send submission="search-repo-structuredefinition"/>
+                                                    </xforms:action>
+                                                </xforms:trigger>
+                                                <xforms:group ref=".[$editor]">
+                                                    <!-- new template ref -->
+                                                    <xforms:trigger appearance="compact">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/link16.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint ref="$resources/new-template-ref"/>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xxforms:show dialog="repobbr-template-dialog"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                    <!-- create new template -->
+                                                    <xforms:trigger appearance="compact">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/plus.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint ref="$resources/create-template"/>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xforms:setvalue ref="instance('edit-mode')" value="'new'"/>
+                                                            <xforms:load resource="/decor-template-editor--{instance('document')}?mode={instance('edit-mode')}" show="new"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                </xforms:group>
+                                                <!-- show filters -->
+                                                <xforms:trigger appearance="compact" id="template-filter">
+                                                    <xforms:label>
+                                                        <xhtml:img src="/img/filter.png" alt=""/>
+                                                    </xforms:label>
+                                                    <xforms:hint ref="$resources/filter"/>
+                                                    <xxforms:show ev:event="DOMActivate" dialog="hide-templatestatus-dialog"/>
+                                                </xforms:trigger>
+                                                <!-- collapse tree -->
+                                                <xforms:trigger appearance="compact">
+                                                    <xforms:label>
+                                                        <xhtml:img src="/img/collapse_west.png" alt=""/>
+                                                    </xforms:label>
+                                                    <xforms:hint ref="$resources/collapse-west"/>
+                                                    <xforms:action ev:event="DOMActivate">
+                                                        <xforms:setvalue ref="instance('visibility')/element[@id='templatetree']">false</xforms:setvalue>
+                                                        <xforms:setvalue ref="instance('visibility')/element[@id='templateshow']">true</xforms:setvalue>
+                                                    </xforms:action>
+                                                </xforms:trigger>
+                                            </xhtml:div>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                    <!-- row with template search -->
+                                    <xhtml:tr>
+                                        <xhtml:td class="item-label" style="padding-right: 10px;padding-left: 10px;">
+                                            <xhtml:img src="/img/search16.png" alt="" align="right" title="{$resources/search}"/>
+                                        </xhtml:td>
+                                        <xhtml:td>
+                                            <fr:autocomplete ref="instance('search-selected-template')" id="templateSearch" dynamic-itemset="true" max-results-displayed="50" show-suggestions-button="false">
+                                                <xforms:label ref="$resources/search" class="hidden"/>
+                                                <xforms:itemset nodeset="instance('template-itemset-instance')//template">
+                                                    <!-- add additional info to the label, see above -->
+                                                    <xforms:label ref="if (string-length(@displayName)&gt;0) then @displayName else @name"/>
+                                                    <xforms:value ref="@id|@ref"/>
+                                                </xforms:itemset>
+                                                <xforms:action ev:event="xforms-value-changed">
+                                                    <xforms:setvalue ref="instance('template-navigation')" value="instance('decor-template-list')//template[(@id|@ref) = instance('search-selected-template')][1]/@uuid"/>
+                                                </xforms:action>
+                                                <!-- React to user searching -->
+                                                <!-- add additional info to the label and strip it here -->
+                                                <xforms:action ev:event="fr-search-changed">
+                                                    <!-- set as default value when the user wants new ref based on this search -->
+                                                    <xforms:setvalue ref="instance('repo-search')" value="event('fr-search-value')"/>
+                                                    <!-- add additional info to the label and strip it here !!! -->
+                                                    <xxforms:variable name="search-value" select="event('fr-search-value')"/>
+                                                    <xxforms:variable name="make-suggestion" select="string-length($search-value) &gt;= 1 and not(instance('template-itemset-instance')//@name[.=$search-value]) and not(instance('template-itemset-instance')//@displayName[.=$search-value])"/>
+                                                    <xforms:action if="$make-suggestion">
+                                                        <!-- Update itemset -->
+                                                        <xforms:setvalue ref="instance('template-search-instance')" value="$search-value"/>
+                                                        <xforms:send submission="update-template-search"/>
+                                                    </xforms:action>
+                                                    <xforms:action if="not($make-suggestion) and not(instance('template-itemset-instance')//@name[.=$search-value]) and not(instance('template-itemset-instance')//@displayName[.=$search-value])">
+                                                        <!-- Delete itemset -->
+                                                        <xforms:delete nodeset="instance('template-itemset-instance')//template"/>
+                                                    </xforms:action>
+                                                </xforms:action>
+                                            </fr:autocomplete>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                    <!-- row with template list-->
+                                    <xhtml:tr>
+                                        <xhtml:td colspan="2">
+                                            <xhtml:div class="navigate">
+                                                <xforms:select1 ref="instance('template-navigation')" appearance="xxforms:tree" id="templateNavigation">
+                                                    <xforms:label ref="$resources/templates" class="hidden"/>
+                                                    <xforms:itemset nodeset="instance('decor-template-list')/class/template[template[not(@statusCode=tokenize(instance('hide-templatestatuses'),'\s'))]]|instance('decor-template-list')/class[template[template[not(@statusCode=tokenize(instance('hide-templatestatuses'),'\s'))]]]" class="{if (self::template[template[not(@statusCode=tokenize(instance('hide-templatestatuses'),'\s'))]/representingTemplate]) then concat('node-reptemplate-', template[not(@statusCode=tokenize(instance('hide-templatestatuses'),'\s'))][1]/@statusCode) else if (self::template) then concat('node-template-', template[not(@statusCode=tokenize(instance('hide-templatestatuses'),'\s'))][1]/@statusCode) else ''}" xxforms:open="{exists(descendant-or-self::*[@uuid=instance('template-navigation')])}">
+                                                        <xforms:label>
+                                                            <xforms:output ref="if (name()='template') then (@displayName, @name)[string-length() gt 0][1] else (label[@language=$resources/@xml:lang])"/>
+                                                            <xforms:output ref="if (name()='template' and @versionLabel[string-length() gt 0]) then concat(' (', @versionLabel, ')') else ''"/>
+                                                        </xforms:label>
+                                                        <xforms:value ref="@uuid"/>
+                                                    </xforms:itemset>
+                                                </xforms:select1>
+                                            </xhtml:div>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                </xhtml:table>
+                            </xhtml:td>
+                        </xforms:group>
+                        <!-- template details -->
+                        <xhtml:td>
+                            <xhtml:table class="detail spaced" width="100%">
+                                <!-- TEMPLATE MISSING OR CLASS SELECTED. Add it? -->
+                                <xforms:group ref=".[not($selectedItemGroup[self::template])]">
+                                    <xhtml:tr class="heading">
+                                        <xhtml:td class="heading" colspan="4">
+                                            <xhtml:div class="heading">
+                                                <xforms:group ref="$selectedItemGroup[self::class]">
+                                                    <xforms:output ref="$selectedItemGroup/label[@language=$resources/@xml:lang]"/>
+                                                </xforms:group>
+                                                <xforms:group ref=".[not($selectedItemGroup[self::class])]">
+                                                    <xforms:output ref="instance('template-in-parameter')"/>
+                                                    <xforms:output ref="' '"/>
+                                                    <xforms:output ref="$resources/template-not-found"/>
+                                                </xforms:group>
+                                            </xhtml:div>
+                                            <xforms:group ref=".[$editor]">
+                                                <xhtml:div class="buttons">
+                                                    <xforms:trigger ref=".[$editor][not($selectedItemGroup[self::class])][instance('template-in-parameter')[string-length()&gt;0]]" appearance="compact">
+                                                        <xforms:label ref="concat($resources/new-template-ref-for,' ''',instance('template-in-parameter'),'''')"/>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xforms:setvalue ref="instance('repo-search')" value="instance('template-in-parameter')"/>
+                                                            <xxforms:show dialog="repobbr-template-dialog"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                </xhtml:div>
+                                            </xforms:group>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                </xforms:group>
+                                <!-- TEMPLATE DETAILS -->
+                                <xforms:group ref="$selectedItemGroup[self::template]">
+                                    <!-- heading with buttons -->
+                                    <xhtml:tr class="heading">
+                                        <xhtml:td class="heading" colspan="4">
+                                            <xhtml:div class="heading {if (template/@ref) then 'node-template-ref' else ()}">
+                                                <xforms:output ref="($selectedItem/@displayName, $selectedItem/@name, template[1]/@displayName, template[1]/@name)[string-length() gt 0][1]"/>
+                                                <xforms:group ref=".[count($selectedItems) gt 1]">
+                                                    <xforms:output ref="' – '"/>
+                                                    <xforms:select1 ref="instance('version-navigation')" appearance="minimal" class="auto-width">
+                                                        <xforms:label ref="$resources/effectiveDate" class="hidden"/>
+                                                        <xforms:itemset nodeset="$selectedItems">
+                                                            <xforms:label>
+                                                                <xforms:output ref="if (@effectiveDate castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(@effectiveDate),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (@effectiveDate)"/>
+                                                                <xforms:output ref="if (@versionLabel) then concat(' (', @versionLabel, ')') else ()"/>
+                                                                <xforms:output ref="if (@url) then concat(' (', $resources/repository, ': ', @ident, ')') else ()"/>
+                                                            </xforms:label>
+                                                            <xforms:value ref="@uuid"/>
+                                                        </xforms:itemset>
+                                                    </xforms:select1>
+                                                </xforms:group>
+                                                <xforms:group ref=".[count($selectedItems) = 1]">
+                                                    <xforms:output ref="' – '"/>
+                                                    <xforms:output ref="if (@url) then concat(' (', $resources/repository, ': ', @ident, ')') else ()"/>
+                                                </xforms:group>
+                                                <xhtml:a href="{concat('/decor-templates--',instance('document'),'?section=templates&amp;id=', $selectedId, '&amp;effectiveDate=', $selectedVersion, '&amp;language=', encode-for-uri(instance('language')))}" title="{$resources/direct-link-to-self}">
+                                                    <xhtml:img src="/img/forattach.png" alt="" class="self-link"/>
+                                                </xhtml:a>
+                                            </xhtml:div>
+                                            <!-- div with buttons -->
+                                            <xhtml:div class="buttons">
+                                                <!-- buttons for editing and changing status -->
+                                                <xforms:group ref="$selectedItem[$editor]">
+                                                    <!-- button for editing template -->
+                                                    <xforms:trigger appearance="compact">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/write.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint ref="$resources/edit-template"/>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xforms:setvalue ref="instance('editor-instance')">art</xforms:setvalue>
+                                                            <xforms:action if="instance('template-isref-navigation')='true'">
+                                                                <xxforms:show dialog="edit-warning-dialog"/>
+                                                            </xforms:action>
+                                                            <xforms:action if="not(instance('template-isref-navigation')='true')">
+                                                                <xforms:action if="$selectedItem[@url or not(@statusCode=('new','draft'))]">
+                                                                    <xxforms:show dialog="edit-warning-dialog"/>
+                                                                </xforms:action>
+                                                                <xforms:action if="$selectedItem[not(@url)][@statusCode=('new','draft')]">
+                                                                    <xforms:setvalue ref="instance('edit-mode')" value="'edit'"/>
+                                                                    <xforms:load resource="/decor-template-editor--{instance('document')}?id={$selectedId}&amp;effectiveDate={$selectedVersion}&amp;mode={instance('edit-mode')}" show="new"/>
+                                                                </xforms:action>
+                                                            </xforms:action>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                    <!-- button for cloning a template -->
+                                                    <xforms:trigger ref="$selectedItem[@id]" appearance="compact">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/clone16.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint ref="$resources/clone-template"/>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xforms:setvalue ref="instance('edit-mode')" value="'adapt'"/>
+                                                            <xforms:load resource="/decor-template-editor--{instance('document')}?id={$selectedId}&amp;effectiveDate={$selectedVersion}&amp;mode={instance('edit-mode')}" show="new"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                    <!-- button for setting status to 'draft' -->
+                                                    <xforms:trigger appearance="compact" ref=".[$selectedItem[@id][not(@url)][@statusCode=('new','','pending')]]">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/node-sdraft.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint ref="$resources/set-status-to-draft"/>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xforms:action xxforms:iterate="instance('status-change')/@*">
+                                                                <xforms:setvalue ref="context()" value="''"/>
+                                                            </xforms:action>
+                                                            <xforms:setvalue ref="instance('status-change')/@recurse" value="'false'"/>
+                                                            <xforms:setvalue ref="instance('status-change')/@statusCode" value="'draft'"/>
+                                                            <xforms:setvalue ref="instance('status-change')/@actionText" value="$resources/set-status-to-draft"/>
+                                                            <xxforms:show dialog="status-dialog"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                    <!-- button for setting status to 'pending' -->
+                                                    <xforms:trigger appearance="compact" ref=".[$selectedItem[@id][not(@url)][@statusCode=('new','','draft')]]">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/node-spending.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint ref="$resources/set-status-to-pending"/>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xforms:action xxforms:iterate="instance('status-change')/@*">
+                                                                <xforms:setvalue ref="context()" value="''"/>
+                                                            </xforms:action>
+                                                            <xforms:setvalue ref="instance('status-change')/@recurse" value="'false'"/>
+                                                            <xforms:setvalue ref="instance('status-change')/@statusCode" value="'pending'"/>
+                                                            <xforms:setvalue ref="instance('status-change')/@actionText" value="$resources/set-status-to-pending"/>
+                                                            <xxforms:show dialog="status-dialog"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                    <!-- button for setting status to 'active' -->
+                                                    <xforms:trigger appearance="compact" ref=".[$selectedItem[@id][not(@url)][@statusCode=('draft','pending','review')]]">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/node-sfinal.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint>
+                                                            <xforms:output ref="$resources/set-status-to-active"/>
+                                                        </xforms:hint>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xforms:action xxforms:iterate="instance('status-change')/@*">
+                                                                <xforms:setvalue ref="context()" value="''"/>
+                                                            </xforms:action>
+                                                            <xforms:setvalue ref="instance('status-change')/@recurse" value="'false'"/>
+                                                            <xforms:setvalue ref="instance('status-change')/@statusCode" value="'active'"/>
+                                                            <xforms:setvalue ref="instance('status-change')/@actionText" value="$resources/set-status-to-active"/>
+                                                            <xxforms:show dialog="status-dialog"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                    <!-- button for setting status to 'rejected' -->
+                                                    <xforms:trigger appearance="compact" ref=".[$selectedItem[@id][not(@url)][@statusCode=('draft','pending')]]">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/node-srejected.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint>
+                                                            <xforms:output ref="$resources/set-status-to-rejected"/>
+                                                        </xforms:hint>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xforms:action xxforms:iterate="instance('status-change')/@*">
+                                                                <xforms:setvalue ref="context()" value="''"/>
+                                                            </xforms:action>
+                                                            <xforms:setvalue ref="instance('status-change')/@recurse" value="'false'"/>
+                                                            <xforms:setvalue ref="instance('status-change')/@statusCode" value="'rejected'"/>
+                                                            <xforms:setvalue ref="instance('status-change')/@actionText" value="$resources/set-status-to-rejected"/>
+                                                            <xxforms:show dialog="status-dialog"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                    <!-- button for setting status to 'cancelled' -->
+                                                    <xforms:trigger appearance="compact" ref=".[$selectedItem[@id][not(@url)][@statusCode=('new','','draft')]]">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/node-scancelled.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint>
+                                                            <xforms:output ref="$resources/set-status-to-cancelled"/>
+                                                        </xforms:hint>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xforms:action xxforms:iterate="instance('status-change')/@*">
+                                                                <xforms:setvalue ref="context()" value="''"/>
+                                                            </xforms:action>
+                                                            <xforms:setvalue ref="instance('status-change')/@recurse" value="'false'"/>
+                                                            <xforms:setvalue ref="instance('status-change')/@statusCode" value="'cancelled'"/>
+                                                            <xforms:setvalue ref="instance('status-change')/@actionText" value="$resources/set-status-to-cancelled"/>
+                                                            <xxforms:show dialog="status-dialog"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                    <!-- button for setting status to 'retired' -->
+                                                    <xforms:trigger appearance="compact" ref=".[$selectedItem[@id][not(@url)][@statusCode=('active','review')]]">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/node-sretired.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint>
+                                                            <xforms:output ref="$resources/set-status-to-retired"/>
+                                                        </xforms:hint>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xforms:action xxforms:iterate="instance('status-change')/@*">
+                                                                <xforms:setvalue ref="context()" value="''"/>
+                                                            </xforms:action>
+                                                            <xforms:setvalue ref="instance('status-change')/@recurse" value="'false'"/>
+                                                            <xforms:setvalue ref="instance('status-change')/@statusCode" value="'retired'"/>
+                                                            <xforms:setvalue ref="instance('status-change')/@actionText" value="$resources/set-status-to-retired"/>
+                                                            <xxforms:show dialog="status-dialog"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                    <!-- button for setting status to 'review' -->
+                                                    <xforms:trigger appearance="compact" ref=".[$selectedItem[@id][not(@url)][@statusCode=('active')]]">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/node-sreview.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint>
+                                                            <xforms:output ref="$resources/set-status-to-review"/>
+                                                        </xforms:hint>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xforms:action xxforms:iterate="instance('status-change')/@*">
+                                                                <xforms:setvalue ref="context()" value="''"/>
+                                                            </xforms:action>
+                                                            <xforms:setvalue ref="instance('status-change')/@recurse" value="'false'"/>
+                                                            <xforms:setvalue ref="instance('status-change')/@statusCode" value="'review'"/>
+                                                            <xforms:setvalue ref="instance('status-change')/@actionText" value="$resources/set-status-to-review"/>
+                                                            <xxforms:show dialog="status-dialog"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                </xforms:group>
+                                                <!-- button for deleting ref -->
+                                                <xforms:trigger appearance="compact" ref=".[$editor][$selectedItemGroup/@ref][not(representingTemplate)][not(instance('decor-template-associations')/templateAssociation[@templateId = $selectedId][concept])]">
+                                                    <xforms:label>
+                                                        <xhtml:img src="/img/remove.gif" alt=""/>
+                                                    </xforms:label>
+                                                    <xforms:hint>
+                                                        <xforms:output ref="$resources/remove"/>
+                                                    </xforms:hint>
+                                                    <xforms:action ev:event="DOMActivate">
+                                                        <xforms:send submission="delete-template-ref"/>
+                                                    </xforms:action>
+                                                </xforms:trigger>
+                                                <!-- icon for creating issue -->
+                                                <xxforms:variable name="noIssue" select="empty(instance('issues-instance')/issue[object/@id=$selectedId])"/>
+                                                <xforms:group ref=".[$noIssue][$issueCreator]">
+                                                    <xforms:trigger appearance="compact" id="add-issue">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/flag.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint>
+                                                            <xforms:output ref="$resources/add-issue"/>
+                                                        </xforms:hint>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xxforms:variable name="user" select="xxforms:get-session-attribute('username')"/>
+                                                            <xforms:insert nodeset="instance('issues-instance')/issue" at="1" position="before" origin="instance('issue-instance')/issue"/>
+                                                            <xforms:setvalue ref="instance('issues-instance')/issue[1]/object/@id" value="$selectedId"/>
+                                                            <xforms:setvalue ref="instance('issues-instance')/issue[1]/object/@type" value="'TM'"/>
+                                                            <xforms:setvalue ref="instance('issues-instance')/issue[1]/object/@effectiveDate" value="$selectedVersion"/>
+                                                            <xforms:setvalue ref="instance('issues-instance')/issue[1]/tracking/author/@id" value="instance('project-instance')//author[@username=$user]/@id"/>
+                                                            <xforms:setvalue ref="instance('issues-instance')/issue[1]/tracking/author" value="if (string-length(string-join(instance('project-instance')//author[@username=$user],''))&gt;0) then (instance('project-instance')//author[@username=$user]) else ($user)"/>
+                                                            <xforms:setvalue ref="instance('issues-instance')/issue[1]/tracking/desc/@language" value="instance('language')"/>
+                                                            <xforms:setvalue ref="instance('issues-instance')/issue[1]/tracking/desc" value="if (instance('language')='nl-NL') then '&lt;b&gt;Bevinding: &lt;/b&gt;&lt;p&gt;-&lt;/p&gt;&lt;b&gt;Voorstel: &lt;/b&gt;&lt;p&gt;-&lt;/p&gt;&lt;b&gt;Nadere toelichting: &lt;/b&gt;&lt;p&gt;-&lt;/p&gt;'                                                            else if (instance('language')='de-DE') then '&lt;b&gt;Befund: &lt;/b&gt;&lt;p&gt;-&lt;/p&gt;&lt;b&gt;Vorschlag: &lt;/b&gt;&lt;p&gt;-&lt;/p&gt;&lt;b&gt;Nähere Erläuterung: &lt;/b&gt;&lt;p&gt;-&lt;/p&gt;'                                                            else '&lt;b&gt;Finding: &lt;/b&gt;&lt;p&gt;-&lt;/p&gt;&lt;b&gt;Suggestion: &lt;/b&gt;&lt;p&gt;-&lt;/p&gt;&lt;b&gt;Further explanation: &lt;/b&gt;&lt;p&gt;-&lt;/p&gt;'"/>
+                                                            <xforms:setvalue ref="instance('issues-instance')/issue[1]/@project" value="instance('document')"/>
+                                                            <xforms:setfocus control="new-issue-title"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                </xforms:group>
+                                                <!-- button for showing diagram in new window -->
+                                                <xforms:group ref=".[contains(instance('user-agent'),'Mozilla/5.0')]">
+                                                    <xforms:trigger appearance="compact" id="view-diagram">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/inserttreecontrol.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint ref="$resources/show-diagram"/>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xforms:load resource="{replace($decor-external-exist,'^https?:',instance('url-scheme'))}/services/RetrieveTemplateDiagram?prefix={instance('document')}&amp;id={$selectedId}&amp;effectiveDate={$selectedVersion}&amp;language={instance('language')}" show="new"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                </xforms:group>
+                                                <xforms:trigger appearance="compact" id="view-hgraph">
+                                                    <xforms:label>
+                                                        <xhtml:img src="/img/hierlist16.png" alt=""/>
+                                                    </xforms:label>
+                                                    <xforms:hint ref="$resources/show-hierarchical-graph"/>
+                                                    <xforms:action ev:event="DOMActivate">
+                                                        <xforms:load resource="{replace($decor-external-exist,'^https?:',instance('url-scheme'))}/services/RetrieveTemplateDiagram?prefix={instance('document')}&amp;id={$selectedId}&amp;effectiveDate={$selectedVersion}&amp;language={instance('language')}&amp;format=hgraph" show="new"/>
+                                                    </xforms:action>
+                                                </xforms:trigger>
+                                                <!-- button for changing template id -->
+                                                <!--
+                                                <xforms:trigger appearance="compact">
+                                                    <xforms:label>
+                                                        <xhtml:img src="/img/number16.png" alt=""/>
+                                                    </xforms:label>
+                                                    <xforms:hint ref="$resources/id-management"/>
+                                                    <xforms:action ev:event="DOMActivate">
+                                                        <!- - preset id old=new - ->
+                                                        <xforms:setvalue ref="instance('id-management')/new" value="$selectedId"/>
+                                                        <xforms:setvalue ref="instance('id-management')/old" value="$selectedId"/>
+                                                        <xforms:setvalue ref="instance('id-management')/effectiveDate" value="$selectedVersion"/>
+                                                        <xxforms:show dialog="id-management-dialog"/>
+                                                    </xforms:action>
+                                                </xforms:trigger>
+                                                -->
+                                                <!-- button Edit in Temple -->
+                                                <xforms:trigger ref="$selectedItem[$editor]" appearance="compact" id="edit-temple">
+                                                    <xforms:label>
+                                                        <xhtml:img src="/img/temple.jpg" alt=""/>
+                                                    </xforms:label>
+                                                    <xforms:hint ref="$resources/edit-temple"/>
+                                                    <xforms:action ev:event="DOMActivate">
+                                                        <xforms:setvalue ref="instance('editor-instance')">temple</xforms:setvalue>
+                                                        <xforms:action if="instance('template-isref-navigation')='true'">
+                                                            <xxforms:show dialog="edit-warning-dialog"/>
+                                                        </xforms:action>
+                                                        <xforms:action if="not(instance('template-isref-navigation')='true')">
+                                                            <xforms:action if="$selectedItem[@url or not(@statusCode=('new','draft'))]">
+                                                                <xxforms:show dialog="edit-warning-dialog"/>
+                                                            </xforms:action>
+                                                            <xforms:action if="$selectedItem[not(@url)][@statusCode=('new','draft')]">
+                                                                <xforms:setvalue ref="instance('edit-mode')" value="'edit'"/>
+                                                                <xforms:load resource="{$temple-external-exist}/views/temple.html?id={$selectedId}&amp;effectiveDate={$selectedVersion}&amp;prefix={instance('document')}&amp;language={$resources/@xml:lang}&amp;mode={instance('edit-mode')}" show="new"/>
+                                                            </xforms:action>
+                                                        </xforms:action>
+                                                    </xforms:action>
+                                                </xforms:trigger>
+                                            </xhtml:div>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                    
+                                    <!-- group for new issues -->
+                                    <xforms:group ref="instance('issues-instance')/issue[object[@id=$selectedId]]">
+                                        <xhtml:tr>
+                                            <xhtml:td colspan="4">
+                                                <fr:accordion class="fr-accordion-lnf">
+                                                    <fr:case selected="true">
+                                                        <fr:label ref="$resources/new-issue"/>
+                                                        <xi:include href="/db/apps/art/resources/xform-parts.xml" xpointer="xpointer(//part[@id='issue-new'])">
+                                                            <xi:fallback>
+                                                                <xhtml:p>Included document /db/apps/art/resources/xform-parts.xml not found!</xhtml:p>
+                                                            </xi:fallback>
+                                                        </xi:include>
+                                                    </fr:case>
+                                                </fr:accordion>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                    </xforms:group>
+                                    
+                                    <!-- history if available -->
+                                    <xforms:group ref="instance('template-history')[history]">
+                                        <xhtml:tr>
+                                            <xhtml:td colspan="4">
+                                                <xi:include href="/db/apps/art/resources/xform-parts.xml" xpointer="xpointer(//part[@id='object-history'])">
+                                                    <xi:fallback>
+                                                        <xhtml:p>Included document /db/apps/art/resources/xform-parts.xml not found!</xhtml:p>
+                                                    </xi:fallback>
+                                                </xi:include>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                    </xforms:group>
+                                    
+                                    <!-- group for existing issues -->
+                                    <xforms:group ref="instance('templates-issues')/issue">
+                                        <xhtml:tr>
+                                            <xhtml:td colspan="4">
+                                                <fr:accordion class="fr-accordion-lnf">
+                                                    <fr:case>
+                                                        <fr:label ref="concat($resources/issues,' (',count(instance('templates-issues')/issue),')')"/>
+                                                        <xhtml:div class="detail">
+                                                            <fr:accordion class="fr-accordion-lnf">
+                                                                <xforms:repeat nodeset="instance('templates-issues')/issue">
+                                                                    <fr:case>
+                                                                        <fr:label>
+                                                                            <xxforms:variable name="id" select="@id"/>
+                                                                            <xxforms:variable name="iddisplay" select="@iddisplay"/>
+                                                                            <xxforms:variable name="ident" select="@ident"/>
+                                                                            <xxforms:variable name="type" select="@type"/>
+                                                                            <xxforms:variable name="status" select="@currentStatusCode"/>
+                                                                            <xforms:output ref="instance('decor-types')/IssueType/enumeration[@value=$type]/label[@language=$resources/@xml:lang]" class="node-issue-{$status}">
+                                                                                <!--<xforms:label ref="$resources/type" class="hidden"/>-->
+                                                                                <xforms:hint>
+                                                                                    <xforms:output ref="concat($resources/status,' = ')"/>
+                                                                                    <xforms:output ref="instance('decor-types')/IssueStatusCodeLifeCycle/enumeration[@value=$status]/label[@language=$resources/@xml:lang]"/>
+                                                                                </xforms:hint>
+                                                                            </xforms:output>
+                                                                            <xforms:output ref="' ('"/>
+                                                                            <xforms:trigger appearance="minimal">
+                                                                                <xforms:label ref="if ($iddisplay) then $iddisplay else concat(instance('project-instance')/ids/baseId[@id=string-join(tokenize($id,'\.')[position()!=last()],'.') ]/@prefix,tokenize($id,'\.')[last()])"/>
+                                                                                <xforms:action ev:event="DOMActivate">
+                                                                                    <xforms:load resource="/decor-issues--{($ident, instance('document'))[1]}?id={$id}" show="new"/>
+                                                                                </xforms:action>
+                                                                            </xforms:trigger>
+                                                                            <xforms:output ref="'): '"/>
+                                                                            <xforms:output ref="@displayName"/>
+                                                                            <xhtml:div class="buttons">
+                                                                                <xforms:group ref=".[$editor or $issueCreator][@currentUserIsSubscribed='false']">
+                                                                                    <xforms:trigger appearance="minimal">
+                                                                                        <xforms:label>
+                                                                                            <xhtml:img src="/img/subscribe.png" alt=""/>
+                                                                                            <xforms:output ref="$resources/subscribe"/>
+                                                                                        </xforms:label>
+                                                                                        <xforms:hint ref="$resources/subscribe-hint"/>
+                                                                                        <xforms:action ev:event="DOMActivate">
+                                                                                            <xforms:setvalue ref="instance('issue-navigation')/@id" value="$id"/>
+                                                                                            <xforms:setvalue ref="instance('issue-navigation')/@currentUserIsSubscribed" value="true()"/>
+                                                                                            <xforms:send submission="update-decor-issue-subscription"/>
+                                                                                            <xforms:setvalue ref="@currentUserIsSubscribed" value="true()"/>
+                                                                                        </xforms:action>
+                                                                                    </xforms:trigger>
+                                                                                </xforms:group>
+                                                                                <xforms:group ref=".[$editor or $issueCreator][@currentUserIsSubscribed='true']">
+                                                                                    <xforms:trigger appearance="minimal">
+                                                                                        <xforms:label>
+                                                                                            <xhtml:img src="/img/unsubscribe.png" alt=""/>
+                                                                                            <xforms:output ref="$resources/unsubscribe"/>
+                                                                                        </xforms:label>
+                                                                                        <xforms:hint ref="$resources/unsubscribe-hint"/>
+                                                                                        <xforms:action ev:event="DOMActivate">
+                                                                                            <xforms:setvalue ref="instance('issue-navigation')/@id" value="$id"/>
+                                                                                            <xforms:setvalue ref="instance('issue-navigation')/@currentUserIsSubscribed" value="false()"/>
+                                                                                            <xforms:send submission="update-decor-issue-subscription"/>
+                                                                                            <xforms:setvalue ref="@currentUserIsSubscribed" value="false()"/>
+                                                                                        </xforms:action>
+                                                                                    </xforms:trigger>
+                                                                                </xforms:group>
+                                                                            </xhtml:div>
+                                                                        </fr:label>
+                                                                        <xi:include href="/db/apps/art/resources/xform-parts.xml" xpointer="xpointer(//part[@id='issue-readonly'])">
+                                                                            <xi:fallback>
+                                                                                <xhtml:p>Included document /db/apps/art/resources/xform-parts.xml not found!</xhtml:p>
+                                                                            </xi:fallback>
+                                                                        </xi:include>
+                                                                    </fr:case>
+                                                                </xforms:repeat>
+                                                            </fr:accordion>
+                                                        </xhtml:div>
+                                                    </fr:case>
+                                                </fr:accordion>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                    </xforms:group>
+                                </xforms:group>
+                                <!-- **************** -->
+                                <!-- template details -->
+                                <!-- **************** -->
+                                <xhtml:tr>
+                                    <xhtml:td colspan="4">
+                                        <xforms:group ref="$selectedItemGroup">
+                                            <xhtml:img src="/img/loader.gif" class="spinner" alt="Busy" id="spinner"/>
+                                        </xforms:group>
+                                        <!--<xhtml:p>
+                                            <xforms:output ref="concat(replace($decor-external-exist,'^https?:',instance('url-scheme')),'/services/RetrieveTemplate?prefix=',instance('document'),'&language=',instance('language'),'&id=',$selectedId,'&effectiveDate=',$selectedVersion,'&format=html&collapsable=true&inline=true&seetype=live')"/>
+                                        </xhtml:p>-->
+                                        <xhtml:iframe id="templateframe" class="templateframe {if ($selectedItem or string-length(instance('last-id')/@id) gt 0) then () else ('hidden')}" frameborder="0" src="{replace($decor-external-exist,'^https?:',instance('url-scheme'))}/services/RetrieveTemplate?prefix={instance('document')}&amp;version=&amp;language={instance('language')}&amp;id={instance('last-id')/@id}&amp;effectiveDate={encode-for-uri(instance('last-id')/@effectiveDate)}&amp;format=html&amp;collapsable=true&amp;inline=true&amp;seetype=live" width="100%" height="800" onload="hideSpinner(); setIframeHeight(this);"/>
+                                        <!--<xforms:group ref="instance('selected-template')//template">
+                                            <xi:include href="/db/apps/art/resources/template-view.xml" xpointer="xpointer(//part[@id='template-readonly'])">
+                                                <xi:fallback>
+                                                    <xhtml:p>Included document /db/apps/art/resources/template-view.xml not found!</xhtml:p>
+                                                </xi:fallback>
+                                            </xi:include>
+                                        </xforms:group>-->
+                                    </xhtml:td>
+                                </xhtml:tr>
+                            </xhtml:table>
+                        </xhtml:td>
+                    </xhtml:tr>
+                </xhtml:table>
+            </fr:tab>
+            <!-- structuredefinitions tab -->
+            <!--<fr:tab id="strucdefsTab">
+                <fr:label ref="$resources/structuredefinitions"/>
+                <xhtml:table width="100%">
+                    <xhtml:tr>
+                        <!-\- structuredefinition navigation -\->
+                        <xforms:group ref=".[instance('visibility')/element[@id='strucdeftree']='false']">
+                            <xhtml:td style="width: 50px;">
+                                <xforms:trigger appearance="compact">
+                                    <xforms:label>
+                                        <xhtml:img src="/img/collapse_east.png" alt=""/>
+                                    </xforms:label>
+                                    <xforms:hint ref="$resources/collapse-east"/>
+                                    <xforms:action ev:event="DOMActivate">
+                                        <xforms:setvalue ref="instance('visibility')/element[@id='strucdeftree']">true</xforms:setvalue>
+                                        <xforms:setvalue ref="instance('visibility')/element[@id='strucdefshow']">false</xforms:setvalue>
+                                    </xforms:action>
+                                </xforms:trigger>
+                            </xhtml:td>
+                        </xforms:group>
+                        <xforms:group ref=".[instance('visibility')/element[@id='strucdeftree']='true']">
+                            <xhtml:td style="width: 20%;">
+                                <xhtml:table class="detail spaced" width="100%">
+                                    <xhtml:tr class="heading">
+                                        <xhtml:td class="heading" colspan="2">
+                                            <xforms:output ref="$resources/structuredefinition"/>
+                                            <!-\- div with buttons -\->
+                                            <xhtml:div class="buttons">
+                                                <!-\- refresh button -\->
+                                                <xforms:trigger appearance="compact">
+                                                    <xforms:label>
+                                                        <xhtml:img src="/img/arrow_refresh.png" alt=""/>
+                                                    </xforms:label>
+                                                    <xforms:hint ref="$resources/refresh"/>
+                                                    <xforms:action ev:event="DOMActivate">
+                                                        <xforms:send submission="get-decor-structuredefinition-list"/>
+                                                    </xforms:action>
+                                                </xforms:trigger>
+                                                <xforms:group ref=".[$editor]">
+                                                    <!-\- new structuredefinition ref -\->
+                                                    <xforms:trigger appearance="compact">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/link16.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint ref="$resources/new-structuredefinition-ref"/>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xxforms:show dialog="repobbr-structuredefinition-dialog"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                </xforms:group>
+                                                <!-\- collapse tree -\->
+                                                <xforms:trigger appearance="compact">
+                                                    <xforms:label>
+                                                        <xhtml:img src="/img/collapse_west.png" alt=""/>
+                                                    </xforms:label>
+                                                    <xforms:hint ref="$resources/collapse-west"/>
+                                                    <xforms:action ev:event="DOMActivate">
+                                                        <xforms:setvalue ref="instance('visibility')/element[@id='strucdeftree']">false</xforms:setvalue>
+                                                        <xforms:setvalue ref="instance('visibility')/element[@id='strucdefshow']">true</xforms:setvalue>
+                                                    </xforms:action>
+                                                </xforms:trigger>
+                                            </xhtml:div>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                    <!-\- row with structuredefinition search -\->
+                                    <!-\-<xhtml:tr>
+                                        <xhtml:td class="item-label" style="padding-right: 10px;padding-left: 10px;">
+                                            <xhtml:img src="/img/search16.png" alt="" align="right" title="{$resources/search}"/>
+                                        </xhtml:td>
+                                        <xhtml:td>
+                                            <fr:autocomplete ref="instance('search-selected-structuredefinition')" id="structuredefinitionSearch" dynamic-itemset="true" max-results-displayed="50" show-suggestions-button="false">
+                                                <xforms:action ev:event="xforms-value-changed">
+                                                    <xforms:setvalue ref="instance('structuredefinition-navigation')" value="instance('search-selected-structuredefinition')"/>
+                                                </xforms:action>
+                                                <!-\- React to user searching -\->
+                                                <!-\- add additional info to the label and strip it here -\->
+                                                <xforms:action ev:event="fr-search-changed">
+                                                    <!-\- add additional info to the label and strip it here !!! -\->
+                                                    <xxforms:variable name="search-value" select="event('fr-search-value')"/>
+                                                    <xxforms:variable name="make-suggestion" select="string-length($search-value) >= 1 and not(instance('template-itemset-instance')//@name[.=$search-value]) and not(instance('template-itemset-instance')//@displayName[.=$search-value])"/>
+                                                    <xforms:action if="$make-suggestion">
+                                                        <!-\- Update itemset -\->
+                                                        <xforms:setvalue ref="instance('template-search-instance')" value="$search-value"/>
+                                                        <xforms:send submission="update-template-search"/>
+                                                    </xforms:action>
+                                                    <xforms:action if="not($make-suggestion) and not(instance('template-itemset-instance')//@name[.=$search-value]) and not(instance('template-itemset-instance')//@displayName[.=$search-value])">
+                                                        <!-\- Delete itemset -\->
+                                                        <xforms:delete nodeset="instance('template-itemset-instance')//template"/>
+                                                    </xforms:action>
+                                                </xforms:action>
+                                                <xforms:itemset nodeset="instance('template-itemset-instance')//template">
+                                                    <!-\- add additional info to the label, see above -\->
+                                                    <xforms:label ref="if (string-length(@displayName)>0) then @displayName else @name"/>
+                                                    <xforms:value ref="(@id|@ref)"/>
+                                                </xforms:itemset>
+                                            </fr:autocomplete>
+                                        </xhtml:td>
+                                    </xhtml:tr>-\->
+                                    <xhtml:tr>
+                                        <xhtml:td colspan="2">
+                                            <xhtml:div class="navigate">
+                                                <xforms:select1 ref="instance('structuredefinition-navigation')" appearance="xxforms:tree" id="structuredefinitionNavigation">
+                                                    <xforms:label ref="$resources/structuredefinitions" class="hidden"/>
+                                                    <xforms:itemset nodeset="instance('decor-structuredefinition-list')//repository|instance('decor-structuredefinition-list')//repository/structuredefinition" class="{if (name()='repository') then 'node-collection' else concat('node-fhir-profile-', if (f:StructureDefinition/f:status/@value = ('draft', 'active', 'retired')) then f:StructureDefinition/f:status/@value else '')}" xxforms:open="{exists(descendant-or-self::*)}">
+                                                        <xforms:label>
+                                                            <xforms:output ref="if (@displayName) then @displayName else (@strucdefId)"/>
+                                                        </xforms:label>
+                                                        <xforms:value ref="@id"/>
+                                                    </xforms:itemset>
+                                                </xforms:select1>
+                                            </xhtml:div>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                </xhtml:table>
+                            </xhtml:td>
+                        </xforms:group>
+                        <!-\- structuredefinition details -\->
+                        <xhtml:td>
+                            <xhtml:table class="detail spaced" width="100%">
+                                <xhtml:tr class="heading">
+                                    <xhtml:td class="heading" colspan="4">
+                                        <!-\-<xforms:output ref="name(instance('selected-structuredefinition'))"/>-\->
+                                        <!-\- <xforms:output ref="instance('structuredefinition-navigation')"/>-\->
+                                        <xforms:group ref="instance('structuredefinition-navigation')">
+                                            <xforms:group ref="instance('selected-structuredefinition')[name()='StructureDefinition']">
+                                                <xhtml:div class="heading">
+                                                    <xforms:output ref="if (f:title/@value) then f:title/@value else f:name/@value"/>
+                                                </xhtml:div>
+                                                <xhtml:a href="{concat('/decor-templates-\-',instance('document'),'?section=structuredefinitions&amp;id=', instance('structuredefinition-navigation'), '&amp;language=', encode-for-uri(instance('language')))}" title="{$resources/direct-link-to-self}">
+                                                    <xhtml:img src="/img/forattach.png" alt="" class="self-link"/>
+                                                </xhtml:a>
+                                            </xforms:group>
+                                            <xforms:group ref="instance('selected-structuredefinition')[name()='repository']">
+                                                <xhtml:div class="heading node-collection">
+                                                    <xforms:output ref="@displayName"/>
+                                                </xhtml:div>
+                                            </xforms:group>
+                                        </xforms:group>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                                <!-\- *************************** -\->
+                                <!-\- StructureDefinition details -\->
+                                <!-\- *************************** -\->
+                                <xhtml:tr>
+                                    <xhtml:td colspan="4">
+                                        <xforms:group ref="$selectedSDItemGroup">
+                                            <xhtml:img src="/img/loader.gif" class="spinner" alt="Busy" id="spinnerStrucDefDetails"/>
+                                        </xforms:group>
+                                        <!-\- otherwise give an overview of the resources in this repository -\->
+                                        <xforms:group ref="not($selectedSDItemGroup)">
+                                            <!-\-<xhtml:div style="width: 100%; max-height: 480px; overflow-x: auto; overflow-y: auto;">
+                                                <xhtml:table width="100%" class="spaced zebra-table not-selectable">
+                                                    <xhtml:tr>
+                                                        <xhtml:td class="item-label">
+                                                            <xforms:output ref="$resources/name"/>
+                                                        </xhtml:td>
+                                                        <xhtml:td class="item-label">
+                                                            <xforms:output ref="$resources/date"/>
+                                                        </xhtml:td>
+                                                    </xhtml:tr>      
+                                                    <xforms:repeat nodeset="instance('repo-structuredefinition-search-result')//f:StructureDefinition">
+                                                        <xhtml:tr>
+                                                            <xhtml:td>
+                                                                <xforms:output ref="f:name/@value"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td>
+                                                                <xforms:output ref="f:date/@value"/>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>                                                        
+                                                    </xforms:repeat>
+                                                </xhtml:table>
+                                            </xhtml:div>-\->
+                                        </xforms:group>
+                                        <!-\-<xforms:group ref=".[count(instance('decor-structuredefinition-list')//structuredefinition[@id=instance('structuredefinition-navigation')]/f:StructureDefinition)=0]">
+                                                <xforms:output ref="'Resolving References from foreign repositories not yet implemented...'"/>
+                                            </xforms:group>-\->
+                                        <xhtml:iframe id="structuredefinitionframe" class="structuredefinitionframe {if ($selectedSDItemGroup) then () else ('hidden')}" frameborder="0" src="{replace($decor-external-exist,'^https?:',instance('url-scheme'))}/services/RetrieveStructureDefinition?prefix={instance('document')}&amp;language={instance('language')}&amp;ref={instance('structuredefinition-navigation')}&amp;format=html&amp;collapsable=true&amp;inline=true&amp;seetype=live" width="100%" height="800" onload="hidespinnerStrucDefDetails(); setIframeHeight(this);"/>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                            </xhtml:table>
+                        </xhtml:td>
+                    </xhtml:tr>
+                </xhtml:table>
+            </fr:tab>-->
+        </fr:tabview>
+                
+        <!-- structuredefinition select dialog -->
+        <!-- StrucureDefinition stuff disabled until we actually work on that -->
+        <xxforms:dialog id="repobbr-structuredefinition-dialog" appearance="full" level="modal" close="false" resizable="true" draggable="true" visible="false">
+            <xforms:action ev:event="xxforms-dialog-open">
+                <xforms:setfocus control="search-repo-sd"/>
+                <xforms:dispatch if="instance('repo-search')[not(.='')]" name="xforms-value-changed" target="search-repo"/>
+            </xforms:action>
+            <xforms:label ref="concat($resources/structuredefinitions, ' (', $resources/server-external-bbrs, ')')"/>
+            <xhtml:table>
+                <xhtml:tr>
+                    <xhtml:td>
+                        <xhtml:table class="detail spaced" style="width:350px;">
+                            <xhtml:tr class="acco">
+                                <!-- search term field and filter -->
+                                <xhtml:td class="item-label" style="padding-right: 10px;padding-left: 10px;">
+                                    <xhtml:img src="/img/search16.png" alt="" align="right" title="{$resources/search}"/>
+                                </xhtml:td>
+                                <xhtml:td>
+                                    <xforms:input class="top" ref="instance('repo-search')" id="search-repo-sd" incremental="true">
+                                        <xforms:label ref="$resources/search" class="hidden"/>
+                                        <xforms:action ev:event="xforms-value-changed">
+                                            <xxforms:variable name="search-value" select="."/>
+                                            <xxforms:variable name="make-suggestion" select="string-length($search-value) &gt;= 2"/>
+                                            <xforms:action if="$make-suggestion">
+                                                <xforms:send submission="search-repo-structuredefinition"/>
+                                            </xforms:action>
+                                        </xforms:action>
+                                    </xforms:input>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <xhtml:tr class="heading">
+                                <xhtml:td class="heading" colspan="2">
+                                    <xhtml:div class="heading">
+                                        <xforms:output ref="concat($resources/results, ' (', if (instance('repo-structuredefinition-search-result')/@count) then instance('repo-structuredefinition-search-result')/@count else '0', ')')"/>
+                                    </xhtml:div>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- structuredefinition navigation -->
+                            <xhtml:tr>
+                                <xhtml:td colspan="2">
+                                    <xhtml:div class="navigate-seven">
+                                        <xforms:select1 ref="instance('selected-repo-structuredefinition')" appearance="xxforms:tree" id="repoStructureDefinitions">
+                                            <xforms:label ref="$resources/structuredefinition" class="hidden"/>
+                                            <xforms:itemset nodeset="instance('repo-structuredefinition-search-result')//repositoryStructureDefinitionList/f:entry/f:resource/f:StructureDefinition" xxforms:open="true">
+                                                <xforms:label>
+                                                    <xforms:output ref="(f:title | f:name)[1]/@value"/>
+                                                </xforms:label>
+                                                <xforms:value ref="f:id/@value"/>
+                                            </xforms:itemset>
+                                        </xforms:select1>
+                                    </xhtml:div>
+                                </xhtml:td>
+                            </xhtml:tr>
+                        </xhtml:table>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xxforms:variable name="selectedObjectFullUrl" select="instance('repo-structuredefinition-search-result')//repositoryStructureDefinitionList/f:entry[f:resource/f:StructureDefinition[f:id/@value=instance('selected-repo-structuredefinition')]]/f:fullUrl/@value"/>
+                        <xxforms:variable name="selectedObjectBbrident" select="instance('repo-structuredefinition-search-result')//repositoryStructureDefinitionList/@ident"/>
+                        <xxforms:variable name="selectedObject" select="instance('repo-structuredefinition-search-result')//repositoryStructureDefinitionList/f:entry/f:resource/f:StructureDefinition[f:id/@value=instance('selected-repo-structuredefinition')]"/>
+                        <xhtml:table class="detail spaced" style="width:650px;">
+                            <!-- BBR list -->
+                            <xhtml:tr>
+                                <xhtml:td>
+                                    <fr:accordion class="fr-accordion-lnf">
+                                        <fr:case>
+                                            <fr:label ref="concat(instance('decor-types')/BuildingBlockRepositoryFormat/enumeration[@value='fhir']/label[@language=$resources/@xml:lang],' (',count(instance('project-instance')/buildingBlockRepository[@format='fhir']),')')"/>
+                                            <xhtml:div class="detail zebra-table">
+                                                <xforms:repeat nodeset="instance('project-instance')/buildingBlockRepository[@format='fhir']">
+                                                    <xhtml:div class="not-selectable zebra-row-{if (position() mod 2 = 0) then 'even' else 'odd'}">
+                                                        <xforms:output ref="concat(@url, @ident)"/>
+                                                    </xhtml:div>
+                                                </xforms:repeat>
+                                            </xhtml:div>
+                                        </fr:case>
+                                    </fr:accordion>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- detail header -->
+                            <xhtml:tr class="heading">
+                                <xhtml:td class="heading">
+                                    <xhtml:div class="heading">
+                                        <xforms:output ref="$resources/details"/>
+                                    </xhtml:div>
+                                    <xhtml:div class="buttons">
+                                        <xforms:trigger appearance="compact">
+                                            <xforms:label ref="$resources/cancel"/>
+                                            <xforms:action ev:event="DOMActivate">
+                                                <xxforms:hide dialog="repobbr-structuredefinition-dialog"/>
+                                            </xforms:action>
+                                        </xforms:trigger>
+                                        <xforms:trigger appearance="compact" ref="instance('repo-structuredefinition-search-result')">
+                                            <xforms:label ref="$resources/select"/>
+                                            <xforms:action ev:event="DOMActivate">
+                                                <!--<structuredefinition referencedFrom="" canonicalUri="" publicationUrl="" id="" displayName="" projectPrefix=""/>-->
+                                                <xforms:setvalue ref="instance('structuredefinition-ref')/@referencedFrom" value="$selectedObjectBbrident"/>
+                                                <xforms:setvalue ref="instance('structuredefinition-ref')/@canonicalUri" value="$selectedObject/f:url/@value"/>
+                                                <xforms:setvalue ref="instance('structuredefinition-ref')/@publicationUrl" value="$selectedObjectFullUrl"/>
+                                                <xforms:setvalue ref="instance('structuredefinition-ref')/@id" value="$selectedObject/f:id/@value"/>
+                                                <xforms:setvalue ref="instance('structuredefinition-ref')/@displayName" value="$selectedObject/f:name/@value"/>
+                                                <xforms:setvalue ref="instance('structuredefinition-ref')/@projectPrefix" value="instance('document')"/>
+                                                <xforms:send submission="create-structuredefinition-ref"/>
+                                                <!-- empty search results and terms -->
+                                                <xforms:insert origin="instance('repo-search-empty')" nodeset="instance('repo-search')"/>
+                                                <xforms:insert origin="instance('repo-search-result-empty')" nodeset="instance('repo-search-result')"/>
+                                                <xxforms:hide dialog="repobbr-structuredefinition-dialog"/>
+                                            </xforms:action>
+                                        </xforms:trigger>
+                                    </xhtml:div>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- details -->
+                            <xhtml:tr>
+                                <xhtml:td>
+                                    <xhtml:div style="width: 100%; max-height: 480px; overflow-x: auto; overflow-y: auto;">
+                                        <xforms:repeat nodeset="instance('repo-structuredefinition-search-result')//repositoryStructureDefinitionList/f:entry/f:resource/f:StructureDefinition[f:id/@value=instance('selected-repo-structuredefinition')]">
+                                            <xhtml:table class="spaced zebra-table not-selectable" style="width: 100%;">
+                                                <!-- name / displayName -->
+                                                <xhtml:tr>
+                                                    <!-- name -->
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="$resources/name"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td>
+                                                        <xforms:output ref="f:name/@value"/>
+                                                    </xhtml:td>
+                                                    <!-- displayName -->
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="concat($resources/version, '&#160;(FHIR)')"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td>
+                                                        <xforms:output ref="f:fhirVersion/@value"/>
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                                <!-- id / effectiveDate -->
+                                                <xhtml:tr>
+                                                    <!-- id -->
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="$resources/id"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td>
+                                                        <xforms:output ref="f:id/@value"/>
+                                                    </xhtml:td>
+                                                    <!-- effectiveDate -->
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="$resources/date"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td>
+                                                        <xforms:output ref="f:date/@value" xxforms:format="if (. castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(.),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (.)"/>
+                                                        <!--<xforms:output ref="if (@fromRepository) then concat(' (', $resources/source, ': ', @fromRepository, ')') else ()"/>-->
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                                <!-- url -->
+                                                <xhtml:tr>
+                                                    <!-- url -->
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="$resources/url"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td colspan="3">
+                                                        <xforms:output ref="f:url/@value"/>
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                                <!-- status / versionLabel -->
+                                                <xhtml:tr>
+                                                    <!-- status -->
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="$resources/status"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td>
+                                                        <xxforms:variable name="statusCode" select="f:status/@value"/>
+                                                        <xforms:output ref="instance('decor-types')/TemplateStatusCodeLifeCycle/enumeration[@value=$statusCode]/label[@language=$resources/@xml:lang]" class="{concat('node-', $statusCode)}"/>
+                                                    </xhtml:td>
+                                                    <!-- type -->
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="$resources/type"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td>
+                                                        <xforms:output ref="f:type/@value"/>
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                                <!-- description -->
+                                                <xhtml:tr>
+                                                    <xhtml:td class="item-label">
+                                                        <xforms:output ref="$resources/description"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td colspan="3">
+                                                        <fr:accordion class="fr-accordion-lnf">
+                                                            <fr:case selected="false">
+                                                                <fr:label ref="$resources/description"/>
+                                                                <xforms:output mediatype="text/html" ref="f:description/@value"/>
+                                                            </fr:case>
+                                                        </fr:accordion>
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                            </xhtml:table>
+                                            <xhtml:hr style="margin: 5px;"/>
+                                        </xforms:repeat>
+                                    </xhtml:div>
+                                </xhtml:td>
+                            </xhtml:tr>
+                        </xhtml:table>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+        </xxforms:dialog>
+    </xhtml:body>
+</xhtml:html>

@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ClaML version="2.0.0">
+   <Meta name="statusCode" value="active"/>
+   <Meta name="hl7CoreMifPackage" value="DEFN=UV=VO=1360-20160323"/>
+   <Meta name="releaseDate" value="2016-03-23"/>
+   <Meta name="publisherVersionId" value="259"/>
+   <Meta name="hl7MaintainedIndicator" value="true"/>
+   <Meta name="completeCodesIndicator" value="true"/>
+   <Meta name="hl7ApprovedIndicator" value="true"/>
+   <Meta name="custodianOrganisation" value="HL7"/>
+   <Meta name="custodianOrganisationLogo" value="HL7NL-logo40.png"/>
+   <Meta name="custodianOrganisationUrl" value="http://www.hl7.nl"/>
+   <Identifier authority="hl7.org" uid="2.16.840.1.113883.5.1099"/>
+   <Title name="ActRelationshipSubset" date="2016-03-23" version="1.000">&lt;ns1:p&gt;Used to indicate that the target of the relationship will be a filtered subset of the total related set of targets.&lt;/ns1:p&gt;&lt;ns1:p&gt;Used when there is a need to limit the number of components to the first, the last, the next, the total, the average or some other filtered or calculated subset.&lt;/ns1:p&gt;</Title>
+   <Authors>
+      <Author name="Responsible">HL7</Author>
+      <Author name="Sponsor">Health Level Seven</Author>
+   </Authors>
+   <ClassKinds>
+      <ClassKind name="abstract"/>
+      <ClassKind name="concept"/>
+   </ClassKinds>
+   <RubricKinds>
+      <RubricKind name="definition"/>
+      <RubricKind name="description"/>
+      <RubricKind name="header"/>
+      <RubricKind name="preferred"/>
+      <RubricKind name="short"/>
+   </RubricKinds>
+   <Class code="_ParticipationSubset" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="21567"/>
+      <SubClass code="FUTURE"/>
+      <SubClass code="PAST"/>
+      <SubClass code="SUM"/>
+      <Rubric id="d1e76773" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Used to indicate that the participation is a filtered subset of the total participations of the same type owned by the Act.</p>
+            <p>Used when there is a need to limit the participations to the first, the last, the next or some other filtered subset.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e76789-1" kind="short">
+         <Label xml:lang="en-US">ParticipationSubset</Label>
+      </Rubric>
+      <Rubric id="d1e76789-2" kind="preferred">
+         <Label xml:lang="en-US">ParticipationSubset</Label>
+      </Rubric>
+   </Class>
+   <Class code="ActRelationshipExpectedSubset" kind="concept">
+      <Meta name="internalId" value="21376"/>
+      <Rubric id="d1e76799-1" kind="short">
+         <Label xml:lang="en-US">ActRelationshipExpectedSubset</Label>
+      </Rubric>
+      <Rubric id="d1e76799-2" kind="preferred">
+         <Label xml:lang="en-US">ActRelationshipExpectedSubset</Label>
+      </Rubric>
+   </Class>
+   <Class code="ActRelationshipPastSubset" kind="concept">
+      <Meta name="internalId" value="21372"/>
+      <Rubric id="d1e76808-1" kind="short">
+         <Label xml:lang="en-US">ActRelationshipPastSubset</Label>
+      </Rubric>
+      <Rubric id="d1e76808-2" kind="preferred">
+         <Label xml:lang="en-US">ActRelationshipPastSubset</Label>
+      </Rubric>
+   </Class>
+   <Class code="MAX" kind="concept">
+      <Meta name="internalId" value="21370"/>
+      <Rubric id="d1e76819" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The occurrence whose value attribute is greater than all other occurrences at the time the instance is created.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e76832-1" kind="short">
+         <Label xml:lang="en-US">maximum</Label>
+      </Rubric>
+      <Rubric id="d1e76832-2" kind="preferred">
+         <Label xml:lang="en-US">maximum</Label>
+      </Rubric>
+   </Class>
+   <Class code="MIN" kind="concept">
+      <Meta name="internalId" value="21369"/>
+      <Rubric id="d1e76843" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The occurrence whose value attribute is less than all other occurrences at the time the instance is created.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e76856-1" kind="short">
+         <Label xml:lang="en-US">minimum</Label>
+      </Rubric>
+      <Rubric id="d1e76856-2" kind="preferred">
+         <Label xml:lang="en-US">minimum</Label>
+      </Rubric>
+   </Class>
+   <Class code="FUTURE" kind="concept">
+      <Meta name="internalId" value="21368"/>
+      <SuperClass code="_ParticipationSubset"/>
+      <SubClass code="FUTSUM"/>
+      <SubClass code="LAST"/>
+      <SubClass code="NEXT"/>
+      <Rubric id="d1e76867" kind="definition">
+         <Label xml:lang="en-US">
+            <p>An occurrence that is scheduled to occur in the future. An Act whose effective time is greater than 'now', where 'now' is the time the instance is authored.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e76885-1" kind="short">
+         <Label xml:lang="en-US">expected future</Label>
+      </Rubric>
+      <Rubric id="d1e76885-2" kind="preferred">
+         <Label xml:lang="en-US">expected future</Label>
+      </Rubric>
+   </Class>
+   <Class code="PAST" kind="concept">
+      <Meta name="internalId" value="21367"/>
+      <SuperClass code="_ParticipationSubset"/>
+      <SubClass code="FIRST"/>
+      <SubClass code="PREVSUM"/>
+      <SubClass code="RECENT"/>
+      <Rubric id="d1e76896" kind="definition">
+         <Label xml:lang="en-US">
+            <p>An occurrence that occurred or was scheduled to occur in the past. An Act whose effective time is less than 'now'. ('now' is the time the instance is authored.)</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e76914-1" kind="short">
+         <Label xml:lang="en-US">previous</Label>
+      </Rubric>
+      <Rubric id="d1e76914-2" kind="preferred">
+         <Label xml:lang="en-US">previous</Label>
+      </Rubric>
+   </Class>
+   <Class code="SUM" kind="concept">
+      <Meta name="internalId" value="21371"/>
+      <SuperClass code="_ParticipationSubset"/>
+      <Rubric id="d1e76926" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Represents a 'summary' of all acts that have occurred or were scheduled to occur and which are scheduled to occur in the future. The effectiveTime represents the outer boundary of all occurrences, repeatNumber represents the total number of repetitions, etc.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e76944-1" kind="short">
+         <Label xml:lang="en-US">summary</Label>
+      </Rubric>
+      <Rubric id="d1e76944-2" kind="preferred">
+         <Label xml:lang="en-US">summary</Label>
+      </Rubric>
+   </Class>
+   <Class code="FUTSUM" kind="concept">
+      <Meta name="internalId" value="21379"/>
+      <SuperClass code="FUTURE"/>
+      <Rubric id="d1e76955" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Represents a 'summary' of all acts that are scheduled to occur in the future (whose effective time is greater than 'now' where is the time the instance is authored.). The effectiveTime represents the outer boundary of all occurrences, repeatNumber represents the total number of repetitions, etc.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e76973-1" kind="short">
+         <Label xml:lang="en-US">future summary</Label>
+      </Rubric>
+      <Rubric id="d1e76973-2" kind="preferred">
+         <Label xml:lang="en-US">future summary</Label>
+      </Rubric>
+   </Class>
+   <Class code="LAST" kind="concept">
+      <Meta name="internalId" value="21378"/>
+      <SuperClass code="FUTURE"/>
+      <Rubric id="d1e76984" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Restricted to the latest known occurrence that is scheduled to occur. The Act with the highest known effective time.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77002-1" kind="short">
+         <Label xml:lang="en-US">expected last</Label>
+      </Rubric>
+      <Rubric id="d1e77002-2" kind="preferred">
+         <Label xml:lang="en-US">expected last</Label>
+      </Rubric>
+   </Class>
+   <Class code="NEXT" kind="concept">
+      <Meta name="internalId" value="21377"/>
+      <SuperClass code="FUTURE"/>
+      <Rubric id="d1e77013" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Restricted to the nearest recent known occurrence scheduled to occur in the future. The Act with the lowest effective time, still greater than 'now'. ('now' is the time the instance is authored.)</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77031-1" kind="short">
+         <Label xml:lang="en-US">expected next</Label>
+      </Rubric>
+      <Rubric id="d1e77031-2" kind="preferred">
+         <Label xml:lang="en-US">expected next</Label>
+      </Rubric>
+   </Class>
+   <Class code="FIRST" kind="concept">
+      <Meta name="internalId" value="21373"/>
+      <SuperClass code="PAST"/>
+      <Rubric id="d1e77042" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Restricted to the earliest known occurrence that occurred or was scheduled to occur in the past. The Act with the lowest effective time. ('now' is the time the instance is authored.)</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77060-1" kind="short">
+         <Label xml:lang="en-US">first known</Label>
+      </Rubric>
+      <Rubric id="d1e77060-2" kind="preferred">
+         <Label xml:lang="en-US">first known</Label>
+      </Rubric>
+   </Class>
+   <Class code="PREVSUM" kind="concept">
+      <Meta name="internalId" value="21375"/>
+      <SuperClass code="PAST"/>
+      <Rubric id="d1e77071" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Represents a 'summary' of all acts that previously occurred or were scheduled to occur. The effectiveTime represents the outer boundary of all occurrences, repeatNumber represents the total number of repetitions, etc. ('now' is the time the instance is authored.)</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77089-1" kind="short">
+         <Label xml:lang="en-US">previous summary</Label>
+      </Rubric>
+      <Rubric id="d1e77089-2" kind="preferred">
+         <Label xml:lang="en-US">previous summary</Label>
+      </Rubric>
+   </Class>
+   <Class code="RECENT" kind="concept">
+      <Meta name="internalId" value="21374"/>
+      <SuperClass code="PAST"/>
+      <Rubric id="d1e77101" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Restricted to the most recent known occurrence that occurred or was scheduled to occur in the past. The Act with the most recent effective time, still less than 'now'. ('now' is the time the instance is authored.)</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77119-1" kind="short">
+         <Label xml:lang="en-US">most recent</Label>
+      </Rubric>
+      <Rubric id="d1e77119-2" kind="preferred">
+         <Label xml:lang="en-US">most recent</Label>
+      </Rubric>
+   </Class>
+</ClaML>

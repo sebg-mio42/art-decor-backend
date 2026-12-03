@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ClaML-denormalized>
+   <Meta name="statusCode" value="active"/>
+   <Meta name="hl7CoreMifPackage" value="DEFN=UV=VO=1360-20160323"/>
+   <Meta name="releaseDate" value="2016-03-23"/>
+   <Meta name="publisherVersionId" value="114"/>
+   <Meta name="hl7MaintainedIndicator" value="true"/>
+   <Meta name="completeCodesIndicator" value="true"/>
+   <Meta name="hl7ApprovedIndicator" value="true"/>
+   <Meta name="custodianOrganisation" value="HL7"/>
+   <Meta name="custodianOrganisationLogo" value="HL7NL-logo40.png"/>
+   <Meta name="custodianOrganisationUrl" value="http://www.hl7.nl"/>
+   <Identifier authority="hl7.org" uid="2.16.840.1.113883.5.1057"/>
+   <Title name="ContextControl" date="2016-03-23" version="1.000">A code that specifies how an ActRelationship or Participation contributes to the context of an Act, and whether it may be propagated to descendent Acts whose association allows such propagation (see also attributes Participation.contextControlCode, ActRelationship.contextControlCode, ActRelationship.contextConductionInd).</Title>
+   <Class code="rootClass">
+      <SubClass subCount="2" code="_ContextControlAdditive" kind="abstract">
+         <Rubric id="d1e101944-2" kind="preferred">
+            <Label xml:lang="en-US">ContextControlAdditive</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass subCount="2" code="_ContextControlNonPropagating" kind="abstract">
+         <Rubric id="d1e101969-2" kind="preferred">
+            <Label xml:lang="en-US">ContextControlNonPropagating</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass subCount="2" code="_ContextControlOverriding" kind="abstract">
+         <Rubric id="d1e101993-2" kind="preferred">
+            <Label xml:lang="en-US">ContextControlOverriding</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass subCount="2" code="_ContextControlPropagating" kind="abstract">
+         <Rubric id="d1e102017-2" kind="preferred">
+            <Label xml:lang="en-US">ContextControlPropagating</Label>
+         </Rubric>
+      </SubClass>
+      <Rubric kind="preferred">
+         <Label xml:lang="en-US">ContextControl</Label>
+      </Rubric>
+      <Rubric kind="description">
+         <Label xml:lang="en-US">A code that specifies how an ActRelationship or Participation contributes to the context of an Act, and whether it may be propagated to descendent Acts whose association allows such propagation (see also attributes Participation.contextControlCode, ActRelationship.contextControlCode, ActRelationship.contextConductionInd).</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ContextControlAdditive" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="21053"/>
+      <SubClass code="AN" subCount="0">
+         <Rubric id="d1e102051-2" kind="preferred">
+            <Label xml:lang="en-US">additive, non-propagating</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="AP" subCount="0">
+         <Rubric id="d1e102086-2" kind="preferred">
+            <Label xml:lang="en-US">additive, propagating</Label>
+         </Rubric>
+      </SubClass>
+      <Rubric id="d1e101931" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The association adds to the existing context associated with the Act. Both this association and any associations propagated from ancestor Acts are interpreted as being related to this Act.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e101944-1" kind="short">
+         <Label xml:lang="en-US">ContextControlAdditive</Label>
+      </Rubric>
+      <Rubric id="d1e101944-2" kind="preferred">
+         <Label xml:lang="en-US">ContextControlAdditive</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ContextControlNonPropagating" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="21054"/>
+      <SubClass code="AN" subCount="0">
+         <Rubric id="d1e102051-2" kind="preferred">
+            <Label xml:lang="en-US">additive, non-propagating</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="ON" subCount="0">
+         <Rubric id="d1e102121-2" kind="preferred">
+            <Label xml:lang="en-US">overriding, non-propagating</Label>
+         </Rubric>
+      </SubClass>
+      <Rubric id="d1e101956" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The association applies only to the current Act and will not propagate to any child Acts that are related via a conducting ActRelationship (refer to contextConductionInd).</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e101969-1" kind="short">
+         <Label xml:lang="en-US">ContextControlNonPropagating</Label>
+      </Rubric>
+      <Rubric id="d1e101969-2" kind="preferred">
+         <Label xml:lang="en-US">ContextControlNonPropagating</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ContextControlOverriding" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="21055"/>
+      <SubClass code="ON" subCount="0">
+         <Rubric id="d1e102121-2" kind="preferred">
+            <Label xml:lang="en-US">overriding, non-propagating</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="OP" subCount="0">
+         <Rubric id="d1e102157-2" kind="preferred">
+            <Label xml:lang="en-US">overriding, propagating</Label>
+         </Rubric>
+      </SubClass>
+      <Rubric id="d1e101980" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The association adds to the existing context associated with the Act, but replaces associations propagated from ancestor Acts whose typeCodes are the same or more specific.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e101993-1" kind="short">
+         <Label xml:lang="en-US">ContextControlOverriding</Label>
+      </Rubric>
+      <Rubric id="d1e101993-2" kind="preferred">
+         <Label xml:lang="en-US">ContextControlOverriding</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ContextControlPropagating" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="21056"/>
+      <SubClass code="AP" subCount="0">
+         <Rubric id="d1e102086-2" kind="preferred">
+            <Label xml:lang="en-US">additive, propagating</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="OP" subCount="0">
+         <Rubric id="d1e102157-2" kind="preferred">
+            <Label xml:lang="en-US">overriding, propagating</Label>
+         </Rubric>
+      </SubClass>
+      <Rubric id="d1e102004" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The association propagates to any child Acts that are related via a conducting ActRelationship (refer to contextConductionInd).</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e102017-1" kind="short">
+         <Label xml:lang="en-US">ContextControlPropagating</Label>
+      </Rubric>
+      <Rubric id="d1e102017-2" kind="preferred">
+         <Label xml:lang="en-US">ContextControlPropagating</Label>
+      </Rubric>
+   </Class>
+   <Class code="AN" kind="concept">
+      <Meta name="internalId" value="18932"/>
+      <SuperClass code="_ContextControlAdditive">
+         <Rubric id="d1e101944-2" kind="preferred">
+            <Label xml:lang="en-US">ContextControlAdditive</Label>
+         </Rubric>
+      </SuperClass>
+      <SuperClass code="_ContextControlNonPropagating">
+         <Rubric id="d1e101969-2" kind="preferred">
+            <Label xml:lang="en-US">ContextControlNonPropagating</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e102028" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The association adds to the existing context associated with the Act, but will not propagate to any descendant Acts reached by conducting ActRelationships (see contextControlCode). Examples: If an 'Author' Participation were marked as "Additive, Non-Propagating" it means that the author will be added to the set of author participations that have propagated from ancestor Acts for the purpose of this Act. However only the previously propagated authors will propagate to any child Acts that allow context to be propagated.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e102051-1" kind="short">
+         <Label xml:lang="en-US">additive, non-propagating</Label>
+      </Rubric>
+      <Rubric id="d1e102051-2" kind="preferred">
+         <Label xml:lang="en-US">additive, non-propagating</Label>
+      </Rubric>
+   </Class>
+   <Class code="AP" kind="concept">
+      <Meta name="internalId" value="18930"/>
+      <SuperClass code="_ContextControlAdditive">
+         <Rubric id="d1e101944-2" kind="preferred">
+            <Label xml:lang="en-US">ContextControlAdditive</Label>
+         </Rubric>
+      </SuperClass>
+      <SuperClass code="_ContextControlPropagating">
+         <Rubric id="d1e102017-2" kind="preferred">
+            <Label xml:lang="en-US">ContextControlPropagating</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e102063" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The association adds to the existing context associated with the Act, and will propagate to any descendant Acts reached by conducting ActRelationships (see contextControlCode). Examples: If an 'Author' Participation were marked as "Additive, Propagating" it means that the author will be added to the set of author participations that have propagated from ancestor Acts, and will itself propagate with the other authors to any child Acts that allow context to be propagated.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e102086-1" kind="short">
+         <Label xml:lang="en-US">additive, propagating</Label>
+      </Rubric>
+      <Rubric id="d1e102086-2" kind="preferred">
+         <Label xml:lang="en-US">additive, propagating</Label>
+      </Rubric>
+   </Class>
+   <Class code="ON" kind="concept">
+      <Meta name="internalId" value="18933"/>
+      <SuperClass code="_ContextControlNonPropagating">
+         <Rubric id="d1e101969-2" kind="preferred">
+            <Label xml:lang="en-US">ContextControlNonPropagating</Label>
+         </Rubric>
+      </SuperClass>
+      <SuperClass code="_ContextControlOverriding">
+         <Rubric id="d1e101993-2" kind="preferred">
+            <Label xml:lang="en-US">ContextControlOverriding</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e102098" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The association is added to the existing context associated with the Act, but overrides an association with the same typeCode. However, this overriding association will not propagate to any descendant Acts reached by conducting ActRelationships (see contextControlCode). Examples: If an 'Author' Participation were marked as "Overriding, Non-Propagating" it means that the author will replace the set of author participations that have propagated from ancestor Acts. Furthermore, no author participations whatsoever will propagate to any child Acts that allow context to be propagated.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e102121-1" kind="short">
+         <Label xml:lang="en-US">overriding, non-propagating</Label>
+      </Rubric>
+      <Rubric id="d1e102121-2" kind="preferred">
+         <Label xml:lang="en-US">overriding, non-propagating</Label>
+      </Rubric>
+   </Class>
+   <Class code="OP" kind="concept">
+      <Meta name="internalId" value="18931"/>
+      <SuperClass code="_ContextControlOverriding">
+         <Rubric id="d1e101993-2" kind="preferred">
+            <Label xml:lang="en-US">ContextControlOverriding</Label>
+         </Rubric>
+      </SuperClass>
+      <SuperClass code="_ContextControlPropagating">
+         <Rubric id="d1e102017-2" kind="preferred">
+            <Label xml:lang="en-US">ContextControlPropagating</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e102134" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The association is added to the existing context associated with the Act, but overrides an association with the same typeCode. This overriding association will propagate to any descendant Acts reached by conducting ActRelationships (see contextControlCode). Examples: If an 'Author' Participation were marked as "Overriding, Propagating" it means that the author will replace the set of author participations that have propagated from ancestor Acts, and will itself be the only author to propagate to any child Acts that allow context to be propagated.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e102157-1" kind="short">
+         <Label xml:lang="en-US">overriding, propagating</Label>
+      </Rubric>
+      <Rubric id="d1e102157-2" kind="preferred">
+         <Label xml:lang="en-US">overriding, propagating</Label>
+      </Rubric>
+   </Class>
+</ClaML-denormalized>

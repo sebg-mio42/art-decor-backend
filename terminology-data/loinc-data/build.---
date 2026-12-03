@@ -1,0 +1,22 @@
+<project default="xar" name="terminology-loinc-data">
+    <property name="project.title" value="Terminology Data - LOINC"/>
+    <property name="project.version" value="2.64.2"/>
+    <property name="project.abbrev" value="loinc-data"/>
+    <property name="project.app" value="terminology-loinc-data"/>
+    <property name="project.uri" value="http://art-decor.org/ns/terminology-data/loinc-data"/>
+    <property name="dependency.terminology.version" value="1.8.29"/>
+    <property name="build.dir" value="build"/>
+    <target name="xar">
+        <mkdir dir="${build.dir}"/>
+        <copy file="expath-pkg.xml.tmpl" tofile="expath-pkg.xml" filtering="true" overwrite="true">
+            <filterset>
+                <filter token="project.title" value="${project.title}"/>
+                <filter token="project.version" value="${project.version}"/>
+                <filter token="project.abbrev" value="${project.abbrev}"/>
+                <filter token="project.uri" value="${project.uri}"/>
+                <filter token="dependency.terminology.version" value="${dependency.terminology.version}"/>
+            </filterset>
+        </copy>
+        <zip basedir="." destfile="${build.dir}/${project.app}-${project.version}.xar" excludes="${build.dir}/* expath-pkg.xml.tmpl"/>
+    </target>
+</project>

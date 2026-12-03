@@ -1,0 +1,244 @@
+<!--
+    Copyright © ART-DECOR Expert Group and ART-DECOR Open Tools
+    see https://docs.art-decor.org/copyright and https://docs.art-decor.org/licenses
+
+    This program is free software; you can redistribute it and/or modify it under the terms of the
+    GNU Lesser General Public License as published by the Free Software Foundation; either version
+    2.1 of the License, or (at your option) any later version.
+    
+    This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+    without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    See the GNU Lesser General Public License for more details.
+    
+    The full text of the license is available at http://www.gnu.org/copyleft/lesser.html
+    
+--><xhtml:html xmlns:xforms="http://www.w3.org/2002/xforms" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xi="http://www.w3.org/2001/XInclude-doc" xmlns:widget="http://orbeon.org/oxf/xml/widget" xmlns:svg="http://www.w3.org/2000/svg" xmlns:f="http://orbeon.org/oxf/xml/formatting" xmlns:xxi="http://orbeon.org/oxf/xml/xinclude" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:fr="http://orbeon.org/oxf/xml/form-runner" xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="snomed-ct" xsi:schemaLocation="http://www.w3.org/1999/xhtml https://raw.github.com/orbeon/orbeon-forms/master/src/main/resources/org/orbeon/oxf/xml/schemas/xhtml1-transitional-orbeon.xsd">
+    <xhtml:head>
+        <xhtml:style type="text/css">
+            .xforms-select-appearance-full span { display: block; clear: both } 
+            td.term-table{
+               background-image : url('img/terminology-language-demo.png');
+               background-repeat: no-repeat;
+               width:1280px;
+               height:900px;
+            }
+            div.term-nl{
+               position:absolute;
+               top:150px;
+               left:520px;
+            }
+            div.term-en{
+               position:absolute;
+               top:240px;
+               left:360px;
+               min-width: 200px;
+               min-height: 20px;
+               border-radius: 10px 10px;
+               -moz-border-radius: 10px;
+               -webkit-border-radius: 10px;
+               border: 3px solid #3fc0f0;
+               background: white;
+               padding-top: 0.6em;
+               padding-bottom:0.4em;
+               padding-left: 0.6em;
+               padding-right: 0.6em;
+            }
+            div.term-de{
+               position:absolute;
+               top:310px;
+               left:655px;
+               min-width: 200px;
+               min-height: 20px;
+               border-radius: 10px 10px;
+               -moz-border-radius: 10px;
+               -webkit-border-radius: 10px;
+               border: 3px solid #3fc0f0;
+               background: white;
+               padding-top: 0.6em;
+               padding-bottom:0.4em;
+               padding-left: 0.6em;
+               padding-right: 0.6em;
+               }
+            div.term-pl{
+               position:absolute;
+               top:250px;
+               left:870px;
+               min-width: 200px;
+               min-height: 20px;
+               border-radius: 10px 10px;
+               -moz-border-radius: 10px;
+               -webkit-border-radius: 10px;
+               border: 3px solid #3fc0f0;
+               background: white;
+               padding-top: 0.6em;
+               padding-bottom:0.4em;
+               padding-left: 0.6em;
+               padding-right: 0.6em;
+               }
+            div.term-fr{
+               position:absolute;
+               top:410px;
+               left:460px;
+               min-width: 200px;
+               min-height: 20px;
+               border-radius: 10px 10px;
+               -moz-border-radius: 10px;
+               -webkit-border-radius: 10px;
+               border: 3px solid #3fc0f0;
+               background: white;
+               padding-top: 0.6em;
+               padding-bottom:0.4em;
+               padding-left: 0.6em;
+               padding-right: 0.6em;
+               }
+            div.term-es{
+               position:absolute;
+               top:620px;
+               left:335px;
+               min-width: 200px;
+               min-height: 20px;
+               border-radius: 10px 10px;
+               -moz-border-radius: 10px;
+               -webkit-border-radius: 10px;
+               border: 3px solid #3fc0f0;
+               background: white;
+               padding-top: 0.6em;
+               padding-bottom:0.4em;
+               padding-left: 0.6em;
+               padding-right: 0.6em;
+               }
+            .orbeon .term-translation .xforms-output-output{
+               padding-top: 0.6em;
+               padding-bottom:0.4em;
+               padding-left: 0.6em;
+               padding-right: 0.6em;
+               font-size: 1.4em;
+            }  
+            .orbeon .term-search .xforms-input input{
+               border-radius: 10px 10px;
+               -moz-border-radius: 10px;
+               -webkit-border-radius: 10px;
+               border: 3px solid #cc6aa6;
+               width: 100%;
+               font-size: 2em;
+            } 
+        </xhtml:style>
+        <xhtml:title>
+         Demo - Snomed over de grens
+      </xhtml:title>
+        <xforms:model>
+         <!-- instance with logo -->
+            <xforms:instance id="logo">
+                <logo href="https://www.nictiz.nl/terminologiecentrum/snomed-ct-release-center">nictiz-nrc-50.png</logo>
+            </xforms:instance>
+         <!-- Variable with path to art-exist for use by form -->
+            <xxforms:variable name="art-exist" select="xxforms:property('art.exist.url')"/>
+         <!-- Variable with path to terminology-eXist used to pass to client as link for services (SNOMED, LOINC) -->
+            <xxforms:variable name="terminology-exist" select="xxforms:property('terminology.exist.url')"/>
+            <xxforms:variable name="terminology-external-exist" select="xxforms:property('terminology.external.exist.url')"/>
+         <!-- resources for internationalization -->
+            <xforms:instance id="resources-instance">
+                <dummy/>
+            </xforms:instance>
+         <!-- submission for loading resources -->
+            <xforms:submission id="get-resources-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-form-resources.xquery?packageRoot=terminology" replace="instance" instance="resources-instance" xxforms:readonly="true">
+                <xforms:message ev:event="xforms-submit-error" level="modal">
+                    A submission error occurred:<xforms:output value="event('error-type')"/>; Status: <xforms:output value="event('response-status-code')"/>; URI: <xforms:output value="event('resource-uri')"/>; Headers: <xforms:output value="event('response-headers')"/>; Body: <xforms:output value="event('response-body')"/>
+                </xforms:message>
+            </xforms:submission>
+         <!-- language -->
+            <xforms:instance id="language">
+                <language/>
+            </xforms:instance>
+
+
+         <!-- instance for selected concept -->
+            <xforms:instance id="concept-navigation">
+                <id/>
+            </xforms:instance>
+
+         <!-- instance for selected concept -->
+            <xforms:instance id="selected-concept">
+                <concept conceptId=""/>
+            </xforms:instance>
+
+         <!-- instance for context concept -->
+            <xforms:instance id="snomed-concept" xxforms:exclude-result-prefixes="#all">
+                <dummy/>
+            </xforms:instance>
+         <!-- submission for loading context concept -->
+            <xforms:submission id="get-snomed-concept" serialization="none" method="get" resource="{$terminology-exist}/nictiz-demo/modules/get-multi-concept.xquery?conceptId={instance('selected-concept')/@conceptId}" replace="instance" instance="snomed-concept"/>
+
+
+         <!-- instance for description search string -->
+            <xforms:instance id="description-search-instance">
+                <root>
+                    <search/>
+                </root>
+            </xforms:instance>
+         <!-- instance for description itemset -->
+            <xforms:instance id="description-itemset-instance">
+                <result current="1" count="1">
+                    <description count="3" length="17" effectiveTime="20030731" conceptId="" caseSignificanceId="900000000000017005" type="pref" fullName="SNOMED CT Concept (SNOMED RT+CTV3)"/>
+                </result>
+            </xforms:instance>
+         <!-- submission for updating resultset -->
+            <xforms:submission id="update-descriptions" ref="instance('description-search-instance')" action="{$terminology-exist}/nictiz-demo/modules/search-multi-snomed.xquery?string={instance('description-search-instance')/search}" method="get" instance="description-itemset-instance" replace="instance"/>
+            <xforms:action ev:event="xforms-model-construct-done">
+                <xforms:send submission="get-resources-submission"/>
+                <xforms:setvalue ref="instance('language')" value="if (string-length(xxforms:get-session-attribute('language'))&gt;0) then (xxforms:get-session-attribute('language')) else (instance('resources-instance')//resources[1]/@xml:lang/string())"/>
+                <xforms:insert context="." origin="xxforms:set-session-attribute('language', instance('language'))"/>
+            </xforms:action>
+            <xforms:action ev:event="xforms-ready">
+                <xforms:setfocus control="search-autocomplete"/>
+            </xforms:action>
+            <xxforms:variable name="resources" select="instance('resources-instance')//resources[1]"/>
+        </xforms:model>
+    </xhtml:head>
+    <xhtml:body>
+        <xhtml:table>
+            <xhtml:tr>
+                <xhtml:td class="term-table">
+                    <xhtml:div class="term-nl">
+                        <fr:autocomplete ref="instance('selected-concept')/@conceptId" labelref="instance('selected-concept')" id="search-autocomplete" dynamic-itemset="true" max-results-displayed="20" show-suggestions-button="false" class="term-search">
+                            <xforms:itemset nodeset="instance('description-itemset-instance')/description">
+                                <xforms:label ref="."/>
+                                <xforms:value ref="@conceptId"/>
+                            </xforms:itemset>
+                            <xforms:action ev:event="fr-search-changed">
+                                <xforms:var name="search-value" value="event('fr-search-value')"/>
+                                <xforms:var name="make-suggestion" value="(string-length($search-value) &gt;= 4 and not(matches($search-value,'^[A-Z]|\s$|\s[a-z|0-9]$'))) or (string-length($search-value) &gt;= 2 and not(matches($search-value,'^[a-z]|\s$')))  or matches($search-value,'^[0-9]+')"/>
+                                <xforms:action if="$make-suggestion">
+                                    <xforms:setvalue ref="instance('description-search-instance')/search" value="$search-value"/>
+                                    <xforms:send submission="update-descriptions"/>
+                                </xforms:action>
+                                <xforms:action if="not($make-suggestion)">
+                                    <xforms:delete ref="instance('description-itemset-instance')/description"/>
+                                </xforms:action>
+                            </xforms:action>
+                            <xforms:action ev:event="xforms-value-changed">
+                                <xforms:send submission="get-snomed-concept"/>
+                            </xforms:action>
+                            <xforms:label/>
+                        </fr:autocomplete>
+                    </xhtml:div>
+                    <xhtml:div class="term-en">
+                        <xforms:output ref="instance('snomed-concept')/desc[@type='pref'][@languageCode='en'][@languageRefsetId='900000000000508004']" class="term-translation"/>
+                    </xhtml:div>
+                    <xhtml:div class="term-de">
+                        <xforms:output ref="instance('snomed-concept')/desc[@type='pref'][@languageCode='de']" class="term-translation"/>
+                    </xhtml:div>
+                    <xhtml:div class="term-pl">
+                        <xforms:output ref="instance('snomed-concept')/desc[@type='pref'][@languageCode='pl']" class="term-translation"/>
+                    </xhtml:div>
+                    <xhtml:div class="term-fr">
+                        <xforms:output ref="instance('snomed-concept')/desc[@type='pref'][@languageCode='fr']" class="term-translation"/>
+                    </xhtml:div>
+                    <xhtml:div class="term-es">
+                        <xforms:output ref="instance('snomed-concept')/desc[@type='pref'][@languageCode='es']" class="term-translation"/>
+                    </xhtml:div>
+                </xhtml:td>
+            </xhtml:tr>
+        </xhtml:table>
+    </xhtml:body>
+</xhtml:html>

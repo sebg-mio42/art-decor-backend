@@ -1,0 +1,28 @@
+<collection xmlns="http://exist-db.org/collection-config/1.0">
+    <index xmlns:xs="http://www.w3.org/2001/XMLSchema">
+        <lucene>
+            <analyzer class="org.apache.lucene.analysis.standard.StandardAnalyzer">
+                <param name="stopwords" type="org.apache.lucene.analysis.util.CharArraySet"/>
+            </analyzer>
+            <!-- The combination of index on concept and ignore on elem will create a lucene index for 
+                all concepts (the 'main' concept in English as well as each concept[@language=...] underneath).
+                Indexing will stop at concept children. Otherwise all the nl-NL, de-DE etc. terms would be indexed 
+                twice: under the top concept and the language variant concept.
+                
+                The 'elem' children contain too much noise which creatres false hits.
+                
+                The index on concept will allow searching in multiple languages, 
+                i.e. 'fungus AND bld' or 'schimmels AND bloed' or 'fungus AND bloed',
+                which is necessary since some terms may be translated and others not.
+            -->
+            <text qname="concept"/>
+            <ignore qname="elem"/>
+        </lucene>
+        <!-- Old style indexes only -->
+        <create qname="@language" type="xs:string"/>
+        <create qname="@length" type="xs:integer"/>
+        <create qname="@loinc_num" type="xs:string"/>
+        <create qname="@status" type="xs:string"/>
+        <create qname="@name" type="xs:string"/>
+    </index>
+</collection>

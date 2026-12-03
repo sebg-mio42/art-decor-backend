@@ -1,0 +1,1073 @@
+{
+  "server": {
+    "name": "art-decor-mcp",
+    "version": "0.1.0",
+    "description": "Read-only MCP facade for selected ART-DECOR API endpoints"
+  },
+  "upstream": {
+    "openapi": "3.0.3",
+    "auth": {
+      "type": "apiKey",
+      "header": "X-Auth-Token"
+    }
+  },
+  "policies": {
+    "read_only": true,
+    "allowed_formats": ["json"],
+    "blocked_endpoint_patterns": [
+      "POST *",
+      "PUT *",
+      "PATCH *",
+      "* /$edit",
+      "* /$status",
+      "* /$clear-locks",
+      "POST /implementationguide/*/$refresh-resources"
+    ]
+  },
+  "tools": [
+    {
+      "name": "get_api_version",
+      "title": "Get API version",
+      "description": "Returns the current ART-DECOR API version.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "upstream": {
+        "method": "GET",
+        "path": "/api"
+      },
+      "output": {
+        "mode": "select",
+        "fields": ["version"]
+      }
+    },
+    {
+      "name": "list_datasets",
+      "title": "List datasets",
+      "description": "Search datasets within a project. Use this to discover datasets before requesting details.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_prefix": {
+            "type": "string",
+            "description": "ART-DECOR project prefix, for example demo1-"
+          },
+          "search_terms": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Terms to search for in datasets"
+          },
+          "language": {
+            "type": "string",
+            "description": "Compiled language, for example en-US"
+          },
+          "include_bbr": {
+            "type": "boolean",
+            "default": false
+          },
+          "scenarios_only": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": ["project_prefix"],
+        "additionalProperties": false
+      },
+      "upstream": {
+        "method": "GET",
+        "path": "/dataset",
+        "queryMap": {
+          "prefix": "project_prefix",
+          "search": "search_terms",
+          "language": "language",
+          "includebbr": "include_bbr",
+          "scenariosonly": "scenarios_only"
+        }
+      },
+      "output": {
+        "mode": "transform",
+        "root": "dataset",
+        "fields": [
+          "id",
+          "effectiveDate",
+          "statusCode",
+          "versionLabel",
+          "ident",
+          "uuid",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "get_dataset",
+      "title": "Get dataset",
+      "description": "Returns a dataset by id. If effective_date is omitted, the latest version is returned.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "description": "Dataset OID"
+          },
+          "effective_date": {
+            "type": "string",
+            "description": "Specific dataset version timestamp"
+          },
+          "project_prefix": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "include_tree": {
+            "type": "boolean",
+            "default": false
+          },
+          "include_absent_concepts": {
+            "type": "boolean",
+            "default": false
+          },
+          "concept_properties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "desc",
+                "source",
+                "rationale",
+                "comment",
+                "property",
+                "operationalization",
+                "valueDomain"
+              ]
+            }
+          }
+        },
+        "required": ["dataset_id"],
+        "additionalProperties": false
+      },
+      "upstream": {
+        "routeSelection": [
+          {
+            "when": "effective_date exists",
+            "method": "GET",
+            "path": "/dataset/{id}/{effectiveDate}",
+            "pathMap": {
+              "id": "dataset_id",
+              "effectiveDate": "effective_date"
+            }
+          },
+          {
+            "when": "effective_date missing",
+            "method": "GET",
+            "path": "/dataset/{id}",
+            "pathMap": {
+              "id": "dataset_id"
+            }
+          }
+        ],
+        "queryMap": {
+          "prefix": "project_prefix",
+          "language": "language",
+          "treeonly": "include_tree",
+          "fulltree": "include_absent_concepts",
+          "conceptproperty": "concept_properties"
+        }
+      },
+      "output": {
+        "mode": "transform",
+        "fields": [
+          "id",
+          "effectiveDate",
+          "statusCode",
+          "versionLabel",
+          "ident",
+          "name",
+          "desc",
+          "concept"
+        ]
+      }
+    },
+    {
+      "name": "get_dataset_publication",
+      "title": "Get dataset publication",
+      "description": "Returns the publication-oriented extract of a dataset. JSON only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataset_id": {
+            "type": "string"
+          },
+          "effective_date": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "community": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "merge_usage": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": ["dataset_id", "effective_date"],
+        "additionalProperties": false
+      },
+      "upstream": {
+        "method": "GET",
+        "path": "/dataset/{id}/{effectiveDate}/$extract",
+        "pathMap": {
+          "id": "dataset_id",
+          "effectiveDate": "effective_date"
+        },
+        "queryMap": {
+          "project": "project",
+          "language": "language",
+          "community": "community",
+          "mergeDatasetWithUsage": "merge_usage"
+        },
+        "fixedQuery": {
+          "format": "json"
+        }
+      },
+      "output": {
+        "mode": "passthrough_json"
+      }
+    },
+    {
+      "name": "search_concepts",
+      "title": "Search concepts",
+      "description": "Search dataset concepts by term and optional dataset or project scope.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search_terms": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "project_prefix": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["item", "group"]
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "new",
+                "draft",
+                "pending",
+                "final",
+                "rejected",
+                "cancelled",
+                "deprecated"
+              ]
+            }
+          },
+          "dataset_id": {
+            "type": "string"
+          },
+          "dataset_effective_date": {
+            "type": "string"
+          },
+          "max_results": {
+            "type": "integer",
+            "default": 20
+          },
+          "original_only": {
+            "type": "boolean",
+            "default": false
+          },
+          "local_concepts_only": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": ["search_terms"],
+        "additionalProperties": false
+      },
+      "upstream": {
+        "method": "GET",
+        "path": "/concept",
+        "queryMap": {
+          "prefix": "project_prefix",
+          "search": "search_terms",
+          "type": "type",
+          "status": "status",
+          "datasetId": "dataset_id",
+          "datasetEffectiveDate": "dataset_effective_date",
+          "max": "max_results",
+          "originalonly": "original_only",
+          "localconceptsonly": "local_concepts_only"
+        }
+      },
+      "output": {
+        "mode": "transform",
+        "root": "concept",
+        "fields": [
+          "id",
+          "effectiveDate",
+          "statusCode",
+          "type",
+          "datasetId",
+          "datasetEffectiveDate",
+          "ident",
+          "uuid",
+          "name",
+          "datasetName",
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "get_concept",
+      "title": "Get concept",
+      "description": "Returns a concept by id. If effective_date is omitted, the latest version is returned.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "concept_id": {
+            "type": "string"
+          },
+          "effective_date": {
+            "type": "string"
+          },
+          "project_prefix": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "transaction_id": {
+            "type": "string"
+          },
+          "transaction_effective_date": {
+            "type": "string"
+          },
+          "tree_only": {
+            "type": "boolean",
+            "default": false
+          },
+          "include_absent_concepts": {
+            "type": "boolean",
+            "default": false
+          },
+          "include_associations": {
+            "type": "boolean",
+            "default": false
+          },
+          "concept_properties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "desc",
+                "source",
+                "rationale",
+                "comment",
+                "property",
+                "operationalization",
+                "valueDomain"
+              ]
+            }
+          }
+        },
+        "required": ["concept_id"],
+        "additionalProperties": false
+      },
+      "upstream": {
+        "routeSelection": [
+          {
+            "when": "effective_date exists",
+            "method": "GET",
+            "path": "/concept/{id}/{effectiveDate}",
+            "pathMap": {
+              "id": "concept_id",
+              "effectiveDate": "effective_date"
+            }
+          },
+          {
+            "when": "effective_date missing",
+            "method": "GET",
+            "path": "/concept/{id}",
+            "pathMap": {
+              "id": "concept_id"
+            }
+          }
+        ],
+        "queryMap": {
+          "prefix": "project_prefix",
+          "language": "language",
+          "transactionId": "transaction_id",
+          "transactionEffectiveDate": "transaction_effective_date",
+          "treeonly": "tree_only",
+          "fulltree": "include_absent_concepts",
+          "associations": "include_associations",
+          "conceptproperty": "concept_properties"
+        }
+      },
+      "output": {
+        "mode": "transform",
+        "fields": [
+          "id",
+          "effectiveDate",
+          "statusCode",
+          "type",
+          "versionLabel",
+          "name",
+          "desc",
+          "valueDomain",
+          "terminologyAssociation",
+          "identifierAssociation",
+          "templateAssociation"
+        ]
+      }
+    },
+    {
+      "name": "get_concept_publication",
+      "title": "Get concept publication",
+      "description": "Returns the publication-oriented extract of a concept. JSON only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "concept_id": {
+            "type": "string"
+          },
+          "effective_date": {
+            "type": "string"
+          },
+          "dataset_or_transaction_id": {
+            "type": "string"
+          },
+          "dataset_or_transaction_effective_date": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "community": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "merge_dataset_with_usage": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": ["concept_id", "effective_date"],
+        "additionalProperties": false
+      },
+      "upstream": {
+        "method": "GET",
+        "path": "/concept/{id}/{effectiveDate}/$extract",
+        "pathMap": {
+          "id": "concept_id",
+          "effectiveDate": "effective_date"
+        },
+        "queryMap": {
+          "datasetOrTransactionId": "dataset_or_transaction_id",
+          "datasetOrTransactionEd": "dataset_or_transaction_effective_date",
+          "project": "project",
+          "language": "language",
+          "community": "community",
+          "mergeDatasetWithUsage": "merge_dataset_with_usage"
+        },
+        "fixedQuery": {
+          "format": "json"
+        }
+      },
+      "output": {
+        "mode": "passthrough_json"
+      }
+    },
+    {
+      "name": "list_code_systems",
+      "title": "List code systems",
+      "description": "Search code systems by project or governance scope.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_prefix": {
+            "type": "string"
+          },
+          "governance_group_id": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "search_terms": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "include_bbr": {
+            "type": "boolean",
+            "default": false
+          },
+          "sort": {
+            "type": "string",
+            "enum": ["id", "displayName", "name"],
+            "default": "id"
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": ["ascending", "descending"],
+            "default": "ascending"
+          },
+          "max_results": {
+            "type": "integer"
+          },
+          "resolve_references": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "upstream": {
+        "method": "GET",
+        "path": "/codesystem",
+        "queryMap": {
+          "prefix": "project_prefix",
+          "governanceGroupId": "governance_group_id",
+          "release": "release",
+          "language": "language",
+          "id": "id",
+          "search": "search_terms",
+          "includebbr": "include_bbr",
+          "sort": "sort",
+          "sortorder": "sort_order",
+          "max": "max_results",
+          "resolve": "resolve_references"
+        }
+      },
+      "output": {
+        "mode": "transform",
+        "root": "codeSystem",
+        "fields": [
+          "id",
+          "effectiveDate",
+          "statusCode",
+          "versionLabel",
+          "name",
+          "displayName",
+          "ident"
+        ]
+      }
+    },
+    {
+      "name": "get_code_system",
+      "title": "Get code system",
+      "description": "Returns a code system by id. If effective_date is omitted, the latest version is returned.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code_system_id": {
+            "type": "string"
+          },
+          "effective_date": {
+            "type": "string"
+          },
+          "project_prefix": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "include_versions": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": ["code_system_id"],
+        "additionalProperties": false
+      },
+      "upstream": {
+        "routeSelection": [
+          {
+            "when": "effective_date exists",
+            "method": "GET",
+            "path": "/codesystem/{id}/{effectiveDate}",
+            "pathMap": {
+              "id": "code_system_id",
+              "effectiveDate": "effective_date"
+            }
+          },
+          {
+            "when": "effective_date missing",
+            "method": "GET",
+            "path": "/codesystem/{id}",
+            "pathMap": {
+              "id": "code_system_id"
+            }
+          }
+        ],
+        "queryMap": {
+          "prefix": "project_prefix",
+          "release": "release",
+          "language": "language",
+          "versions": "include_versions"
+        }
+      },
+      "output": {
+        "mode": "transform",
+        "fields": [
+          "id",
+          "effectiveDate",
+          "statusCode",
+          "versionLabel",
+          "name",
+          "displayName",
+          "url",
+          "ident",
+          "conceptList"
+        ]
+      }
+    },
+    {
+      "name": "get_code_system_publication",
+      "title": "Get code system publication",
+      "description": "Returns the publication-oriented extract of a code system. JSON only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code_system_id_or_name": {
+            "type": "string"
+          },
+          "effective_date": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "include_versions": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": ["code_system_id_or_name"],
+        "additionalProperties": false
+      },
+      "upstream": {
+        "routeSelection": [
+          {
+            "when": "effective_date exists",
+            "method": "GET",
+            "path": "/codesystem/{idOrName}/{effectiveDate}/$extract",
+            "pathMap": {
+              "idOrName": "code_system_id_or_name",
+              "effectiveDate": "effective_date"
+            }
+          },
+          {
+            "when": "effective_date missing",
+            "method": "GET",
+            "path": "/codesystem/{idOrName}/$extract",
+            "pathMap": {
+              "idOrName": "code_system_id_or_name"
+            }
+          }
+        ],
+        "queryMap": {
+          "project": "project",
+          "release": "release",
+          "language": "language",
+          "versions": "include_versions"
+        },
+        "fixedQuery": {
+          "format": "json"
+        }
+      },
+      "output": {
+        "mode": "passthrough_json"
+      }
+    },
+    {
+      "name": "list_concept_maps",
+      "title": "List concept maps",
+      "description": "Search concept maps with optional project and source or target filters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_prefix": {
+            "type": "string"
+          },
+          "governance_group_id": {
+            "type": "string"
+          },
+          "search_terms": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "status": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "new",
+                "draft",
+                "pending",
+                "final",
+                "rejected",
+                "cancelled",
+                "deprecated"
+              ]
+            }
+          },
+          "value_set_id": {
+            "type": "string"
+          },
+          "code_system_id": {
+            "type": "string"
+          },
+          "include_bbr": {
+            "type": "boolean",
+            "default": false
+          },
+          "sort": {
+            "type": "string",
+            "enum": ["id", "displayName", "name"],
+            "default": "id"
+          },
+          "sort_order": {
+            "type": "string",
+            "enum": ["ascending", "descending"],
+            "default": "ascending"
+          },
+          "max_results": {
+            "type": "integer"
+          },
+          "resolve_references": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "upstream": {
+        "method": "GET",
+        "path": "/conceptmap",
+        "queryMap": {
+          "prefix": "project_prefix",
+          "governanceGroupId": "governance_group_id",
+          "search": "search_terms",
+          "status": "status",
+          "valueSetId": "value_set_id",
+          "codeSystemId": "code_system_id",
+          "includebbr": "include_bbr",
+          "sort": "sort",
+          "sortorder": "sort_order",
+          "max": "max_results",
+          "resolve": "resolve_references"
+        }
+      },
+      "output": {
+        "mode": "transform",
+        "root": "conceptMap",
+        "fields": [
+          "id",
+          "effectiveDate",
+          "statusCode",
+          "versionLabel",
+          "displayName",
+          "ident"
+        ]
+      }
+    },
+    {
+      "name": "get_concept_map",
+      "title": "Get concept map",
+      "description": "Returns a concept map by id. If effective_date is omitted, the latest version is returned.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "concept_map_id": {
+            "type": "string"
+          },
+          "effective_date": {
+            "type": "string"
+          },
+          "project_prefix": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "include_versions": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": ["concept_map_id"],
+        "additionalProperties": false
+      },
+      "upstream": {
+        "routeSelection": [
+          {
+            "when": "effective_date exists",
+            "method": "GET",
+            "path": "/conceptmap/{id}/{effectiveDate}",
+            "pathMap": {
+              "id": "concept_map_id",
+              "effectiveDate": "effective_date"
+            }
+          },
+          {
+            "when": "effective_date missing",
+            "method": "GET",
+            "path": "/conceptmap/{id}",
+            "pathMap": {
+              "id": "concept_map_id"
+            }
+          }
+        ],
+        "queryMap": {
+          "prefix": "project_prefix",
+          "release": "release",
+          "language": "language",
+          "versions": "include_versions"
+        }
+      },
+      "output": {
+        "mode": "transform",
+        "fields": [
+          "id",
+          "effectiveDate",
+          "statusCode",
+          "versionLabel",
+          "displayName",
+          "sourceScope",
+          "targetScope",
+          "group"
+        ]
+      }
+    },
+    {
+      "name": "list_implementation_guides",
+      "title": "List implementation guides",
+      "description": "List implementation guides for a project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Project prefix or project OID"
+          },
+          "release": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          }
+        },
+        "required": ["project"],
+        "additionalProperties": false
+      },
+      "upstream": {
+        "method": "GET",
+        "path": "/implementationguide",
+        "queryMap": {
+          "project": "project",
+          "release": "release",
+          "language": "language"
+        }
+      },
+      "output": {
+        "mode": "transform",
+        "root": "implementationGuide",
+        "fields": [
+          "id",
+          "effectiveDate",
+          "statusCode",
+          "name",
+          "projectId",
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "get_implementation_guide",
+      "title": "Get implementation guide",
+      "description": "Returns an implementation guide by id. If effective_date is omitted, the latest version is returned.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "implementation_guide_id": {
+            "type": "string"
+          },
+          "effective_date": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          }
+        },
+        "required": ["implementation_guide_id"],
+        "additionalProperties": false
+      },
+      "upstream": {
+        "routeSelection": [
+          {
+            "when": "effective_date exists",
+            "method": "GET",
+            "path": "/implementationguide/{id}/{effectiveDate}",
+            "pathMap": {
+              "id": "implementation_guide_id",
+              "effectiveDate": "effective_date"
+            }
+          },
+          {
+            "when": "effective_date missing",
+            "method": "GET",
+            "path": "/implementationguide/{id}",
+            "pathMap": {
+              "id": "implementation_guide_id"
+            }
+          }
+        ],
+        "queryMap": {
+          "project": "project",
+          "release": "release",
+          "language": "language"
+        }
+      },
+      "output": {
+        "mode": "transform",
+        "fields": [
+          "id",
+          "effectiveDate",
+          "statusCode",
+          "name",
+          "projectId",
+          "title",
+          "desc"
+        ]
+      }
+    },
+    {
+      "name": "get_implementation_guide_pages",
+      "title": "Get implementation guide pages",
+      "description": "Returns the page tree of an implementation guide.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "implementation_guide_id": {
+            "type": "string"
+          },
+          "effective_date": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "release": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          }
+        },
+        "required": ["implementation_guide_id", "effective_date"],
+        "additionalProperties": false
+      },
+      "upstream": {
+        "method": "GET",
+        "path": "/implementationguide/{id}/{effectiveDate}/pages",
+        "pathMap": {
+          "id": "implementation_guide_id",
+          "effectiveDate": "effective_date"
+        },
+        "queryMap": {
+          "project": "project",
+          "release": "release",
+          "language": "language"
+        }
+      },
+      "output": {
+        "mode": "passthrough_json"
+      }
+    },
+    {
+      "name": "get_implementation_guide_resources",
+      "title": "Get implementation guide resources",
+      "description": "Returns the generated resource list for an implementation guide.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "implementation_guide_id": {
+            "type": "string"
+          },
+          "effective_date": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": ["implementation_guide_id", "effective_date"],
+        "additionalProperties": false
+      },
+      "upstream": {
+        "method": "GET",
+        "path": "/implementationguide/{id}/{effectiveDate}/resources",
+        "pathMap": {
+          "id": "implementation_guide_id",
+          "effectiveDate": "effective_date"
+        },
+        "queryMap": {
+          "project": "project"
+        }
+      },
+      "output": {
+        "mode": "transform",
+        "root": "resource",
+        "fields": [
+          "artefact",
+          "id",
+          "effectiveDate",
+          "statusCode",
+          "versionLabel",
+          "ident",
+          "name",
+          "desc"
+        ]
+      }
+    }
+  ]
+}

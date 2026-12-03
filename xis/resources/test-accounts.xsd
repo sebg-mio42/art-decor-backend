@@ -1,0 +1,122 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://art-decor.org/ns/xis" xmlns:xis="http://art-decor.org/ns/xis" targetNamespace="http://art-decor.org/ns/xis" xmlns:sch="http://purl.oclc.org/dsdl/schematron" elementFormDefault="qualified">
+    <xs:element name="testAccounts">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="testAccount" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+        <xs:unique name="uniqueAccountId">
+            <xs:selector xpath="./xis:testAccount"/>
+            <xs:field xpath="@id"/>
+        </xs:unique>
+        <xs:unique name="uniqueApplicationId">
+            <xs:selector xpath="./xis:testAccount/xis:application"/>
+            <xs:field xpath="@id"/>
+        </xs:unique>
+    </xs:element>
+    <xs:element name="testAccount">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:sequence>
+                    <xs:element name="application" type="TestAccountApplication" minOccurs="1" maxOccurs="unbounded"/>
+                    <xs:element name="organization" type="TestAccountOrganization" minOccurs="1" maxOccurs="1"/>
+                    <xs:choice minOccurs="2" maxOccurs="2">
+                        <xs:element name="members" type="TestAccountMembers" minOccurs="1" maxOccurs="1"/>
+                        <xs:element name="xis" type="TestAccountXis" minOccurs="1" maxOccurs="unbounded"/>
+                    </xs:choice>
+                </xs:sequence>
+            </xs:sequence>
+            <xs:attribute name="id" type="xs:integer"/>
+            <xs:attribute name="name" type="NonEmptyString"/>
+            <xs:attribute name="displayName" type="NonEmptyString"/>
+            <xs:attribute name="effectiveDate" type="TS" use="optional"/>
+            <xs:attribute name="lastmodified" type="TS"/>
+        </xs:complexType>
+        <xs:unique name="uniqueMemberId">
+            <xs:selector xpath="./xis:members/xis:user"/>
+            <xs:field xpath="@id"/>
+        </xs:unique>
+    </xs:element>
+    <xs:complexType name="TestAccountApplication">
+        <xs:sequence/>
+        <xs:attribute name="id" type="NonEmptyString"/>
+        <xs:attribute name="name" type="NonEmptyString"/>
+        <xs:attribute name="organizationRegisterId" type="xs:string"/>
+        <xs:attribute name="url" type="xs:anyURI"/>
+    </xs:complexType>
+    <xs:complexType name="TestAccountOrganization">
+        <xs:sequence>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="contact">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="name" type="xs:string"/>
+                        <xs:element name="email" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="TestAccountMembers">
+        <xs:sequence>
+            <xs:element name="user" type="TestAccountMember" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="TestAccountMember" mixed="true">
+        <xs:sequence/>
+        <xs:attribute name="id" type="NonEmptyString"/>
+        <xs:attribute name="lastSelected" type="xs:boolean" use="optional"/>
+    </xs:complexType>
+    <xs:complexType name="TestAccountXis">
+        <xs:annotation>
+            <xs:appinfo>
+                <sch:pattern>
+                    <sch:title>Validate Unique Resources</sch:title>
+                    <sch:rule context="*:xmlResourcesPath">
+                        <sch:assert role="error" test="not(.='')"
+                            >Account: <sch:value-of select="ancestor::*:testAccount/@name"/>. Resources SHALL be a non empty string</sch:assert>
+                        <sch:assert role="error" test="not(.=preceding-sibling::*:xmlResourcesPath)"
+                            >Account: <sch:value-of select="ancestor::*:testAccount/@name"/>. Resources SHALL be unique in an account. Found duplicate "<sch:value-of select="."/>"</sch:assert>
+                        <sch:assert role="error" test="not(@default='true' and preceding-sibling::*:xmlResourcesPath[@default='true'])"
+                            >Account: <sch:value-of select="ancestor::*:testAccount/@name"/>. There SHALL be only 1 default set of resources.</sch:assert>
+                    </sch:rule>
+                </sch:pattern>
+            </xs:appinfo>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="applicationId" type="xs:string"/>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="systemCertificateId" type="xs:string"/>
+            <xs:element name="organizationRegisterId" type="xs:string"/>
+            <xs:element name="organizationRoleCode" type="CV"/>
+            <xs:element name="organizationCity" type="xs:string"/>
+            <xs:element name="xmlResourcesPath" minOccurs="1" maxOccurs="unbounded">
+                <xs:complexType mixed="true">
+                    <xs:sequence/>
+                    <xs:attribute name="default" type="xs:boolean"/>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="xmlValidation" type="xs:boolean"/>
+            <xs:element name="getMessageXml" type="xs:boolean"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="CV">
+        <xs:sequence/>
+        <xs:attribute name="code" type="xs:string"/>
+        <xs:attribute name="codeSystem" type="xs:string" use="optional"/>
+        <xs:attribute name="displayName" type="xs:string"/>
+    </xs:complexType>
+    <xs:simpleType name="TS">
+        <xs:union memberTypes="EmptyString xs:dateTime"/>
+    </xs:simpleType>
+    <xs:simpleType name="EmptyString">
+        <xs:restriction base="xs:string">
+            <xs:maxLength value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="NonEmptyString">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

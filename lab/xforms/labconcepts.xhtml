@@ -1,0 +1,1558 @@
+<xhtml:html xmlns:xi="http://www.w3.org/2001/XInclude" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xxf="http://orbeon.org/oxf/xml/xforms" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <xhtml:head>
+        <xhtml:style type="text/css"> .xforms-label {display:inline-block; } </xhtml:style>
+        <xhtml:title>
+            <xf:output ref="$resources/labconcepts"/>
+        </xhtml:title>
+        <xf:model id="main-model" xxf:external-events="keydown-pressed keyup-pressed">
+            <!-- Variable with path to art-exist for use by form -->
+            <xxf:variable name="art-exist" select="xxf:property('art.exist.url')"/>
+            <!-- Variable with path to terminology-eXist used to pass to client as link for services (SNOMED, LOINC) -->
+            <xxf:variable name="terminology-exist" select="xxf:property('terminology.exist.url')"/>
+            <!-- Variable with path to lab-eXist used to pass to client as link for services (SNOMED, LOINC) -->
+            <xxf:variable name="lab-exist" select="xxf:property('lab.exist.url')"/>
+            <xxf:variable name="lab-external-exist" select="xxf:property('lab.external.exist.url')"/>
+            <xxf:variable name="ihtsdoRoot" select="'https://terminologie.nictiz.nl/terminology/snomed/viewConcept/'"/>
+            <xf:instance id="lab-concept-itemset" xxf:exclude-result-prefixes="#all">
+                <result current="0" count="0"/>
+            </xf:instance>
+            <!-- instance with logo -->
+            <xf:instance id="logo" xxf:exclude-result-prefixes="#all">
+                <logo href="https://loinc.org">LOINC-logo40.png</logo>
+            </xf:instance>
+            <!-- resources for internationalization -->
+            <xf:instance id="resources-instance" xxf:exclude-result-prefixes="#all">
+                <dummy/>
+            </xf:instance>
+            <!-- submission for loading resources -->
+            <xf:submission id="get-resources-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-form-resources.xquery?packageRoot=lab" replace="instance" instance="resources-instance" xxf:readonly="true">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred:<xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+            </xf:submission>
+            <xf:instance id="user" xxf:exclude-result-prefixes="#all">
+                <allow/>
+            </xf:instance>
+            <!-- language -->
+            <xf:instance id="language" xxf:exclude-result-prefixes="#all">
+                <language/>
+            </xf:instance>
+            <!-- language -->
+            <xf:instance id="mode" xxf:exclude-result-prefixes="#all">
+                <mode>read</mode>
+            </xf:instance>
+            <xf:instance id="axes" xxf:exclude-result-prefixes="#all">
+                <axis/>
+            </xf:instance>
+            <xf:instance id="loglines" xxf:exclude-result-prefixes="#all">
+                <changes/>
+            </xf:instance>
+            <xf:instance id="selected-status" xxf:exclude-result-prefixes="#all">
+                <status/>
+            </xf:instance>
+            <xf:instance id="new-concept" xxf:exclude-result-prefixes="#all">
+                <concept id=""/>
+            </xf:instance>
+            <xf:instance id="selected-user" xxf:exclude-result-prefixes="#all">
+                <user/>
+            </xf:instance>
+            <xf:instance id="status-filter" xxf:exclude-result-prefixes="#all">
+                <root potential="true" initial="false" draft="false" active="false" retired="false" update="false"/>
+            </xf:instance>
+            <!-- instance for concept search string -->
+            <xf:instance id="search" xxf:exclude-result-prefixes="#all">
+                <root offset="1" max="50" language="nl-NL">
+                    <search/>
+                    <loinc>false</loinc>
+                    <prerelease>false</prerelease>
+                    <target>concept</target>
+                    <user/>
+                    <assignee/>
+                    <status/>
+                    <property/>
+                    <timing/>
+                    <system/>
+                    <scale/>
+                    <class/>
+                    <showAll/>
+                    <onlyErrors>false</onlyErrors>
+                    <onlyComments>false</onlyComments>
+                </root>
+            </xf:instance>
+            <!-- instance for users -->
+            <xf:instance id="users" xxf:exclude-result-prefixes="#all">
+                <users/>
+            </xf:instance>
+            <xf:bind nodeset="instance('search')/loinc" type="xs:boolean"/>
+            <xf:bind nodeset="instance('search')/prerelease" type="xs:boolean"/>
+            <xf:bind nodeset="instance('search')/onlyErrors" type="xs:boolean"/>
+            <xf:bind nodeset="instance('search')/onlyComments" type="xs:boolean"/>
+            <xf:bind nodeset="instance('status-filter')/@potential" type="xs:boolean"/>
+            <xf:bind nodeset="instance('status-filter')/@initial" type="xs:boolean"/>
+            <xf:bind nodeset="instance('status-filter')/@draft" type="xs:boolean"/>
+            <xf:bind nodeset="instance('status-filter')/@active" type="xs:boolean"/>
+            <xf:bind nodeset="instance('status-filter')/@retired" type="xs:boolean"/>
+            <xf:bind nodeset="instance('status-filter')/@update" type="xs:boolean"/>
+            <!-- submission-results
+            This is a hack to circumvent the Orbeon bug which does not return Body on 400 -->
+            <xf:instance id="submission-results" xxf:exclude-result-prefixes="#all">
+                <root/>
+            </xf:instance>
+            <!-- selected concept id -->
+            <xf:instance id="concept-navigation" xxf:exclude-result-prefixes="#all">
+                <concept index=""/>
+            </xf:instance>
+            <xf:instance id="units" xxf:exclude-result-prefixes="#all">
+                <units/>
+            </xf:instance>
+            <xf:instance id="ordinals" xxf:exclude-result-prefixes="#all">
+                <ordinals/>
+            </xf:instance>
+            <xf:instance id="nominals" xxf:exclude-result-prefixes="#all">
+                <nominals/>
+            </xf:instance>
+            <xf:instance id="show-ordinal-conceptList" xxf:exclude-result-prefixes="#all">
+                <conceptList>no</conceptList>
+            </xf:instance>
+            <xf:instance id="selected-unit" xxf:exclude-result-prefixes="#all">
+                <unit id=""/>
+            </xf:instance>
+            <xf:instance id="selected-ordinal" xxf:exclude-result-prefixes="#all">
+                <ordinal id=""/>
+            </xf:instance>
+            <xf:instance id="selected-nominal" xxf:exclude-result-prefixes="#all">
+                <nominal id=""/>
+            </xf:instance>
+            <!-- instance for version info -->
+            <xf:instance id="version" xxf:exclude-result-prefixes="#all">
+                <loinc_db/>
+            </xf:instance>
+            <xf:submission id="get-loinc-version" ref="instance('version')" resource="{$terminology-exist}/loinc/modules/get-loinc-version-info.xquery" method="get" instance="version" replace="instance"/>
+            <!-- submission for searching lab concepts -->
+            <xf:submission id="get-lab-concepts" ref="instance('search')" resource="{$lab-exist}/modules/get-lab-concepts.xquery?language={instance('language')}" method="get" instance="lab-concept-itemset" replace="instance">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred:<xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+                <xf:action ev:event="xforms-submit-done">
+                    <xf:setvalue ref="instance('search')/showAll" value="''"/>
+                    <xf:setvalue ref="instance('concept-navigation')" value="instance('lab-concept-itemset')/lab_concept[index('lab-concepts')]/concept/@loinc_num"/>
+                    <xf:setvalue ref="instance('concept-navigation')/@index" value="index('lab-concepts')"/>
+                    </xf:action>
+            </xf:submission>
+            <!-- submission for retrieving units -->
+            <xf:submission id="get-axes" resource="{$lab-exist}/modules/get-axes.xquery" method="get" instance="axes" replace="instance">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred:<xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+            </xf:submission>
+            <!-- submission for retrieving ordinals -->
+            <xf:submission id="get-units" resource="{$lab-exist}/modules/get-units.xquery" method="get" instance="units" replace="instance">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred:<xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+            </xf:submission>
+            <!-- submission for retrieving nominals -->
+            <xf:submission id="get-ordinals" resource="{$lab-exist}/modules/get-ordinals.xquery" method="get" instance="ordinals" replace="instance">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred:<xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+            </xf:submission>
+            <!-- submission for retrieving users -->
+            <xf:submission id="get-nominals" resource="{$lab-exist}/modules/get-nominals.xquery" method="get" instance="nominals" replace="instance">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred:<xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+            </xf:submission>
+            <!-- submission for retrieving user group -->
+            <xf:submission id="get-users" resource="{$lab-exist}/modules/get-users.xquery" method="get" instance="users" replace="instance">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred:<xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+            </xf:submission>
+            <!-- submission for changing concept status -->
+            <xf:submission id="user-allowed" resource="{$lab-exist}/modules/check-user-allowed.xquery" method="get" instance="user" replace="instance" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred:<xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+            </xf:submission>
+            <!-- submission for changing concept status -->
+            <xf:submission id="change-concept-status" mode="asynchronous" ref="instance('submission-results')" resource="{$lab-exist}/modules/change-concept-status.xquery?loincId={instance('concept-navigation')/string()}&amp;newStatus={instance('selected-status')/string()}&amp;language={instance('language')}" method="post" replace="instance" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred: <xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+                <xf:message ev:event="xforms-submit-done" if="instance('submission-results')/@status != 'OK'">
+                    <xf:output value="instance('submission-results')/@message/string()"/>
+                </xf:message>
+                <xf:action ev:event="xforms-submit-done">
+                    <!-- Replace current node with new lab_concept. Also do this when status != 'OK' to show errors. -->
+                    <xf:insert context="instance('lab-concept-itemset')" nodeset="lab_concept" at="xs:integer(instance('concept-navigation')/@index/string())" position="after" origin="instance('submission-results')/lab_concept"/>
+                    <xf:delete context="instance('lab-concept-itemset')" nodeset="lab_concept" at="xs:integer(instance('concept-navigation')/@index/string())"/>
+                </xf:action>
+            </xf:submission>
+            <!-- Submission for getting log lines for concept -->            
+            <xf:submission id="get-loglines" ref="instance('loglines')" resource="{$lab-exist}/modules/get-loglines.xquery?loincId={instance('concept-navigation')/string()}" method="post" replace="instance" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred: <xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+                <xf:action ev:event="xforms-submit-done">
+                    <xxf:show dialog="logging"/>
+                </xf:action>
+            </xf:submission>
+            <!-- submission for adding/removing unit -->
+            <xf:submission id="swap-unit" mode="asynchronous" ref="instance('submission-results')" resource="{$lab-exist}/modules/swap-unit.xquery?conceptId={instance('concept-navigation')}&amp;unitId={encode-for-uri(instance('selected-unit')/@id)}" method="post" replace="instance" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred: <xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+                <xf:action ev:event="xforms-submit-done" if="instance('submission-results')/@status = 'OK'">
+                    <xxforms:hide xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" dialog="change-unit-dialog"/>
+                    <!-- Replace current node with new lab_concept -->
+                    <xf:insert context="instance('lab-concept-itemset')" nodeset="lab_concept" at="xs:integer(instance('concept-navigation')/@index/string())" position="after" origin="instance('submission-results')/lab_concept"/>
+                    <xf:delete context="instance('lab-concept-itemset')" nodeset="lab_concept" at="xs:integer(instance('concept-navigation')/@index/string())"/>
+                </xf:action>
+            </xf:submission>
+            <!-- submission for adding/removing ordinals -->
+            <xf:submission id="swap-ordinals" mode="asynchronous" ref="instance('submission-results')" resource="{$lab-exist}/modules/swap-ordinals.xquery?conceptId={instance('concept-navigation')}&amp;ordinalId={instance('selected-ordinal')/@id}" method="post" replace="instance" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred: <xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+                <xf:action ev:event="xforms-submit-done">
+                    <xxforms:hide xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" dialog="change-ordinal-dialog"/>
+                    <xf:insert context="instance('lab-concept-itemset')" nodeset="lab_concept" at="xs:integer(instance('concept-navigation')/@index/string())" position="after" origin="instance('submission-results')/lab_concept"/>
+                    <xf:delete context="instance('lab-concept-itemset')" nodeset="lab_concept" at="xs:integer(instance('concept-navigation')/@index/string())"/>
+                </xf:action>
+            </xf:submission>
+            <!-- submission for adding/removing nominals -->
+            <xf:submission id="swap-nominals" mode="asynchronous" ref="instance('submission-results')" resource="{$lab-exist}/modules/swap-nominals.xquery?conceptId={instance('concept-navigation')}&amp;nominalId={instance('selected-nominal')/@id}" method="post" replace="instance" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred: <xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+                <xf:action ev:event="xforms-submit-done">
+                    <xxforms:hide xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" dialog="change-nominal-dialog"/>
+                    <xf:insert context="instance('lab-concept-itemset')" nodeset="lab_concept" at="xs:integer(instance('concept-navigation')/@index/string())" position="after" origin="instance('submission-results')/lab_concept"/>
+                    <xf:delete context="instance('lab-concept-itemset')" nodeset="lab_concept" at="xs:integer(instance('concept-navigation')/@index/string())"/>
+                </xf:action>
+            </xf:submission>
+            <!-- submission to update comment, async -->
+            <xf:submission id="update-comment" ref="instance('lab-concept-itemset')/lab_concept[concept[@loinc_num=instance('concept-navigation')]]/comment" resource="{$lab-exist}/modules/update-comment.xquery?loincId={instance('concept-navigation')/string()}" method="post" mode="asynchronous" replace="none" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred: <xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+            <xf:action ev:event="xforms-submit-done">
+                    <xf:send submission="get-lab-concepts"/>
+                </xf:action>
+            </xf:submission>
+            <!-- submission to update assignee, async -->
+            <xf:submission id="update-assignee" resource="{$lab-exist}/modules/update-assignee.xquery?loincId={instance('concept-navigation')}&amp;assignee={instance('lab-concept-itemset')/lab_concept[concept[@loinc_num=instance('concept-navigation')]]/@assignee/string()}" method="post" mode="asynchronous" replace="none" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred: <xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+            <xf:action ev:event="xforms-submit-done">
+                    <xf:send submission="get-lab-concepts"/>
+                </xf:action>
+            </xf:submission>
+            <!-- submission for updating releasenote -->
+            <xf:submission id="update-releasenote" ref="instance('lab-concept-itemset')/lab_concept[concept[@loinc_num=instance('concept-navigation')]]/releasenote" resource="{$lab-exist}/modules/update-releasenote.xquery?loincId={instance('concept-navigation')/string()}" method="post" mode="asynchronous" replace="none" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred: <xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+            <xf:action ev:event="xforms-submit-done">
+                    <xf:send submission="get-lab-concepts"/>
+                </xf:action>
+            </xf:submission>
+            <!-- submission for updating replacement -->
+            <xf:submission id="update-retired-replacement" resource="{$lab-exist}/modules/update-retired-replacement.xquery?loincId={instance('concept-navigation')/string()}&amp;replacements={instance('lab-concept-itemset')/lab_concept[concept[@loinc_num=instance('concept-navigation')]]/retired-replacement/string()}" method="post" ref="instance('submission-results')" replace="instance" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}">
+                <xf:message ev:event="xforms-submit-error" level="modal">A submission error occurred: <xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+                <xf:action ev:event="xforms-submit-done" if="instance('submission-results')/@status != 'OK'">
+                    <xf:message ref="instance('submission-results')/@message/string()"/>
+                </xf:action>
+            <xf:action ev:event="xforms-submit-done" if="instance('submission-results')/@status = 'OK'">
+                    <xf:send submission="get-lab-concepts"/>
+                </xf:action>
+            </xf:submission>
+            <!-- submission for updating reason -->
+            <xf:submission id="update-retired-reason" resource="{$lab-exist}/modules/update-retired-reason.xquery?loincId={instance('concept-navigation')/string()}&amp;retired-reason={instance('lab-concept-itemset')/lab_concept[concept[@loinc_num=instance('concept-navigation')]]/retired-reason/string()}" method="post" ref="instance('submission-results')" replace="instance" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}">
+                <xf:message ev:event="xforms-submit-error" level="modal">A submission error occurred: <xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+            <xf:action ev:event="xforms-submit-done" if="instance('submission-results')/@status != 'OK'">
+                    <xf:message ref="instance('submission-results')/@message/string()"/>
+                </xf:action>
+                <xf:action ev:event="xforms-submit-done" if="instance('submission-results')/@status = 'OK'">
+                    <xf:send submission="get-lab-concepts"/>
+                </xf:action>
+            </xf:submission>
+            <!-- submission for mass changing initial to draft -->
+            <xf:submission id="change-initial-to-draft" ref="instance('submission-results')" resource="{$lab-exist}/modules/change-initial-to-draft.xquery?ids={string-join(instance('lab-concept-itemset')//lab_concept[@status='initial']/concept/@loinc_num/string(), ';')}&amp;newStatus={instance('selected-status')/string()}&amp;language={instance('language')}" method="post" replace="instance" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}">
+                <xf:message ev:event="xforms-submit-error" level="modal"> A submission error occurred: <xf:output value="event('error-type')"/>; Status: <xf:output value="event('response-status-code')"/>; URI: <xf:output value="event('resource-uri')"/>; Headers: <xf:output value="event('response-headers')"/>; Body: <xf:output value="event('response-body')"/>
+                </xf:message>
+                <xf:message ev:event="xforms-submit-done" if="instance('submission-results') != 'OK'"> Error changing status: <xf:output value="instance('submission-results')"/>
+                </xf:message>
+                <xf:action ev:event="xforms-submit-done">
+                    <xf:send submission="get-lab-concepts"/>
+                </xf:action>
+            </xf:submission>
+            <!-- initialization of form -->
+            <xf:action ev:event="xforms-model-construct-done">
+                <xf:send submission="get-resources-submission"/>
+                <xf:setvalue ref="instance('language')" value="if (string-length(xxf:get-session-attribute('language'))&gt;0) then (xxf:get-session-attribute('language')) else (instance('resources-instance')//resources[1]/@xml:lang/string())"/>
+                <xf:insert context="." origin="xxf:set-session-attribute('language', instance('language'))"/>
+                <xf:setvalue ref="instance('search')/search" value="xxf:get-request-parameter('search')"/>
+                <xf:setvalue ref="instance('search')/user" value="xxf:get-request-parameter('user')"/>
+                <xf:setvalue ref="instance('search')/target" value="if (xxf:get-request-parameter('target')) then xxf:get-request-parameter('target') else 'concept'"/>
+                <xf:setvalue ref="instance('search')/loinc" value="if (xxf:get-request-parameter('loinc')) then xxf:get-request-parameter('loinc') else 'false'"/>
+                <xf:send submission="get-loinc-version"/>
+                <xf:send submission="get-axes"/>
+                <xf:send submission="get-ordinals"/>
+                <xf:send submission="get-nominals"/>
+                <xf:send submission="get-units"/>
+                <xf:send submission="get-users"/>
+                <xf:send submission="user-allowed"/>
+                <xf:setvalue if="instance('user')[. = 'lab']" ref="instance('status-filter')/@initial" value="true()"/>
+                <xf:setvalue if="instance('user')[. = 'lab']" ref="instance('status-filter')/@draft" value="true()"/>
+                <xf:setvalue if="instance('user')[. = 'lab']" ref="instance('status-filter')/@update" value="true()"/>
+                <xf:setvalue if="instance('user')[. = 'lab']" ref="instance('status-filter')/@active" value="true()"/>
+                <xf:setvalue if="instance('user')[. = '']" ref="instance('status-filter')/@active" value="true()"/>
+                <xf:setvalue if="instance('user')[. = '']" ref="instance('status-filter')/@retired" value="true()"/>
+                <xf:setvalue ref="instance('search')/status" value="string-join(instance('status-filter')/@*[.='true']/local-name(), ',')"/>
+                <xf:send submission="get-lab-concepts"/>
+                <xf:setvalue ref="instance('concept-navigation')" value="instance('lab-concept-itemset')/lab_concept[1]/concept/@loinc_num"/>
+                <xf:setvalue ref="instance('concept-navigation')/@index" value="1"/>
+                <xf:setfocus control="search-labconcept-input"/>
+            </xf:action>
+            <!-- Reset index when user moves through repeat id='lab-concepts' -->
+            <xf:action ev:observer="lab-concepts" ev:event="xxforms-index-changed">
+                <xf:setvalue ref="instance('concept-navigation')" value="instance('lab-concept-itemset')/lab_concept[index('lab-concepts')]/concept/@loinc_num"/>
+                <xf:setvalue ref="instance('concept-navigation')/@index" value="index('lab-concepts')"/>
+                <xf:setvalue ref="instance('selected-unit')/@id" value="''"/>
+                <xf:setvalue ref="instance('selected-ordinal')/@id" value="''"/>
+                <xf:setvalue ref="instance('selected-nominal')/@id" value="''"/>
+            </xf:action>
+            <xxf:variable name="resources" select="instance('resources-instance')//resources[1]"/>
+        </xf:model>
+    </xhtml:head>
+    <xhtml:body>
+        <xxf:dialog id="logging" appearance="full" level="modal" close="true" draggable="true" visible="false">
+            <xhtml:table>
+                <xhtml:tr>
+                    <xhtml:td class="heading">
+                        <xf:output ref="$resources/date"/>
+                    </xhtml:td>
+                    <xhtml:td class="heading">
+                        <xf:output ref="$resources/status"/>
+                    </xhtml:td>
+                    <xhtml:td class="heading">
+                        <xf:output ref="$resources/user"/>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xf:repeat nodeset="instance('loglines')/statusChange">
+                    <xhtml:tr>
+                        <xhtml:td>
+                            <xf:output ref="@effectiveTime"/>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:output ref="@statusCode"/>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:output ref="@user"/>
+                        </xhtml:td>
+                    </xhtml:tr>
+                </xf:repeat>
+            </xhtml:table>
+        </xxf:dialog>
+        <xxf:dialog id="all-details" appearance="full" level="modal" close="true" draggable="true" visible="false">
+            <xxf:variable name="selectedLabConcept" select="instance('lab-concept-itemset')/lab_concept[concept/@loinc_num=instance('concept-navigation')]"/>
+            <xxf:variable name="selectedConcept" select="$selectedLabConcept/concept"/>
+            <xhtml:table>
+                <xhtml:tr>
+                    <xhtml:td width="48%">
+                        <xhtml:table width="100%" class="detail spaced">
+                            <xhtml:tr>
+                                <xhtml:td class="heading" colspan="2">
+                                    <xhtml:img src="/img/flags/us.png" alt="" class="padinline"/>
+                                    <xf:output value="'English'"/>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <xf:repeat nodeset="$selectedConcept/*[@name]">
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label" width="20%">
+                                        <xf:output ref="@name"/>
+                                    </xhtml:td>
+                                    <xhtml:td width="30%">
+                                        <xf:output ref="text()"/>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                            </xf:repeat>
+                        <xf:repeat nodeset="$selectedConcept/map">
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label" width="20%">
+                                        <xf:output ref="'Maps to'"/>
+                                    </xhtml:td>
+                                    <xhtml:td width="30%">
+                                        <xf:output ref="concat(@to, ': ', @comment)"/>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                            </xf:repeat>
+                        </xhtml:table>
+                    </xhtml:td>
+                    <xhtml:td width="48%">
+                        <xhtml:table width="100%" align="right" class="detail spaced">
+                            <xhtml:tr>
+                                <xhtml:td class="heading" colspan="2">
+                                    <xhtml:img src="/img/flags/nl.png" alt="" class="padinline"/>
+                                    <xf:output value="'Nederlands'"/>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <xf:repeat nodeset="$selectedConcept/concept/*">
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label" width="20%">
+                                        <xf:output ref="@name"/>
+                                    </xhtml:td>
+                                    <xhtml:td width="30%">
+                                        <xf:output ref="text()"/>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                            </xf:repeat>
+                            <xhtml:tr>
+                                <xhtml:td class="heading" colspan="2">
+                                    <xf:output value="'Lab concept attributes'"/>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <xf:repeat nodeset="$selectedLabConcept/@*">
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label" width="20%">
+                                        <xf:output ref="local-name(.)"/>
+                                    </xhtml:td>
+                                    <xhtml:td width="30%">
+                                        <xf:output ref="string()"/>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                            </xf:repeat>
+                        </xhtml:table>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+        </xxf:dialog>
+        <xxf:dialog id="confirm-retire-dialog" appearance="full" level="modal" close="false" draggable="true" visible="false">
+            <xf:label>
+                <xf:output ref="$resources/areyousure"/>
+            </xf:label>
+            <xf:trigger appearance="compact">
+                <xf:label ref="$resources/yes"/>
+                <xf:action ev:event="DOMActivate">
+                    <xf:send submission="change-concept-status"/>
+                    <xxforms:hide xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" dialog="confirm-retire-dialog"/>
+                </xf:action>
+            </xf:trigger>
+            <xf:trigger appearance="compact">
+                <xf:label ref="$resources/no"/>
+                <xf:action ev:event="DOMActivate">
+                    <xxforms:hide xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" dialog="confirm-retire-dialog"/>
+                </xf:action>
+            </xf:trigger>
+        </xxf:dialog>
+        <xxf:dialog id="confirm-initial-to-draft" appearance="full" level="modal" close="false" draggable="true" visible="false">
+            <xf:label>
+                <xf:output ref="$resources/areyousure"/>
+            </xf:label>
+            <xf:trigger appearance="compact">
+                <xf:label ref="$resources/yes"/>
+                <xf:action ev:event="DOMActivate">
+                    <xf:send submission="change-initial-to-draft"/>
+                    <xxforms:hide xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" dialog="confirm-initial-to-draft"/>
+                </xf:action>
+            </xf:trigger>
+            <xf:trigger appearance="compact">
+                <xf:label ref="$resources/no"/>
+                <xf:action ev:event="DOMActivate">
+                    <xxforms:hide xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" dialog="confirm-initial-to-draft"/>
+                </xf:action>
+            </xf:trigger>
+        </xxf:dialog>
+        <xxf:dialog id="change-ordinal-dialog" appearance="full" level="model" close="true" draggable="true" visible="false">
+            <xf:select1 ref="instance('selected-ordinal')/@id" style="width:10px; max-width:20em;" xxf:refresh-items="false">
+                <xf:label ref="concat($resources/select, ' ', $resources/ordinal)"/>
+                <xf:item>
+                    <xf:label ref="$resources/choose"/>
+                    <xf:value ref="''"/>
+                </xf:item>
+                <xf:item>
+                    <xf:label ref="concat($resources/remove, ' ', $resources/ordinal)"/>
+                    <xf:value ref="'---'"/>
+                </xf:item>
+                <xf:itemset nodeset="instance('ordinals')/valueSet">
+                    <xf:label ref="@displayName"/>
+                    <xf:value ref="@id"/>
+                </xf:itemset>
+                <xf:action ev:event="xforms-value-changed">
+                    <xf:send submission="swap-ordinals"/>
+                </xf:action>
+            </xf:select1>
+        </xxf:dialog>
+        <xxf:dialog id="change-nominal-dialog" appearance="full" level="model" close="true" draggable="true" visible="false">
+            <xf:select1 ref="instance('selected-nominal')/@id" style="width:10px; max-width:20em;" xxf:refresh-items="false">
+                <xf:label ref="concat($resources/select, ' ', $resources/nominal)"/>
+                <xf:item>
+                    <xf:label ref="$resources/choose"/>
+                    <xf:value ref="''"/>
+                </xf:item>
+                <xf:item>
+                    <xf:label ref="concat($resources/remove, ' ', $resources/nominal)"/>
+                    <xf:value ref="'---'"/>
+                </xf:item>
+                <xf:itemset nodeset="instance('nominals')/refset">
+                    <xf:label ref="@preferredTerm"/>
+                    <xf:value ref="@conceptId"/>
+                </xf:itemset>
+                <xf:action ev:event="xforms-value-changed">
+                    <xf:send submission="swap-nominals"/>
+                </xf:action>
+            </xf:select1>
+        </xxf:dialog>
+        <xxf:dialog id="change-unit-dialog" appearance="full" level="model" close="true" draggable="true" visible="false">
+            <xf:select1 ref="instance('selected-unit')/@id" style="width:10px;max-width:20em;" xxf:refresh-items="false">
+                <xf:label ref="concat($resources/select, ' ', $resources/units)"/>
+                <xf:item>
+                    <xf:label ref="$resources/choose"/>
+                    <xf:value ref="''"/>
+                </xf:item>
+                <xf:item>
+                    <xf:label ref="concat($resources/remove, ' ', $resources/units)"/>
+                    <xf:value ref="'---'"/>
+                </xf:item>
+                <xf:itemset nodeset="instance('units')/unit">
+                    <xf:label ref="concat(rm,' - ',nlname)"/>
+                    <xf:value ref="@id"/>
+                </xf:itemset>
+                <xf:action ev:event="xforms-value-changed">
+                    <xf:send submission="swap-unit"/>
+                </xf:action>
+            </xf:select1>
+        </xxf:dialog>
+        <xf:group ref=".[instance('lab-concept-itemset')/local-name() = 'locked']">
+            <xhtml:h1>Labcodeset is offline for maintenance</xhtml:h1>
+            </xf:group>
+    <xf:group ref=".[not(instance('lab-concept-itemset')/local-name() = 'locked')]">
+            <xhtml:table width="100%">
+                <xhtml:tr>
+                    <!-- search input box -->
+                    <xhtml:td>
+                        <xf:output ref="$resources/searchterms"/>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xf:input ref="instance('search')/search" id="search-labconcept-input" style="min-width:30em">
+                            <xf:hint appearance="minimal">Bv: hemo sca:kwant -sys:serum err:nounit</xf:hint>
+                            <xf:action ev:event="DOMActivate">
+                                <xf:send submission="get-lab-concepts"/>
+                                <xf:setindex repeat="lab-concepts" index="1"/>
+                            </xf:action>
+                        </xf:input>
+                        <xf:trigger appearance="compact">
+                            <xf:label ref="$resources/search"/>
+                            <xf:action ev:event="DOMActivate">
+                                <xf:send submission="get-lab-concepts"/>
+                                <xf:setindex repeat="lab-concepts" index="1"/>
+                            </xf:action>
+                        </xf:trigger>
+                        <xf:trigger appearance="minimal">
+                            <xf:label ref="$resources/help"/>
+                            <xf:action ev:event="DOMActivate">
+                                <xforms:load xmlns:xforms="http://www.w3.org/2002/xforms" show="new" resource="https://informatiestandaarden.nictiz.nl/wiki/Landingspagina_Labcodeset#Handleiding_Applicatie"/>
+                            </xf:action>
+                        </xf:trigger>
+                    </xhtml:td>
+                    <xhtml:td/>
+                    <xhtml:td>
+                        <xf:group ref="instance('version')" style="float:right">
+                            <!-- checkboxes for concept per status-->
+                            <xf:trigger appearance="minimal">
+                                <!-- Note: Need to delete this initial status once cleaning of existing data is completed. -->
+                                <xf:label ref="concat($resources/loinc, ' ', @version,' ',@effectiveDate, ' license')"/>
+                                <xf:action ev:event="DOMActivate">
+                                    <xf:message>This material contains content from LOINC (http://loinc.org). LOINC is copyright © 1995-2020, Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc. </xf:message>
+                                </xf:action>
+                            </xf:trigger>
+                        </xf:group>
+                        <xhtml:div class="buttons">
+                            <xf:group ref="instance('version')[localization]">
+                                <xf:output style="color: #7a6e62;font-weight: bold;" ref="concat($resources/user,': ')"/>
+                                <xf:output style="color: #7a6e62;font-weight: bold;font-size: medium;" value="instance('lab-concept-itemset')/@current-user"/>
+                                <xf:select1 ref="instance('search')/@language" class="auto-width">
+                                    <xf:item>
+                                        <xf:label>Nederlands</xf:label>
+                                        <xf:value>nl-NL</xf:value>
+                                    </xf:item>
+                                    <xf:item>
+                                        <xf:label>English</xf:label>
+                                        <xf:value>en-US</xf:value>
+                                    </xf:item>
+                                    <xf:action ev:event="xforms-value-changed">
+                                        <xf:setvalue ref="instance('language')" value="context()"/>
+                                    </xf:action>
+                                </xf:select1>
+                            </xf:group>
+                            <xf:group ref="instance('search')[string-length(@language)&gt;0]">
+                                <xhtml:img src="/img/flags/{lower-case(substring(instance('search')/@language,4,2))}.png" alt="" class="padinline"/>
+                            </xf:group>
+                        </xhtml:div>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xf:group ref=".[instance('user')='lab']">
+                    <!-- Filters on status etc. -->
+                    <xhtml:tr>
+                        <xhtml:td/>
+                        <xhtml:td>
+                            <!-- search loinc yes/no -->
+                            <xf:input ref="instance('search')/loinc" class="boolean"/>
+                            <xf:output ref="$resources/loinc"/>
+                            <xf:input ref="instance('search')/prerelease" class="boolean"/>
+                            <xf:output ref="'prerelease'"/>
+                            <!-- checkboxes for concept per status-->
+                            <!-- Note: Only show when not searching for loinc or prerelease, those will return all results  -->
+                            <xf:group ref=".[instance('search')/loinc = 'false'][instance('search')/prerelease = 'false']">
+                                <xf:input ref="instance('status-filter')/@initial" class="boolean">
+                                    <xf:hint>initial</xf:hint>
+                                    <xf:action ev:event="xforms-value-changed">
+                                        <xf:setvalue ref="instance('search')/status" value="string-join(instance('status-filter')/@*[.='true']/local-name(), ',')"/>
+                                    </xf:action>
+                                </xf:input>
+                                <xhtml:img src="/img/node-snew.png" alt="node-sdraft.png" style="margin-left: -7px;"/>
+                                <xf:input ref="instance('status-filter')/@draft" class="boolean">
+                                    <xf:hint>draft</xf:hint>
+                                    <xf:action ev:event="xforms-value-changed">
+                                        <xf:setvalue ref="instance('search')/status" value="string-join(instance('status-filter')/@*[.='true']/local-name(), ',')"/>
+                                    </xf:action>
+                                </xf:input>
+                                <xhtml:img src="/img/node-sdraft.png" alt="node-sdraft.png" style="margin-left: -7px;"/>
+                                <xf:input ref="instance('status-filter')/@active" class="boolean">
+                                    <xf:hint>active</xf:hint>
+                                    <xf:action ev:event="xforms-value-changed">
+                                        <xf:setvalue ref="instance('search')/status" value="string-join(instance('status-filter')/@*[.='true']/local-name(), ',')"/>
+                                    </xf:action>
+                                </xf:input>
+                                <xhtml:img src="/img/node-sactive.png" alt="node-sactive.png" style="margin-left: -7px;"/>
+                                <xf:input ref="instance('status-filter')/@retired" class="boolean">
+                                    <xf:hint>retired</xf:hint>
+                                    <xf:action ev:event="xforms-value-changed">
+                                        <xf:setvalue ref="instance('search')/status" value="string-join(instance('status-filter')/@*[.='true']/local-name(), ',')"/>
+                                    </xf:action>
+                                </xf:input>
+                                <xhtml:img src="/img/node-sretired.png" alt="node-sretired.png" style="margin-left: -7px;"/>
+                                <xf:input ref="instance('status-filter')/@update" class="boolean">
+                                    <xf:hint>update</xf:hint>
+                                    <xf:action ev:event="xforms-value-changed">
+                                        <xf:setvalue ref="instance('search')/status" value="string-join(instance('status-filter')/@*[.='true']/local-name(), ',')"/>
+                                    </xf:action>
+                                </xf:input>
+                                <xhtml:img src="/img/node-supdate.png" alt="node-supdate.png" style="margin-left: -7px;"/>
+                                <xf:input ref="instance('search')/onlyErrors" class="boolean">
+                                    <xf:hint>only errors</xf:hint>
+                                    <xf:action ev:event="xforms-value-changed"/>
+                                </xf:input>
+                                <xhtml:img src="/img/exclamation.gif" alt="errors" style="margin-left: -7px;"/>
+                                <xf:input ref="instance('search')/onlyComments" class="boolean">
+                                    <xf:hint>only comments</xf:hint>
+                                    <xf:action ev:event="xforms-value-changed"/>
+                                </xf:input>
+                                <xhtml:img src="/img/bubble16.png" alt="comments" style="margin-left: -7px;"/>
+                            </xf:group>
+                        </xhtml:td>
+                    </xhtml:tr>
+                </xf:group>
+            </xhtml:table>
+            <!-- Filters on axes -->
+            <xhtml:table width="100%">
+                <xf:group ref=".[instance('search')/loinc = 'true' or instance('search')/prerelease = 'true']">
+                    <xhtml:tr>
+                        <xhtml:td colspan="10">When searching LOINC or prerelease, only simple text queries are possible.</xhtml:td>
+                    </xhtml:tr>
+                </xf:group>
+                <xf:group ref=".[instance('user')='lab'][instance('search')/loinc = 'false'][instance('search')/prerelease = 'false'][not(matches(instance('search')/search, '^\s*[0-9]+\-[0-9]\s*$'))]">
+                    <xhtml:tr>
+                        <xhtml:td>
+                            <xf:output ref="concat($resources/edited-by, ': ')"/>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:select1 ref="instance('selected-user')" xxf:refresh-items="false" appearance="minimal">
+                                <xf:itemset nodeset="instance('users')/user">
+                                    <xf:label ref="."/>
+                                    <xf:value ref="."/>
+                                </xf:itemset>
+                                <xf:action ev:event="xforms-value-changed">
+                                    <xf:setvalue ref="instance('search')/user" value="instance('selected-user')"/>
+                                    <xf:action ev:event="DOMActivate">
+                                        <xf:send submission="get-lab-concepts"/>
+                                    </xf:action>
+                                </xf:action>
+                            </xf:select1>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:output ref="concat($resources/assignee, ': ')"/>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:select1 ref="instance('search')/assignee" xxf:refresh-items="false">
+                                <xf:itemset nodeset="instance('users')/user">
+                                    <xf:label ref="."/>
+                                    <xf:value ref="."/>
+                                </xf:itemset>
+                                <xf:action ev:event="xforms-value-changed">
+                                    <xf:action ev:event="DOMActivate">
+                                        <xf:send submission="get-lab-concepts"/>
+                                    </xf:action>
+                                </xf:action>
+                            </xf:select1>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    </xf:group>
+            <xf:group ref=".[instance('search')/loinc = 'false'][instance('search')/prerelease = 'false'][not(matches(instance('search')/search, '^\s*[0-9]+\-[0-9]\s*$'))]">
+                    <xhtml:tr>
+                        <xhtml:td>
+                            <xf:output ref="'Filters'"/>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:select1 ref="instance('search')/property" xxf:refresh-items="false" class="auto-width">
+                                <xf:label ref="$resources/loinc_col_property"/>
+                                <xf:itemset nodeset="instance('axes')/property/value">
+                                    <xf:label ref="."/>
+                                    <xf:value ref="."/>
+                                </xf:itemset>
+                                <xf:action ev:event="xforms-value-changed">
+                                    <xf:setvalue ref="instance('search')/search" value="'*'" if="string-length(instance('search')/search) = 0"/>
+                                    <xf:send submission="get-lab-concepts"/>
+                                </xf:action>
+                            </xf:select1>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:select1 ref="instance('search')/timing" xxf:refresh-items="false" class="auto-width">
+                                <xf:label ref="$resources/loinc_col_time_aspct"/>
+                                <xf:itemset nodeset="instance('axes')/timing/value">
+                                    <xf:label ref="."/>
+                                    <xf:value ref="."/>
+                                </xf:itemset>
+                                <xf:action ev:event="xforms-value-changed">
+                                    <xf:setvalue ref="instance('search')/search" value="'*'" if="string-length(instance('search')/search) = 0"/>
+                                    <xf:send submission="get-lab-concepts"/>
+                                </xf:action>
+                            </xf:select1>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:select1 ref="instance('search')/system" xxf:refresh-items="false" class="auto-width">
+                                <xf:label ref="$resources/loinc_col_system"/>
+                                <xf:itemset nodeset="instance('axes')/system/value">
+                                    <xf:label ref="."/>
+                                    <xf:value ref="."/>
+                                </xf:itemset>
+                                <xf:action ev:event="xforms-value-changed">
+                                    <xf:setvalue ref="instance('search')/search" value="'*'" if="string-length(instance('search')/search) = 0"/>
+                                    <xf:send submission="get-lab-concepts"/>
+                                </xf:action>
+                            </xf:select1>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:select1 ref="instance('search')/scale" xxf:refresh-items="false" class="auto-width">
+                                <xf:label ref="$resources/loinc_col_scale_typ"/>
+                                <xf:itemset nodeset="instance('axes')/scale/value">
+                                    <xf:label ref="."/>
+                                    <xf:value ref="."/>
+                                </xf:itemset>
+                                <xf:action ev:event="xforms-value-changed">
+                                    <xf:setvalue ref="instance('search')/search" value="'*'" if="string-length(instance('search')/search) = 0"/>
+                                    <xf:send submission="get-lab-concepts"/>
+                                </xf:action>
+                            </xf:select1>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:select1 ref="instance('search')/class" xxf:refresh-items="false" class="auto-width">
+                                <xf:label ref="$resources/loinc_col_class"/>
+                                <xf:itemset nodeset="instance('axes')/class/value">
+                                    <xf:label ref="."/>
+                                    <xf:value ref="."/>
+                                </xf:itemset>
+                                <xf:action ev:event="xforms-value-changed">
+                                    <xf:setvalue ref="instance('search')/search" value="'*'" if="string-length(instance('search')/search) = 0"/>
+                                    <xf:send submission="get-lab-concepts"/>
+                                </xf:action>
+                            </xf:select1>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:trigger appearance="minimal">
+                                <xf:label>
+                                    <xhtml:img src="/img/delete16.png" alt="Clear"/>
+                                </xf:label>
+                                <xf:action ev:event="DOMActivate">
+                                    <xf:setvalue ref="instance('search')/property" value=""/>
+                                    <xf:setvalue ref="instance('search')/timing" value=""/>
+                                    <xf:setvalue ref="instance('search')/system" value=""/>
+                                    <xf:setvalue ref="instance('search')/scale" value=""/>
+                                    <xf:setvalue ref="instance('search')/class" value=""/>
+                                    <xf:send submission="get-lab-concepts"/>
+                                </xf:action>
+                            </xf:trigger>
+                        </xhtml:td>
+                    </xhtml:tr>
+                </xf:group>
+            </xhtml:table>
+            <!-- Result list for lab concepts -->
+            <xhtml:div class="h2">
+                <xhtml:span style="margin-right: 1em;">
+                    <xf:output ref="concat($resources/results, ' ', instance('lab-concept-itemset')/@count, ' / ', instance('lab-concept-itemset')/@total)"/>
+                    </xhtml:span>
+            </xhtml:div>
+            <xhtml:span class="buttons">
+                <xf:trigger ref=".[xs:integer(instance('lab-concept-itemset')/@total) &gt; xs:integer(instance('lab-concept-itemset')/@count)]" appearance="compact">
+                    <xf:label ref="$resources/show-all"/>
+                    <xf:hint ref="$resources/show-all-hint"/>
+                    <xf:action ev:event="DOMActivate">
+                        <xf:setvalue ref="instance('search')/showAll" value="'true'"/>
+                        <xf:send submission="get-lab-concepts"/>
+                        <xf:setindex repeat="lab-concepts" index="1"/>
+                    </xf:action>
+                </xf:trigger>
+                <xf:group ref="instance('lab-concept-itemset')//lab_concept[@status='initial']">
+                    <xf:trigger appearance="compact">
+                        <xf:label>
+                            <xhtml:img src="/img/node-snew.png" alt=""/>
+                            <xhtml:img src="/img/arrowright.png" alt=""/>
+                            <xhtml:img src="/img/node-sdraft.png" alt=""/>
+                        </xf:label>
+                        <xf:hint ref="$resources/set-status-to-draft"/>
+                        <xf:action ev:event="DOMActivate">
+                            <xxf:show dialog="confirm-initial-to-draft"/>
+                        </xf:action>
+                    </xf:trigger>
+                </xf:group>
+            </xhtml:span>
+            <xhtml:div style="width: 100%; max-height: 300px; overflow-x: auto; overflow-y: auto;">
+                <xhtml:table width="100%" class="detail zebra-table">
+                    <xhtml:tr>
+                        <xhtml:td class="heading" style="min-width: 120px">
+                            <xf:output ref="$resources/status"/>
+                        </xhtml:td>
+                        <xhtml:td class="heading" style="min-width: 90px">
+                            <xf:output ref="$resources/loinc_col_loinc_num"/>
+                        </xhtml:td>
+                        <xhtml:td class="heading">
+                            <xf:output ref="$resources/loinc_col_long_common_name"/>
+                        </xhtml:td>
+                        <xhtml:td class="heading">
+                            <xf:output ref="$resources/loinc_col_component"/>
+                        </xhtml:td>
+                        <xhtml:td class="heading">
+                            <xf:output ref="$resources/loinc_col_property"/>
+                        </xhtml:td>
+                        <xhtml:td class="heading">
+                            <xf:output ref="$resources/loinc_col_time_aspct"/>
+                        </xhtml:td>
+                        <xhtml:td class="heading">
+                            <xf:output ref="$resources/loinc_col_system"/>
+                        </xhtml:td>
+                        <xhtml:td class="heading">
+                            <xf:output ref="$resources/loinc_col_scale_typ"/>
+                        </xhtml:td>
+                        <xhtml:td class="heading">
+                            <xf:output ref="$resources/loinc_col_method_typ"/>
+                        </xhtml:td>
+                        <xhtml:td class="heading">
+                            <xf:output ref="$resources/outcome"/>
+                        </xhtml:td>
+                        <xhtml:td class="heading">
+                            <xf:output ref="$resources/loinc_col_orderobs"/>
+                        </xhtml:td>
+                        </xhtml:tr>
+                    <xxf:variable name="searchlang" select="instance('search')/@language"/>
+                    <xf:repeat nodeset="instance('lab-concept-itemset')/lab_concept/concept" id="lab-concepts" xxf:external-events="keydown-pressed keyup-pressed">
+                        <xhtml:tr class="zebra-row-{if (position() mod 2 = 0) then 'even' else 'odd'}">
+                            <xhtml:td>
+                                <xxf:variable name="cstatus" select="../@status"/>
+                                <xxf:variable name="statusIcon" select="if (../@status='potential') then '/img/node-s.png' else if (../@status='initial') then '/img/node-snew.png' else concat('/img/node-s', $cstatus, '.png')"/>
+                                <!-- In non-production environment, issue a warning -->
+                                <xxf:variable name="foureyes" select="if (xxf:get-session-attribute('username') != ../@user) then 'ok' else if ($lab-external-exist = 'https://labterminologie.nl/lab') then 'nok' else 'warn' "/>
+                                <xhtml:img src="{$statusIcon}" alt="{$statusIcon}"/>
+                                <!-- For status change, user must be member of group lab.-->
+                                <xf:group ref=".[instance('user')='lab'][not(string-length(../@level) &gt; 2)]">
+                                    <!-- initial, potential -> draft -->
+                                    <xf:trigger appearance="compact" ref=".[../@status=('initial','potential')]">
+                                        <xf:label>
+                                            <xhtml:img src="/img/node-sdraft.png" alt=""/>
+                                        </xf:label>
+                                        <xf:hint ref="$resources/set-status-to-draft"/>
+                                        <xf:action ev:event="DOMActivate">
+                                            <xf:setvalue ref="instance('concept-navigation')" value="instance('lab-concept-itemset')/lab_concept[index('lab-concepts')]/concept/@loinc_num"/>
+                                            <xf:setvalue ref="instance('selected-status')" value="'draft'"/>
+                                            <xf:send submission="change-concept-status"/>
+                                        </xf:action>
+                                    </xf:trigger>
+                                    <!-- draft, update, -> active -->
+                                    <xf:trigger appearance="compact" ref=".[../@status=('draft','update')]">
+                                        <xf:label>
+                                            <xhtml:img src="/img/node-sactive.png" alt=""/>
+                                        </xf:label>
+                                        <xf:hint ref="$resources/set-status-to-active"/>
+                                        <xf:action ev:event="DOMActivate" if=".[($foureyes != 'nok')]">
+                                            <xf:message level="modal" if="$foureyes='warn'">You cannot make your own concept active yourself (Close dialog to ignore)</xf:message>
+                                            <xf:setvalue ref="instance('concept-navigation')" value="instance('lab-concept-itemset')/lab_concept[index('lab-concepts')]/concept/@loinc_num"/>
+                                            <xf:setvalue ref="instance('selected-status')" value="'active'"/>
+                                            <xf:send submission="change-concept-status"/>
+                                        </xf:action>
+                                        <xf:action ev:event="DOMActivate" if=".[($foureyes = 'nok')]">
+                                            <xf:message level="modal">You cannot make your own concept active yourself</xf:message>
+                                        </xf:action>
+                                        </xf:trigger>
+                                    <!-- initial, draft -> rejected -->
+                                    <xf:trigger appearance="compact" ref=".[../@status=('initial','draft')]">
+                                        <xf:label>
+                                            <xhtml:img src="/img/node-srejected.png" alt=""/>
+                                        </xf:label>
+                                        <xf:hint ref="$resources/set-status-to-rejected"/>
+                                        <xf:action ev:event="DOMActivate">
+                                            <xf:setvalue ref="instance('concept-navigation')" value="instance('lab-concept-itemset')/lab_concept[index('lab-concepts')]/concept/@loinc_num"/>
+                                            <xf:setvalue ref="instance('selected-status')" value="'rejected'"/>
+                                            <xf:send submission="change-concept-status"/>
+                                        </xf:action>
+                                    </xf:trigger>
+                                    <!-- active -> update -->
+                                    <xf:trigger appearance="compact" ref=".[../@status=('active')]">
+                                        <xf:label>
+                                            <xhtml:img src="/img/node-supdate.png" alt=""/>
+                                        </xf:label>
+                                        <xf:hint ref="$resources/set-status-to-update"/>
+                                        <xf:action ev:event="DOMActivate">
+                                            <xf:setvalue ref="instance('concept-navigation')" value="instance('lab-concept-itemset')/lab_concept[index('lab-concepts')]/concept/@loinc_num"/>
+                                            <xf:setvalue ref="instance('selected-status')" value="'update'"/>
+                                            <xf:send submission="change-concept-status"/>
+                                        </xf:action>
+                                    </xf:trigger>
+                                    <!-- active -> retired -->
+                                    <xf:trigger appearance="compact" ref=".[../@status=('active', 'update')]">
+                                        <xf:label>
+                                            <xhtml:img src="/img/node-sretired.png" alt=""/>
+                                        </xf:label>
+                                        <xf:hint ref="$resources/set-status-to-retired"/>
+                                        <xf:action ev:event="DOMActivate" if="string-length(instance('lab-concept-itemset')/lab_concept[index('lab-concepts')]/retired-reason) &gt; 0">
+                                            <xf:setvalue ref="instance('concept-navigation')" value="instance('lab-concept-itemset')/lab_concept[index('lab-concepts')]/concept/@loinc_num"/>
+                                            <xf:setvalue ref="instance('selected-status')" value="'retired'"/>
+                                            <xxf:show dialog="confirm-retire-dialog"/>
+                                        </xf:action>
+                                        <xf:action ev:event="DOMActivate" if="string-length(instance('lab-concept-itemset')/lab_concept[index('lab-concepts')]/retired-reason) = 0">
+                                            <xf:message ref="concat($resources/retired-reason, ' is absent')"/>
+                                        </xf:action>
+                                    </xf:trigger>
+                                    <xf:trigger appearance="compact" ref=".[../@status=('retired')][instance('user')/@admin='true']">
+                                        <xf:label>
+                                            <xhtml:img src="/img/node-supdate.png" alt=""/>
+                                        </xf:label>
+                                        <xf:hint ref="$resources/set-status-to-update"/>
+                                        <xf:action ev:event="DOMActivate">
+                                            <xf:setvalue ref="instance('concept-navigation')" value="instance('lab-concept-itemset')/lab_concept[index('lab-concepts')]/concept/@loinc_num"/>
+                                            <xf:setvalue ref="instance('selected-status')" value="'update'"/>
+                                            <xf:send submission="change-concept-status"/>
+                                        </xf:action>
+                                    </xf:trigger>
+                                </xf:group>
+                                <xf:group ref=".[../errors[error]]">
+                                    <xhtml:img src="/img/exclamation.gif" alt="Error"/>
+                                </xf:group>
+                                <xf:group ref=".[../errors[warning]]">
+                                    <xhtml:img src="/img/exclamation16.png" alt="Warning"/>
+                                </xf:group>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xf:group ref=".[../@status='retired']">
+                                    <xhtml:del>
+                                        <xf:output ref="concat(../@level, ' ', @loinc_num)"/>
+                                    </xhtml:del>
+                                </xf:group>
+                                <xf:group ref=".[../@status!='retired']">
+                                    <xf:output ref="concat(../@level, ' ', @loinc_num)"/>
+                                </xf:group>
+                                <xhtml:a href="{concat('https://loinc.org/', @loinc_num)}" target="_blank" style="float: right;">
+                                    <xhtml:img src="/img/externallink16.png" alt="loinc.org"/>
+                                </xhtml:a>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xxf:variable name="value" select="if (concept/longName) then (concept/longName) else (longName)"/>
+                                <xxf:variable name="lang" select="if (concept/longName) then 'nl-NL' else 'en-US'"/>
+                                <xhtml:img src="/img/flags/{lower-case(substring($lang,4,2))}.png" alt="" class="padinline"/>
+                                <xf:group ref=".[../@status='retired']">
+                                    <xhtml:del>
+                                        <xf:output ref="$value"/>
+                                    </xhtml:del>
+                                </xf:group>
+                                <xf:group ref=".[../@status!='retired']">
+                                    <xf:output ref="$value"/>
+                                </xf:group>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xf:group ref=".[concept/component]">
+                                    <xhtml:img src="/img/flags/nl.png" alt="" class="padinline"/>
+                                </xf:group>
+                                <xf:output ref="if (concept/component) then (concept/component) else (component)"/>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xf:output ref="if (concept/property) then (concept/property) else (property)"/>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xf:output ref="if (concept/timing) then (concept/timing) else (timing)"/>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xf:output ref="if (concept/system) then (concept/system) else (system)"/>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xf:output ref="if (concept/scale) then (concept/scale) else (scale)"/>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xf:output ref="if (concept/method) then (concept/method) else (method)"/>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xxf:variable name="unitId" select="../units/unit/@ref"/>
+                                <xxf:variable name="thisUnit" select="instance('units')/unit[@id=$unitId]"/>
+                                <xf:output ref="if (../units/unit) then $thisUnit//rm else if (../outcomes/valueSet) then ../outcomes/valueSet/@displayName/string() else if (../outcomes/refset) then ../outcomes/refset/@preferredTerm/string() else outcomes/text()"/>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xf:output ref="orderObs"/>
+                            </xhtml:td>
+                            </xhtml:tr>
+                    </xf:repeat>
+                </xhtml:table>
+            </xhtml:div>
+            <!-- Details for lab concepts. -->
+            <xxf:variable name="selectedLabConcept" select="instance('lab-concept-itemset')/lab_concept[concept/@loinc_num=instance('concept-navigation')]"/>
+            <xxf:variable name="selectedConcept" select="$selectedLabConcept/concept"/>
+            <xf:group ref="$selectedConcept">
+                <xhtml:div class="h2">
+                    <xf:output ref="concat($resources/details, ' ', $selectedConcept/@loinc_num)"/>
+                </xhtml:div>
+                <xhtml:span class="buttons">
+                    <xf:trigger appearance="compact">
+                        <xf:label>
+                            <xf:output ref="$resources/details"/>
+                        </xf:label>
+                        <xf:action ev:event="DOMActivate">
+                            <xxf:show dialog="all-details"/>
+                        </xf:action>
+                    </xf:trigger>
+                    <xf:group ref=".[instance('user')[. = 'lab']]">
+                        <xf:trigger appearance="compact">
+                            <xf:label>
+                                <xf:output ref="$resources/logging"/>
+                            </xf:label>
+                            <xf:action ev:event="DOMActivate">
+                                <xf:send submission="get-loglines"/>
+                                <!-- Dialog shown after submission completes -->
+                            </xf:action>
+                        </xf:trigger>
+                    </xf:group>
+                    </xhtml:span>
+                <!-- Table with Details -->
+                <xhtml:table width="100%" class="detail spaced">
+                    <xhtml:tr>
+                        <xhtml:td class="item-label" width="20%">
+                            <xf:output ref="$resources/loinc_col_loinc_num"/>
+                        </xhtml:td>
+                        <xhtml:td width="30%">
+                            <xf:output ref="@loinc_num"/>
+                        </xhtml:td>
+                        <xhtml:td class="item-label" width="20%">
+                            <xf:output ref="$resources/user"/>
+                        </xhtml:td>
+                        <xhtml:td width="30%">
+                            <xf:output ref="../@user/string()"/>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr>
+                        <xhtml:td class="item-label" width="20%">
+                            <xf:output ref="$resources/status"/>
+                        </xhtml:td>
+                        <xhtml:td width="30%">
+                            <xf:output ref="@status"/>
+                        </xhtml:td>
+                        <xhtml:td class="item-label" width="20%">
+                            <xf:output ref="$resources/loinc_col_class"/>
+                        </xhtml:td>
+                        <xhtml:td width="30%">
+                            <xf:output ref="class"/>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr>
+                        <xhtml:td class="item-label">
+                            <xf:output ref="$resources/loinc_col_component"/>
+                            <xf:group ref=".[concept/component]">
+                                <xhtml:div class="buttons">
+                                    <xhtml:img src="/img/flags/nl.png" alt="" class="padinline"/>
+                                </xhtml:div>
+                            </xf:group>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:output ref="if (concept/component) then (concept/component) else (component)"/>
+                        </xhtml:td>
+                        <xhtml:td class="item-label">
+                            <xf:output ref="$resources/loinc_col_property"/>
+                            <xf:group ref=".[concept/property]">
+                                <xhtml:div class="buttons">
+                                    <xhtml:img src="/img/flags/nl.png" alt="" class="padinline"/>
+                                </xhtml:div>
+                            </xf:group>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:output ref="if (concept/property) then (concept/property) else (property)"/>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr>
+                        <xhtml:td class="item-label">
+                            <xf:output ref="$resources/loinc_col_time_aspct"/>
+                            <xf:group ref=".[concept/timing]">
+                                <xhtml:div class="buttons">
+                                    <xhtml:img src="/img/flags/nl.png" alt="" class="padinline"/>
+                                </xhtml:div>
+                            </xf:group>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:output ref="if (concept/timing) then (concept/timing) else (timing)"/>
+                        </xhtml:td>
+                        <xhtml:td class="item-label">
+                            <xf:output ref="$resources/loinc_col_system"/>
+                            <xf:group ref=".[concept/system]">
+                                <xhtml:div class="buttons">
+                                    <xhtml:img src="/img/flags/nl.png" alt="" class="padinline"/>
+                                </xhtml:div>
+                            </xf:group>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:output ref="if (concept/system) then (concept/system) else (system)"/>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr>
+                        <xhtml:td class="item-label">
+                            <xf:output ref="$resources/loinc_col_scale_typ"/>
+                            <xf:group ref=".[concept/scale]">
+                                <xhtml:div class="buttons">
+                                    <xhtml:img src="/img/flags/nl.png" alt="" class="padinline"/>
+                                </xhtml:div>
+                            </xf:group>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:output ref="if (concept/scale) then (concept/scale) else (scale)"/>
+                        </xhtml:td>
+                        <xhtml:td class="item-label">
+                            <xf:output ref="$resources/loinc_col_method_typ"/>
+                            <xf:group ref=".[concept/method]">
+                                <xhtml:div class="buttons">
+                                    <xhtml:img src="/img/flags/nl.png" alt="" class="padinline"/>
+                                </xhtml:div>
+                            </xf:group>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:output ref="if (concept/method) then (concept/method) else (method)"/>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr>
+                        <xhtml:td class="item-label">
+                            <xf:output ref="$resources/loinc_col_long_common_name"/>
+                            <xf:group ref=".[concept/longName]">
+                                <xhtml:div class="buttons">
+                                    <xhtml:img src="/img/flags/nl.png" alt="" class="padinline"/>
+                                </xhtml:div>
+                            </xf:group>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:group ref="concept/longName">
+                                <xf:output ref="."/>
+                            </xf:group>
+                        </xhtml:td>
+                        <xhtml:td class="item-label">
+                            <xf:output ref="$resources/description"/>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xxf:variable name="Allowed" select="if ($selectedLabConcept[@status = 'update' or @status = 'draft'] and instance('user')[. = 'lab']) then true() else false()"/>
+                            <xf:group ref="$selectedLabConcept[$Allowed]">
+                                <xf:textarea incremental="true" ref="comment">
+                                    <xf:action ev:event="xforms-value-changed">
+                                        <xf:send submission="update-comment"/>
+                                    </xf:action>
+                                </xf:textarea>
+                            </xf:group>
+                            <xf:group ref="$selectedLabConcept[$Allowed][not(comment)]">
+                                <xf:trigger appearance="compact">
+                                    <xf:label>
+                                        <xhtml:img src="/img/edit16.png" alt="" class="padinline"/>
+                                    </xf:label>
+                                    <xf:action ev:event="DOMActivate">
+                                        <xf:insert context="." origin="xf:element('comment')" at="last()"/>
+                                    </xf:action>
+                                </xf:trigger>
+                            </xf:group>
+                            <xf:group ref="$selectedLabConcept[not($Allowed)]">
+                                <xf:output ref="$selectedLabConcept/comment"/>
+                            </xf:group>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr>
+                        <xhtml:td class="item-label">
+                            <xf:output ref="$resources/loinc_col_long_common_name"/>
+                            <xhtml:div class="buttons">
+                                <xhtml:img src="/img/flags/us.png" alt="" class="padinline"/>
+                            </xhtml:div>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:output ref="longName"/>
+                        </xhtml:td>
+                        <xhtml:td class="item-label">
+                            <xf:output ref="$resources/releasenote"/>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xxf:variable name="Allowed" select="if ($selectedLabConcept[@status = 'update' or @status = 'draft' or @status = 'active'] and instance('user')[. = 'lab']) then true() else false()"/>
+                            <xf:group ref="$selectedLabConcept[$Allowed]">
+                                <xf:textarea incremental="true" ref="releasenote">
+                                    <xf:action ev:event="xforms-value-changed">
+                                        <xf:send submission="update-releasenote"/>
+                                    </xf:action>
+                                </xf:textarea>
+                            </xf:group>
+                            <xf:group ref="$selectedLabConcept[$Allowed][not(releasenote)]">
+                                <xf:trigger appearance="compact">
+                                    <xf:label>
+                                        <xhtml:img src="/img/edit16.png" alt="" class="padinline"/>
+                                    </xf:label>
+                                    <xf:action ev:event="DOMActivate">
+                                        <xf:insert context="." origin="xf:element('releasenote')" at="last()"/>
+                                    </xf:action>
+                                </xf:trigger>
+                            </xf:group>
+                            <xf:group ref="$selectedLabConcept[not($Allowed)]">
+                                <xf:output ref="$selectedLabConcept/releasenote"/>
+                            </xf:group>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr>
+                        <xhtml:td class="item-label">
+                            <xf:output ref="'Wie doet wat DB'"/>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xhtml:a href="{concat('https://www.nvkc.nl/professional/wie-doet-wat-database?searchtext=', ./@loinc_num/string(), '&amp;action=search')}" target="_blank">
+                                <xhtml:img src="/img/externallink16.png" alt="WDWDB"/>
+                            </xhtml:a>
+                        </xhtml:td>
+                        <xhtml:td class="item-label">
+                            <xf:group ref="$selectedLabConcept/errors/error">
+                                <xf:output ref="$resources/errors"/>
+                                <xhtml:img src="/img/exclamation.gif" alt="Warning" class="padinline"/>
+                            </xf:group>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xf:repeat nodeset="$selectedLabConcept/errors/(error | warning)">
+                                <xf:output ref="./string()"/>
+                            </xf:repeat>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xf:group ref="$selectedLabConcept[@status = 'update' or @status = 'draft'][instance('user')[. = 'lab']]">
+                        <xhtml:tr>
+                            <xhtml:td class="item-label"> </xhtml:td>
+                            <xhtml:td> </xhtml:td>
+                            <xhtml:td class="item-label">
+                                <xf:output ref="$resources/assignee"/>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xf:select1 ref="@assignee" xxf:refresh-items="false" appearance="minimal">
+                                    <xf:itemset nodeset="instance('users')/user">
+                                        <xf:label ref="."/>
+                                        <xf:value ref="."/>
+                                    </xf:itemset>
+                                    <xf:action ev:event="xforms-value-changed">
+                                        <xf:send submission="update-assignee"/>
+                                    </xf:action>
+                                </xf:select1>
+                            </xhtml:td>
+                        </xhtml:tr>
+                    </xf:group>
+                    <xf:group ref="$selectedLabConcept[@status = ('update', 'active')][instance('user')[. = 'lab']]">
+                        <xhtml:tr>
+                            <xhtml:td class="item-label">
+                                <xf:output ref="$resources/retired-replacement-hint"/>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xf:group ref="$selectedLabConcept">
+                                    <xf:input ref="retired-replacement">
+                                        <xf:action ev:event="xforms-value-changed">
+                                            <xf:send submission="update-retired-replacement"/>
+                                        </xf:action>
+                                    </xf:input>
+                                </xf:group>
+                                <xf:group ref="$selectedLabConcept[not(retired-replacement)]">
+                                    <xf:trigger appearance="compact">
+                                        <xf:label>
+                                            <xhtml:img src="/img/edit16.png" alt="" class="padinline"/>
+                                        </xf:label>
+                                        <xf:action ev:event="DOMActivate">
+                                            <xf:insert context="." origin="xf:element('retired-replacement')" at="last()"/>
+                                        </xf:action>
+                                    </xf:trigger>
+                                </xf:group>
+                            </xhtml:td>
+                            <xhtml:td class="item-label">
+                                <xf:output ref="$resources/retired-reason"/>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xf:group ref="$selectedLabConcept">
+                                    <xf:select1 ref="retired-reason">
+                                        <xf:item>
+                                            <xf:label>---</xf:label>
+                                            <xf:value/>
+                                        </xf:item>
+                                        <xf:item>
+                                            <xf:label>Obsoleet</xf:label>
+                                            <xf:value>Obsoleet</xf:value>
+                                        </xf:item>
+                                        <xf:item>
+                                            <xf:label>Ambigu</xf:label>
+                                            <xf:value>Ambigu</xf:value>
+                                        </xf:item>
+                                        <xf:item>
+                                            <xf:label>Dubbel</xf:label>
+                                            <xf:value>Dubbel</xf:value>
+                                        </xf:item>
+                                        <xf:item>
+                                            <xf:label>In strijd met richtlijnen</xf:label>
+                                            <xf:value>In strijd met richtlijnen</xf:value>
+                                        </xf:item>
+                                        <xf:item>
+                                            <xf:label>Anders (vul releasenote)</xf:label>
+                                            <xf:value>Anders</xf:value>
+                                        </xf:item>
+                                        <xf:action ev:event="xforms-value-changed">
+                                            <xf:send submission="update-retired-reason"/>
+                                        </xf:action>
+                                    </xf:select1>
+                                </xf:group>
+                                <xf:group ref="$selectedLabConcept[not(retired-reason)]">
+                                    <xf:trigger appearance="compact">
+                                        <xf:label>
+                                            <xhtml:img src="/img/edit16.png" alt="" class="padinline"/>
+                                        </xf:label>
+                                        <xf:action ev:event="DOMActivate">
+                                            <xf:insert context="." origin="xf:element('retired-reason')" at="last()"/>
+                                        </xf:action>
+                                    </xf:trigger>
+                                </xf:group>
+                            </xhtml:td>
+                        </xhtml:tr>
+                    </xf:group>
+                    <xf:group ref="$selectedLabConcept[@status = 'retired']">
+                        <xhtml:tr>
+                            <xhtml:td class="item-label">
+                                <xf:output ref="$resources/retired-replacement"/>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xf:group ref="$selectedLabConcept">
+                                    <xf:repeat ref="tokenize($selectedLabConcept/retired-replacement, ',')">
+                                        <xf:output ref="."/>
+                                        <xhtml:a href="{concat('labconcepts?search=', normalize-space(.))}" target="_blank">
+                                            <xhtml:img src="/img/externallink16.png" alt="WDWDB"/>
+                                        </xhtml:a>
+                                    </xf:repeat>
+                                </xf:group>
+                            </xhtml:td>
+                            <xhtml:td class="item-label">
+                                <xf:output ref="$resources/retired-reason"/>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xf:group ref="$selectedLabConcept">
+                                    <xf:output ref="retired-reason"/>
+                                </xf:group>
+                            </xhtml:td>
+                        </xhtml:tr>
+                    </xf:group>
+                    </xhtml:table>
+                <xhtml:table width="100%" class="detail spaced">
+                    <xxf:variable name="Allowed" select="if ($selectedLabConcept[@status = 'update' or @status = 'draft'] and instance('user')[. = 'lab']) then true() else false()"/>
+                    <xhtml:tr>
+                        <xhtml:td class="item-label" width="35%">
+                            <!-- Materials for current lab concept -->
+                            <xhtml:div class="h2" style="height:27px">
+                                <xf:output ref="$resources/material"/>
+                            </xhtml:div>
+                            <xhtml:table width="100%" class="detail zebra-table">
+                                <xhtml:tr>
+                                    <xhtml:td class="heading">Materiaal</xhtml:td>
+                                </xhtml:tr>
+                                <!-- Two filters, one on @id, one on text. The one on @id is set to either all materials, or those for current concept. -->
+                                <xf:repeat nodeset="$selectedLabConcept/materials/material" id="lab-materials">
+                                    <xhtml:tr>
+                                        <xhtml:td>
+                                            <xf:output ref="@displayName"/>
+                                            <xf:group ref="@code/string()">
+                                                <xhtml:a href="{concat($ihtsdoRoot, .)}" target="_blank">
+                                                    <xhtml:img src="/img/externallink16.png" alt="ITHSDO"/>
+                                                </xhtml:a>
+                                            </xf:group>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                </xf:repeat>
+                            </xhtml:table>
+                        </xhtml:td>
+                        <xhtml:td class="item-label" width="30%">
+                            <xhtml:div class="h2" style="height:27px">
+                                <xf:output ref="$resources/outcome"/>
+                            </xhtml:div>
+                            <xf:group ref="$selectedLabConcept[concept[scale = 'Qn' or scale = 'OrdQn' or scale = 'SemiQn']]">
+                                <xhtml:table width="100%" class="detail zebra-table">
+                                    <xhtml:tr>
+                                        <xhtml:td class="heading">
+                                            <xf:output ref="$resources/units"/>
+                                        </xhtml:td>
+                                        <xhtml:td class="heading">
+                                            <xf:output ref="$resources/description"/>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                    <xf:group ref=".[units/unit]">
+                                        <xxf:variable name="unitId" select="./units/unit/@ref"/>
+                                        <xxf:variable name="thisUnit" select="instance('units')/unit[@id=$unitId]"/>
+                                        <xhtml:tr>
+                                            <xhtml:td>
+                                                <xf:output ref="$thisUnit//rm"/>
+                                            </xhtml:td>
+                                            <xhtml:td>
+                                                <xf:output ref="$thisUnit//nlname"/>
+                                                <xf:group ref=".[$Allowed]">
+                                                    <xf:trigger appearance="minimal">
+                                                        <xf:label>
+                                                            <xhtml:img src="/img/edit16.png" alt="Edit"/>
+                                                        </xf:label>
+                                                        <xf:action ev:event="DOMActivate" if="not($Allowed)">
+                                                            <xf:message level="modal">
+                                                                <xf:output ref="$resources/permission-notification"/>
+                                                            </xf:message>
+                                                        </xf:action>
+                                                        <xf:action ev:event="DOMActivate" if="$Allowed">
+                                                            <xxf:show dialog="change-unit-dialog"/>
+                                                        </xf:action>
+                                                    </xf:trigger>
+                                                </xf:group>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                    </xf:group>
+                                    <xf:group ref=".[not(units/unit)][$Allowed]">
+                                        <xhtml:tr>
+                                            <xhtml:td colspan="2">
+                                                <xf:select1 ref="instance('selected-unit')/@id" xxf:refresh-items="false">
+                                                    <xf:item>
+                                                        <xf:label/>
+                                                        <xf:value/>
+                                                    </xf:item>
+                                                    <xf:itemset nodeset="instance('units')/unit">
+                                                        <xf:label ref="concat(rm,' - ',nlname)"/>
+                                                        <xf:value ref="@id"/>
+                                                    </xf:itemset>
+                                                    <xf:action ev:event="xforms-value-changed">
+                                                        <xf:send submission="swap-unit"/>
+                                                    </xf:action>
+                                                </xf:select1>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                    </xf:group>
+                                </xhtml:table>
+                            </xf:group>
+                            <xf:group ref="$selectedLabConcept[concept[scale = 'Nom']]">
+                                <xhtml:div class="h4">
+                                    <xhtml:table width="100%" class="detail zebra-table">
+                                        <xhtml:tbody>
+                                            <xhtml:tr>
+                                                <xhtml:td class="heading">
+                                                    <xf:output ref="$resources/nominal"/>
+                                                </xhtml:td>
+                                            </xhtml:tr>
+                                            <xhtml:tr>
+                                                <xhtml:td>
+                                                    <xf:output ref="outcomes/refset/@preferredTerm"/>
+                                                    <xf:group ref=".[outcomes/refset][$Allowed]">
+                                                        <xf:trigger appearance="minimal">
+                                                            <xf:label>
+                                                                <xhtml:img src="/img/edit16.png" alt="Edit"/>
+                                                            </xf:label>
+                                                            <xf:hint>Edit</xf:hint>
+                                                            <xf:action ev:event="DOMActivate" if="not($Allowed)">
+                                                                <xf:message level="modal">
+                                                                    <xf:output ref="$resources/permission-notification"/>
+                                                                </xf:message>
+                                                            </xf:action>
+                                                            <xf:action ev:event="DOMActivate" if="$Allowed">
+                                                                <xxf:show dialog="change-nominal-dialog"/>
+                                                            </xf:action>
+                                                        </xf:trigger>
+                                                    </xf:group>
+                                                    <xf:group ref=".[not(outcomes/refset)][$Allowed]">
+                                                        <xf:select1 ref="instance('selected-nominal')/@id" style="width:10px; max-width:20em;" xxf:refresh-items="false">
+                                                            <xf:item>
+                                                                <xf:label/>
+                                                                <xf:value/>
+                                                            </xf:item>
+                                                            <xf:itemset nodeset="instance('nominals')/refset">
+                                                                <xf:label ref="@preferredTerm"/>
+                                                                <xf:value ref="@conceptId"/>
+                                                            </xf:itemset>
+                                                            <xf:action ev:event="xforms-value-changed">
+                                                                <xf:send submission="swap-nominals"/>
+                                                            </xf:action>
+                                                        </xf:select1>
+                                                    </xf:group>
+                                                </xhtml:td>
+                                            </xhtml:tr>
+                                        </xhtml:tbody>
+                                    </xhtml:table>
+                                </xhtml:div>
+                            </xf:group>
+                            <xf:group ref="$selectedLabConcept[concept[scale = 'Ord' or scale = 'OrdQn' or scale = 'SemiQn']]">
+                                <xhtml:table width="100%" class="detail zebra-table">
+                                    <xhtml:tr>
+                                        <xhtml:td class="heading">
+                                            <xf:output ref="$resources/ordinal"/>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                    <xhtml:tr>
+                                        <xhtml:td>
+                                            <xf:group ref=".[outcomes/valueSet]">
+                                                <xxf:variable name="valueSet" select="instance('ordinals')/valueSet[@id = current()/outcomes/valueSet/@ref]"/>
+                                                <xf:output ref="$valueSet/@displayName"/>
+                                                <xf:group ref=".[$Allowed]">
+                                                    <xf:trigger appearance="minimal">
+                                                        <xf:label>
+                                                            <xhtml:img src="/img/edit16.png" alt="Edit"/>
+                                                        </xf:label>
+                                                        <xf:hint>Edit</xf:hint>
+                                                        <xf:action ev:event="DOMActivate" if="not($Allowed)">
+                                                            <xf:message level="modal">
+                                                                <xf:output ref="$resources/permission-notification"/>
+                                                            </xf:message>
+                                                        </xf:action>
+                                                        <xf:action ev:event="DOMActivate" if="$Allowed">
+                                                            <xxf:show dialog="change-ordinal-dialog"/>
+                                                        </xf:action>
+                                                    </xf:trigger>
+                                                </xf:group>
+                                                <xf:trigger appearance="minimal">
+                                                    <xf:label>
+                                                        <xhtml:img src="/img/externallink16.png" alt="ITHSDO"/>
+                                                    </xf:label>
+                                                    <xf:hint>Toggle Information</xf:hint>
+                                                    <xf:action ev:event="DOMActivate">
+                                                        <xf:setvalue ref="instance('show-ordinal-conceptList')" value="if(instance('show-ordinal-conceptList')[.  = 'no']) then 'yes' else 'no'"/>
+                                                    </xf:action>
+                                                </xf:trigger>
+                                                <xf:group ref=".[instance('show-ordinal-conceptList') = 'yes']">
+                                                    <xhtml:ul>
+                                                        <xf:repeat nodeset="$valueSet/conceptList/concept" id="ordinal-concept-list">
+                                                            <xhtml:li>
+                                                                <xf:output ref="if (desc[@language='nl-NL']) then desc[@language='nl-NL']/string() else @displayName/string()"/>
+                                                            </xhtml:li>
+                                                        </xf:repeat>
+                                                    </xhtml:ul>
+                                                </xf:group>
+                                            </xf:group>
+                                            <xf:group ref=".[not(outcomes/valueSet)][$Allowed]">
+                                                <xf:select1 ref="instance('selected-ordinal')/@id" style="width:10px; max-width:20em;" xxf:refresh-items="false">
+                                                    <xf:item>
+                                                        <xf:label/>
+                                                        <xf:value/>
+                                                    </xf:item>
+                                                    <xf:itemset nodeset="instance('ordinals')/valueSet">
+                                                        <xf:label ref="@displayName"/>
+                                                        <xf:value ref="@id"/>
+                                                    </xf:itemset>
+                                                    <xf:action ev:event="xforms-value-changed">
+                                                        <xf:send submission="swap-ordinals"/>
+                                                    </xf:action>
+                                                </xf:select1>
+                                            </xf:group>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                </xhtml:table>
+                            </xf:group>
+                        </xhtml:td>
+                    </xhtml:tr>
+                </xhtml:table>
+            </xf:group>
+        </xf:group>
+        </xhtml:body>
+</xhtml:html>

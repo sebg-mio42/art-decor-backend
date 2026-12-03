@@ -1,0 +1,1418 @@
+<!--
+    Copyright © ART-DECOR Expert Group and ART-DECOR Open Tools
+    see https://docs.art-decor.org/copyright and https://docs.art-decor.org/licenses
+
+    This program is free software; you can redistribute it and/or modify it under the terms of the
+    GNU Lesser General Public License as published by the Free Software Foundation; either version
+    2.1 of the License, or (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+    without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    See the GNU Lesser General Public License for more details.
+
+    The full text of the license is available at http://www.gnu.org/copyleft/lesser.html
+--><?xml-model href="http://www.oxygenxml.com/1999/xhtml/xhtml-xforms.nvdl" schematypens="http://purl.oclc.org/dsdl/nvdl/ns/structure/1.0"?>
+<xhtml:html xmlns:xforms="http://www.w3.org/2002/xforms" xmlns:xi="http://www.w3.org/2001/XInclude" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:fr="http://orbeon.org/oxf/xml/form-runner" xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <xhtml:head>
+        <xhtml:title>
+            <xforms:output ref="concat(if (instance('community')[@displayName[not(.='')]]) then (instance('community')/@displayName) else if (instance('community')/@name[not(.='')]) then (instance('community')/@name) else (instance('community-name')),' - ',$resources/mycommunity)"/>
+        </xhtml:title>
+        <xhtml:style type="text/css">
+            span.inline { display: block; }
+            span.inline label { display: inline-block; }
+        </xhtml:style>
+        <!-- styling specific for this xform -->
+        <xhtml:style type="text/css">
+            .xforms-select1.width-200,
+            .xforms-select1.width-200 select { min-width: 0em; width: 200px; height: auto; }
+        </xhtml:style>
+        <xhtml:style type="text/css">
+            .labelouterboxitem {
+                background-color: white;
+                color: black;
+                font-weight: bold;
+                font-size: smaller;
+                border: 1px solid grey;
+                margin: 0px;
+                padding: 0px;
+                display: inline;
+            }
+            tr.explabel, 
+            td.explabel { background-color: #E6E6FA !important;}
+            tr.explabelred { 
+                padding: 0.3em;
+                background-color: #FFEEEE !important;
+            }
+            tr.explabelgreen { 
+                padding: 0.3em;
+                background-color: #E0FFE0 !important;
+            }
+            tr.exppad { padding: 0.3em; }
+            div.expcaption { padding: 0em 0em;
+                margin: 0 0 0.3em 0;
+                border-bottom: 0.1em solid #dddddd;
+            }
+        </xhtml:style>
+        <xforms:model>
+            <!-- Variable with path to art-exist for use by form -->
+            <xxforms:variable name="art-exist" select="xxforms:property('art.exist.url')"/>
+            <!-- instance for user-agent, used to check if SVG links should be available -->
+            <xforms:instance id="user-agent">
+                <agent/>
+            </xforms:instance>
+            
+            <!-- instance for edit status -->
+            <xforms:instance id="data-safe">
+                <data-safe>true</data-safe>
+            </xforms:instance>
+            
+            <!-- resources for internationalization -->
+            <xforms:instance id="resources-instance">
+                <dummy/>
+            </xforms:instance>
+            <!-- submission for loading resources -->
+            <xforms:submission id="get-resources-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-form-resources.xquery" replace="instance" instance="resources-instance"/>
+            
+            <!-- logo -->
+            <xforms:instance id="logo">
+                <logo/>
+            </xforms:instance>
+            
+            <!-- language -->
+            <xforms:instance id="language">
+                <language/>
+            </xforms:instance>
+            <xforms:action ev:observer="language" ev:event="xxforms-value-changed">
+                <xforms:send submission="get-decor-dataset-list"/>
+            </xforms:action>
+            
+            <!-- instance for document name -->
+            <xforms:instance id="document">
+                <name>test-decor</name>
+            </xforms:instance>
+            
+            <!-- instance for DECOR Schema enumerations -->
+            <xforms:instance id="decor-types">
+                <dummy/>
+            </xforms:instance>
+            <!-- get decor schema submission -->
+            <xforms:submission id="get-decor-schema-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-schema-types.xquery" replace="instance" instance="decor-types"/>
+            
+            <!-- *** PROJECT *** -->
+            <!-- instance for project information -->
+            <xforms:instance id="project-instance">
+                <dummy/>
+            </xforms:instance>
+            <!-- get decor project submission -->
+            <xforms:submission id="get-decor-project-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-project.xq?project={instance('document')}" replace="instance" instance="project-instance" xxforms:readonly="true">
+                <xforms:setvalue ev:event="xforms-submit-done" ref="instance('logo')" value="instance('project-instance')/reference/@logosrc"/>
+            </xforms:submission>
+            
+            <!-- *** DATASET *** -->
+            <!-- instance for dataset or transaction list -->
+            <xforms:instance id="dataset-or-transaction-navigation">
+                <type/>
+            </xforms:instance>
+            <xforms:action ev:observer="dataset-or-transaction-navigation" ev:event="xxforms-value-changed">
+                <xforms:action if="instance('dataset-or-transaction-navigation')[not(.='tr')]">
+                    <xforms:send submission="get-decor-dataset-list"/>
+                    <xxforms:variable name="ds-id" select="(instance('dataset-list-instance')//dataset/concat(@id,';;',@effectiveDate))[1]"/>
+                    <xforms:dispatch if="instance('dataset-navigation') = $ds-id" name="xxforms-value-changed" target="dataset-navigation"/>
+                    <xforms:setvalue if="not(instance('dataset-navigation') = $ds-id)" ref="instance('dataset-navigation')" value="$ds-id"/>
+                </xforms:action>
+                <xforms:action if="instance('dataset-or-transaction-navigation')[.='tr']">
+                    <xforms:send submission="get-decor-transaction-list"/>
+                </xforms:action>
+            </xforms:action>
+            <!-- instance for scenario navigation -->
+            <xforms:instance id="scenario-navigation">
+                <id/>
+            </xforms:instance>
+            <xforms:action ev:observer="scenario-navigation" ev:event="xxforms-value-changed">
+                <xxforms:variable name="ds-id" select="instance('dataset-list-instance')/scenario[concat(@id,';;',@effectiveDate)=instance('scenario-navigation')]//transaction[representingTemplate/@sourceDataset]/concat(@id,';;',@effectiveDate)"/>
+                <xforms:action if="count($ds-id)=1">
+                    <xforms:dispatch if="instance('dataset-navigation') = $ds-id" name="xxforms-value-changed" target="dataset-navigation"/>
+                    <xforms:setvalue if="not(instance('dataset-navigation') = $ds-id)" ref="instance('dataset-navigation')" value="$ds-id"/>
+                </xforms:action>
+            </xforms:action>
+            <!-- instance for dataset navigation -->
+            <xforms:instance id="dataset-navigation">
+                <id/>
+            </xforms:instance>
+            <xforms:action ev:observer="dataset-navigation" ev:event="xxforms-value-changed">
+                <xforms:action if="instance('dataset-or-transaction-navigation')='ds'">
+                    <xforms:send submission="get-decor-dataset-submission"/>
+                </xforms:action>
+                <xforms:action if="instance('dataset-or-transaction-navigation')='tr' and string-length(instance('dataset-navigation'))&gt;0">
+                    <xforms:send submission="get-decor-transaction-submission"/>
+                </xforms:action>
+            </xforms:action>
+            <!-- visibility, determines visibility for elements based on their id
+                example call: <xforms:group ref=".[instance('visibility')/id[@id='...']='true']">...</xforms:group>
+            -->
+            <xforms:instance id="visibility">
+                <visibility>
+                    <!--<element id="datasettree">true</element>-->
+                    <element id="searchfiltershow">true</element>
+                </visibility>
+            </xforms:instance>
+            <xforms:instance id="hide-statuses" xxforms:exclude-result-prefixes="#all">
+                <status>cancelled rejected deprecated</status>
+            </xforms:instance>
+            <!-- instance for dataset list -->
+            <xforms:instance id="dataset-list-instance">
+                <dummy/>
+            </xforms:instance>
+            <!-- get dataset list submission -->
+            <xforms:submission id="get-decor-dataset-list" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-dataset-list.xq?project={instance('document')}&amp;language={instance('language')}" replace="instance" instance="dataset-list-instance">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            <xforms:submission id="get-decor-transaction-list" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-transaction-list.xquery?project={instance('document')}&amp;type=ds" replace="instance" instance="dataset-list-instance">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done" if="count(instance('dataset-list-instance')/scenario)=1">
+                    <xforms:setvalue ref="instance('scenario-navigation')" value="instance('dataset-list-instance')/scenario[1]/concat(@id,';;',@effectiveDate)"/>
+                    <xxforms:variable name="ds-id" select="instance('dataset-list-instance')/scenario[concat(@id,';;',@effectiveDate)=instance('scenario-navigation')]//transaction[representingTemplate/@sourceDataset]/concat(@id,';;',@effectiveDate)"/>
+                    <xforms:action if="count($ds-id)=1">
+                        <xforms:dispatch if="instance('dataset-navigation') = $ds-id" name="xxforms-value-changed" target="dataset-navigation"/>
+                        <xforms:setvalue if="not(instance('dataset-navigation') = $ds-id)" ref="instance('dataset-navigation')" value="$ds-id"/>
+                    </xforms:action>
+                </xforms:action>
+            </xforms:submission>
+            
+            <!-- instance for dataset navigation tree select -->
+            <xforms:instance id="dataset-instance">
+                <dummy/>
+            </xforms:instance>
+            <!-- get dataset list submission -->
+            <xforms:submission id="get-decor-dataset-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-dataset-tree.xquery?id={encode-for-uri(tokenize(instance('dataset-navigation'),';;')[1])}&amp;effectiveDate={encode-for-uri(tokenize(instance('dataset-navigation'),';;')[2])}" replace="instance" instance="dataset-instance">
+                <!--<xforms:message ev:event="xforms-submit-done" level="modal" close="true">
+                    Status: <xforms:output value="event('response-status-code')"/>; URI: <xforms:output value="event('resource-uri')"/>; Headers: <xforms:output value="event('response-headers')"/>; Body: <xforms:output value="event('response-body')"/>
+                </xforms:message>-->
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <!--<xforms:action xxforms:iterate="instance('dataset-instance')//concept">
+                        <xforms:insert nodeset="context()/@*" origin="xxforms:attribute('navkey',random())"/>
+                    </xforms:action>-->
+                    <!-- If after reloading the concept still exists, trigger refreshing concept details. This gets the read only version of the concept while the editable version may be loaded currently -->
+                    <xforms:action if="instance('dataset-instance')//concept[(concat(@id,';;',@effectiveDate),concat(@ref,';;',@flexibility))=instance('concept-navigation-ids')]">
+                        <xforms:dispatch name="xxforms-value-changed" target="concept-navigation"/>
+                    </xforms:action>
+                    <!-- If after reloading the concept does not exist anymore, set new navigation which triggers getting details for it -->
+                    <xforms:action if="not(instance('dataset-instance')//concept[(concat(@id,';;',@effectiveDate),concat(@ref,';;',@flexibility))=instance('concept-navigation-ids')])">
+                        <xforms:setvalue ref="instance('concept-navigation')" value="instance('dataset-instance')/concept[not(@statusCode=tokenize(instance('hide-statuses'),'\s'))][1]/@navkey"/>
+                    </xforms:action>
+                </xforms:action>
+            </xforms:submission>
+            <xforms:submission id="get-decor-transaction-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-dataset-tree.xquery?transactionId={encode-for-uri(tokenize(instance('dataset-navigation'),';;')[1])}&amp;transactionEffectiveDate={encode-for-uri(tokenize(instance('dataset-navigation'),';;')[2])}&amp;fullTree=false" replace="instance" instance="dataset-instance">
+                <!--<xforms:message ev:event="xforms-submit-done" level="modal" close="true">
+                    Status: <xforms:output value="event('response-status-code')"/>; URI: <xforms:output value="event('resource-uri')"/>; Headers: <xforms:output value="event('response-headers')"/>; Body: <xforms:output value="event('response-body')"/>
+                </xforms:message>-->
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <!--<xforms:action xxforms:iterate="instance('dataset-instance')//concept">
+                        <xforms:insert nodeset="context()/@*" origin="xxforms:attribute('navkey',random())"/>
+                    </xforms:action>-->
+                    <!-- If after reloading the concept still exists, trigger refreshing concept details. This gets the read only version of the concept while the editable version may be loaded currently -->
+                    <xforms:action if="instance('dataset-instance')//concept[(concat(@id,';;',@effectiveDate),concat(@ref,';;',@flexibility))=instance('concept-navigation-ids')]">
+                        <xforms:dispatch name="xxforms-value-changed" target="concept-navigation"/>
+                    </xforms:action>
+                    <!-- If after reloading the concept does not exist anymore, set new navigation which triggers getting details for it -->
+                    <xforms:action if="not(instance('dataset-instance')//concept[(concat(@id,';;',@effectiveDate),concat(@ref,';;',@flexibility))=instance('concept-navigation-ids')])">
+                        <xforms:setvalue ref="instance('concept-navigation')" value="instance('dataset-instance')/concept[not(@statusCode=tokenize(instance('hide-statuses'),'\s'))][1]/@navkey"/>
+                    </xforms:action>
+                </xforms:action>
+            </xforms:submission>
+            <!-- instance for concept navigation -->
+            <!-- Concepts are identified by their combination of @id + @effectiveDate or @ref + @flexibility
+                Upon loading the dataset-instance, each concept is assigned a navigation key @navkey dynamically so upon every reload
+                e.g. after saving edits, this key might be different. To keep track of the concept we deal with in between dataset-instance 
+                reloads we use this @navkey. To maintain this concept as selected concept after a reload the dataset-instance, we track its
+                @id + @effectiveDate or @ref + @flexibility in instance('concept-navigation-ids')
+            -->
+            <xforms:instance id="concept-navigation" xxforms:exclude-result-prefixes="#all">
+                <id/>
+            </xforms:instance>
+            <xforms:instance id="concept-navigation-ids" xxforms:exclude-result-prefixes="#all">
+                <id/>
+            </xforms:instance>
+            <xforms:action ev:observer="concept-navigation" ev:event="xforms-insert xforms-delete xxforms-value-changed">
+                <xxforms:variable name="treeConcept" select="instance('dataset-instance')//concept[@navkey=instance('concept-navigation')]"/>
+                <xforms:action if="$treeConcept/@id">
+                    <xforms:setvalue ref="instance('concept-navigation-ids')" value="$treeConcept/concat(@id,';;',@effectiveDate)"/>
+                </xforms:action>
+                <xforms:action if="$treeConcept/@ref">
+                    <xforms:setvalue ref="instance('concept-navigation-ids')" value="$treeConcept/concat(@ref,';;',@flexibility)"/>
+                </xforms:action>
+                <xforms:action if="$treeConcept">
+                    <xforms:send submission="get-concept"/>
+                    <!--<xforms:send submission="get-concept-usage"/>-->
+                    <!--<xforms:send submission="get-issues-submission"/>-->
+                    <xforms:send submission="get-concept-associations"/>
+                </xforms:action>
+            </xforms:action>
+            <!-- selected concept -->
+            <xforms:instance id="selected-concept">
+                <concept/>
+            </xforms:instance>
+            <xforms:bind nodeset="instance('selected-concept')">
+                <xforms:bind nodeset=".//concept/@exception" type="xs:boolean" readonly="true()"/>
+            </xforms:bind>
+            <!-- get concept -->
+            <xforms:submission id="get-concept" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-concept.xq?id={encode-for-uri(tokenize(instance('concept-navigation-ids'),';;')[1])}&amp;effectiveDate={encode-for-uri(tokenize(instance('concept-navigation-ids'),';;')[2])}&amp;asref={exists(instance('dataset-instance')//concept[@navkey=instance('concept-navigation')]/@ref)}" replace="instance" instance="selected-concept">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            <!-- instance for concept terminologyAssociations -->
+            <xforms:instance id="concept-associations">
+                <dummy/>
+            </xforms:instance>
+            <!-- get concept associations submission -->
+            <xforms:submission id="get-concept-associations" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-concept-associations.xquery?id={encode-for-uri(tokenize(instance('concept-navigation-ids'),';;')[1])}&amp;effectiveDate={encode-for-uri(tokenize(instance('concept-navigation-ids'),';;')[2])}" replace="instance" instance="concept-associations">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:delete nodeset="instance('concept-associated-valuesets')/(*|@updating)"/>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:insert context="instance('concept-associated-valuesets')" origin="xxforms:attribute('updating','')"/>
+                    <xforms:send submission="get-concept-valuesets"/>
+                </xforms:action>
+            </xforms:submission>
+            <!-- instance for valuesets attached to our concept -->
+            <xforms:instance id="concept-associated-valuesets">
+                <dummy/>
+            </xforms:instance>
+            <!-- get concept associated valuesets submission -->
+            <xforms:submission id="get-concept-valuesets" mode="asynchronous" method="post" resource="{$art-exist}/modules/get-decor-concept-valuesets.xquery?project={instance('document')}" ref="instance('concept-associations')" replace="instance" instance="concept-associated-valuesets" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:action ev:event="xforms-submit-error">
+                    <xforms:delete nodeset="instance('concept-associated-valuesets')/(*|@updating)"/>
+                    <xforms:message level="modal" close="true">
+                        <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                    </xforms:message>
+                </xforms:action>
+            </xforms:submission>
+            
+            <!-- *** CONCEPT SEARCH *** -->
+            <!-- instance for selected concept in search resultset -->
+            <xforms:instance id="selected-concept-instance">
+                <id/>
+            </xforms:instance>
+            <!-- instance for code search string -->
+            <xforms:instance id="concept-search-instance">
+                <search/>
+            </xforms:instance>
+            <!-- instance for code itemset -->
+            <xforms:instance id="concept-itemset-instance">
+                <result/>
+            </xforms:instance>
+            <xforms:submission id="update-concepts" ref="instance('concept-search-instance')" method="get" resource="{$art-exist}/modules/search-decor-concept.xq?project={instance('document')}&amp;searchString={instance('concept-search-instance')}&amp;datasetId={encode-for-uri(tokenize(instance('dataset-navigation'),';;')[1])}&amp;datasetEffectiveDate={encode-for-uri(tokenize(instance('dataset-navigation'),';;')[2])}&amp;localConceptsOnly=true" replace="instance" instance="concept-itemset-instance">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            
+            <!-- *** COMMUNITY *** -->
+            <!-- community name from request -->
+            <xforms:instance id="community-name">
+                <dummy/>
+            </xforms:instance>
+            <!-- community -->
+            <xforms:instance id="community">
+                <dummy/>
+            </xforms:instance>
+            <xforms:bind nodeset="instance('community')">
+                <xforms:bind nodeset="prototype[not(@ref)]">
+                    <xforms:bind nodeset="data">
+                        <xforms:bind nodeset="@type" type="xs:string" required="true()" constraint="for $current-code in . return count(ancestor::prototype/data[@type = $current-code]) = 1"/>
+                        <xforms:bind nodeset="@type" constraint="matches(.,'^\S+$')"/>
+                        <xforms:bind nodeset="@label" type="xs:string" required="true()"/>
+                    </xforms:bind>
+                </xforms:bind>
+            </xforms:bind>
+            
+            <!-- get community -->
+            <xforms:submission id="get-decor-community" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-community.xquery?name={instance('community-name')}&amp;projectId={instance('project-instance')/@id}" replace="instance" instance="community" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:action if="instance('community')[string-length(@name)=0]">
+                        <xxforms:show dialog="no-community-dialog"/>
+                    </xforms:action>
+                </xforms:action>
+            </xforms:submission>
+            <!-- get community for edit -->
+            <xforms:submission id="get-decor-community-for-edit" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-community-for-edit.xquery?name={instance('community-name')}&amp;projectId={instance('project-instance')/@id}" replace="instance" instance="community" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:action if="not(instance('community')//edit)">
+                        <xxforms:show dialog="lock-dialog"/>
+                    </xforms:action>
+                    <xforms:action if="instance('community')//edit">
+                        <xforms:setvalue ref="instance('data-safe')">false</xforms:setvalue>
+                    </xforms:action>
+                </xforms:action>
+            </xforms:submission>
+            <!-- clear lock -->
+            <xforms:submission id="clear-decor-lock" serialization="none" method="get" resource="{$art-exist}/modules/clear-decor-lock.xquery?ref={instance('community')/lock/@ref}&amp;projectId={instance('community')/lock/@projectId}" replace="none" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            <!-- new community author -->
+            <xforms:instance id="new-author" xxforms:exclude-result-prefixes="#all">
+                <author username="guest" rights="r"/>
+            </xforms:instance>
+            <!-- new prototype -->
+            <xforms:instance id="new-prototype" xxforms:exclude-result-prefixes="#all">
+                <data type="" label="" datatype="text">
+                    <desc language="nl-NL"/>
+                </data>
+            </xforms:instance>
+            <!-- selected-prototypes -->
+            <xforms:instance id="selected-prototypes">
+                <dummy/>
+            </xforms:instance>
+            <!-- save community submission -->
+            <xforms:submission id="save-decor-community" ref="instance('community')" resource="{$art-exist}/modules/save-decor-community.xquery" method="post" replace="instance" xxforms:instance="data-safe" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:send submission="get-decor-community"/>
+                    <xforms:setvalue ref="instance('data-safe')">true</xforms:setvalue>
+                </xforms:action>
+            </xforms:submission>
+            
+            <!-- load instances -->
+            <xforms:action ev:event="xforms-model-construct-done">
+                <xforms:send submission="get-resources-submission"/>
+                <xforms:send submission="get-decor-project-submission"/>
+                <xforms:setvalue ref="instance('language')" value="(xxforms:get-request-parameter('language')[not(. = '')], xxforms:get-session-attribute('language')[not(. = '')], instance('project-instance')/@defaultLanguage)[1]"/>
+                <xforms:send submission="get-decor-schema-submission"/>
+                <xforms:setvalue ref="instance('community-name')" value="xxforms:get-request-parameter('name')[not(. = '')]"/>
+                <xforms:send submission="get-decor-community"/>
+                <xxforms:variable name="ds-or-tr" select="if (xxforms:get-request-parameter('selector')='tr') then 'tr' else 'ds'"/>
+                <xforms:action if="$ds-or-tr = 'ds'">
+                    <!-- Triggers <xforms:send submission="get-decor-dataset-list"/> -->
+                    <xforms:setvalue ref="instance('dataset-or-transaction-navigation')" value="'ds'"/>
+                    <xxforms:variable name="ds-id" select="(xxforms:get-request-parameter('datasetId')[not(. = '')], instance('dataset-list-instance')//dataset/@id)[1]"/>
+                    <xxforms:variable name="ds-ed" select="(xxforms:get-request-parameter('datasetEffectiveDate')[not(. = '')], instance('dataset-list-instance')//*[@id=$ds-id]/@effectiveDate)[1]"/>
+                    <xforms:setvalue ref="instance('dataset-navigation')" value="concat($ds-id,';;',$ds-ed)"/>
+                    <xxforms:variable name="de-param-ided" select="concat(xxforms:get-request-parameter('conceptId'),';;',xxforms:get-request-parameter('conceptEffectiveDate'))"/>
+                    <xxforms:variable name="de-param" select="instance('dataset-instance')//concept[(concat(@id,';;',@effectiveDate),concat(@ref,';;',@flexibility)) = $de-param-ided][1]"/>
+                    <xforms:setvalue ref="instance('concept-navigation')" if="$de-param" value="$de-param/@navkey"/>
+                </xforms:action>
+                <xforms:action if="$ds-or-tr = 'tr'">
+                    <!-- Triggers <xforms:send submission="get-decor-transaction-list"/> -->
+                    <xforms:setvalue ref="instance('dataset-or-transaction-navigation')" value="'tr'"/>
+                    <xxforms:variable name="ds-id" select="(xxforms:get-request-parameter('datasetId')[not(. = '')], instance('dataset-list-instance')//transaction[representingTemplate/@sourceDataset]/@id)[1]"/>
+                    <xxforms:variable name="ds-ed" select="(xxforms:get-request-parameter('datasetEffectiveDate')[not(. = '')], instance('dataset-list-instance')//*[@id=$ds-id]/@effectiveDate)[1]"/>
+                    <xforms:setvalue ref="instance('scenario-navigation')" if="string-length($ds-id) gt 0" value="instance('dataset-list-instance')//transaction[@id=$ds-id][@effectiveDate=$ds-ed]/ancestor::scenario[1]/concat(@id,';;',@effectiveDate)"/>
+                    <xforms:setvalue ref="instance('dataset-navigation')" if="string-length($ds-id) gt 0" value="concat($ds-id,';;',$ds-ed)"/>
+                    <xxforms:variable name="de-param-ided" select="concat(xxforms:get-request-parameter('conceptId'),';;',xxforms:get-request-parameter('conceptEffectiveDate'))"/>
+                    <xxforms:variable name="de-param" select="instance('dataset-instance')//concept[(concat(@id,';;',@effectiveDate),concat(@ref,';;',@flexibility)) = $de-param-ided][1]"/>
+                    <xforms:setvalue ref="instance('concept-navigation')" if="string-length($de-param-ided) gt 2" value="$de-param/@navkey"/>
+                </xforms:action>
+                <xforms:setvalue ref="instance('user-agent')" value="xxforms:get-request-header('User-Agent')"/>
+            </xforms:action>
+            <xxforms:script ev:event="xforms-ready">
+                window.onbeforeunload = function() {
+                    if (ORBEON.xforms.Document.getValue('data-safe-input') != 'true')
+                        return ORBEON.xforms.Document.getValue('data-safe-input-warning');
+                }
+            </xxforms:script>
+            <!-- form ready actions -->
+            <xforms:action ev:event="xforms-ready">
+                <xforms:setvalue ref="instance('data-safe')">true</xforms:setvalue>
+            </xforms:action>
+            
+            <!-- relevant language is returned as first node, rest should be empty -->
+            <xxforms:variable name="resources" select="instance('resources-instance')//resources[1]"/>
+            <xxforms:variable name="editor" select="exists(instance('community')/access/author[@username = xxforms:get-session-attribute('username')][contains(@rights,'w')])"/>
+            <!-- Performance measure. No more than this number of valueset items are displayed. Let the use click for the rest -->
+            <xxforms:variable name="maxValueSetItems" select="20"/>
+        </xforms:model>
+    </xhtml:head>
+    <xhtml:body>
+        <!-- special output used to give warning if user leaves page -->
+        <xforms:output ref="instance('data-safe')" id="data-safe-input" style="display: none"/>
+        <xforms:output ref="$resources/unsaved-data" id="data-safe-input-warning" style="display: none"/>
+        
+        <!-- variable selected concept -->
+        <xxforms:variable name="treeConcept" select="instance('dataset-instance')//concept[@navkey=instance('concept-navigation')]"/>
+        <!-- variable selected concept community associations -->
+        <xxforms:variable name="treeConceptAssociations" select="instance('community')/associations/association[object[@flexibility][concat(@ref,';;',@flexibility)=instance('concept-navigation-ids')] | object[not(@flexibility)][@ref=tokenize(instance('concept-navigation-ids'),';;')[1]]]"/>
+        <!-- got called with a community that does not exist (for this project) -->
+        <xxforms:dialog id="no-community-dialog" appearance="full" level="modeless" close="true" draggable="true" visible="false">
+            <xforms:label ref="$resources/community-not-found"/>
+            <xhtml:table>
+                <xhtml:tr>
+                    <xhtml:td>
+                        <xforms:output ref="$resources/community-not-found"/>.
+                        <xforms:output ref="$resources/community"/> '<xforms:output ref="instance('community-name')"/>'.
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td>&#160;</xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td>
+                        <xhtml:div class="buttons">
+                            <xforms:trigger appearance="compact">
+                                <xforms:label ref="$resources/close"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xforms:send submission="get-decor-community"/>
+                                    <xxforms:hide ev:event="DOMActivate" dialog="no-community-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                        </xhtml:div>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+        </xxforms:dialog>
+        <!-- dialog for lock message -->
+        <xxforms:dialog id="lock-dialog" appearance="full" level="modeless" close="true" draggable="true" visible="false">
+            <xforms:label ref="$resources/community-locked"/>
+            <xhtml:table>
+                <xhtml:tr class="heading">
+                    <xhtml:td class="heading" colspan="2">
+                        <xforms:output ref="$resources/community-locked"/>
+                    </xhtml:td>
+                </xhtml:tr>
+                <!-- row with tree control-->
+                <xhtml:tr>
+                    <xhtml:td class="item-label">
+                        <xforms:output ref="$resources/user"/>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xforms:output ref="instance('community')/lock/@userName"/>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td class="item-label">
+                        <xforms:output ref="$resources/starting-from"/>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xforms:output ref="instance('community')/lock/@since"/>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td colspan="2">
+                        <xhtml:div class="buttons">
+                            <xforms:trigger appearance="compact">
+                                <xforms:label ref="$resources/close"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xforms:send submission="get-decor-community"/>
+                                    <xxforms:hide ev:event="DOMActivate" dialog="lock-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                        </xhtml:div>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+        </xxforms:dialog>
+        <!-- dialog for selecting Project author -->
+        <xxforms:dialog id="select-user-dialog" appearance="full" level="modeless" close="false" draggable="true" visible="false">
+            <xforms:label ref="$resources/select-user"/>
+            <xhtml:table width="250">
+                <xhtml:tr class="heading">
+                    <xhtml:td class="heading">
+                        <xforms:output ref="$resources/select-user"/>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td>
+                        <xhtml:div class="navigate-small no-overflow">
+                            <xforms:select1 ref="instance('new-author')/@username" appearance="compact" id="user-select">
+                                <xforms:label ref="$resources/select-user" class="hidden"/>
+                                <xforms:item>
+                                    <xforms:label ref="concat($resources/everyone,' (guest)')"/>
+                                    <xforms:value ref="'guest'"/>
+                                </xforms:item>
+                                <xforms:itemset nodeset="instance('project-instance')/author[@username!='guest'][not(@username=instance('community')/access/author/@username)]">
+                                    <xforms:label ref="concat(.,' (',@username,')')"/>
+                                    <xforms:value ref="@username"/>
+                                </xforms:itemset>
+                                <xforms:action ev:event="xforms-value-changed">
+                                    <xforms:setvalue ref="instance('new-author')" value="instance('project-instance')/author[@username=instance('new-author')/@username]"/>
+                                </xforms:action>
+                            </xforms:select1>
+                        </xhtml:div>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td>
+                        <xhtml:div class="buttons">
+                            <xforms:trigger appearance="compact">
+                                <xforms:label ref="$resources/cancel"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xxforms:hide ev:event="DOMActivate" dialog="select-user-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                            <xforms:trigger appearance="compact">
+                                <xforms:label ref="$resources/add"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xforms:action if="instance('new-author')/@username='guest'">
+                                        <xforms:setvalue ref="instance('new-author')/@rights" value="'r'"/>
+                                    </xforms:action>
+                                    <xforms:insert context="instance('community')/access" origin="instance('new-author')"/>
+                                    <xxforms:hide ev:event="DOMActivate" dialog="select-user-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                        </xhtml:div>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+        </xxforms:dialog>
+        <fr:tabview>
+            <!-- CONTENT -->
+            <fr:tab>
+                <fr:label ref="concat($resources/mycommunity, ' ', instance('community-name'))"/>
+                <xforms:group ref="instance('community')">
+                    <xxforms:variable name="editAssociations" select="edit[$editor]"/>
+                    <xhtml:table width="100%" class="spaced">
+                        <!-- Heading -->
+                        <xhtml:tr class="heading">
+                            <xhtml:td width="20%" class="heading">
+                                <xhtml:div class="heading">
+                                    <xforms:output ref="$resources/concepts"/>
+                                </xhtml:div>
+                                <xhtml:div class="buttons">
+                                    <xforms:group ref=".[instance('visibility')/element[@id='searchfiltershow']='true']">
+                                        <xforms:trigger appearance="compact">
+                                            <xforms:label>
+                                                <xhtml:img src="/img/filter.png" alt=""/>
+                                            </xforms:label>
+                                            <xforms:hint ref="$resources/hide"/>
+                                            <xforms:action ev:event="DOMActivate">
+                                                <xforms:setvalue ref="instance('visibility')/element[@id='searchfiltershow']">false</xforms:setvalue>
+                                            </xforms:action>
+                                        </xforms:trigger>
+                                    </xforms:group>
+                                    <xforms:group ref=".[instance('visibility')/element[@id='searchfiltershow']='false']">
+                                        <xforms:trigger appearance="compact">
+                                            <xforms:label>
+                                                <xhtml:img src="/img/filter.png" alt=""/>
+                                            </xforms:label>
+                                            <xforms:hint ref="$resources/show"/>
+                                            <xforms:action ev:event="DOMActivate">
+                                                <xforms:setvalue ref="instance('visibility')/element[@id='searchfiltershow']">true</xforms:setvalue>
+                                            </xforms:action>
+                                        </xforms:trigger>
+                                    </xforms:group>
+                                </xhtml:div>
+                            </xhtml:td>
+                            <xhtml:td width="80%" class="heading">
+                                <xhtml:div class="heading">
+                                    <xforms:output ref="$resources/mycommunity"/>
+                                    <xhtml:a href="{concat('/decor-mycommunity--',instance('document'),'?name=', instance('community')/@name, '&amp;language=', instance('language'), '&amp;selector=', instance('dataset-or-transaction-navigation'), '&amp;datasetId=', tokenize(instance('dataset-navigation'),';;')[1], '&amp;datasetEffectiveDate=', encode-for-uri(tokenize(instance('dataset-navigation'),';;')[2]), '&amp;conceptId=', $treeConcept/(@id|@ref), '&amp;conceptEffectiveDate=', encode-for-uri($treeConcept/@effectiveDate), '&amp;language=', encode-for-uri(instance('language')))}" title="{$resources/direct-link-to-self}">
+                                        <xhtml:img src="/img/forattach.png" alt="" class="self-link"/>
+                                    </xhtml:a>
+                                </xhtml:div>
+                                <xhtml:div class="buttons">
+                                    <xforms:group ref=".[$editor][not(edit)]">
+                              <!-- button for editing concept -->
+                                        <xforms:trigger appearance="compact" ref="instance('community')[string-length(@name)&gt;0]">
+                                            <xforms:label>
+                                                <xhtml:img src="/img/write.png" alt=""/>
+                                            </xforms:label>
+                                            <xforms:hint ref="$resources/edit"/>
+                                            <xforms:action ev:event="DOMActivate">
+                                                <xforms:send submission="get-decor-community-for-edit"/>
+                                            </xforms:action>
+                                        </xforms:trigger>
+                                    </xforms:group>
+                                    <!-- show cancel and save buttons if data-safe=false -->
+                                    <xforms:group ref=".[instance('data-safe')='false']">
+                                        <xforms:trigger appearance="compact">
+                                            <xforms:label ref="$resources/cancel"/>
+                                            <xforms:action ev:event="DOMActivate">
+                                                <xforms:send submission="clear-decor-lock"/>
+                                                <xforms:send submission="get-decor-community"/>
+                                                <xforms:setvalue ref="instance('data-safe')">true</xforms:setvalue>
+                                            </xforms:action>
+                                        </xforms:trigger>
+                                        <xforms:trigger appearance="compact">
+                                            <xforms:label ref="$resources/save"/>
+                                            <xforms:action ev:event="DOMActivate">
+                                                <xforms:send submission="save-decor-community"/>
+                                            </xforms:action>
+                                        </xforms:trigger>
+                                    </xforms:group>
+                                </xhtml:div>
+                            </xhtml:td>
+                        </xhtml:tr>
+                        <xhtml:tr>
+                            <!-- DATASETS -->
+                            <xhtml:td width="20%">
+                                <xhtml:table class="spaced" width="100%">
+                                    <!-- table row with concept navigation -->
+                                    <xhtml:tr>
+                                        <!-- concept-navigation -->
+                                        <xhtml:td>
+                                            <!-- table for tree concept-navigation components -->
+                                            <xhtml:table width="100%">
+                                                <!-- concept search -->
+                                                <xhtml:tr>
+                                                    <xhtml:td class="item-label" style="padding-right: 10px;padding-left: 10px;">
+                                                        <xhtml:img src="/img/search16.png" alt="" align="right" title="{$resources/search}"/>
+                                                    </xhtml:td>
+                                                    <xhtml:td>
+                                                        <fr:autocomplete ref="instance('selected-concept-instance')" id="conceptSearch" dynamic-itemset="true" max-results-displayed="50" show-suggestions-button="false">
+                                                            <xforms:label ref="$resources/search" class="hidden"/>
+                                                            <xforms:itemset nodeset="instance('concept-itemset-instance')/concept">
+                                                                <!-- add additional info to the label -->
+                                                                <xforms:label ref="concat(if (name[@language=instance('language')]) then name[@language=instance('language')] else name[1],' ‑‑ ', if (path[@language=instance('language')]) then path[@language=instance('language')] else path[1])"/>
+                                                                <xforms:value ref="@uuid"/>
+                                                            </xforms:itemset>
+                                                            <xforms:action ev:event="xforms-value-changed">
+                                                                <xforms:setvalue ref="instance('dataset-navigation')" value="instance('concept-itemset-instance')/concept[@uuid=instance('selected-concept-instance')]/concat(@datasetId,';;',@datasetEffectiveDate)"/>
+                                                                <xxforms:variable name="de-param" select="instance('concept-itemset-instance')/concept[@uuid=instance('selected-concept-instance')][1]"/>
+                                                                <xforms:action if="$de-param[@ref]">
+                                                                    <xforms:setvalue ref="instance('concept-navigation')" value="instance('dataset-instance')//concept[@ref=$de-param/@ref][@flexibility=$de-param/@flexibility][1]/@navkey"/>
+                                                                </xforms:action>
+                                                                <xforms:action if="$de-param[not(@ref)]">
+                                                                    <xforms:setvalue ref="instance('concept-navigation')" value="instance('dataset-instance')//concept[@id=$de-param/@id][@effectiveDate=$de-param/@effectiveDate][1]/@navkey"/>
+                                                                </xforms:action>
+                                                            </xforms:action>
+                                                            <!-- React to user searching -->
+                                                            <!-- add additional info to the label and strip it here -->
+                                                            <xforms:action ev:event="fr-search-changed">
+                                                                <!-- add additional info to the label and strip it here !!! -->
+                                                                <xxforms:variable name="search-value" select="if (contains(event('fr-search-value'),' ‑‑ ')) then event('fr-search-value')/substring-before(.,' ‑‑ ') else (event('fr-search-value'))"/>
+                                                                <xxforms:variable name="make-suggestion" select="string-length($search-value) &gt;= 1 and not(instance('concept-itemset-instance')//concept[name=$search-value])"/>
+                                                                <xforms:action if="$make-suggestion">
+                                                                    <!-- Update itemset -->
+                                                                    <xforms:setvalue ref="instance('concept-search-instance')" value="$search-value"/>
+                                                                    <xforms:send submission="update-concepts"/>
+                                                                </xforms:action>
+                                                                <xforms:action if="not($make-suggestion) and not(instance('concept-itemset-instance')//concept[name=$search-value])">
+                                                                    <!-- Delete itemset -->
+                                                                    <xforms:delete nodeset="instance('concept-itemset-instance')/concept"/>
+                                                                </xforms:action>
+                                                            </xforms:action>
+                                                        </fr:autocomplete>
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                                <!-- data set selector -->
+                                                <xhtml:tr>
+                                                    <xhtml:td colspan="2">
+                                                        <xhtml:table width="100%">
+                                                            <xhtml:tr>
+                                                                <xhtml:td class="item-label">
+                                                                    <!--<xforms:output ref="$resources/dataset"/>-->
+                                                                    <xforms:select1 ref="instance('dataset-or-transaction-navigation')" appearance="minimal" class="auto-width">
+                                                                        <xforms:item>
+                                                                            <xforms:label ref="$resources/dataset"/>
+                                                                            <xforms:value ref="'ds'"/>
+                                                                        </xforms:item>
+                                                                        <xforms:item>
+                                                                            <xforms:label ref="$resources/transaction"/>
+                                                                            <xforms:value ref="'tr'"/>
+                                                                        </xforms:item>
+                                                                    </xforms:select1>
+                                                                </xhtml:td>
+                                                                <xhtml:td style="vertical-align: middle;">
+                                                                    <xforms:group ref=".[instance('dataset-list-instance')/dataset]">
+                                                                        <xforms:select1 ref="instance('dataset-navigation')" appearance="minimal" class="width-200">
+                                                                            <xforms:itemset nodeset="instance('dataset-list-instance')/dataset">
+                                                                                <xforms:label ref="if (name[@language=instance('language')][@selectorName]) then name[@language=instance('language')]/@selectorName else (name[1]/@selectorName)"/>
+                                                                                <xforms:value ref="concat(@id,';;',@effectiveDate)"/>
+                                                                            </xforms:itemset>
+                                                                        </xforms:select1>
+                                                                    </xforms:group>
+                                                                    <xforms:group ref=".[count(instance('dataset-list-instance')/scenario)=1]">
+                                                                        <xforms:select1 ref="instance('scenario-navigation')" appearance="minimal" class="width-200">
+                                                                            <xforms:itemset nodeset="instance('dataset-list-instance')/scenario">
+                                                                                <xforms:label ref="if (name[@language=instance('language')][@selectorName]) then name[@language=instance('language')]/@selectorName else (name[1]/@selectorName)"/>
+                                                                                <xforms:value ref="concat(@id,';;',@effectiveDate)"/>
+                                                                            </xforms:itemset>
+                                                                        </xforms:select1>
+                                                                        <xforms:select1 ref="instance('dataset-navigation')" appearance="minimal" class="width-200">
+                                                                            <xforms:item>
+                                                                                <xforms:label ref="concat($resources/transaction,'…')"/>
+                                                                                <xforms:value ref="''"/>
+                                                                            </xforms:item>
+                                                                            <xforms:itemset nodeset="instance('dataset-list-instance')/scenario[concat(@id,';;',@effectiveDate)=instance('scenario-navigation')]//transaction[representingTemplate/@sourceDataset]">
+                                                                                <xforms:label>
+                                                                                    <xforms:output ref="string-join(for $i in (0 to count(../ancestor::*)-2) return '&#160;&#160;&#160;&#160;','')"/>
+                                                                                    <xforms:output ref="if (name[@language=instance('language')][@selectorName]) then name[@language=instance('language')]/@selectorName else (name[1]/@selectorName)"/>
+                                                                                </xforms:label>
+                                                                                <xforms:value ref="if (transaction) then () else (concat(@id,';;',@effectiveDate))"/>
+                                                                            </xforms:itemset>
+                                                                        </xforms:select1>
+                                                                    </xforms:group>
+                                                                    <xforms:group ref=".[count(instance('dataset-list-instance')/scenario)&gt;1]">
+                                                                        <xforms:select1 ref="instance('scenario-navigation')" appearance="minimal" class="width-200">
+                                                                            <xforms:item>
+                                                                                <xforms:label ref="concat($resources/scenario,'…')"/>
+                                                                                <xforms:value ref="''"/>
+                                                                            </xforms:item>
+                                                                            <xforms:itemset nodeset="instance('dataset-list-instance')/scenario">
+                                                                                <xforms:label ref="if (name[@language=instance('language')][@selectorName]) then name[@language=instance('language')]/@selectorName else (name[1]/@selectorName)"/>
+                                                                                <xforms:value ref="concat(@id,';;',@effectiveDate)"/>
+                                                                            </xforms:itemset>
+                                                                        </xforms:select1>
+                                                                        <xforms:select1 ref="instance('dataset-navigation')" appearance="minimal" class="width-200">
+                                                                            <xforms:item>
+                                                                                <xforms:label ref="concat($resources/transaction,'…')"/>
+                                                                                <xforms:value ref="''"/>
+                                                                            </xforms:item>
+                                                                            <xforms:itemset nodeset="instance('dataset-list-instance')/scenario[concat(@id,';;',@effectiveDate)=instance('scenario-navigation')]//transaction[representingTemplate/@sourceDataset]">
+                                                                                <xforms:label>
+                                                                                    <xforms:output ref="string-join(for $i in (0 to count(../ancestor::*)-2) return '&#160;&#160;&#160;&#160;','')"/>
+                                                                                    <xforms:output ref="if (name[@language=instance('language')][@selectorName]) then name[@language=instance('language')]/@selectorName else (name[1]/@selectorName)"/>
+                                                                                </xforms:label>
+                                                                                <xforms:value ref="if (transaction) then () else (concat(@id,';;',@effectiveDate))"/>
+                                                                            </xforms:itemset>
+                                                                        </xforms:select1>
+                                                                    </xforms:group>
+                                                                </xhtml:td>
+                                                            </xhtml:tr>
+                                                        </xhtml:table>
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                                <!-- row with filters -->
+                                                <xforms:group ref=".[instance('visibility')/element[@id='searchfiltershow']='true']">
+                                                    <xhtml:tr>
+                                                        <xhtml:td class="item-label" style="padding-right: 5px;padding-left: 5px;">
+                                                            <xhtml:img src="/img/filter.png" alt="" align="right" title="{$resources/filter}"/>
+                                                        </xhtml:td>
+                                                        <xhtml:td>
+                                                            <xforms:select ref="instance('hide-statuses')" appearance="full" class="inline">
+                                                                <xforms:item>
+                                                                    <xforms:label ref="instance('decor-types')/ItemStatusCodeLifeCycle/enumeration[@value='cancelled']/label[@language=$resources/@xml:lang]"/>
+                                                                    <xforms:value>cancelled</xforms:value>
+                                                                </xforms:item>
+                                                                <xforms:item>
+                                                                    <xforms:label ref="instance('decor-types')/ItemStatusCodeLifeCycle/enumeration[@value='deprecated']/label[@language=$resources/@xml:lang]"/>
+                                                                    <xforms:value>deprecated</xforms:value>
+                                                                </xforms:item>
+                                                                <xforms:item>
+                                                                    <xforms:label ref="instance('decor-types')/ItemStatusCodeLifeCycle/enumeration[@value='rejected']/label[@language=$resources/@xml:lang]"/>
+                                                                    <xforms:value>rejected</xforms:value>
+                                                                </xforms:item>
+                                                            </xforms:select>
+                                                        </xhtml:td>
+                                                    </xhtml:tr>
+                                                </xforms:group>
+                                                <!-- row with tree control-->
+                                                <xhtml:tr>
+                                                    <xhtml:td colspan="2">
+                                                        <xhtml:div class="navigate">
+                                                            <xforms:select1 ref="instance('concept-navigation')" appearance="xxforms:tree">
+                                                                <!--<xforms:itemset nodeset="instance('dataset-instance')//concept[not(@statusCode=tokenize(instance('hide-statuses'),'\s'))][not(ancestor::conceptList)][not(ancestor::history)]" class="{concat(if (@id = instance('community')//object[following-sibling::data]/@ref) then 'note-' else 'nonote-',if (contains) then concat('linked-s',@statusCode) else if (inherit) then concat('inherited-s',@statusCode) else concat('s',@statusCode))}">-->
+                                                                <xforms:itemset nodeset="instance('dataset-instance')//concept[not(ancestor::history | ancestor::conceptList | ancestor-or-self::concept[@statusCode=tokenize(instance('hide-statuses'),'\s')])]" class="{if (concat(@id, @effectiveDate) = instance('community')//object[following-sibling::data]/concat(@ref, @flexibility)) then 'note-' else 'nonote-'}{if (contains) then concat('linked-s',@statusCode) else if (inherit) then concat('inherited-s',@statusCode) else concat('s',@statusCode)}">
+                                                                    <xforms:label>
+                                                                        <xforms:output ref="name[@language=instance('language')]"/>
+                                                                        <xforms:output ref="if (@conformance='NP') then () else if (@minimumMultiplicity or @maximumMultiplicity) then concat(@minimumMultiplicity,'..',@maximumMultiplicity) else ()"/>
+                                                                        <xforms:output ref="if (string(@isMandatory)='true') then ('M') else (@conformance)"/>
+                                                                    </xforms:label>
+                                                                    <xforms:value ref="@navkey"/>
+                                                                </xforms:itemset>
+                                                            </xforms:select1>
+                                                        </xhtml:div>
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                            </xhtml:table>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                </xhtml:table>
+                            </xhtml:td>
+                            <xhtml:td width="80%">
+                                <xhtml:table width="100%">
+                                    <!-- Dataset Concept -->
+                                    <xhtml:tr>
+                                        <xhtml:td>
+                                            <fr:accordion class="fr-accordion-lnf" id="concept-detail-accordion">
+                                                <fr:case selected="true">
+                                                    <fr:label ref="concat($resources/concept,': ',$treeConcept/name[@language=instance('language')])"/>
+                                                    <!-- group for concept  -->
+                                                    <xforms:group ref="instance('selected-concept')">
+                                                        <xi:include href="/db/apps/art/resources/xform-parts.xml" xpointer="xpointer(//part[@id='concept-readonly'])">
+                                                            <xi:fallback>
+                                                                <xhtml:p>Included document /db/apps/art/resources/xform-parts.xml not found!</xhtml:p>
+                                                            </xi:fallback>
+                                                        </xi:include>
+                                                    </xforms:group>
+                                                </fr:case>
+                                            </fr:accordion>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                    <!-- Associations if any -->
+                                    <xhtml:tr class="heading">
+                                        <xhtml:td class="heading">
+                                            <xhtml:div class="heading">
+                                                <xforms:output ref="$resources/associations"/>
+                                            </xhtml:div>
+                                            <xforms:group ref=".[$editAssociations and not($treeConceptAssociations)]">
+                                                <xhtml:div class="buttons">
+                                                    <xforms:trigger ref=".[not($treeConceptAssociations)]" appearance="compact" id="add-assocs">
+                                                        <!-- TODO: button alleen tonen wanneer er nog geen data zijn -->
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/plus.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint ref="$resources/add"/>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xforms:action if="not($treeConceptAssociations)">
+                                                                <xforms:insert context="instance('community')/associations" at="last()" position="after" origin="xxforms:element('association',xxforms:element('object',(xxforms:attribute('type','DE'),xxforms:attribute('ref',tokenize(instance('concept-navigation-ids'),';;')[1]),xxforms:attribute('flexibility',tokenize(instance('concept-navigation-ids'),';;')[2]))))"/>
+                                                            </xforms:action>
+                                                            <xxforms:variable name="treeConceptAssociations" select="instance('community')/associations/association[object[@flexibility][concat(@ref,';;',@flexibility)=instance('concept-navigation-ids')] | object[not(@flexibility)][@ref=tokenize(instance('concept-navigation-ids'),';;')[1]]]"/>
+                                                            <xforms:action xxforms:iterate="instance('community')/prototype/data">
+                                                                <xxforms:variable name="currentType" select="@type"/>
+                                                                <xforms:insert nodeset="$treeConceptAssociations/*" at="last()" position="after" origin="xxforms:element('data',(xxforms:attribute('type',$currentType),''))"/>
+                                                            </xforms:action>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                </xhtml:div>
+                                            </xforms:group>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                    <xforms:group ref=".[$editAssociations]">
+                                        <xhtml:tr class="not-selectable">
+                                            <xhtml:td>
+                                                <xforms:repeat nodeset="$treeConceptAssociations/data" id="communityAssociations">
+                                                    <xxforms:variable name="type" select="@type"/>
+                                                    <xhtml:table class="not-selectable" width="100%">
+                                                        <xhtml:tr>
+                                                            <xhtml:td class="paddedtd">
+                                                                <xxforms:variable name="datatype" select="//community/prototype/data[@type=$type]/@datatype"/>
+                                                                <xxforms:variable name="enums" select="//community/prototype/data[@type=$type]/enumValue"/>
+                                                                <xhtml:table width="100%" class="detail spaced">
+                                                                    <xhtml:tr>
+                                                                        <xhtml:td class="item-label">
+                                                                            <xforms:output ref="concat(//community/prototype/data[@type=$type]/@label, ' [')"/>
+                                                                            <xforms:group ref=".[$datatype='text']">
+                                                                                <xforms:output ref="$resources/text"/>
+                                                                            </xforms:group>
+                                                                            <xforms:group ref=".[$datatype='integer']">
+                                                                                <xforms:output ref="$resources/integer"/>
+                                                                            </xforms:group>
+                                                                            <xforms:group ref=".[$datatype='string']">
+                                                                                <xforms:output ref="$resources/text"/>
+                                                                            </xforms:group>
+                                                                            <xforms:group ref=".[$datatype=('code','enum')]">
+                                                                                <xforms:output ref="$resources/code"/>
+                                                                            </xforms:group>
+                                                                            <xforms:output ref="']'"/>
+                                                                        </xhtml:td>
+                                                                        <xhtml:td>
+                                                                            <xforms:group ref=".[$datatype='text']">
+                                                                                <xforms:textarea mediatype="text/html" ref="." incremental="true"/>
+                                                                            </xforms:group>
+                                                                            <xforms:group ref=".[$datatype=('string','integer')]">
+                                                                                <xforms:input ref="." incremental="true"/>
+                                                                            </xforms:group>
+                                                                            <xforms:group ref=".[$datatype=('code','enum')]">
+                                                                                <xforms:select1 ref="." appearance="minimal">
+                                                                                    <xforms:label ref="$resources/code" class="hidden"/>
+                                                                                    <xforms:item>
+                                                                                        <xforms:label ref="''"/>
+                                                                                        <xforms:value ref="''"/>
+                                                                                    </xforms:item>
+                                                                                    <xforms:itemset nodeset="$enums">
+                                                                                        <xforms:label ref="."/>
+                                                                                        <xforms:value ref="."/>
+                                                                                    </xforms:itemset>
+                                                                                </xforms:select1>
+                                                                            </xforms:group>
+                                                                        </xhtml:td>
+                                                                        <xhtml:td>
+                                                                            <xhtml:div class="buttons">
+                                                                                <xforms:trigger appearance="compact" id="delete-assocs">
+                                                                                    <xforms:label>
+                                                                                        <xhtml:img src="/img/remove.gif" alt=""/>
+                                                                                    </xforms:label>
+                                                                                    <xforms:hint ref="$resources/delete"/>
+                                                                                    <xforms:action ev:event="DOMActivate">
+                                                                                        <xforms:delete nodeset="./text()"/>
+                                                                                    </xforms:action>
+                                                                                </xforms:trigger>
+                                                                            </xhtml:div>
+                                                                        </xhtml:td>
+                                                                    </xhtml:tr>
+                                                                </xhtml:table>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                    </xhtml:table>
+                                                </xforms:repeat>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                    </xforms:group>
+                                    <xforms:group ref=".[not($editAssociations)]">
+                                        <xhtml:tr class="not-selectable">
+                                            <xhtml:td>
+                                                <xhtml:table width="100%">
+                                                    <xforms:repeat nodeset="$treeConceptAssociations/data">
+                                                        <xxforms:variable name="type" select="@type"/>
+                                                        <xhtml:tr class="not-selectable">
+                                                            <xhtml:td class="paddedtd">
+                                                                <xxforms:variable name="datatype" select="//community/prototype/data[@type=$type]/@datatype"/>
+                                                                <xhtml:table width="100%" class="detail spaced">
+                                                                    <xhtml:tr class="not-selectable">
+                                                                        <xhtml:td class="item-label">
+                                                                            <xxforms:variable name="type" select="@type"/>
+                                                                            <xforms:output ref="//community/prototype/data[@type=$type]/@label"/>
+                                                                        </xhtml:td>
+                                                                        <xhtml:td class="not-selectable">
+                                                                            <xforms:output mediatype="text/html" ref="."/>
+                                                                        </xhtml:td>
+                                                                    </xhtml:tr>
+                                                                </xhtml:table>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                    </xforms:repeat>
+                                                </xhtml:table>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                    </xforms:group>
+                                </xhtml:table>
+                            </xhtml:td>
+                        </xhtml:tr>
+                    </xhtml:table>
+                </xforms:group>
+            </fr:tab>
+         <!-- DEFINITION -->
+            <fr:tab>
+                <fr:label ref="$resources/definition"/>
+                <xforms:group ref="instance('community')">
+                    <xxforms:variable name="edit" select="edit[$editor]"/>
+                    <xhtml:table width="100%" class="detail spaced" style="margin-top:0.5em;">
+                  <!-- heading with buttons -->
+                        <xhtml:tr class="heading">
+                            <xhtml:td class="heading">
+                                <xhtml:div class="heading">
+                                    <xforms:group ref=".[string-length(@displayName)&gt;0]">
+                                        <xforms:output ref="$resources/mycommunity"/>
+                                        <xforms:output ref="@displayName"/>
+                                    </xforms:group>
+                                    <xforms:group ref=".[string-length(@displayName)=0]">
+                                        <xforms:output ref="$resources/mycommunity"/>
+                                        <xforms:output ref="@name"/>
+                                    </xforms:group>
+                                </xhtml:div>
+                                <xhtml:div class="buttons">
+                                    <xforms:group ref=".[$editor][not(edit)]">
+                              <!-- button for editing concept -->
+                                        <xforms:trigger appearance="compact" ref="instance('community')[string-length(@name)&gt;0]">
+                                            <xforms:label>
+                                                <xhtml:img src="/img/write.png" alt=""/>
+                                            </xforms:label>
+                                            <xforms:hint ref="$resources/edit"/>
+                                            <xforms:action ev:event="DOMActivate">
+                                                <xforms:send submission="get-decor-community-for-edit"/>
+                                            </xforms:action>
+                                        </xforms:trigger>
+                                    </xforms:group>
+                                    <!-- show cancel and save buttons if data-safe=false -->
+                                    <xforms:group ref=".[instance('data-safe')='false']">
+                                        <xforms:trigger appearance="compact">
+                                            <xforms:label ref="$resources/cancel"/>
+                                            <xforms:action ev:event="DOMActivate">
+                                                <xforms:send submission="clear-decor-lock"/>
+                                                <xforms:send submission="get-decor-community"/>
+                                                <xforms:setvalue ref="instance('data-safe')">true</xforms:setvalue>
+                                            </xforms:action>
+                                        </xforms:trigger>
+                                        <xforms:trigger appearance="compact">
+                                            <xforms:label ref="$resources/save"/>
+                                            <xforms:action ev:event="DOMActivate">
+                                                <xforms:send submission="save-decor-community"/>
+                                            </xforms:action>
+                                        </xforms:trigger>
+                                    </xforms:group>
+                                </xhtml:div>
+                            </xhtml:td>
+                        </xhtml:tr>
+                  <!-- EDITOR -->
+                        <xforms:group ref=".[$edit]">
+                     <!-- display name -->
+                            <xhtml:tr>
+                                <xhtml:td>
+                                    <xhtml:table width="100%" class="detail spaced">
+                                        <xhtml:tr>
+                                            <xhtml:td class="item-label">
+                                                <xforms:output ref="$resources/display-name"/>
+                                            </xhtml:td>
+                                            <xhtml:td class="not-selectable">
+                                                <xforms:input ref="@displayName" incremental="true"/>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                    </xhtml:table>
+                                </xhtml:td>
+                            </xhtml:tr>
+                     <!-- description -->
+                            <xhtml:tr>
+                                <xhtml:td>
+                                    <fr:accordion class="fr-accordion-lnf">
+                                        <fr:case selected="true">
+                                            <fr:label ref="$resources/description"/>
+                                            <xhtml:div class="detail">
+                                                <xforms:textarea mediatype="text/html" ref="desc[@language=instance('language')]" incremental="true"/>
+                                            </xhtml:div>
+                                        </fr:case>
+                                    </fr:accordion>
+                                </xhtml:td>
+                            </xhtml:tr>
+                        </xforms:group>
+                  <!-- READ-ONLY -->
+                        <xforms:group ref=".[not($edit)]">
+                     <!-- display name -->
+                            <xhtml:tr>
+                                <xhtml:td>
+                                    <xhtml:table width="100%" class="detail spaced">
+                                        <xhtml:tr>
+                                            <xhtml:td class="item-label">
+                                                <xforms:output ref="$resources/display-name"/>
+                                            </xhtml:td>
+                                            <xhtml:td class="not-selectable">
+                                                <xforms:output ref="@displayName"/>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                    </xhtml:table>
+                                </xhtml:td>
+                            </xhtml:tr>
+                     <!-- description -->
+                            <xhtml:tr>
+                                <xhtml:td>
+                                    <fr:accordion class="fr-accordion-lnf">
+                                        <fr:case selected="true">
+                                            <fr:label ref="$resources/description"/>
+                                            <xhtml:div class="detail">
+                                                <xforms:output mediatype="text/html" ref="desc[@language=instance('language')]"/>
+                                            </xhtml:div>
+                                        </fr:case>
+                                    </fr:accordion>
+                                </xhtml:td>
+                            </xhtml:tr>
+                        </xforms:group>
+                    </xhtml:table>
+                    <xhtml:table width="100%" class="detail spaced" style="margin-top:0.5em;">
+                  <!-- community access header -->
+                        <xhtml:tr class="heading">
+                            <xhtml:td class="heading">
+                                <xhtml:div class="heading">
+                                    <xforms:output ref="$resources/authors"/>
+                                </xhtml:div>
+                                <xhtml:div class="buttons">
+                           <!-- div with buttons -->
+                                    <xforms:group ref=".[$edit]">
+                                        <xhtml:div class="buttons">
+                                            <xforms:trigger appearance="compact" id="add-author">
+                                                <xforms:label>
+                                                    <xhtml:img src="/img/plus.png" alt=""/>
+                                                </xforms:label>
+                                                <xforms:hint>
+                                                    <xforms:output ref="$resources/add-author"/>
+                                                </xforms:hint>
+                                                <xforms:action ev:event="DOMActivate">
+                                                    <xxforms:show dialog="select-user-dialog"/>
+                                                </xforms:action>
+                                            </xforms:trigger>
+                                            <xforms:trigger appearance="compact" id="delete-author">
+                                                <xforms:label>
+                                                    <xhtml:img src="/img/remove.gif" alt=""/>
+                                                </xforms:label>
+                                                <xforms:hint>
+                                                    <xforms:output ref="$resources/delete-author"/>
+                                                </xforms:hint>
+                                                <xforms:action ev:event="DOMActivate">
+                                                    <xforms:delete context="instance('community')/access" nodeset="author" at="index('authorList')"/>
+                                                </xforms:action>
+                                            </xforms:trigger>
+                                        </xhtml:div>
+                                    </xforms:group>
+                                </xhtml:div>
+                            </xhtml:td>
+                        </xhtml:tr>
+                  <!-- community access -->
+                        <xhtml:tr>
+                            <xhtml:td>
+                                <xhtml:table width="100%" class="detail spaced">
+                           <!-- EDITOR -->
+                                    <xforms:group ref="instance('community')/access">
+                                        <xhtml:tr>
+                                            <xhtml:td class="heading">
+                                                <xforms:output ref="$resources/name"/>
+                                            </xhtml:td>
+                                            <xhtml:td class="heading">
+                                                <xforms:output ref="$resources/username"/>
+                                            </xhtml:td>
+                                            <xhtml:td class="heading">
+                                                <xforms:output ref="$resources/permissions"/>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                        <xforms:repeat nodeset="author" id="authorList">
+                                            <xhtml:tr>
+                                                <xhtml:td>
+                                                    <xxforms:variable name="user" select="@username"/>
+                                                    <xforms:group ref=".[not(@username='guest')]">
+                                                        <xforms:output ref="instance('project-instance')/author[@username=$user]"/>
+                                                    </xforms:group>
+                                                    <xforms:group ref=".[@username='guest']">
+                                                        <xforms:output ref="$resources/everyone"/>
+                                                    </xforms:group>
+                                                </xhtml:td>
+                                                <xhtml:td>
+                                                    <xforms:output ref="@username"/>
+                                                </xhtml:td>
+                                                <xhtml:td>
+                                       <!-- EDITOR -->
+                                                    <xforms:group ref=".[$edit][not(@username='guest')]">
+                                                        <xforms:select1 ref="@rights" appearance="minimal" class="auto-width">
+                                                            <xforms:item>
+                                                                <xforms:label>r</xforms:label>
+                                                                <xforms:value>r</xforms:value>
+                                                            </xforms:item>
+                                                            <xforms:item>
+                                                                <xforms:label>rw</xforms:label>
+                                                                <xforms:value>rw</xforms:value>
+                                                            </xforms:item>
+                                                        </xforms:select1>
+                                                    </xforms:group>
+                                       <!-- VIEWER -->
+                                                    <xforms:group ref=".[not($edit) or @username='guest']">
+                                                        <xforms:output ref="@rights"/>
+                                                    </xforms:group>
+                                                </xhtml:td>
+                                            </xhtml:tr>
+                                        </xforms:repeat>
+                                    </xforms:group>
+                                </xhtml:table>
+                            </xhtml:td>
+                        </xhtml:tr>
+                    </xhtml:table>
+                    <xhtml:table width="100%" class="detail spaced" style="margin-top:0.5em;">
+                  <!-- Prototypes -->
+                        <xhtml:tr>
+                            <xhtml:td>
+                                <xhtml:table width="100%">
+                                    <xhtml:tr class="heading">
+                                        <xhtml:td class="heading">
+                                            <xhtml:div class="heading">
+                                                <xforms:output ref="$resources/prototypes"/>
+                                                <xforms:group ref="prototype/@ref">
+                                                    <xforms:output ref="concat(' (',$resources/from,' ',.,')')"/>
+                                                </xforms:group>
+                                            </xhtml:div>
+                                            <xhtml:div class="buttons">
+                                                <xforms:group ref=".[$edit][not(prototype/@ref)]">
+                                                    <xforms:trigger appearance="compact" id="add-proto">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/plus.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:hint ref="$resources/add"/>
+                                                        <xforms:action ev:event="DOMActivate">
+                                                            <xforms:setvalue ref="instance('new-prototypw')/desc/@language" value="instance('language')"/>
+                                                            <xforms:insert context="instance('community')/prototype" nodeset="data" origin="instance('new-prototype')"/>
+                                                        </xforms:action>
+                                                    </xforms:trigger>
+                                                </xforms:group>
+                                            </xhtml:div>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                    <xforms:group ref="prototype[$edit][not(@ref)]">
+                                        <xhtml:tr>
+                                            <xhtml:td>
+                                                <xforms:repeat nodeset="data" id="prototypes">
+                                                    <xhtml:table width="100%" class="detail spaced not-selectable">
+                                                        <xhtml:tr class="heading">
+                                                            <xhtml:td class="heading" colspan="4">
+                                                                <xxforms:variable name="type" select="@type"/>
+                                                                <xforms:output ref=".[@type=$type]/@label"/>
+                                                                <xforms:group ref=".[not(used)]">
+                                                                    <xhtml:div class="buttons">
+                                                                        <xforms:trigger appearance="compact" id="delete-proto">
+                                                                            <xforms:label>
+                                                                                <xhtml:img src="/img/remove.gif" alt=""/>
+                                                                            </xforms:label>
+                                                                            <xforms:hint ref="$resources/delete"/>
+                                                                            <xforms:action ev:event="DOMActivate">
+                                                                                <xforms:delete nodeset="instance('community')/prototype/data[index('prototypes')]"/>
+                                                                            </xforms:action>
+                                                                        </xforms:trigger>
+                                                                    </xhtml:div>
+                                                                </xforms:group>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                        <xhtml:tr>
+                                                            <xhtml:td class="item-label" width="25%">
+                                                                <xforms:output ref="$resources/type"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="paddedtd" width="25%">
+                                                                <xforms:group ref=".[not(used)]">
+                                                                    <xforms:input ref="@type" class="short-text" incremental="true">
+                                                                        <xforms:alert>
+                                                                            <xforms:output ref="concat($resources/required-field,' (',$resources/unique,'/',$resources/spaces-not-allowed,')')"/>
+                                                                        </xforms:alert>
+                                                                    </xforms:input>
+                                                                </xforms:group>
+                                                                <xforms:group ref=".[used]">
+                                                                    <xforms:output ref="@type"/>
+                                                                </xforms:group>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="item-label" width="25%">
+                                                                <xforms:output ref="$resources/datatype"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="paddedtd" width="25%">
+                                                                <xforms:select1 ref="@datatype">
+                                                                    <xforms:item>
+                                                                        <xforms:label>string</xforms:label>
+                                                                        <xforms:value>string</xforms:value>
+                                                                    </xforms:item>
+                                                                    <xforms:item>
+                                                                        <xforms:label>text</xforms:label>
+                                                                        <xforms:value>text</xforms:value>
+                                                                    </xforms:item>
+                                                                    <xforms:item>
+                                                                        <xforms:label>integer</xforms:label>
+                                                                        <xforms:value>integer</xforms:value>
+                                                                    </xforms:item>
+                                                                    <xforms:item>
+                                                                        <xforms:label>enum</xforms:label>
+                                                                        <xforms:value>enum</xforms:value>
+                                                                    </xforms:item>
+                                                                </xforms:select1>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                        <xhtml:tr>
+                                                            <xhtml:td class="item-label">
+                                                                <xforms:output ref="$resources/label"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="paddedtd">
+                                                                <xforms:group ref=".[not(used)]">
+                                                                    <xforms:input ref="@label" class="short-text" incremental="true">
+                                                                        <xforms:alert>
+                                                                            <xforms:output ref="$resources/required-field"/>
+                                                                        </xforms:alert>
+                                                                    </xforms:input>
+                                                                </xforms:group>
+                                                                <xforms:group ref=".[used]">
+                                                                    <xforms:output ref="@label"/>
+                                                                </xforms:group>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="item-label">
+                                                                <xforms:output ref="$resources/values"/>
+                                                                <xhtml:div class="buttons">
+                                                                    <xforms:trigger ref=".[not(enumValue)]" appearance="minimal">
+                                                                        <xforms:label>
+                                                                            <xhtml:img src="/img/itemadd.png" alt=""/>
+                                                                        </xforms:label>
+                                                                        <xforms:hint ref="$resources/add"/>
+                                                                        <xforms:insert ev:event="DOMActivate" nodeset="*" position="after" origin="xxforms:element('enumValue', '')"/>
+                                                                    </xforms:trigger>
+                                                                </xhtml:div>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="paddedtd">
+                                                                <xforms:repeat nodeset="enumValue">
+                                                                    <xhtml:div>
+                                                                        <xforms:input ref="." incremental="true"/>
+                                                                        <xhtml:div class="buttons">
+                                                                            <xforms:trigger appearance="minimal">
+                                                                                <xforms:label>
+                                                                                    <xhtml:img src="/img/itemdelete.png" alt=""/>
+                                                                                </xforms:label>
+                                                                                <xforms:hint ref="$resources/delete"/>
+                                                                                <xforms:delete ev:event="DOMActivate" nodeset="."/>
+                                                                            </xforms:trigger>
+                                                                            <xforms:trigger appearance="minimal">
+                                                                                <xforms:label>
+                                                                                    <xhtml:img src="/img/itemadd.png" alt=""/>
+                                                                                </xforms:label>
+                                                                                <xforms:hint ref="$resources/add"/>
+                                                                                <xforms:insert ev:event="DOMActivate" nodeset="." origin="xxforms:element('enumValue', '')"/>
+                                                                            </xforms:trigger>
+                                                                        </xhtml:div>
+                                                                    </xhtml:div>
+                                                                </xforms:repeat>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                        <xhtml:tr>
+                                                            <xhtml:td class="item-label">
+                                                                <xforms:output ref="$resources/description"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="paddedtd" colspan="3">
+                                                                <xforms:textarea mediatype="text/html" ref="desc[@language=instance('language')]" incremental="true"/>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                    </xhtml:table>
+                                                </xforms:repeat>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                    </xforms:group>
+                                    <xforms:group ref="prototype[not($edit) or @ref]">
+                                        <xhtml:tr>
+                                            <xhtml:td>
+                                                <xforms:repeat nodeset="data">
+                                                    <xhtml:table width="100%" class="detail spaced not-selectable">
+                                                        <xhtml:tr class="heading">
+                                                            <xhtml:td class="heading" colspan="4">
+                                                                <xxforms:variable name="type" select="@type"/>
+                                                                <xforms:output ref=".[@type=$type]/@label"/>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                        <xhtml:tr>
+                                                            <xhtml:td class="item-label" width="25%">
+                                                                <xforms:output ref="$resources/type"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="paddedtd" width="25%">
+                                                                <xforms:output ref="@type"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="item-label" width="25%">
+                                                                <xforms:output ref="$resources/datatype"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="paddedtd" width="25%">
+                                                                <xforms:output ref="@datatype"/>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                        <xhtml:tr>
+                                                            <xhtml:td class="item-label">
+                                                                <xforms:output ref="$resources/label"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="paddedtd">
+                                                                <xforms:output mediatype="text/html" ref="@label"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="item-label">
+                                                                <xforms:output ref="$resources/values"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="paddedtd">
+                                                                <xforms:repeat nodeset="enumValue">
+                                                                    <xhtml:div class="not-selectable">
+                                                                        <xforms:output ref="."/>
+                                                                    </xhtml:div>
+                                                                </xforms:repeat>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                        <xhtml:tr>
+                                                            <xhtml:td class="item-label">
+                                                                <xforms:output ref="$resources/description"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="paddedtd" colspan="3">
+                                                                <xforms:output mediatype="text/html" ref="desc"/>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                    </xhtml:table>
+                                                </xforms:repeat>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                    </xforms:group>
+                                </xhtml:table>
+                            </xhtml:td>
+                        </xhtml:tr>
+                    </xhtml:table>
+                </xforms:group>
+            </fr:tab>
+        </fr:tabview>
+    </xhtml:body>
+</xhtml:html>

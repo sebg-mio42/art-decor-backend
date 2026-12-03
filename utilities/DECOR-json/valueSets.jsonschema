@@ -1,0 +1,62 @@
+{
+    "id": "#",
+    "oneOf": [
+        {"$ref": "#/definitions/ValueSets"}
+    ],
+    "definitions": {
+        "ValueSets": {
+            "type": "object",
+            "title": "valueSets",
+            "properties": {
+                "valueSets": {
+                    "title": "valueSets",
+                    "allOf": [
+                        {
+                            "type": "array",
+                            "items": {"$ref": "#/definitions/valueSets"},
+                            "minItems": 0
+                        }
+                    ],
+                    "propertyType": "element",
+                    "elementName": {
+                        "localPart": "valueSets",
+                        "namespaceURI": ""
+                    }
+                }
+            },
+            "typeType": "classInfo",
+            "typeName": {
+                "localPart": "valueSets",
+                "namespaceURI": ""
+            },
+            "propertiesOrder": ["valueSets"]
+        },
+        "valueSets": {
+            "type": "object",
+            "title": "valueSets",
+            "properties": {
+                "valueSet": {
+                    "title": "valueSet",
+                    "allOf": [
+                        {
+                            "type": "array",
+                            "items": {"$ref": "DECOR.jsonschema#/definitions/ValueSet"},
+                            "minItems": 0
+                        }
+                    ],
+                    "propertyType": "element",
+                    "elementName": {
+                        "localPart": "valueSet",
+                        "namespaceURI": ""
+                    }
+                }
+            },
+            "typeType": "classInfo",
+            "typeName": {
+                "localPart": "valueSet",
+                "namespaceURI": ""
+            },
+            "propertiesOrder": ["valueSet"]
+        }
+    }
+}

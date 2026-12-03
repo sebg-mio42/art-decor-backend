@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="../../xsl/CDA.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:voc="urn:hl7-org:v3/voc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:hl7fi="urn:hl7finland" xsi:schemaLocation="urn:hl7-org:v3 CDA_fi.xsd">
+	<!-- 
+********************************************************
+HL7 CDA R2 header tiedot
+********************************************************
+-->
+	<!-- 1. Asiakirjan aluekoodi pakollinen -->
+	<realmCode code="FI"/>
+	<!-- 2. Asiakirjan tyyppi pakollinen -->
+	<typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+	<!-- 3. Asiakirjan määrittelyt  (esim. HL7 CDA R2 header ja kertomus) -->
+	<templateId extension="2007.2" root="1.2.246.777.11"/>
+	<templateId extension="2007.3" root="1.2.246.777.11"/>
+	<!-- 4. Asiakirjan OID-tunnus pakollinen -->
+	<id extension="2004.1234" root="1.2.246.10.1234567.11"/>
+	<!-- 5. Asiakirjan rekisteritunnus pakollinen -->
+	<code code="1" codeSystem="1.2.246.777.5.99901.2006" codeSystemName="Rekisteri" displayName="Julkinen terveydenhuolto"/>
+	<!-- 6. Asiakirjan otsikko -->
+	<title>Open CDA 2007 HEN 2007-01-18</title>
+	<!-- 7. Asiakirjan luontiaika pakollinen-->
+	<effectiveTime value="20070118"/>
+	<!-- 8. Asiakirjan luottamuksellisuus -->
+	<confidentialityCode code="5" codeSystem="1.2.246.777.5.99902.2006" codeSystemName="Luottamuksellisuus" displayName="Salassapidettävä"/>
+	<!-- 9. Asiakirjan kieli pakollinen-->
+	<languageCode code="fi"/>
+	<!-- 10. Alkuperäisen asiakirjan OID-tunnus pakollinen-->
+	<setId extension="2004.1234" root="1.2.246.10.1234567.11"/>
+	<!-- 11. Asiakirjan versio -->
+	<versionNumber value="1"/>
+	<!-- 12. Asiakirjan kopionti  pakollinen, jos on kopio alkuperäisestä -->
+	<copyTime value="20060607110030"/>
+	<!-- 13. Potilaan tiedot pakollinen -->
+	<recordTarget>
+		<!-- Potilaan tiedot -->
+		<patientRole>
+			<!-- Potilaan henkilötunnus -->
+			<id extension="010144-123X" root="1.2.246.21"/>
+			<patient>
+				<!-- Potilaan nimi -->
+				<name>
+					<given qualifier="CL">Matti</given>
+					<family>Meikäläinen</family>
+				</name>
+				<!-- Potilaan sukupuoli -->
+				<administrativeGenderCode code="1" codeSystem="1.2.246.777.5.1"/>
+				<!-- Potilaan syntymäaika -->
+				<birthTime value="19440101"/>
+			</patient>
+		</patientRole>
+	</recordTarget>
+	<!-- 14. Asiakirjan laatija -->
+	<author>
+		<!-- Hoidon aloitusaika  -->
+		<time value="20040411"/>
+		<assignedAuthor>
+			<!--  Terveydenhuollon ammattilaisen tunniste -->
+			<id extension="SV123456" root="1.2.246.537.25.1"/>
+			<!--  Ammattilaisen erikoisala -->
+			<code code="10" codeSystem="1.2.246.537.6.24.2003" codeSystemName="'Erikoisala" displayName="SIS">
+				<!--  Terveydenhuollon ammattinimike -->
+				<translation>
+					<qualifier>
+						<name code="1.1" codeSystem="1.2.246.537.6.12.999.2003" codeSystemName="Ydintietojen kenttäkoodisto" displayName="Ammattiluokitus"/>
+						<value code="22212" codeSystem="1.2.246.537.6.74.2001" codeSystemName="Ammattiluokitus 2001" displayName="Erikoislääkärit ja osastonlääkärit "/>
+					</qualifier>
+				</translation>
+			</code>
+			<!--  Terveydenhuollon ammattilaisen henkkilötiedot -->
+			<assignedPerson>
+				<name>
+					<given qualifier="CL">Petri</given>
+					<family>Puukko</family>
+					<suffix>ylilääkäri</suffix>
+				</name>
+			</assignedPerson>
+			<representedOrganization>
+				<!-- Asiakirjan tuottava toimipaikka -->
+				<id extension="102" root="1.2.246.10.1234567.10"/>
+				<name>KYS os 12</name>
+			</representedOrganization>
+		</assignedAuthor>
+	</author>
+	<!-- 15. dataEnterer ei käytössä Suomessa  -->
+	<!-- 16. informant ei käytössä Suomessa  -->
+	<!-- 17. custodian: Asiakirjan rekisterinpitäjä -->
+	<custodian>
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<!-- Rekisterinpitäjä/toimintayksikkö -->
+				<id extension="0" root="1.2.246.10.1234567.19"/>
+				<name>P-S sairaanhoitopiiri</name>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+	<!-- 18. informationRecipient ei käytössä Suomessa -->
+	<!-- 19. legalAuthenticator  ei käytössä Suomessa  -->
+	<!-- 20. authenticator Asiakirjan  aitouden varmistaja ei käytössä Suomessa  -->
+	<!-- 21. participant Hoitoon osallistujat ei käytössä Suomessa -->
+	<!-- 22. inFufillmentOf ei käytössä Suomessa  -->
+	<!-- 23. documentationOf - Palvelut -->
+	<documentationOf>
+		<serviceEvent>
+			<code code="146" codeSystem="1.2.246.537.6.0.2003" codeSystemName="Palveluluokitus 2005" displayName="Sisätautien erissairaanhoidon osastohoito"/>
+			<!-- Palvelun antoaika-->
+			<effectiveTime>
+				<low value="20040411"/>
+				<high value="20040507"/>
+			</effectiveTime>
+		</serviceEvent>
+	</documentationOf>
+	<!-- 24. relatedDocument  ei käytössä Suomessa  -->
+	<!-- 25. authorization ei käytössä Suomessa  -->
+	<!-- 26. componentOf Hoitoaika- ja hoitopaikkatiedot pakollinen -->
+	<componentOf>
+		<encompassingEncounter>
+			<effectiveTime>
+				<!-- Hoitojakson hoitoaika -->
+				<low value="20040411"/>
+				<high value="20040507"/>
+			</effectiveTime>
+			<encounterParticipant typeCode="CON">
+				<!-- Toimipaikan hoitoaika -->
+				<time>
+					<low value="20040411"/>
+					<high value="20040422"/>
+				</time>
+				<assignedEntity>
+					<id/>
+					<representedOrganization>
+						<!-- Toimipaikan OID-tunnus -->
+						<id extension="102" root="1.2.246.10.1234567.10"/>
+						<name>KYS, os 12</name>
+					</representedOrganization>
+				</assignedEntity>
+			</encounterParticipant>
+			<encounterParticipant typeCode="CON">
+				<time>
+					<!-- Toimipaikan hoitoaika -->
+					<low value="20040422"/>
+					<high value="20040507"/>
+				</time>
+				<assignedEntity>
+					<id/>
+					<representedOrganization>
+						<!-- Toimipaikan OID-tunnus -->
+						<id extension="222" root="1.2.246.10.1234567.10"/>
+						<name>KYS, os 25</name>
+					</representedOrganization>
+				</assignedEntity>
+			</encounterParticipant>
+		</encompassingEncounter>
+	</componentOf>
+	<!--
+********************************************************
+HL7 CDA R2 Local Header
+********************************************************
+********************************************************
+  CDA Body
+********************************************************
+-->
+	<component>
+		<structuredBody>
+			<component>
+				<section ID="OID1.2.246.537.10.1234567.11.2006.1234.1">
+					<id extension="2004.1234" root="1.2.246.537.10.1234567.11"/>
+					<code code="3" codeSystem="1.2.246.537.6.12.2002" codeSystemName="Lomake"/>
+					<title>HEN</title>
+					<component>
+						<section ID="OID1.2.246.537.10.1234567.11.2004.1234.2">
+							<id extension="1" root="1.2.246.537.10.1234567.11.2004.1234"/>
+							<code code="1" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Päivitystiedot"/>
+							<title>Päivitystiedot</title>
+							<component>
+								<section>
+									<code code="2" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Henkilötietojen käyttötarkoitus"/>
+									<title>Henkilötietojen käyttötarkoitus</title>
+									<text>terveydenhuolto</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="2" codeSystem="1.2.246.537.6.12.2006.31.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Henkilötietojen käyttötarkoitus"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="CV" code="1" codeSystem="1.2.246.537.5.40051.2003" codeSystemName="Henkilötietojen käyttötarkoitus" displayName="terveydenhuolto">
+											</value>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="3" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="ht"/>
+									<title>Henkilötiedot on päivitetty</title>
+									<text>21.11.2003</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="3" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Henkilötietojen käyttötarkoitus"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="TS" value="20031121"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="4" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Henkilötietojen päivittäjä"/>
+									<title>Henkilötietojen päivittäjä</title>
+									<text>Matti Meikäläinen</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="4" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Henkilötietojen päivittäjä"/>
+											<value xsi:type="ED">"Matti Meikäläinen"</value>
+										</observation>
+									</entry>
+								</section>
+							</component>
+						</section>
+					</component>
+					<component>
+						<section>
+							<code code="5" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="perustiedot"/>
+							<title>Perustiedot</title>
+							<component>
+								<section>
+									<code code="6" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Henkilötunnus"/>
+									<title>Potilaan henkilötunnus</title>
+									<text>010144-000X</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="6" codeSystem="1.2.246.537.6.12.2006.3" codeSystemName="Lomake Hen" displayName="Henkilötunnus"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="CV" code="010144-000X" codeSystem="1.2.246.537.21.1"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="9" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="potilaan nimi"/>
+									<title>Potilaan etunimet ja sukunimi</title>
+									<text>Matti Meikäläinen</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="9" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="potilaan nimi"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="PN">
+												<given>Matti</given>
+												<given>Erkinpoika</given>
+												<family>Meikäläinen</family>
+											</value>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="10" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Entinen sukunimi, etunimet"/>
+									<title>Potilaan entiset nimet</title>
+									<text>Matti Tavallinen</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="10" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Entinen sukunimi, etunimet"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="PN">
+												<given>Matti</given>
+												<family>Tavallinen</family>
+											</value>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="11" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Syntymäaika"/>
+									<title>Potilaan syntymäaika</title>
+									<text>1.1.1944</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="11" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Syntymäaika"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="TS" value="19440101"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="12" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="potilaan sukupuoli"/>
+									<title>Potilaan sukupuoli</title>
+									<text>mies</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="12" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Sukupuoli"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="CV" code="1" codeSystem="1.2.246.537.6.1.2003" codeSystemName="sukupuoli iso 5218" displayName="mies"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="13" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Osoite"/>
+									<title>Potilaan osoite</title>
+									<text>Kauppakatu 6, 00568 Helsinki</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="13" codeSystem="1.2.246.537.6.12.2002.3"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="AD" use="HP">
+												<!--validTime>
+													<low>20030101</low>
+													<high>20040101</high>
+												</validTime-->
+												<streetName>Kauppakatu</streetName>
+												<houseNumber>6</houseNumber>
+												<city>Helsinki</city>
+												<postalCode>00568</postalCode>
+											</value>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="14" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Potilaan puhelin"/>
+									<title>Potilaan puhelin</title>
+									<text>puh:09-12345678 mailto:matti.meikalainen@terveystieto.fi</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="14" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Potilaan puhelin"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="TEL" use="HP" value="tel:+358(09)123-45678"/>
+										</observation>
+									</entry>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="14" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Potilaan puhelin"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="TEL" use="WP" value="mailto:matti.meikalainen@terveystieto.fi"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="15" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Äidinkieli"/>
+									<title>Potilaan äidinkieli</title>
+									<text>suomi</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="15" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Äidinkieli"/>
+											<value xsi:type="CV" code="fin" codeSystem="0.0.0.0" codeSystemName="SFS-ISO-639-2 kielikoodit" displayName="suomi"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="16" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="asiointikieli"/>
+									<title>Potilaan asiointikieli</title>
+									<text>suomi</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="1" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Asiointikieli"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="17" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Tulkattava kieli"/>
+									<title>Potilaan tulkkaus</title>
+									<text>viittoma suomi</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="17" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Tulkattavakieli"/>
+											<value xsi:type="CV" code="sgn-FI" codeSystem="0.0.0.0" codeSystemName="RFC 3066/RFC1766 provisional name" displayName="viittomakieli suomi"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="999" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName=" XX kenttää ei excelissä XX "/>
+									<title>Potilaan perhesuhteet</title>
+									<text>naimisissa</text>
+								</section>
+							</component>
+						</section>
+					</component>
+					<component>
+						<section>
+							<code code="20" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="yhteystiedot"/>
+							<title>Työnantajatiedot (täytetään vain työtapaturmissa)</title>
+							<component>
+								<section>
+									<code code="21" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Työnantajan nimi"/>
+									<title>Työnantajan nimi</title>
+									<text>Terveystieto Oy</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="21" codeSystem="1.2.246.537.6.12.2002.3"/>
+											<value xsi:type="ED">Terveystieto Oy</value>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="22" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Työnantajan osoite"/>
+									<title>Työnantajan osoite</title>
+									<text>Tietokatu 6, 00345 Helsinki</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="22" codeSystem="1.2.246.537.6.12.2002.3"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="AD" use="WP">
+												<streetName>Tietokatu</streetName>
+												<houseNumber>6</houseNumber>
+												<city>Helsinki</city>
+												<postalCode>00345</postalCode>
+											</value>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="23" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Työnantajan puhelin"/>
+									<title>Työnantajan puhelin</title>
+									<text>09-11223344</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="23" codeSystem="1.2.246.537.6.12.2006.3"/>
+											<value xsi:type="TEL" use="HP" value="tel:+358(09)112-223344"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+						</section>
+					</component>
+					<component>
+						<section>
+							<code code="40" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="yhteystiedot"/>
+							<title>Yhteystiedot (toistuva)</title>
+							<component>
+								<section>
+									<code code="41" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="ht"/>
+									<title>Yhteystiedon laji</title>
+									<text>Lähiomainen</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="41" codeSystem="1.2.246.537.6.12.2002.3"/>
+											<value xsi:type="CV" code="2" codeSystem="1.2.246.537.5.40052"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="42" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Yhteystiedon ensisijaisuus "/>
+									<title>Yhteystiedon ensisijaisuus</title>
+									<text>Ensisijainen</text>
+									<!-- tähän kuuluisi entry, mutta koodisto puuttuu, HL7 kv. vocabulary on olemassa -->
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="43" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="yhteyshenkilön sukulaisuus"/>
+									<title>Sukulaisuus</title>
+									<text>aviopuoliso</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="43" codeSystem="1.2.246.537.6.12.2002.3"/>
+											<value xsi:type="CV" code="PA" codeSystem="1.2.246.537.5.40054.2003" displayName="puoliso"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="44" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="vapaa teksti"/>
+									<title>Huomautus</title>
+									<text>voidaan tavoitella myös xxxxxxx</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="44" codeSystem="1.2.246.537.6.12.2006.3"/>
+											<value xsi:type="ED">voidaan tavoitella myös xxxxxxx voidaan tavoitella myös xxxxxxx</value>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="45" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="yhteyshenkilön suku, etunimet"/>
+									<title>Yhteyshenkilön nimi</title>
+									<text>Maija Meikäläinen</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="45" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="yhteyshenkilön suku, etunimet"/>
+											<value xsi:type="PN">
+												<given>Maija</given>
+												<family>Tavallinen</family>
+											</value>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="46" codeSystem="1.2.246.537.6.12.2006.3" codeSystemName="Lomake HEN" displayName="yhteyshenkilön osoite (laji ja voimassaolo)"/>
+									<title>Yhteyshenkilön osoite</title>
+									<text>Kauppakatu 6, 00568 Helsinki</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="46" codeSystem="1.2.246.537.6.12.2002.3"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="AD" use="HP">
+												<streetName>Kauppakatu</streetName>
+												<houseNumber>6</houseNumber>
+												<city>Helsinki</city>
+												<postalCode>00568</postalCode>
+											</value>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="47" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="ht"/>
+									<title>Yhteyshenkilön puhelin</title>
+									<text>040-112445</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="47" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Yhteyshenkilön puhelin"/>
+											<value xsi:type="TEL" use="HP" value="tel:+358(40)112-445"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+						</section>
+					</component>
+					<component>
+						<section>
+							<code code="27" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Laskutustiedot"/>
+							<title>Laskutustiedot</title>
+							<component>
+								<section>
+									<code code="28" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Kansalaisuus"/>
+									<title>Potilaan kansalaisuus</title>
+									<text>suomalainen</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="28" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="Kansalaisuus"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="CV" code="FIN" codeSystem="1.2.246.537.6.1.2003" codeSystemName="SFS-ISO 3166" displayName="suomalainen"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="29" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="xxx"/>
+									<title>Potilaan syntymäkansalaisuus</title>
+									<text>suomalainen</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="29" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="potilaan nimi"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="CV" code="FIN" codeSystem="1.2.246.537.6.1.2003" codeSystemName="SFS-ISO 3166" displayName="suomalainen"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="32" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="ammatti"/>
+									<title>Potilaan ammatti</title>
+									<text>atk-suunnittelija</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="32" codeSystem="1.2.246.537.6.12.2006.3" codeSystemName="Lomake HEN" displayName="potilaan ammatti"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="ED">atk-suunnittelija</value>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="34" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN"/>
+									<title>Potilaan kotikunta</title>
+									<text>Helsinki</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="34" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="kotikunta"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="CV" code="091" codeSystem="1.2.246.537.6.21.2003.1" codeSystemName="kunta" displayName="Helsinki"/>
+										</observation>
+									</entry>
+								</section>
+							</component>
+							<component>
+								<section>
+									<code code="37" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN"/>
+									<title>Rekisteriviranomainen</title>
+									<text>Helsinki</text>
+									<entry>
+										<observation classCode="COND" moodCode="EVN">
+											<code code="37" codeSystem="1.2.246.537.6.12.2002.3" codeSystemName="Lomake HEN" displayName="rekisteriviranomainen"/>
+											<effectiveTime value="20031121"/>
+											<value xsi:type="ED">Helsinki</value>
+										</observation>
+									</entry>
+								</section>
+							</component>
+						</section>
+					</component>
+					<!-- 
+********************************************************
+loppu pääotsikko
+********************************************************
+-->
+				</section>
+			</component>
+			<!-- 
+********************************************************
+loppu lomake
+********************************************************
+-->
+		</structuredBody>
+	</component>
+</ClinicalDocument>

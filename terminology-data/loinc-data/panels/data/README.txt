@@ -1,0 +1,1 @@
+The LOINC db file is removed, being too large to commit to SF.

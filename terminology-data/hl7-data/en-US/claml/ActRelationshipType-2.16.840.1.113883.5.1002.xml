@@ -1,0 +1,3101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ClaML version="2.0.0">
+   <Meta name="statusCode" value="active"/>
+   <Meta name="hl7CoreMifPackage" value="DEFN=UV=VO=1360-20160323"/>
+   <Meta name="releaseDate" value="2016-03-23"/>
+   <Meta name="publisherVersionId" value="134"/>
+   <Meta name="hl7MaintainedIndicator" value="true"/>
+   <Meta name="completeCodesIndicator" value="true"/>
+   <Meta name="hl7ApprovedIndicator" value="true"/>
+   <Meta name="custodianOrganisation" value="HL7"/>
+   <Meta name="custodianOrganisationLogo" value="HL7NL-logo40.png"/>
+   <Meta name="custodianOrganisationUrl" value="http://www.hl7.nl"/>
+   <Identifier authority="hl7.org" uid="2.16.840.1.113883.5.1002"/>
+   <Title name="ActRelationshipType" date="2016-03-23" version="1.000">The source is an excerpt from the target.</Title>
+   <Authors>
+      <Author name="Responsible">Health Level 7</Author>
+      <Author name="Sponsor">Health Level Seven</Author>
+   </Authors>
+   <ClassKinds>
+      <ClassKind name="abstract"/>
+      <ClassKind name="concept"/>
+   </ClassKinds>
+   <RubricKinds>
+      <RubricKind name="definition"/>
+      <RubricKind name="description"/>
+      <RubricKind name="header"/>
+      <RubricKind name="preferred"/>
+      <RubricKind name="short"/>
+   </RubricKinds>
+   <Class code="ART" kind="concept">
+      <Meta name="internalId" value="23252"/>
+      <Meta name="Name:ActRelationship:source:Act" value="&amp;"/>
+      <Meta name="Name:ActRelationship:target:Act" value="&amp;"/>
+      <SubClass code="_ActClassTemporallyPertains"/>
+      <SubClass code="_ActRelationshipAccounting"/>
+      <SubClass code="_ActRelationshipConditional"/>
+      <SubClass code="_ActRelationshipTemporallyPertains"/>
+      <SubClass code="AUTH"/>
+      <SubClass code="CAUS"/>
+      <SubClass code="COMP"/>
+      <SubClass code="COVBY"/>
+      <SubClass code="DRIV"/>
+      <SubClass code="ELNK"/>
+      <SubClass code="EVID"/>
+      <SubClass code="EXACBY"/>
+      <SubClass code="EXPL"/>
+      <SubClass code="INTF"/>
+      <SubClass code="ITEMSLOC"/>
+      <SubClass code="LIMIT"/>
+      <SubClass code="META"/>
+      <SubClass code="MFST"/>
+      <SubClass code="NAME"/>
+      <SubClass code="OUTC"/>
+      <SubClass code="PERT"/>
+      <SubClass code="PREV"/>
+      <SubClass code="REFR"/>
+      <SubClass code="REFV"/>
+      <SubClass code="RELVBY"/>
+      <SubClass code="SEQL"/>
+      <SubClass code="SPRT"/>
+      <SubClass code="SUBJ"/>
+      <SubClass code="SUMM"/>
+      <SubClass code="VALUE"/>
+      <Rubric id="d1e77260" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>A directed association between a source Act and a target Act.</p>
+            <p>
+               <b>Usage Note:</b>This code should never be transmitted in an instance as the value of ActRelationship.typeCode (attribute)</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77286-1" kind="short">
+         <Label xml:lang="en-US">act relationship type</Label>
+      </Rubric>
+      <Rubric id="d1e77286-2" kind="preferred">
+         <Label xml:lang="en-US">act relationship type</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ActRelationshipTemporallyPertainsEnd" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="23077"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="endTemporallyRelatedTo"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="temporallyRelatedEndInformation"/>
+      <SuperClass code="_ActClassTemporallyPertains"/>
+      <Rubric id="d1e77356" kind="definition">
+         <Label xml:lang="en-US">A relationship that defines the relative time of the end source act based on the time of the target act.</Label>
+      </Rubric>
+      <Rubric id="d1e77381-1" kind="short">
+         <Label xml:lang="en-US">ActRelationshipTemporallyPertainsEnd</Label>
+      </Rubric>
+      <Rubric id="d1e77381-2" kind="preferred">
+         <Label xml:lang="en-US">ActRelationshipTemporallyPertainsEnd</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ActRelationshipTemporallyPertainsStart" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="23075"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startTemporallyRelatedTo"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="temporallyRelatedStartInformation"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DNA______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DNA______"/>
+      <SuperClass code="_ActClassTemporallyPertains"/>
+      <Rubric id="d1e77392" kind="definition">
+         <Label xml:lang="en-US">A relationship that defines the relative time of the start source act based on the time of the target act.</Label>
+      </Rubric>
+      <Rubric id="d1e77421-1" kind="short">
+         <Label xml:lang="en-US">ActRelationshipTemporallyPertainsStart</Label>
+      </Rubric>
+      <Rubric id="d1e77421-2" kind="preferred">
+         <Label xml:lang="en-US">ActRelationshipTemporallyPertainsStart</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ActRelationshipCostTracking" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="21360"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="costTrackingOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="costTracking"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DOB______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DOB______"/>
+      <SuperClass code="_ActRelationshipAccounting"/>
+      <SubClass code="CHRG"/>
+      <SubClass code="COST"/>
+      <Rubric id="d1e77433" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Expresses values for describing the relationship relationship between an InvoiceElement or InvoiceElementGroup and a billable act.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77467-1" kind="short">
+         <Label xml:lang="en-US">ActRelationshipCostTracking</Label>
+      </Rubric>
+      <Rubric id="d1e77467-2" kind="preferred">
+         <Label xml:lang="en-US">ActRelationshipCostTracking</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ActRelationshipPosting" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="21359"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="postingTo"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="posting"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DOA______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DOA______"/>
+      <SuperClass code="_ActRelationshipAccounting"/>
+      <SubClass code="CREDIT"/>
+      <SubClass code="DEBIT"/>
+      <Rubric id="d1e77478" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Expresses values for describing the relationship between a FinancialTransaction and an Account.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77512-1" kind="short">
+         <Label xml:lang="en-US">ActRelationshipPosting</Label>
+      </Rubric>
+      <Rubric id="d1e77512-2" kind="preferred">
+         <Label xml:lang="en-US">ActRelationshipPosting</Label>
+      </Rubric>
+   </Class>
+   <Class code="CIND" kind="concept">
+      <Meta name="internalId" value="10323"/>
+      <Meta name="appliesTo" value="action"/>
+      <Meta name="howApplies" value="contra-indication"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="contraindicationFor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="contraindication"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="CC_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="CC_______"/>
+      <SuperClass code="_ActRelationshipConditional"/>
+      <Rubric id="d1e77523" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A contraindication is just a negation of a reason, i.e. it gives a condition under which the action is not to be done. Both, source and target can be any kind of service; target service is in criterion mood. How the strength of a contraindication is expressed (e.g., relative, absolute) is left as an open issue. The priorityNumber attribute could be used.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77556-1" kind="short">
+         <Label xml:lang="en-US">has contra-indication</Label>
+      </Rubric>
+      <Rubric id="d1e77556-2" kind="preferred">
+         <Label xml:lang="en-US">has contra-indication</Label>
+      </Rubric>
+   </Class>
+   <Class code="PRCN" kind="concept">
+      <Meta name="internalId" value="10319"/>
+      <Meta name="appliesTo" value="action"/>
+      <Meta name="howApplies" value="pre-condition"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="preconditionFor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="precondition"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="CD_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="CD_______"/>
+      <SuperClass code="_ActRelationshipConditional"/>
+      <Rubric id="d1e77568" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A requirement to be true before a service is performed. The target can be any service in criterion mood. For multiple pre-conditions a conjunction attribute (AND, OR, XOR) is applicable.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77601-1" kind="short">
+         <Label xml:lang="en-US">has pre-condition</Label>
+      </Rubric>
+      <Rubric id="d1e77601-2" kind="preferred">
+         <Label xml:lang="en-US">has pre-condition</Label>
+      </Rubric>
+   </Class>
+   <Class code="RSON" kind="concept">
+      <Meta name="internalId" value="10321"/>
+      <Meta name="appliesTo" value="action"/>
+      <Meta name="howApplies" value="reason"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="reasonOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="reason"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="CA_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="CA_______"/>
+      <SuperClass code="_ActRelationshipConditional"/>
+      <SubClass code="BLOCK"/>
+      <SubClass code="DIAG"/>
+      <SubClass code="IMM"/>
+      <SubClass code="MITGT"/>
+      <SubClass code="PRYLX"/>
+      <SubClass code="TREAT"/>
+      <Rubric id="d1e77613" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>The reason or rationale for a service. A reason link is weaker than a trigger, it only suggests that some service may be or might have been a reason for some action, but not that this reason requires/required the action to be taken. Also, as opposed to the trigger, there is no strong timely relation between the reason and the action. As well as providing various types of information about the rationale for a service, the RSON act relationship is routinely used between a SBADM act and an OBS act to describe the indication for use of a medication. Child concepts may be used to describe types of indication.</p>
+            <p>
+               <i>Discussion:</i>In prior releases, the code "SUGG" (suggests) was expressed as "an inversion of the reason link." That code has been retired in favor of the inversion indicator that is an attribute of ActRelationship.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77655-1" kind="short">
+         <Label xml:lang="en-US">has reason</Label>
+      </Rubric>
+      <Rubric id="d1e77655-2" kind="preferred">
+         <Label xml:lang="en-US">has reason</Label>
+      </Rubric>
+   </Class>
+   <Class code="TRIG" kind="concept">
+      <Meta name="internalId" value="10320"/>
+      <Meta name="appliesTo" value="action"/>
+      <Meta name="howApplies" value="trigger"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="triggerFor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="trigger"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="CB_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="CB_______"/>
+      <SuperClass code="_ActRelationshipConditional"/>
+      <Rubric id="d1e77667" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A pre-condition that if true should result in the source Act being executed. The target is in typically in criterion mood. When reported after the fact (i.e. the criterion has been met) it may be in Event mood. A delay between the trigger and the triggered action can be specified.</p>
+            <p>
+               <i>Discussion:</i>This includes the concept of a required act for a service or financial instrument such as an insurance plan or policy. In such cases, the trigger is the occurrence of a specific condition such as coverage limits being exceeded.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77706-1" kind="short">
+         <Label xml:lang="en-US">has trigger</Label>
+      </Rubric>
+      <Rubric id="d1e77706-2" kind="preferred">
+         <Label xml:lang="en-US">has trigger</Label>
+      </Rubric>
+   </Class>
+   <Class code="CHRG" kind="concept">
+      <Meta name="internalId" value="14904"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="chargeFor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="charge"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DOBA_____"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DOBA_____"/>
+      <SuperClass code="_ActRelationshipCostTracking"/>
+      <Rubric id="d1e77719" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship that provides an ability to associate a financial transaction (target) as a charge to a clinical act (source). A clinical act may have a charge associated with the execution or delivery of the service.</p>
+            <p>The financial transaction will define the charge (bill) for delivery or performance of the service.</p>
+            <p>Charges and costs are distinct terms. A charge defines what is charged or billed to another organization or entity within an organization. The cost defines what it costs an organization to perform or deliver a service or product.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77754-1" kind="short">
+         <Label xml:lang="en-US">has charge</Label>
+      </Rubric>
+      <Rubric id="d1e77754-2" kind="preferred">
+         <Label xml:lang="en-US">has charge</Label>
+      </Rubric>
+   </Class>
+   <Class code="COST" kind="concept">
+      <Meta name="internalId" value="14903"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="costOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="cost"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DOBB_____"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DOBB_____"/>
+      <SuperClass code="_ActRelationshipCostTracking"/>
+      <Rubric id="d1e77765" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship that provides an ability to associate a financial transaction (target) as a cost to a clinical act (source). A clinical act may have an inherit cost associated with the execution or delivery of the service.</p>
+            <p>The financial transaction will define the cost of delivery or performance of the service.</p>
+            <p>Charges and costs are distinct terms. A charge defines what is charged or billed to another organization or entity within an organization. The cost defines what it costs an organization to perform or deliver a service or product.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77800-1" kind="short">
+         <Label xml:lang="en-US">has cost</Label>
+      </Rubric>
+      <Rubric id="d1e77800-2" kind="preferred">
+         <Label xml:lang="en-US">has cost</Label>
+      </Rubric>
+   </Class>
+   <Class code="CREDIT" kind="concept">
+      <Meta name="internalId" value="14902"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="creditTo"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="credit"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DOAA_____"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DOAA_____"/>
+      <SuperClass code="_ActRelationshipPosting"/>
+      <Rubric id="d1e77811" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A credit relationship ties a financial transaction (target) to an account (source). A credit, once applied (posted), may have either a positive or negative effect on the account balance, depending on the type of account. An asset account credit will decrease the account balance. A non-asset account credit will decrease the account balance.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77840-1" kind="short">
+         <Label xml:lang="en-US">has credit</Label>
+      </Rubric>
+      <Rubric id="d1e77840-2" kind="preferred">
+         <Label xml:lang="en-US">has credit</Label>
+      </Rubric>
+   </Class>
+   <Class code="DEBIT" kind="concept">
+      <Meta name="internalId" value="14901"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="debitTo"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="debit"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DOAB_____"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DOAB_____"/>
+      <SuperClass code="_ActRelationshipPosting"/>
+      <Rubric id="d1e77851" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A debit relationship ties a financial transaction (target) to an account (source). A debit, once applied (posted), may have either a positive or negative effect on the account balance, depending on the type of account. An asset account debit will increase the account balance. A non-asset account debit will decrease the account balance.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77880-1" kind="short">
+         <Label xml:lang="en-US">has debit</Label>
+      </Rubric>
+      <Rubric id="d1e77880-2" kind="preferred">
+         <Label xml:lang="en-US">has debit</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ActRelationshipTemporallyPertainsApproximates" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="23637"/>
+      <SuperClass code="_ActRelationshipTemporallyPertains"/>
+      <SubClass code="ENE"/>
+      <SubClass code="ENS"/>
+      <SubClass code="SNE"/>
+      <SubClass code="SNS"/>
+      <Rubric id="d1e77891" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Abstract collector for ActRelationship types that relate two acts by their approximate timing.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77909-1" kind="short">
+         <Label xml:lang="en-US">ActRelationshipTemporallyPertainsApproximates</Label>
+      </Rubric>
+      <Rubric id="d1e77909-2" kind="preferred">
+         <Label xml:lang="en-US">ActRelationshipTemporallyPertainsApproximates</Label>
+      </Rubric>
+   </Class>
+   <Class code="EAS" kind="concept">
+      <Meta name="internalId" value="23079"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsBeforeEndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="endsAfterStartOf"/>
+      <SuperClass code="_ActRelationshipTemporallyPertains"/>
+      <SuperClass code="EASORECWS"/>
+      <SubClass code="EAE"/>
+      <SubClass code="SAS"/>
+      <Rubric id="d1e77920" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act ends after the target act starts.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SBE</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77957-1" kind="short">
+         <Label xml:lang="en-US">ends after start of</Label>
+      </Rubric>
+      <Rubric id="d1e77957-2" kind="preferred">
+         <Label xml:lang="en-US">ends after start of</Label>
+      </Rubric>
+   </Class>
+   <Class code="EASORECWS" kind="concept">
+      <Meta name="internalId" value="23645"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="endsBeforeOrConcurrentWithStartOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="endsAfterOrConcurrentWithStartOf"/>
+      <SuperClass code="_ActRelationshipTemporallyPertains"/>
+      <SubClass code="EAS"/>
+      <SubClass code="EAEORECW"/>
+      <SubClass code="ECWS"/>
+      <Rubric id="d1e77969" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time ends after or concurrent with the start of the target act's effective time.</p>
+            <p>
+               <i>Usage Note:</i>Inverse code is EBSORECWS</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e77998-1" kind="short">
+         <Label xml:lang="en-US">ends after or concurrent with start of</Label>
+      </Rubric>
+      <Rubric id="d1e77998-2" kind="preferred">
+         <Label xml:lang="en-US">ends after or concurrent with start of</Label>
+      </Rubric>
+   </Class>
+   <Class code="INDEPENDENT" kind="concept">
+      <Meta name="internalId" value="23582"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="independentOfTimeOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="independentOfTimeOf"/>
+      <SuperClass code="_ActRelationshipTemporallyPertains"/>
+      <Rubric id="d1e78009" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act is independent of the time of the target Act.</p>
+            <p>
+               <i>UsageNote:</i>This code is reflexive. Therefore its inverse code is itself.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78038-1" kind="short">
+         <Label xml:lang="en-US">independent of time of</Label>
+      </Rubric>
+      <Rubric id="d1e78038-2" kind="preferred">
+         <Label xml:lang="en-US">independent of time of</Label>
+      </Rubric>
+   </Class>
+   <Class code="SAEORSCWE" kind="concept">
+      <Meta name="internalId" value="23644"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsBeforeOrConcurrentWithEndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsAfterOrConcurrentWithEndOf"/>
+      <SuperClass code="_ActRelationshipTemporallyPertains"/>
+      <SubClass code="SCWE"/>
+      <SubClass code="SAE"/>
+      <Rubric id="d1e78049" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time starts after or concurrent with the end of the target act's effective time.</p>
+            <p>
+               <i>Usage Note:</i>Inverse code is SBEORSCWE</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78078-1" kind="short">
+         <Label xml:lang="en-US">starts after or concurrent with end of</Label>
+      </Rubric>
+      <Rubric id="d1e78078-2" kind="preferred">
+         <Label xml:lang="en-US">starts after or concurrent with end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="SASORSCW" kind="concept">
+      <Meta name="internalId" value="23642"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsBeforeOrConcurrentWithStartOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsAfterOrConcurrentWithStartOf"/>
+      <SuperClass code="_ActRelationshipTemporallyPertains"/>
+      <SubClass code="SAS"/>
+      <SubClass code="SCW"/>
+      <Rubric id="d1e78089" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time starts after or concurrent with the start of the target act's effective time.</p>
+            <p>
+               <i>Usage Note:</i>Inverse code is SBSORSCW</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78118-1" kind="short">
+         <Label xml:lang="en-US">starts after or concurrent with start of</Label>
+      </Rubric>
+      <Rubric id="d1e78118-2" kind="preferred">
+         <Label xml:lang="en-US">starts after or concurrent with start of</Label>
+      </Rubric>
+   </Class>
+   <Class code="SBEORSCWE" kind="concept">
+      <Meta name="internalId" value="23643"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsAfterOrConcurrentWithStartOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsBeforeOrConcurrentWithEndOf"/>
+      <SuperClass code="_ActRelationshipTemporallyPertains"/>
+      <SubClass code="OVERLAP"/>
+      <SubClass code="SBE"/>
+      <Rubric id="d1e78129" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time starts before or concurrent with the end of the target act's effective time.</p>
+            <p>
+               <i>Usage Note:</i>Inverse code is SAEORSCWE</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78158-1" kind="short">
+         <Label xml:lang="en-US">starts before or concurrent with end of</Label>
+      </Rubric>
+      <Rubric id="d1e78158-2" kind="preferred">
+         <Label xml:lang="en-US">starts before or concurrent with end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="ENE" kind="concept">
+      <Meta name="internalId" value="23640"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="endsNearStart"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="endsNearEnd"/>
+      <SuperClass code="_ActRelationshipTemporallyPertainsApproximates"/>
+      <SubClass code="ECW"/>
+      <Rubric id="d1e78169" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time ends near the end of the target act's effective time. Near is defined separately as a time interval.</p>
+            <p>
+               <i>Usage Note:</i>Inverse code is ENS</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78198-1" kind="short">
+         <Label xml:lang="en-US">ends near end</Label>
+      </Rubric>
+      <Rubric id="d1e78198-2" kind="preferred">
+         <Label xml:lang="en-US">ends near end</Label>
+      </Rubric>
+   </Class>
+   <Class code="ENS" kind="concept">
+      <Meta name="internalId" value="23641"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="endsNearEnd"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="endsNearStart"/>
+      <SuperClass code="_ActRelationshipTemporallyPertainsApproximates"/>
+      <SubClass code="ECWS"/>
+      <Rubric id="d1e78210" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time ends near the start of the target act's effective time. Near is defined separately as a time interval.</p>
+            <p>
+               <i>Usage Note:</i>Inverse code is ENE</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78239-1" kind="short">
+         <Label xml:lang="en-US">ends near start</Label>
+      </Rubric>
+      <Rubric id="d1e78239-2" kind="preferred">
+         <Label xml:lang="en-US">ends near start</Label>
+      </Rubric>
+   </Class>
+   <Class code="SNE" kind="concept">
+      <Meta name="internalId" value="23638"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsNearStart"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsNearEnd"/>
+      <SuperClass code="_ActRelationshipTemporallyPertainsApproximates"/>
+      <SubClass code="SCWE"/>
+      <Rubric id="d1e78250" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time starts near the end of the target act's effective time. Near is defined separately as a time interval.</p>
+            <p>
+               <i>Usage Note:</i>Inverse code is SNS</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78279-1" kind="short">
+         <Label xml:lang="en-US">starts near end</Label>
+      </Rubric>
+      <Rubric id="d1e78279-2" kind="preferred">
+         <Label xml:lang="en-US">starts near end</Label>
+      </Rubric>
+   </Class>
+   <Class code="SNS" kind="concept">
+      <Meta name="internalId" value="23639"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsNearEnd"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsNearStart"/>
+      <SuperClass code="_ActRelationshipTemporallyPertainsApproximates"/>
+      <SubClass code="SCW"/>
+      <Rubric id="d1e78290" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time starts near the start of the target act's effective time. Near is defined separately as a time interval.</p>
+            <p>
+               <i>Usage Note:</i>Inverse code is SNE</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78319-1" kind="short">
+         <Label xml:lang="en-US">starts near start</Label>
+      </Rubric>
+      <Rubric id="d1e78319-2" kind="preferred">
+         <Label xml:lang="en-US">starts near start</Label>
+      </Rubric>
+   </Class>
+   <Class code="OBJC" kind="concept">
+      <Meta name="internalId" value="10327"/>
+      <Meta name="appliesTo" value="service"/>
+      <Meta name="howApplies" value="criterion"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="maintenanceGoalOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="maintenanceGoal"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="ACA______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="ACA______"/>
+      <SuperClass code="_ActRelationsipObjective"/>
+      <Rubric id="d1e78330" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A desired state that a service action aims to maintain. E.g., keep systolic blood pressure between 90 and 110 mm Hg. Source is an intervention service. Target must be an observation in criterion mood.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78363-1" kind="short">
+         <Label xml:lang="en-US">has continuing objective</Label>
+      </Rubric>
+      <Rubric id="d1e78363-2" kind="preferred">
+         <Label xml:lang="en-US">has continuing objective</Label>
+      </Rubric>
+   </Class>
+   <Class code="OBJF" kind="concept">
+      <Meta name="internalId" value="10326"/>
+      <Meta name="appliesTo" value="service"/>
+      <Meta name="howApplies" value="criterion"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="finalGoalOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="finalGoal"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="ACB______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="ACB______"/>
+      <SuperClass code="_ActRelationsipObjective"/>
+      <Rubric id="d1e78375" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A desired outcome that a service action aims to meet finally. Source is any service (typically an intervention). Target must be an observation in criterion mood.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78408-1" kind="short">
+         <Label xml:lang="en-US">has final objective</Label>
+      </Rubric>
+      <Rubric id="d1e78408-2" kind="preferred">
+         <Label xml:lang="en-US">has final objective</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ActClassTemporallyPertains" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="21307"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="temporallyRelatesTo"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="temporallyRelatedInformation"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DN_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DN_______"/>
+      <Meta name="code-retired" value="TemporallyPertains"/>
+      <SuperClass code="ART"/>
+      <SubClass code="_ActRelationshipTemporallyPertainsEnd"/>
+      <SubClass code="_ActRelationshipTemporallyPertainsStart"/>
+      <Rubric id="d1e78434-1" kind="short">
+         <Label xml:lang="en-US">ActClassTemporallyPertains</Label>
+      </Rubric>
+      <Rubric id="d1e78434-2" kind="preferred">
+         <Label xml:lang="en-US">ActClassTemporallyPertains</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ActRelationshipAccounting" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="20946"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="accountingFor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="accounting"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DO_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DO_______"/>
+      <Meta name="code-retired" value="_ActRelationshipPosts"/>
+      <SuperClass code="ART"/>
+      <SubClass code="_ActRelationshipCostTracking"/>
+      <SubClass code="_ActRelationshipPosting"/>
+      <Rubric id="d1e78448" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Codes that describe the relationship between an Act and a financial instrument such as a financial transaction, account or invoice element.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78477-1" kind="short">
+         <Label xml:lang="en-US">ActRelationshipAccounting</Label>
+      </Rubric>
+      <Rubric id="d1e78477-2" kind="preferred">
+         <Label xml:lang="en-US">ActRelationshipAccounting</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ActRelationshipConditional" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="20945"/>
+      <Meta name="conductible" value="true"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="conditionedBy"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="conditions"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="C________"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="C________"/>
+      <SuperClass code="ART"/>
+      <SubClass code="CIND"/>
+      <SubClass code="PRCN"/>
+      <SubClass code="RSON"/>
+      <SubClass code="TRIG"/>
+      <Rubric id="d1e78490" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Specifies under what circumstances (target Act) the source-Act may, must, must not or has occurred</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78521-1" kind="short">
+         <Label xml:lang="en-US">ActRelationshipConditional</Label>
+      </Rubric>
+      <Rubric id="d1e78521-2" kind="preferred">
+         <Label xml:lang="en-US">ActRelationshipConditional</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ActRelationshipTemporallyPertains" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="23581"/>
+      <SuperClass code="ART"/>
+      <SubClass code="_ActRelationshipTemporallyPertainsApproximates"/>
+      <SubClass code="EAS"/>
+      <SubClass code="EASORECWS"/>
+      <SubClass code="INDEPENDENT"/>
+      <SubClass code="SAEORSCWE"/>
+      <SubClass code="SASORSCW"/>
+      <SubClass code="SBEORSCWE"/>
+      <Rubric id="d1e78532" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Abstract collector for ActRelationhsip types that relate two acts by their timing.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78550-1" kind="short">
+         <Label xml:lang="en-US">ActRelationshipTemporallyPertains</Label>
+      </Rubric>
+      <Rubric id="d1e78550-2" kind="preferred">
+         <Label xml:lang="en-US">ActRelationshipTemporallyPertains</Label>
+      </Rubric>
+   </Class>
+   <Class code="AUTH" kind="concept">
+      <Meta name="internalId" value="14019"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="authorizationOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="authorization"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DH_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DH_______"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e78561" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the target act authorizes or certifies the source act.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78590-1" kind="short">
+         <Label xml:lang="en-US">authorized by</Label>
+      </Rubric>
+      <Rubric id="d1e78590-2" kind="preferred">
+         <Label xml:lang="en-US">authorized by</Label>
+      </Rubric>
+   </Class>
+   <Class code="CAUS" kind="concept">
+      <Meta name="internalId" value="10332"/>
+      <Meta name="appliesTo" value="cause"/>
+      <Meta name="howApplies" value="effect"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="cause"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="causeOf"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DD_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DD_______"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e78601" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>An assertion that an act was the cause of another act.This is stronger and more specific than the support link. The source (cause) is typically an observation, but may be any act, while the target may be any act.</p>
+            <p>
+               <b>Examples:</b>
+            </p>
+            <ul>
+               <li>a growth of Staphylococcus aureus may be considered the cause of an abscess</li>
+               <li>contamination of the infusion bag was deemed to be the cause of the infection that the patient experienced</li>
+               <li>lack of staff on the shift was deemed to be a supporting factor (proximal factor) causing the patient safety incident where the patient fell out of bed because the bed-sides had not been put up which caused the night patient to fall out of bed</li>
+            </ul>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78655-1" kind="short">
+         <Label xml:lang="en-US">is etiology for</Label>
+      </Rubric>
+      <Rubric id="d1e78655-2" kind="preferred">
+         <Label xml:lang="en-US">is etiology for</Label>
+      </Rubric>
+   </Class>
+   <Class code="COMP" kind="concept">
+      <Meta name="internalId" value="10318"/>
+      <Meta name="conductible" value="false"/>
+      <Meta name="isDocumentCharacteristic" value="false"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="componentOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="component"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="E________"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="E________"/>
+      <SuperClass code="ART"/>
+      <SubClass code="CTRLV"/>
+      <SubClass code="MBR"/>
+      <SubClass code="PART"/>
+      <Rubric id="d1e78667" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The target act is a component of the source act, with no semantics regarding composition or aggregation implied.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78698-1" kind="short">
+         <Label xml:lang="en-US">has component</Label>
+      </Rubric>
+      <Rubric id="d1e78698-2" kind="preferred">
+         <Label xml:lang="en-US">has component</Label>
+      </Rubric>
+   </Class>
+   <Class code="COVBY" kind="concept">
+      <Meta name="internalId" value="14894"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="coverageOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="coverage"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DP_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DP_______"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e78710" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act is covered by or is under the authority of a target act. A financial instrument such as an Invoice Element is covered by one or more specific instances of an Insurance Policy.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78739-1" kind="short">
+         <Label xml:lang="en-US">covered by</Label>
+      </Rubric>
+      <Rubric id="d1e78739-2" kind="preferred">
+         <Label xml:lang="en-US">covered by</Label>
+      </Rubric>
+   </Class>
+   <Class code="DRIV" kind="concept">
+      <Meta name="internalId" value="10334"/>
+      <Meta name="appliesTo" value="output parameter"/>
+      <Meta name="howApplies" value="input parameter"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="derivation"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="derivedFrom"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DF_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DF_______"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e78750" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Associates a derived Act with its input parameters. E.G., an anion-gap observation can be associated as being derived from given sodium-, (potassium-,), chloride-, and bicarbonate-observations. The narrative content (Act.text) of a source act is wholly machine-derived from the collection of target acts.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78783-1" kind="short">
+         <Label xml:lang="en-US">is derived from</Label>
+      </Rubric>
+      <Rubric id="d1e78783-2" kind="preferred">
+         <Label xml:lang="en-US">is derived from</Label>
+      </Rubric>
+   </Class>
+   <Class code="ELNK" kind="concept">
+      <Meta name="internalId" value="18865"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="linkedBy"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="links"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BG_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BG_______"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e78795" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Expresses an association that links two instances of the same act over time, indicating that the instance are part of the same episode, e.g. linking two condition nodes for episode of illness; linking two encounters for episode of encounter.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78824-1" kind="short">
+         <Label xml:lang="en-US">episodeLink</Label>
+      </Rubric>
+      <Rubric id="d1e78824-2" kind="preferred">
+         <Label xml:lang="en-US">episodeLink</Label>
+      </Rubric>
+   </Class>
+   <Class code="EVID" kind="concept">
+      <Meta name="internalId" value="21572"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e78835" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Indicates that the target Act provides evidence in support of the action represented by the source Act. The target is not a 'reason' for the source act, but rather gives supporting information on why the source act is an appropriate course of action. Possible targets might be clinical trial results, journal articles, similar successful therapies, etc.</p>
+            <p>
+               <i>Rationale:</i>Provides a mechanism for conveying clinical justification for non-approved or otherwise non-traditional therapies.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78861-1" kind="short">
+         <Label xml:lang="en-US">provides evidence for</Label>
+      </Rubric>
+      <Rubric id="d1e78861-2" kind="preferred">
+         <Label xml:lang="en-US">provides evidence for</Label>
+      </Rubric>
+   </Class>
+   <Class code="EXACBY" kind="concept">
+      <Meta name="internalId" value="22827"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e78873" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>The source act is aggravated by the target act. (Example "chest pain" EXACBY "exercise")</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78894-1" kind="short">
+         <Label xml:lang="en-US">exacerbated by</Label>
+      </Rubric>
+      <Rubric id="d1e78894-2" kind="preferred">
+         <Label xml:lang="en-US">exacerbated by</Label>
+      </Rubric>
+   </Class>
+   <Class code="EXPL" kind="concept">
+      <Meta name="internalId" value="10331"/>
+      <Meta name="howApplies" value="explaining observation or condition"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="explanationFor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="explanation"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DI_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DI_______"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e78905" kind="definition">
+         <Label xml:lang="en-US">
+            <p>This is the inversion of support. Used to indicate that a given observation is explained by another observation or condition.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78936-1" kind="short">
+         <Label xml:lang="en-US">has explanation</Label>
+      </Rubric>
+      <Rubric id="d1e78936-2" kind="preferred">
+         <Label xml:lang="en-US">has explanation</Label>
+      </Rubric>
+   </Class>
+   <Class code="INTF" kind="concept">
+      <Meta name="internalId" value="23597"/>
+      <Meta name="appliesTo" value="any Act"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="interferesWith"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="interferedBy"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="G________"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="G________"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e78948" kind="definition">
+         <Label xml:lang="en-US">
+            <p>the target act documents a set of circumstances (events, risks) which prevent successful completion, or degradation of quality of, the source Act.</p>
+            <p>
+               <i>UsageNote:</i>This provides the semantics to document barriers to care</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e78983-1" kind="short">
+         <Label xml:lang="en-US">interfered by</Label>
+      </Rubric>
+      <Rubric id="d1e78983-2" kind="preferred">
+         <Label xml:lang="en-US">interfered by</Label>
+      </Rubric>
+   </Class>
+   <Class code="ITEMSLOC" kind="concept">
+      <Meta name="internalId" value="20841"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="itemStorageFor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="itemStorage"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DR_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DR_______"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e78994" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Items located</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79023-1" kind="short">
+         <Label xml:lang="en-US">items located</Label>
+      </Rubric>
+      <Rubric id="d1e79023-2" kind="preferred">
+         <Label xml:lang="en-US">items located</Label>
+      </Rubric>
+   </Class>
+   <Class code="LIMIT" kind="concept">
+      <Meta name="internalId" value="14896"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="limitationOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="limitation"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DQ_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DQ_______"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e79034" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship that limits or restricts the source act by the elements of the target act. For example, an authorization may be limited by a financial amount (up to $500). Target Act must be in EVN.CRIT mood.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79063-1" kind="short">
+         <Label xml:lang="en-US">limited by</Label>
+      </Rubric>
+      <Rubric id="d1e79063-2" kind="preferred">
+         <Label xml:lang="en-US">limited by</Label>
+      </Rubric>
+   </Class>
+   <Class code="META" kind="concept">
+      <Meta name="internalId" value="23111"/>
+      <Meta name="conductible" value="false"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="metadataFor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="metadata"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DZ_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="AA_______"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e79074" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Indicates that the attributes and associations of the target act provide metadata (for example, identifiers, authorship, etc.) for the source act.</p>
+            <p>
+               <b>Constraint:</b>Source act must have either a mood code that is not "EVN" (event) or its "isCriterion" attribute must set to "true". Target act must be an Act with a mood code of EVN and with isCriterionInd attribute set to "true".</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79114-1" kind="short">
+         <Label xml:lang="en-US">has metadata</Label>
+      </Rubric>
+      <Rubric id="d1e79114-2" kind="preferred">
+         <Label xml:lang="en-US">has metadata</Label>
+      </Rubric>
+   </Class>
+   <Class code="MFST" kind="concept">
+      <Meta name="internalId" value="10333"/>
+      <Meta name="appliesTo" value="manifestation"/>
+      <Meta name="howApplies" value="cause"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="manifestation"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="manifestationOf"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DE_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DE_______"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e79125" kind="definition">
+         <Label xml:lang="en-US">
+            <p>An assertion that a new observation may be the manifestation of another existing observation or action. This assumption is attributed to the same actor who asserts the manifestation. This is stronger and more specific than an inverted support link. For example, an agitated appearance can be asserted to be the manifestation (effect) of a known hyperthyroxia. This expresses that one might not have realized a symptom if it would not be a common manifestation of a known condition. The target (cause) may be any service, while the source (manifestation) must be an observation.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79158-1" kind="short">
+         <Label xml:lang="en-US">is manifestation of</Label>
+      </Rubric>
+      <Rubric id="d1e79158-2" kind="preferred">
+         <Label xml:lang="en-US">is manifestation of</Label>
+      </Rubric>
+   </Class>
+   <Class code="NAME" kind="concept">
+      <Meta name="internalId" value="10336"/>
+      <Meta name="appliesTo" value="condition thread"/>
+      <Meta name="howApplies" value="name"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="assignedConditionName"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="conditionNamed"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DJ_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DJ_______"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e79170" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Used to assign a "name" to a condition thread. Source is a condition node, target can be any service.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79203-1" kind="short">
+         <Label xml:lang="en-US">assigns name</Label>
+      </Rubric>
+      <Rubric id="d1e79203-2" kind="preferred">
+         <Label xml:lang="en-US">assigns name</Label>
+      </Rubric>
+   </Class>
+   <Class code="OUTC" kind="concept">
+      <Meta name="internalId" value="10324"/>
+      <Meta name="appliesTo" value="condition or action"/>
+      <Meta name="conductible" value="false"/>
+      <Meta name="howApplies" value="outcome"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="outcomeOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="outcome"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="A________"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="A________"/>
+      <SuperClass code="ART"/>
+      <SubClass code="_ActRelationsipObjective"/>
+      <SubClass code="GOAL"/>
+      <SubClass code="RISK"/>
+      <Rubric id="d1e79216" kind="definition">
+         <Label xml:lang="en-US">
+            <p>An observation that should follow or does actually follow as a result or consequence of a condition or action (sometimes called "post-conditional".) Target must be an observation as a goal, risk or any criterion. For complex outcomes a conjunction attribute (AND, OR, XOR) can be used. An outcome link is often inverted to describe an outcome assessment.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79252-1" kind="short">
+         <Label xml:lang="en-US">has outcome</Label>
+      </Rubric>
+      <Rubric id="d1e79252-2" kind="preferred">
+         <Label xml:lang="en-US">has outcome</Label>
+      </Rubric>
+   </Class>
+   <Class code="PERT" kind="concept">
+      <Meta name="internalId" value="10329"/>
+      <Meta name="appliesTo" value="any service"/>
+      <Meta name="conductible" value="true"/>
+      <Meta name="howApplies" value="any service"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="pertainsTo"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="pertinentInformation"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="D________"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="D________"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e79263" kind="definition">
+         <Label xml:lang="en-US">
+            <p>This is a very unspecific relationship from one item of clinical information to another. It does not judge about the role the pertinent information plays.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79299-1" kind="short">
+         <Label xml:lang="en-US">has pertinent information</Label>
+      </Rubric>
+      <Rubric id="d1e79299-2" kind="preferred">
+         <Label xml:lang="en-US">has pertinent information</Label>
+      </Rubric>
+   </Class>
+   <Class code="PREV" kind="concept">
+      <Meta name="internalId" value="14018"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="successor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="predecessor"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DC_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DC_______"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e79310" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the target act is a predecessor instance to the source act. Generally each of these instances is similar, but no identical. In healthcare coverage it is used to link a claim item to a previous claim item that might have claimed for the same set of services.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79339-1" kind="short">
+         <Label xml:lang="en-US">has previous instance</Label>
+      </Rubric>
+      <Rubric id="d1e79339-2" kind="preferred">
+         <Label xml:lang="en-US">has previous instance</Label>
+      </Rubric>
+      <Rubric id="d1e79341-1" kind="short">
+         <Label xml:lang="en-US">Previous instance</Label>
+      </Rubric>
+   </Class>
+   <Class code="REFR" kind="concept">
+      <Meta name="internalId" value="14020"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="referencedBy"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="reference"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DK_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DK_______"/>
+      <SuperClass code="ART"/>
+      <SubClass code="USE"/>
+      <Rubric id="d1e79352" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the target act is referred to by the source act. This permits a simple reference relationship that distinguishes between the referent and the referee.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79381-1" kind="short">
+         <Label xml:lang="en-US">refers to</Label>
+      </Rubric>
+      <Rubric id="d1e79381-2" kind="preferred">
+         <Label xml:lang="en-US">refers to</Label>
+      </Rubric>
+   </Class>
+   <Class code="REFV" kind="concept">
+      <Meta name="internalId" value="10335"/>
+      <Meta name="howApplies" value="range"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="referenceRangeFor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="referenceRange"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DL_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DL_______"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e79392" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Reference ranges are essentially descriptors of a class of result values assumed to be "normal", "abnormal", or "critical." Those can vary by sex, age, or any other criterion. Source and target are observations, the target is in criterion mood. This link type can act as a trigger in case of alarms being triggered by critical results.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79423-1" kind="short">
+         <Label xml:lang="en-US">has reference values</Label>
+      </Rubric>
+      <Rubric id="d1e79423-2" kind="preferred">
+         <Label xml:lang="en-US">has reference values</Label>
+      </Rubric>
+   </Class>
+   <Class code="RELVBY" kind="concept">
+      <Meta name="internalId" value="22828"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e79434" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>The source act is wholly or partially alleviated by the target act. (Example "chest pain" RELVBY "sublingual nitroglycerin administration")</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79455-1" kind="short">
+         <Label xml:lang="en-US">relieved by</Label>
+      </Rubric>
+      <Rubric id="d1e79455-2" kind="preferred">
+         <Label xml:lang="en-US">relieved by</Label>
+      </Rubric>
+   </Class>
+   <Class code="SEQL" kind="concept">
+      <Meta name="internalId" value="10337"/>
+      <Meta name="conductible" value="false"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="sequel"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="sequelTo"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="B________"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="B________"/>
+      <SuperClass code="ART"/>
+      <SubClass code="APND"/>
+      <SubClass code="BSLN"/>
+      <SubClass code="COMPLY"/>
+      <SubClass code="DOC"/>
+      <SubClass code="FLFS"/>
+      <SubClass code="GEN"/>
+      <SubClass code="GEVL"/>
+      <SubClass code="INST"/>
+      <SubClass code="MOD"/>
+      <SubClass code="MTCH"/>
+      <SubClass code="OPTN"/>
+      <SubClass code="RCHAL"/>
+      <SubClass code="REV"/>
+      <SubClass code="RPLC"/>
+      <SubClass code="SUCC"/>
+      <SubClass code="UPDT"/>
+      <SubClass code="XCRPT"/>
+      <SubClass code="XFRM"/>
+      <Rubric id="d1e79467" kind="definition">
+         <Label xml:lang="en-US">
+            <p>An act relationship indicating that the source act follows the target act. The source act should in principle represent the same kind of act as the target. Source and target need not have the same mood code (mood will often differ). The target of a sequel is called antecedent. Examples for sequel relationships are: revision, transformation, derivation from a prototype (as a specialization is a derivation of a generalization), followup, realization, instantiation.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79498-1" kind="short">
+         <Label xml:lang="en-US">is sequel</Label>
+      </Rubric>
+      <Rubric id="d1e79498-2" kind="preferred">
+         <Label xml:lang="en-US">is sequel</Label>
+      </Rubric>
+   </Class>
+   <Class code="SPRT" kind="concept">
+      <Meta name="internalId" value="10330"/>
+      <Meta name="howApplies" value="supporting evidence"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="supportOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="support"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DA_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DA_______"/>
+      <SuperClass code="ART"/>
+      <SubClass code="SPRTBND"/>
+      <Rubric id="d1e79509" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Used to indicate that an existing service is suggesting evidence for a new observation. The assumption of support is attributed to the same actor who asserts the observation. Source must be an observation, target may be any service (e.g., to indicate a status post).</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79540-1" kind="short">
+         <Label xml:lang="en-US">has support</Label>
+      </Rubric>
+      <Rubric id="d1e79540-2" kind="preferred">
+         <Label xml:lang="en-US">has support</Label>
+      </Rubric>
+   </Class>
+   <Class code="SUBJ" kind="concept">
+      <Meta name="internalId" value="13971"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="subjectOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="subject"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DB_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DB_______"/>
+      <SuperClass code="ART"/>
+      <SubClass code="QUALF"/>
+      <Rubric id="d1e79551" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Relates an Act to its subject Act that the first Act is primarily concerned with.</p>
+            <p>Examples</p>
+            <ol>
+               <li>
+                  <p>The first Act may be a ControlAct manipulating the subject Act</p>
+               </li>
+               <li>
+                  <p>The first act is a region of interest (ROI) that defines a region within the subject Act.</p>
+               </li>
+               <li>
+                  <p>The first act is a reporting or notification Act, that echos the subject Act for a specific new purpose.</p>
+               </li>
+            </ol>
+            <p>Constraints</p>
+            <p>An Act may have multiple subject acts.</p>
+            <p>Rationale</p>
+            <p>The ActRelationshipType "has subject" is similar to the ParticipationType "subject", Acts that primarily operate on physical subjects use the Participation, those Acts that primarily operate on other Acts (other information) use the ActRelationship.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79617-1" kind="short">
+         <Label xml:lang="en-US">has subject</Label>
+      </Rubric>
+      <Rubric id="d1e79617-2" kind="preferred">
+         <Label xml:lang="en-US">has subject</Label>
+      </Rubric>
+   </Class>
+   <Class code="SUMM" kind="concept">
+      <Meta name="internalId" value="15988"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="summaryOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="summary"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DM_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DM_______"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e79628" kind="definition">
+         <Label xml:lang="en-US">
+            <p>An act that contains summary values for a list or set of subordinate acts. For example, a summary of transactions for a particular accounting period.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79657-1" kind="short">
+         <Label xml:lang="en-US">summarized by</Label>
+      </Rubric>
+      <Rubric id="d1e79657-2" kind="preferred">
+         <Label xml:lang="en-US">summarized by</Label>
+      </Rubric>
+   </Class>
+   <Class code="VALUE" kind="concept">
+      <Meta name="internalId" value="23319"/>
+      <SuperClass code="ART"/>
+      <Rubric id="d1e79668" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Indicates that the target Act represents the result of the source observation Act.</p>
+            <p>
+               <b>FormalConstraint:</b>Source Act must be an Observation or specialization there-of. Source Act must not have the value attribute specified</p>
+            <p>
+               <b>UsageNote:</b>This relationship allows the result of an observation to be fully expressed as RIM acts as opposed to being embedded in the value attribute. For example, sending a Document act as the result of an imaging observation, sending a list of Procedures and/or other acts as the result of a medical history observation.</p>
+            <p>The valueNegationInd attribute on the source Act has the same semantics of "negated finding" when it applies to the target of a VALUE ActRelationship as it does to the value attribute. On the other hand, if the ActRelationship.negationInd is true for a VALUE ActRelationship, that means the specified observation does not have the indicated value but does not imply a negated finding. Because the semantics are extremely close, it is recommended that Observation.valueNegationInd be used, not ActRelationship.negationInd.</p>
+            <p>
+               <b>OpenIssue:</b>The implications of negationInd on ActRelationship and the valueNegationind on Observation.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79710-1" kind="short">
+         <Label xml:lang="en-US">has value</Label>
+      </Rubric>
+      <Rubric id="d1e79710-2" kind="preferred">
+         <Label xml:lang="en-US">has value</Label>
+      </Rubric>
+   </Class>
+   <Class code="CTRLV" kind="concept">
+      <Meta name="internalId" value="17902"/>
+      <Meta name="isDocumentCharacteristic" value="false"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="controlVariableFor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="controlVariable"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="EA_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="EA_______"/>
+      <SuperClass code="COMP"/>
+      <Rubric id="d1e79721" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship from an Act to a Control Variable. For example, if a Device makes an Observation, this relates the Observation to its Control Variables documenting the device's settings that influenced the observation.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79750-1" kind="short">
+         <Label xml:lang="en-US">has control variable</Label>
+      </Rubric>
+      <Rubric id="d1e79750-2" kind="preferred">
+         <Label xml:lang="en-US">has control variable</Label>
+      </Rubric>
+   </Class>
+   <Class code="MBR" kind="concept">
+      <Meta name="internalId" value="23594"/>
+      <Meta name="appliesTo" value="any Act"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="memberOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="hasMember"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="EA_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="EA_______"/>
+      <SuperClass code="COMP"/>
+      <SubClass code="STEP"/>
+      <Rubric id="d1e79762" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The target Acts are aggregated by the source Act. Target Acts may have independent existence, participate in multiple ActRelationships, and do not contribute to the meaning of the source.</p>
+            <p>
+               <b>UsageNotes:</b>This explicitly represents the conventional notion of aggregation. The target Act is part of a collection of Acts (no implication is made of cardinality, a source of Acts may contain zero, one, or more member target Acts).</p>
+            <p>It is expected that this will be primarily used with _ActClassRecordOrganizer, BATTERY, and LIST</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79800-1" kind="short">
+         <Label xml:lang="en-US">has member</Label>
+      </Rubric>
+      <Rubric id="d1e79800-2" kind="preferred">
+         <Label xml:lang="en-US">has member</Label>
+      </Rubric>
+   </Class>
+   <Class code="PART" kind="concept">
+      <Meta name="internalId" value="23596"/>
+      <Meta name="appliesTo" value="any Act"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="isPartOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="hasPart"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="EB_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="EB_______"/>
+      <SuperClass code="COMP"/>
+      <Rubric id="d1e79811" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act is a composite of the target Acts. The target Acts do not have an existence independent of the source Act.</p>
+            <p>
+               <i>UsageNote:</i>In UML 1.1, this is a "composition" defined as: <br/>
+               <i>"A form of aggregation with strong ownership and coincident lifetime as part of the whole. Parts with non-fixed multiplicity may be created after the composite itself, but once created they live and die with it (i.e., they share lifetimes). Such parts can also be explicitly removed before the death of the composite. Composition may be recursive."</i>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79851-1" kind="short">
+         <Label xml:lang="en-US">has part</Label>
+      </Rubric>
+      <Rubric id="d1e79851-2" kind="preferred">
+         <Label xml:lang="en-US">has part</Label>
+      </Rubric>
+   </Class>
+   <Class code="SASEAE" kind="concept">
+      <Meta name="internalId" value="23583"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsBeforeStartOfEndsBeforeEndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsAfterStartOfEndsAfterAndOf"/>
+      <SuperClass code="EAE"/>
+      <SuperClass code="SAS"/>
+      <SubClass code="SBEEAE"/>
+      <SubClass code="SASSBEEAS"/>
+      <Rubric id="d1e79862" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act starts after start of the target Act and ends after end of the target Act.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SBSEBE</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79899-1" kind="short">
+         <Label xml:lang="en-US">starts after start of, ends after end of</Label>
+      </Rubric>
+      <Rubric id="d1e79899-2" kind="preferred">
+         <Label xml:lang="en-US">starts after start of, ends after end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="EAE" kind="concept">
+      <Meta name="internalId" value="23081"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="endsBeforeEndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="endsAfterEndOf"/>
+      <SuperClass code="EAEORECW"/>
+      <SuperClass code="EAS"/>
+      <SubClass code="SASEAE"/>
+      <Rubric id="d1e79910" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act ends after the target act ends.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>EBE</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e79947-1" kind="short">
+         <Label xml:lang="en-US">ends after end of</Label>
+      </Rubric>
+      <Rubric id="d1e79947-2" kind="preferred">
+         <Label xml:lang="en-US">ends after end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="ECW" kind="concept">
+      <Meta name="internalId" value="23033"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="endsConcurrentlyWith"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="endsConcurrentlyWith"/>
+      <SuperClass code="EAEORECW"/>
+      <SuperClass code="EBEORECW"/>
+      <SuperClass code="ENE"/>
+      <SuperClass code="OVERLAP"/>
+      <SubClass code="CONCURRENT"/>
+      <SubClass code="SBSECWE"/>
+      <Rubric id="d1e79958" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time ends with the end of the target act's effective time.</p>
+            <p>
+               <i>UsageNote:</i>This code is reflexive. Therefore its inverse code is itself.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80002-1" kind="short">
+         <Label xml:lang="en-US">ends concurrent with</Label>
+      </Rubric>
+      <Rubric id="d1e80002-2" kind="preferred">
+         <Label xml:lang="en-US">ends concurrent with</Label>
+      </Rubric>
+   </Class>
+   <Class code="SAS" kind="concept">
+      <Meta name="internalId" value="21308"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsBeforeStartOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsAfterStartOf"/>
+      <SuperClass code="EAS"/>
+      <SuperClass code="SASORSCW"/>
+      <SubClass code="SASEAE"/>
+      <SubClass code="SAE"/>
+      <SubClass code="DURING"/>
+      <SubClass code="SASECWE"/>
+      <Rubric id="d1e80013" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act starts after the start of the target Act (i.e. if we say "ActOne SAS ActTwo", it means that ActOne starts after the start of ActTwo, therefore ActOne is the source and ActTwo is the target).</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SBS</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80052-1" kind="short">
+         <Label xml:lang="en-US">starts after start of</Label>
+      </Rubric>
+      <Rubric id="d1e80052-2" kind="preferred">
+         <Label xml:lang="en-US">starts after start of</Label>
+      </Rubric>
+   </Class>
+   <Class code="EAEORECW" kind="concept">
+      <Meta name="internalId" value="23646"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="endsBeforeOrConcurrentWithEndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="endsAfterOrConcurrentWithEndOf"/>
+      <SuperClass code="EASORECWS"/>
+      <SubClass code="EAE"/>
+      <SubClass code="ECW"/>
+      <Rubric id="d1e80064" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time ends after or concurrent with the end of the target act's effective time.</p>
+            <p>
+               <i>Usage Note:</i>Inverse code is EBEORECW</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80093-1" kind="short">
+         <Label xml:lang="en-US">ends after or concurrent with end of</Label>
+      </Rubric>
+      <Rubric id="d1e80093-2" kind="preferred">
+         <Label xml:lang="en-US">ends after or concurrent with end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="ECWS" kind="concept">
+      <Meta name="internalId" value="23463"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsConcurrentWithEndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="endsConcurrentWithStartOf"/>
+      <SuperClass code="EASORECWS"/>
+      <SuperClass code="EBSORECWS"/>
+      <SuperClass code="ENS"/>
+      <Rubric id="d1e80104" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act ends when the target act starts (i.e. if we say "ActOne ECWS ActTwo", it means that ActOne ends when ActTwo starts, therefore ActOne is the source and ActTwo is the target).</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SCWE</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80146-1" kind="short">
+         <Label xml:lang="en-US">ends concurrent with start of</Label>
+      </Rubric>
+      <Rubric id="d1e80146-2" kind="preferred">
+         <Label xml:lang="en-US">ends concurrent with start of</Label>
+      </Rubric>
+   </Class>
+   <Class code="SBSEBE" kind="concept">
+      <Meta name="internalId" value="23590"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsAfterStartOfEndsAfterAndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsBeforeStartOfEndsBeforeEndOf"/>
+      <SuperClass code="EBE"/>
+      <SuperClass code="SBS"/>
+      <SubClass code="SBSEASEBE"/>
+      <SubClass code="EBSORECWS"/>
+      <Rubric id="d1e80157" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act starts before the start of the target Act, and ends before the end of the target Act.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SASEAE</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80194-1" kind="short">
+         <Label xml:lang="en-US">starts before start of, ends before end of</Label>
+      </Rubric>
+      <Rubric id="d1e80194-2" kind="preferred">
+         <Label xml:lang="en-US">starts before start of, ends before end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="EBE" kind="concept">
+      <Meta name="internalId" value="23461"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="endsAfterEndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="endsBeforeEndOf"/>
+      <SuperClass code="EBEORECW"/>
+      <SuperClass code="SBE"/>
+      <SubClass code="SBSEBE"/>
+      <Rubric id="d1e80205" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act ends before the end of the target Act (i.e. if we say "ActOne EBE ActTwo", it means that ActOne ends before the end of ActTwo, therefore ActOne is the source and ActTwo is the target).</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>EAE</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80242-1" kind="short">
+         <Label xml:lang="en-US">ends before end of</Label>
+      </Rubric>
+      <Rubric id="d1e80242-2" kind="preferred">
+         <Label xml:lang="en-US">ends before end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="EBS" kind="concept">
+      <Meta name="internalId" value="23078"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsAfterEndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="endsBeforeStartOf"/>
+      <SuperClass code="EBSORECWS"/>
+      <Rubric id="d1e80253" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act ends before the target act starts.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SAE</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80285-1" kind="short">
+         <Label xml:lang="en-US">ends before start of</Label>
+      </Rubric>
+      <Rubric id="d1e80285-2" kind="preferred">
+         <Label xml:lang="en-US">ends before start of</Label>
+      </Rubric>
+   </Class>
+   <Class code="CONCURRENT" kind="concept">
+      <Meta name="internalId" value="23032"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="isConcurrentWith"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="isConcurrentWith"/>
+      <SuperClass code="ECW"/>
+      <SuperClass code="SCW"/>
+      <Rubric id="d1e80296" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time is the same as the target act's effective time.</p>
+            <p>
+               <i>UsageNote:</i>This code is reflexive. Therefore its inverse code is itself.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80330-1" kind="short">
+         <Label xml:lang="en-US">concurrent with</Label>
+      </Rubric>
+      <Rubric id="d1e80330-2" kind="preferred">
+         <Label xml:lang="en-US">concurrent with</Label>
+      </Rubric>
+   </Class>
+   <Class code="SBSECWE" kind="concept">
+      <Meta name="internalId" value="23591"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsAfterStartOfEndsWith"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsBeforeStartOfEndsWith"/>
+      <SuperClass code="ECW"/>
+      <SuperClass code="SBSEAS"/>
+      <Rubric id="d1e80342" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act starts before the start of the target Act, and ends with the target Act.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SASECWE</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80379-1" kind="short">
+         <Label xml:lang="en-US">starts before start of, ends with</Label>
+      </Rubric>
+      <Rubric id="d1e80379-2" kind="preferred">
+         <Label xml:lang="en-US">starts before start of, ends with</Label>
+      </Rubric>
+   </Class>
+   <Class code="SBSEASEBE" kind="concept">
+      <Meta name="internalId" value="23589"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startAfterStartOfContainsEndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="containsStartOfEndsBeforeEndOf"/>
+      <SuperClass code="EDU"/>
+      <SuperClass code="SBE"/>
+      <SuperClass code="SBSEAS"/>
+      <SuperClass code="SBSEBE"/>
+      <Rubric id="d1e80390" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act contains the start of the target Act, and ends before the end of the target Act.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SASSBEEAS</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80437-1" kind="short">
+         <Label xml:lang="en-US">contains start of, ends before end of</Label>
+      </Rubric>
+      <Rubric id="d1e80437-2" kind="preferred">
+         <Label xml:lang="en-US">contains start of, ends before end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="SCWSEBE" kind="concept">
+      <Meta name="internalId" value="23593"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsWithEndsAfterEndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsWithEndsBeforeEndOf"/>
+      <SuperClass code="EDU"/>
+      <SuperClass code="SBE"/>
+      <SuperClass code="SCW"/>
+      <Rubric id="d1e80448" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act starts with.the target Act and ends before the end of the target Act.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SCWSEAE</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80490-1" kind="short">
+         <Label xml:lang="en-US">starts with. ends before end of</Label>
+      </Rubric>
+      <Rubric id="d1e80490-2" kind="preferred">
+         <Label xml:lang="en-US">starts with. ends before end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="OCCR" kind="concept">
+      <Meta name="internalId" value="11614"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="occurrence"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="occurrenceOf"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BAA______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BAA______"/>
+      <SuperClass code="FLFS"/>
+      <Rubric id="d1e80501" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source act is a single occurrence of a repeatable target act. The source and target act can be in any mood on the "completion track" but the source act must be as far as or further along the track than the target act (i.e., the occurrence of an intent can be an event but not vice versa).</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80530-1" kind="short">
+         <Label xml:lang="en-US">occurrence</Label>
+      </Rubric>
+      <Rubric id="d1e80530-2" kind="preferred">
+         <Label xml:lang="en-US">occurrence</Label>
+      </Rubric>
+      <Rubric id="d1e80532-1" kind="short">
+         <Label xml:lang="en-US">is occurrence of</Label>
+      </Rubric>
+   </Class>
+   <Class code="OREF" kind="concept">
+      <Meta name="internalId" value="11628"/>
+      <Meta name="appliesTo" value="ActMood = ARQ or APT and ActMood = ORD"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="referencedBy"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="referencedOrder"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BAB______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BAB______"/>
+      <SuperClass code="FLFS"/>
+      <Rubric id="d1e80543" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Relates either an appointment request or an appointment to the order for the service being scheduled.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80574-1" kind="short">
+         <Label xml:lang="en-US">references order</Label>
+      </Rubric>
+      <Rubric id="d1e80574-2" kind="preferred">
+         <Label xml:lang="en-US">references order</Label>
+      </Rubric>
+   </Class>
+   <Class code="SCH" kind="concept">
+      <Meta name="internalId" value="11627"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="requestedBy"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="scheduleRequest"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BAC______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BAC______"/>
+      <SuperClass code="FLFS"/>
+      <Rubric id="d1e80585" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Associates a specific time (and associated resources) with a scheduling request or other intent.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80614-1" kind="short">
+         <Label xml:lang="en-US">schedules request</Label>
+      </Rubric>
+      <Rubric id="d1e80614-2" kind="preferred">
+         <Label xml:lang="en-US">schedules request</Label>
+      </Rubric>
+      <Rubric id="d1e80616-1" kind="short">
+         <Label xml:lang="en-US">schedules</Label>
+      </Rubric>
+   </Class>
+   <Class code="ACTIMM" kind="concept">
+      <Meta name="internalId" value="23305"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="activelyImmunizedAgainst"/>
+      <SuperClass code="IMM"/>
+      <Rubric id="d1e80628" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>The source act is intended to provide active immunity against the effects of the target act (the target act describes an infectious disease)</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80651-1" kind="short">
+         <Label xml:lang="en-US">active immunization against</Label>
+      </Rubric>
+      <Rubric id="d1e80651-2" kind="preferred">
+         <Label xml:lang="en-US">active immunization against</Label>
+      </Rubric>
+   </Class>
+   <Class code="PASSIMM" kind="concept">
+      <Meta name="internalId" value="23306"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="passivelyImmunizedAgainst"/>
+      <SuperClass code="IMM"/>
+      <Rubric id="d1e80663" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>The source act is intended to provide passive immunity against the effects of the target act (the target act describes an infectious disease).</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80686-1" kind="short">
+         <Label xml:lang="en-US">passive immunization against</Label>
+      </Rubric>
+      <Rubric id="d1e80686-2" kind="preferred">
+         <Label xml:lang="en-US">passive immunization against</Label>
+      </Rubric>
+   </Class>
+   <Class code="STEP" kind="concept">
+      <Meta name="internalId" value="23595"/>
+      <Meta name="appliesTo" value="any _ActMoodCompletionTrack"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="isStepOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="hasStep"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="EAA______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="EAA______"/>
+      <SuperClass code="MBR"/>
+      <SubClass code="ARR"/>
+      <SubClass code="DEP"/>
+      <Rubric id="d1e80698" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A collection of sub-services as steps or subtasks performed for the source service. Services may be performed sequentially or concurrently.</p>
+            <p>
+               <i>UsageNotes:</i>Sequence of steps may be indicated by use of _ActRelationshipTemporallyPertains, as well as via ActRelationship.sequenceNumber, ActRelationship.pauseQuantity, Target.priorityCode.</p>
+            <p>
+               <i>OpenIssue:</i>Need Additional guidelines on when each approach should be used.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80739-1" kind="short">
+         <Label xml:lang="en-US">has step</Label>
+      </Rubric>
+      <Rubric id="d1e80739-2" kind="preferred">
+         <Label xml:lang="en-US">has step</Label>
+      </Rubric>
+   </Class>
+   <Class code="RCVY" kind="concept">
+      <Meta name="internalId" value="22189"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="recoveredFrom"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="recovers"/>
+      <SuperClass code="MITGT"/>
+      <Rubric id="d1e80750" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>The source act is performed to recover from the effects of the target act.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80778-1" kind="short">
+         <Label xml:lang="en-US">recovers</Label>
+      </Rubric>
+      <Rubric id="d1e80778-2" kind="preferred">
+         <Label xml:lang="en-US">recovers</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ActRelationsipObjective" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="21384"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="goalOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="goal"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="AC_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="AC_______"/>
+      <SuperClass code="OUTC"/>
+      <SubClass code="OBJC"/>
+      <SubClass code="OBJF"/>
+      <Rubric id="d1e80789" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The target act is a desired outcome of the source act. Source is any act (typically an intervention). Target must be an observation in criterion mood.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80818-1" kind="short">
+         <Label xml:lang="en-US">Act Relationsip Objective</Label>
+      </Rubric>
+      <Rubric id="d1e80818-2" kind="preferred">
+         <Label xml:lang="en-US">Act Relationsip Objective</Label>
+      </Rubric>
+   </Class>
+   <Class code="GOAL" kind="concept">
+      <Meta name="internalId" value="10325"/>
+      <Meta name="appliesTo" value="observation, condition"/>
+      <Meta name="howApplies" value="goal"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="goalOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="goal"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="AB_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="AB_______"/>
+      <SuperClass code="OUTC"/>
+      <Rubric id="d1e80829" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A goal that one defines given a patient's health condition. Subsequently planned actions aim to meet that goal. Source is an observation or condition node, target must be an observation in goal mood.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80862-1" kind="short">
+         <Label xml:lang="en-US">has goal</Label>
+      </Rubric>
+      <Rubric id="d1e80862-2" kind="preferred">
+         <Label xml:lang="en-US">has goal</Label>
+      </Rubric>
+   </Class>
+   <Class code="RISK" kind="concept">
+      <Meta name="internalId" value="10328"/>
+      <Meta name="appliesTo" value="observation, condition"/>
+      <Meta name="howApplies" value="risk"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="riskOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="risk"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="AA_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="AA_______"/>
+      <SuperClass code="OUTC"/>
+      <Rubric id="d1e80875" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A noteworthy undesired outcome of a patient's condition that is either likely enough to become an issue or is less likely but dangerous enough to be addressed.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80908-1" kind="short">
+         <Label xml:lang="en-US">has risk</Label>
+      </Rubric>
+      <Rubric id="d1e80908-2" kind="preferred">
+         <Label xml:lang="en-US">has risk</Label>
+      </Rubric>
+   </Class>
+   <Class code="EDU" kind="concept">
+      <Meta name="internalId" value="23080"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="encompassesEndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="endsDuring"/>
+      <SuperClass code="OVERLAP"/>
+      <SubClass code="SBSEASEBE"/>
+      <SubClass code="SCWSEBE"/>
+      <Rubric id="d1e80920" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act ends within the target act's effective time (including end points, as defined in the act's effective times)</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SBEEAE</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e80952-1" kind="short">
+         <Label xml:lang="en-US">ends during</Label>
+      </Rubric>
+      <Rubric id="d1e80952-2" kind="preferred">
+         <Label xml:lang="en-US">ends during</Label>
+      </Rubric>
+   </Class>
+   <Class code="SBEEAE" kind="concept">
+      <Meta name="internalId" value="23587"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="endsDuring"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="containsEndOf"/>
+      <SuperClass code="OVERLAP"/>
+      <SuperClass code="SASEAE"/>
+      <SubClass code="SASSBEEAS"/>
+      <SubClass code="SBSEAE"/>
+      <SubClass code="SCWSEAE"/>
+      <Rubric id="d1e80963" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act contains the end of the target Act.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>EDU</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81000-1" kind="short">
+         <Label xml:lang="en-US">contains end of</Label>
+      </Rubric>
+      <Rubric id="d1e81000-2" kind="preferred">
+         <Label xml:lang="en-US">contains end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="SBSEAS" kind="concept">
+      <Meta name="internalId" value="23586"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsDuring"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="containsStartOf"/>
+      <SuperClass code="OVERLAP"/>
+      <SuperClass code="SBS"/>
+      <SubClass code="SBSECWE"/>
+      <SubClass code="SBSEASEBE"/>
+      <SubClass code="SBSEAE"/>
+      <Rubric id="d1e81011" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act contains the start of the target Act.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SDU</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81048-1" kind="short">
+         <Label xml:lang="en-US">contains start of</Label>
+      </Rubric>
+      <Rubric id="d1e81048-2" kind="preferred">
+         <Label xml:lang="en-US">contains start of</Label>
+      </Rubric>
+   </Class>
+   <Class code="SCW" kind="concept">
+      <Meta name="internalId" value="23036"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsConcurrentlyWith"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsConcurrentlyWith"/>
+      <SuperClass code="OVERLAP"/>
+      <SuperClass code="SASORSCW"/>
+      <SuperClass code="SBSORSCW"/>
+      <SuperClass code="SNS"/>
+      <SubClass code="CONCURRENT"/>
+      <SubClass code="SCWSEBE"/>
+      <SubClass code="SCWSEAE"/>
+      <Rubric id="d1e81059" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time starts with the start of the target act's effective time.</p>
+            <p>
+               <i>UsageNote:</i>This code is reflexive. Therefore its inverse code is itself.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81103-1" kind="short">
+         <Label xml:lang="en-US">starts concurrent with</Label>
+      </Rubric>
+      <Rubric id="d1e81103-2" kind="preferred">
+         <Label xml:lang="en-US">starts concurrent with</Label>
+      </Rubric>
+   </Class>
+   <Class code="SCWE" kind="concept">
+      <Meta name="internalId" value="23462"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="endsConcurrentWithStartOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsConcurrentWithEndOf"/>
+      <SuperClass code="OVERLAP"/>
+      <SuperClass code="SAEORSCWE"/>
+      <SuperClass code="SNE"/>
+      <Rubric id="d1e81114" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act starts when the target act ends (i.e. if we say "ActOne SCWE ActTwo", it means that ActOne starts when ActTwo ends, therefore ActOne is the source and ActTwo is the target).</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SBSECWS</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81156-1" kind="short">
+         <Label xml:lang="en-US">starts concurrent with end of</Label>
+      </Rubric>
+      <Rubric id="d1e81156-2" kind="preferred">
+         <Label xml:lang="en-US">starts concurrent with end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="SDU" kind="concept">
+      <Meta name="internalId" value="23082"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="encompassesStartOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsDuring"/>
+      <SuperClass code="OVERLAP"/>
+      <SubClass code="SASSBEEAS"/>
+      <Rubric id="d1e81168" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act starts within the target act's effective time (including end points, as defined in the act's effective times)</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SBSEAS</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81200-1" kind="short">
+         <Label xml:lang="en-US">starts during</Label>
+      </Rubric>
+      <Rubric id="d1e81200-2" kind="preferred">
+         <Label xml:lang="en-US">starts during</Label>
+      </Rubric>
+   </Class>
+   <Class code="USE" kind="concept">
+      <Meta name="internalId" value="23102"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="usedBy"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="uses"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DKA______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DKA______"/>
+      <SuperClass code="REFR"/>
+      <Rubric id="d1e81211" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Indicates that the source act makes use of (or will make use of) the information content of the target act.</p>
+            <p>
+               <i>UsageNotes:</i>A usage relationship only makes sense if the target act is authored and occurs independently of the source act. Otherwise a simpler relationship such as COMP would be appropriate.</p>
+            <p>
+               <i>Rationale:</i>There is a need when defining a clinical trial protocol to indicate that the protocol makes use of other protocol or treatment specifications. This is stronger than the assertion of "references". References may exist without usage, and in a clinical trial protocol is common to assert both: what other specifications does this trial use and what other specifications does it merely reference.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81250-1" kind="short">
+         <Label xml:lang="en-US">uses</Label>
+      </Rubric>
+      <Rubric id="d1e81250-2" kind="preferred">
+         <Label xml:lang="en-US">uses</Label>
+      </Rubric>
+   </Class>
+   <Class code="BLOCK" kind="concept">
+      <Meta name="internalId" value="22188"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="blockedBy"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="blocks"/>
+      <SuperClass code="RSON"/>
+      <Rubric id="d1e81261" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>The source act is performed to block the effects of the target act. This act relationship should be used when describing near miss type incidents where potential harm could have occurred, but the action described in the source act blocked the potential harmful effects of the incident actually occurring.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81289-1" kind="short">
+         <Label xml:lang="en-US">blocks</Label>
+      </Rubric>
+      <Rubric id="d1e81289-2" kind="preferred">
+         <Label xml:lang="en-US">blocks</Label>
+      </Rubric>
+   </Class>
+   <Class code="DIAG" kind="concept">
+      <Meta name="internalId" value="21644"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="diagnosedBy"/>
+      <SuperClass code="RSON"/>
+      <Rubric id="d1e81300" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>The source act is intended to help establish the presence of a (an adverse) situation described by the target act. This is not limited to diseases but can apply to any adverse situation or condition of medical or technical nature.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81326-1" kind="short">
+         <Label xml:lang="en-US">diagnoses</Label>
+      </Rubric>
+      <Rubric id="d1e81326-2" kind="preferred">
+         <Label xml:lang="en-US">diagnoses</Label>
+      </Rubric>
+   </Class>
+   <Class code="IMM" kind="concept">
+      <Meta name="internalId" value="23304"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="immunizedAgainst"/>
+      <SuperClass code="RSON"/>
+      <SubClass code="ACTIMM"/>
+      <SubClass code="PASSIMM"/>
+      <Rubric id="d1e81337" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>The source act is intented to provide immunity against the effects of the target act (the target act describes an infectious disease)</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81360-1" kind="short">
+         <Label xml:lang="en-US">immunization against</Label>
+      </Rubric>
+      <Rubric id="d1e81360-2" kind="preferred">
+         <Label xml:lang="en-US">immunization against</Label>
+      </Rubric>
+   </Class>
+   <Class code="MITGT" kind="concept">
+      <Meta name="internalId" value="19986"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="mitigatedBy"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="mitigates"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="CAA______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="CAA______"/>
+      <SuperClass code="RSON"/>
+      <SubClass code="RCVY"/>
+      <Rubric id="d1e81372" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source act removes or lessens the occurrence or effect of the target act.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81401-1" kind="short">
+         <Label xml:lang="en-US">mitigates</Label>
+      </Rubric>
+      <Rubric id="d1e81401-2" kind="preferred">
+         <Label xml:lang="en-US">mitigates</Label>
+      </Rubric>
+   </Class>
+   <Class code="PRYLX" kind="concept">
+      <Meta name="internalId" value="23303"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="prophylaxisOf"/>
+      <SuperClass code="RSON"/>
+      <Rubric id="d1e81413" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>The source act is intended to reduce the risk of of an adverse situation to emerge as described by the target act. This is not limited to diseases but can apply to any adverse situation or condition of medical or technical nature.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81436-1" kind="short">
+         <Label xml:lang="en-US">prophylaxis of</Label>
+      </Rubric>
+      <Rubric id="d1e81436-2" kind="preferred">
+         <Label xml:lang="en-US">prophylaxis of</Label>
+      </Rubric>
+   </Class>
+   <Class code="TREAT" kind="concept">
+      <Meta name="internalId" value="23307"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="treatmentFor"/>
+      <SuperClass code="RSON"/>
+      <SubClass code="ADJUNCT"/>
+      <SubClass code="MTREAT"/>
+      <SubClass code="PALLTREAT"/>
+      <SubClass code="SYMP"/>
+      <Rubric id="d1e81448" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>The source act is intended to improve a pre-existing adverse situation described by the target act. This is not limited to diseases but can apply to any adverse situation or condition of medical or technical nature.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81471-1" kind="short">
+         <Label xml:lang="en-US">treats</Label>
+      </Rubric>
+      <Rubric id="d1e81471-2" kind="preferred">
+         <Label xml:lang="en-US">treats</Label>
+      </Rubric>
+   </Class>
+   <Class code="SAE" kind="concept">
+      <Meta name="internalId" value="22043"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="endsBeforeStartof"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsAfterEndOf"/>
+      <SuperClass code="SAEORSCWE"/>
+      <SuperClass code="SAS"/>
+      <Rubric id="d1e81483" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act starts after the target act ends.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>EBS</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81522-1" kind="short">
+         <Label xml:lang="en-US">starts after end of</Label>
+      </Rubric>
+      <Rubric id="d1e81522-2" kind="preferred">
+         <Label xml:lang="en-US">starts after end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="DURING" kind="concept">
+      <Meta name="internalId" value="23034"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="spansOccurrenceOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="occursDuring"/>
+      <SuperClass code="SAS"/>
+      <Rubric id="d1e81533" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time is wholly within the target act's effective time (including end points, as defined in the act's effective times)</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SBSEAE</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81565-1" kind="short">
+         <Label xml:lang="en-US">occurs during</Label>
+      </Rubric>
+      <Rubric id="d1e81565-2" kind="preferred">
+         <Label xml:lang="en-US">occurs during</Label>
+      </Rubric>
+   </Class>
+   <Class code="SASECWE" kind="concept">
+      <Meta name="internalId" value="23584"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsBeforeStartOfEndsWith"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsAfterStartOfEndsWith"/>
+      <SuperClass code="SAS"/>
+      <Rubric id="d1e81576" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act starts after start of the target Act, and ends with the target Act.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SBSECWE</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81608-1" kind="short">
+         <Label xml:lang="en-US">starts after start of, ends with</Label>
+      </Rubric>
+      <Rubric id="d1e81608-2" kind="preferred">
+         <Label xml:lang="en-US">starts after start of, ends with</Label>
+      </Rubric>
+   </Class>
+   <Class code="SASSBEEAS" kind="concept">
+      <Meta name="internalId" value="23585"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="containsStartOfEndsBeforeEndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startAfterStartOfContainsEndOf"/>
+      <SuperClass code="SASEAE"/>
+      <SuperClass code="SBEEAE"/>
+      <SuperClass code="SDU"/>
+      <Rubric id="d1e81619" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act start after the start of the target Act, and contains the end of the target Act.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SBSEASEBE</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81661-1" kind="short">
+         <Label xml:lang="en-US">start after start of, contains end of</Label>
+      </Rubric>
+      <Rubric id="d1e81661-2" kind="preferred">
+         <Label xml:lang="en-US">start after start of, contains end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="EBEORECW" kind="concept">
+      <Meta name="internalId" value="23648"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="endsAfterOrConcurrentWithEndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="endsBeforeOrConcurrentWithEndOf"/>
+      <SuperClass code="SBE"/>
+      <SubClass code="ECW"/>
+      <SubClass code="EBE"/>
+      <Rubric id="d1e81673" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time ends before or concurrent with the end of the target act's effective time.</p>
+            <p>
+               <i>Usage Note:</i>Inverse code is EAEORECW</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81702-1" kind="short">
+         <Label xml:lang="en-US">ends before or concurrent with end of</Label>
+      </Rubric>
+      <Rubric id="d1e81702-2" kind="preferred">
+         <Label xml:lang="en-US">ends before or concurrent with end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="SBSORSCW" kind="concept">
+      <Meta name="internalId" value="23647"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsAfterOrConcurrentWithStartOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsBeforeOrConcurrentWithStartOf"/>
+      <SuperClass code="SBE"/>
+      <SubClass code="SCW"/>
+      <SubClass code="SBS"/>
+      <Rubric id="d1e81713" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time starts before or concurrent with the start of the target act's effective time.</p>
+            <p>
+               <i>Usage Note:</i>Inverse code is SASORSCW</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81742-1" kind="short">
+         <Label xml:lang="en-US">starts before or concurrent with start of</Label>
+      </Rubric>
+      <Rubric id="d1e81742-2" kind="preferred">
+         <Label xml:lang="en-US">starts before or concurrent with start of</Label>
+      </Rubric>
+   </Class>
+   <Class code="SBSEAE" kind="concept">
+      <Meta name="internalId" value="23588"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="occursDuring"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="containsTimeOf"/>
+      <SuperClass code="SBEEAE"/>
+      <SuperClass code="SBSEAS"/>
+      <Rubric id="d1e81753" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act contains the time of the target Act.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>DURING</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81790-1" kind="short">
+         <Label xml:lang="en-US">contains time of</Label>
+      </Rubric>
+      <Rubric id="d1e81790-2" kind="preferred">
+         <Label xml:lang="en-US">contains time of</Label>
+      </Rubric>
+   </Class>
+   <Class code="SCWSEAE" kind="concept">
+      <Meta name="internalId" value="23592"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsWithEndsBeforeEndOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsWithEndsAfterEndOf"/>
+      <SuperClass code="SBEEAE"/>
+      <SuperClass code="SCW"/>
+      <Rubric id="d1e81801" kind="definition">
+         <Label xml:lang="en-US">The source Act starts with the target Act, and ends after the end of the target Act.</Label>
+      </Rubric>
+      <Rubric id="d1e81826-1" kind="short">
+         <Label xml:lang="en-US">starts with, ends after end of</Label>
+      </Rubric>
+      <Rubric id="d1e81826-2" kind="preferred">
+         <Label xml:lang="en-US">starts with, ends after end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="OVERLAP" kind="concept">
+      <Meta name="internalId" value="23035"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="overlapsWith"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="overlapsWith"/>
+      <SuperClass code="SBEORSCWE"/>
+      <SubClass code="ECW"/>
+      <SubClass code="EDU"/>
+      <SubClass code="SBEEAE"/>
+      <SubClass code="SBSEAS"/>
+      <SubClass code="SCW"/>
+      <SubClass code="SCWE"/>
+      <SubClass code="SDU"/>
+      <Rubric id="d1e81837" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time overlaps the target act's effective time in any way.</p>
+            <p>
+               <i>UsageNote:</i>This code is reflexive. Therefore its inverse code is itself.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81866-1" kind="short">
+         <Label xml:lang="en-US">overlaps with</Label>
+      </Rubric>
+      <Rubric id="d1e81866-2" kind="preferred">
+         <Label xml:lang="en-US">overlaps with</Label>
+      </Rubric>
+   </Class>
+   <Class code="SBE" kind="concept">
+      <Meta name="internalId" value="23460"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="endsAfterStartOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsBeforeEndOf"/>
+      <SuperClass code="SBEORSCWE"/>
+      <SubClass code="EBE"/>
+      <SubClass code="SBSEASEBE"/>
+      <SubClass code="SCWSEBE"/>
+      <SubClass code="EBEORECW"/>
+      <SubClass code="SBSORSCW"/>
+      <Rubric id="d1e81877" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source Act starts before the end of the target Act (i.e. if we say "ActOne SBE ActTwo", it means that ActOne starts before the end of ActTwo, therefore ActOne is the source and ActTwo is the target).</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>EAS</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81909-1" kind="short">
+         <Label xml:lang="en-US">starts before end of</Label>
+      </Rubric>
+      <Rubric id="d1e81909-2" kind="preferred">
+         <Label xml:lang="en-US">starts before end of</Label>
+      </Rubric>
+   </Class>
+   <Class code="EBSORECWS" kind="concept">
+      <Meta name="internalId" value="23649"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="endsAfterOrConcurrentWithStartOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="endsBeforeOrConcurrentWithStartOf"/>
+      <SuperClass code="SBSEBE"/>
+      <SubClass code="ECWS"/>
+      <SubClass code="EBS"/>
+      <Rubric id="d1e81921" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act's effective time ends before or concurrent with the start of the target act's effective time.</p>
+            <p>
+               <i>Usage Note:</i>Inverse code is EASORECWS</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81950-1" kind="short">
+         <Label xml:lang="en-US">ends before or concurrent with start of</Label>
+      </Rubric>
+      <Rubric id="d1e81950-2" kind="preferred">
+         <Label xml:lang="en-US">ends before or concurrent with start of</Label>
+      </Rubric>
+   </Class>
+   <Class code="SBS" kind="concept">
+      <Meta name="internalId" value="23076"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="startsAfterStartOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="startsBeforeStartOf"/>
+      <SuperClass code="SBSORSCW"/>
+      <SubClass code="SBSEBE"/>
+      <SubClass code="SBSEAS"/>
+      <Rubric id="d1e81961" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship in which the source act begins before the target act begins.</p>
+            <p>
+               <i>UsageNote:</i>Inverse code is <b>SAS</b>
+            </p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e81993-1" kind="short">
+         <Label xml:lang="en-US">starts before start of</Label>
+      </Rubric>
+      <Rubric id="d1e81993-2" kind="preferred">
+         <Label xml:lang="en-US">starts before start of</Label>
+      </Rubric>
+   </Class>
+   <Class code="APND" kind="concept">
+      <Meta name="internalId" value="10339"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="appendageOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="appendage"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BJ_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BJ_______"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82004" kind="definition">
+         <Label xml:lang="en-US">
+            <p>An addendum (source) to an existing service object (target), containing supplemental information. The addendum is itself an original service object linked to the supplemented service object. The supplemented service object remains in place and its content and status are unaltered.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82033-1" kind="short">
+         <Label xml:lang="en-US">is appendage</Label>
+      </Rubric>
+      <Rubric id="d1e82033-2" kind="preferred">
+         <Label xml:lang="en-US">is appendage</Label>
+      </Rubric>
+   </Class>
+   <Class code="BSLN" kind="concept">
+      <Meta name="internalId" value="23101"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="baselineFor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="baseline"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BG_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BG_______"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82044" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Indicates that the target observation(s) provide an initial reference for the source observation or observation group.</p>
+            <p>
+               <i>UsageConstraints:</i>Both source and target must be Observations or specializations thereof.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82077-1" kind="short">
+         <Label xml:lang="en-US">has baseline</Label>
+      </Rubric>
+      <Rubric id="d1e82077-2" kind="preferred">
+         <Label xml:lang="en-US">has baseline</Label>
+      </Rubric>
+   </Class>
+   <Class code="COMPLY" kind="concept">
+      <Meta name="internalId" value="22626"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="compliesWith"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="compliance"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BO_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BO_______"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82088" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>The source act complies with, adheres to, conforms to, or is permissible under (in whole or in part) the policy, contract, agreement, law, conformance criteria, certification guidelines or requirement conveyed by the target act.</p>
+            <p>Examples for compliance relationships are: audits of adherence with a security policy, certificate of conformance to system certification requirements, or consent directive in compliance with or permissible under a privacy policy.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82123-1" kind="short">
+         <Label xml:lang="en-US">complies with</Label>
+      </Rubric>
+      <Rubric id="d1e82123-2" kind="preferred">
+         <Label xml:lang="en-US">complies with</Label>
+      </Rubric>
+   </Class>
+   <Class code="DOC" kind="concept">
+      <Meta name="internalId" value="11609"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="documentation"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="documentationOf"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BH_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BH_______"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82134" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source act documents the target act.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82163-1" kind="short">
+         <Label xml:lang="en-US">documents</Label>
+      </Rubric>
+      <Rubric id="d1e82163-2" kind="preferred">
+         <Label xml:lang="en-US">documents</Label>
+      </Rubric>
+   </Class>
+   <Class code="FLFS" kind="concept">
+      <Meta name="internalId" value="10342"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="fulfillment"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="inFulfillmentOf"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BA_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BA_______"/>
+      <SuperClass code="SEQL"/>
+      <SubClass code="OCCR"/>
+      <SubClass code="OREF"/>
+      <SubClass code="SCH"/>
+      <Rubric id="d1e82175" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source act fulfills (in whole or in part) the target act. Source act must be in a mood equal or more actual than the target act.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82204-1" kind="short">
+         <Label xml:lang="en-US">fulfills</Label>
+      </Rubric>
+      <Rubric id="d1e82204-2" kind="preferred">
+         <Label xml:lang="en-US">fulfills</Label>
+      </Rubric>
+   </Class>
+   <Class code="GEN" kind="concept">
+      <Meta name="internalId" value="10348"/>
+      <Meta name="appliesTo" value="specialization"/>
+      <Meta name="howApplies" value="generalization"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="specialization"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="generalization"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BC_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BC_______"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82215" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The generalization relationship can be used to express categorical knowledge about services (e.g., amilorid, triamterene, and spironolactone have the common generalization potassium sparing diuretic).</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82248-1" kind="short">
+         <Label xml:lang="en-US">has generalization</Label>
+      </Rubric>
+      <Rubric id="d1e82248-2" kind="preferred">
+         <Label xml:lang="en-US">has generalization</Label>
+      </Rubric>
+   </Class>
+   <Class code="GEVL" kind="concept">
+      <Meta name="internalId" value="10346"/>
+      <Meta name="appliesTo" value="evaluation"/>
+      <Meta name="howApplies" value="goal"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="evaluation"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="evaluationOf"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BD_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BD_______"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82260" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A goal-evaluation links an observation (intent or actual) to a goal to indicate that the observation evaluates the goal. Given the goal and the observation, a "goal distance" (e.g., goal to observation) can be "calculated" and need not be sent explicitly.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82293-1" kind="short">
+         <Label xml:lang="en-US">evaluates (goal)</Label>
+      </Rubric>
+      <Rubric id="d1e82293-2" kind="preferred">
+         <Label xml:lang="en-US">evaluates (goal)</Label>
+      </Rubric>
+   </Class>
+   <Class code="INST" kind="concept">
+      <Meta name="internalId" value="10341"/>
+      <Meta name="appliesTo" value="instance"/>
+      <Meta name="howApplies" value="master"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="instantiation"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="definition"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BB_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BB_______"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82305" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Used to capture the link between a potential service ("master" or plan) and an actual service, where the actual service instantiates the potential service. The instantiation may override the master's defaults.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82338-1" kind="short">
+         <Label xml:lang="en-US">instantiates (master)</Label>
+      </Rubric>
+      <Rubric id="d1e82338-2" kind="preferred">
+         <Label xml:lang="en-US">instantiates (master)</Label>
+      </Rubric>
+   </Class>
+   <Class code="MOD" kind="concept">
+      <Meta name="internalId" value="21638"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82350" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Definition: Used to link a newer version or 'snapshot' of a business object (source) to an older version or 'snapshot' of the same business object (target).</p>
+            <p>
+               <i>Usage:</i>The identifier of the Act should be the same for both source and target. If the identifiers are distinct, RPLC should be used instead.</p>
+            <p>Name from source to target = "modifiesPrior"</p>
+            <p>Name from target to source = "modifiesByNew"</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82382-1" kind="short">
+         <Label xml:lang="en-US">modifies</Label>
+      </Rubric>
+      <Rubric id="d1e82382-2" kind="preferred">
+         <Label xml:lang="en-US">modifies</Label>
+      </Rubric>
+   </Class>
+   <Class code="MTCH" kind="concept">
+      <Meta name="internalId" value="10345"/>
+      <Meta name="appliesTo" value="matching service"/>
+      <Meta name="howApplies" value="trigger"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="match"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="matchOf"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BF_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BF_______"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82394" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A trigger-match links an actual service (e.g., an observation or procedure that took place) with a service in criterion mood. For example if the trigger is "observation of pain" and pain is actually observed, and if that pain-observation caused the trigger to fire, that pain-observation can be linked with the trigger.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82427-1" kind="short">
+         <Label xml:lang="en-US">matches (trigger)</Label>
+      </Rubric>
+      <Rubric id="d1e82427-2" kind="preferred">
+         <Label xml:lang="en-US">matches (trigger)</Label>
+      </Rubric>
+   </Class>
+   <Class code="OPTN" kind="concept">
+      <Meta name="internalId" value="10347"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="optionFor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="option"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BN_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BN_______"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82440" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship between a source Act that provides more detailed properties to the target Act.</p>
+            <p>The source act thus is a specialization of the target act, but instead of mentioning all the inherited properties it only mentions new property bindings or refinements.</p>
+            <p>The typical use case is to specify certain alternative variants of one kind of Act. The priorityNumber attribute is used to weigh refinements as preferred over other alternative refinements.</p>
+            <p>Example: several routing options for a drug are specified as one SubstanceAdministration for the general treatment with attached refinements for the various routing options.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82478-1" kind="short">
+         <Label xml:lang="en-US">has option</Label>
+      </Rubric>
+      <Rubric id="d1e82478-2" kind="preferred">
+         <Label xml:lang="en-US">has option</Label>
+      </Rubric>
+   </Class>
+   <Class code="RCHAL" kind="concept">
+      <Meta name="internalId" value="22044"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82489" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>A relationship in which the target act is carried out to determine whether an effect attributed to the source act can be recreated.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82512-1" kind="short">
+         <Label xml:lang="en-US">re-challenge</Label>
+      </Rubric>
+      <Rubric id="d1e82512-2" kind="preferred">
+         <Label xml:lang="en-US">re-challenge</Label>
+      </Rubric>
+   </Class>
+   <Class code="REV" kind="concept">
+      <Meta name="internalId" value="14898"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="reversal"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="reversalOf"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BK_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BK_______"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82524" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A relationship between a source Act that seeks to reverse or undo the action of the prior target Act.</p>
+            <p>Example: A posted financial transaction (e.g., a debit transaction) was applied in error and must be reversed (e.g., by a credit transaction) the credit transaction is identified as an undo (or reversal) of the prior target transaction.</p>
+            <p>Constraints: the "completion track" mood of the target Act must be equally or more "actual" than the source act. I.e., when the target act is EVN the source act can be EVN, or any INT. If the target act is INT, the source act can be INT.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82559-1" kind="short">
+         <Label xml:lang="en-US">reverses</Label>
+      </Rubric>
+      <Rubric id="d1e82559-2" kind="preferred">
+         <Label xml:lang="en-US">reverses</Label>
+      </Rubric>
+   </Class>
+   <Class code="RPLC" kind="concept">
+      <Meta name="internalId" value="10338"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="replacement"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="replacementOf"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BI_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BI_______"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82570" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A replacement source act replaces an existing target act. The state of the target act being replaced becomes obselete, but the act is typically still retained in the system for historical reference. The source and target must be of the same type.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82599-1" kind="short">
+         <Label xml:lang="en-US">replaces</Label>
+      </Rubric>
+      <Rubric id="d1e82599-2" kind="preferred">
+         <Label xml:lang="en-US">replaces</Label>
+      </Rubric>
+   </Class>
+   <Class code="SUCC" kind="concept">
+      <Meta name="internalId" value="11616"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="successor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="predecessor"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BIA______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BIA______"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82610" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>A new act that carries forward the intention of the original act, but does not completely replace it. The status of the predecessor act must be 'completed'. The original act is the target act and the successor is the source act.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82651-1" kind="short">
+         <Label xml:lang="en-US">succeeds</Label>
+      </Rubric>
+      <Rubric id="d1e82651-2" kind="preferred">
+         <Label xml:lang="en-US">succeeds</Label>
+      </Rubric>
+   </Class>
+   <Class code="UPDT" kind="concept">
+      <Meta name="internalId" value="10340"/>
+      <Meta name="appliesTo" value="new head of thread"/>
+      <Meta name="howApplies" value="old head of thread"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="update"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="updateOf"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BE_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BE_______"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82662" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A condition thread relationship specifically links condition nodes together to form a condition thread. The source is the new condition node and the target links to the most recent node of the existing condition thread.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82695-1" kind="short">
+         <Label xml:lang="en-US">updates (condition)</Label>
+      </Rubric>
+      <Rubric id="d1e82695-2" kind="preferred">
+         <Label xml:lang="en-US">updates (condition)</Label>
+      </Rubric>
+   </Class>
+   <Class code="XCRPT" kind="concept">
+      <Meta name="internalId" value="18660"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="excerpt"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="excerptFrom"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BM_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BM_______"/>
+      <SuperClass code="SEQL"/>
+      <SubClass code="VRXCRPT"/>
+      <Rubric id="d1e82708" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source is an excerpt from the target.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82737-1" kind="short">
+         <Label xml:lang="en-US">Excerpts</Label>
+      </Rubric>
+      <Rubric id="d1e82737-2" kind="preferred">
+         <Label xml:lang="en-US">Excerpts</Label>
+      </Rubric>
+   </Class>
+   <Class code="XFRM" kind="concept">
+      <Meta name="internalId" value="11624"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="transformation"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="transformationOf"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BL_______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BL_______"/>
+      <SuperClass code="SEQL"/>
+      <Rubric id="d1e82748" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Used when the target Act is a transformation of the source Act. (For instance, used to show that a CDA document is a transformation of a DICOM SR document.)</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82777-1" kind="short">
+         <Label xml:lang="en-US">transformation</Label>
+      </Rubric>
+      <Rubric id="d1e82777-2" kind="preferred">
+         <Label xml:lang="en-US">transformation</Label>
+      </Rubric>
+   </Class>
+   <Class code="SPRTBND" kind="concept">
+      <Meta name="internalId" value="17899"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="boundedSupportOf"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="boundedSupport"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DAA______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DAA______"/>
+      <SuperClass code="SPRT"/>
+      <Rubric id="d1e82788" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A specialization of "has support" (SPRT), used to relate a secondary observation to a Region of Interest on a multidimensional observation, if the ROI specifies the true boundaries of the secondary observation as opposed to only marking the approximate area. For example, if the start and end of an ST elevation episode is visible in an EKG, this relation would indicate the ROI bounds the "ST elevation" observation -- the ROI defines the true beginning and ending of the episode. Conversely, if a ROI simply contains ST elevation, but it does not define the bounds (start and end) of the episode, the more general "has support" relation is used. Likewise, if a ROI on an image defines the true bounds of a "1st degree burn", the relation "has bounded support" is used; but if the ROI only points to the approximate area of the burn, the general "has support" relation is used.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82817-1" kind="short">
+         <Label xml:lang="en-US">has bounded support</Label>
+      </Rubric>
+      <Rubric id="d1e82817-2" kind="preferred">
+         <Label xml:lang="en-US">has bounded support</Label>
+      </Rubric>
+   </Class>
+   <Class code="ARR" kind="concept">
+      <Meta name="internalId" value="17911"/>
+      <Meta name="isDocumentCharacteristic" value="false"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="arrivalFor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="arrivedBy"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="EAAB_____"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="EAAB_____"/>
+      <SuperClass code="STEP"/>
+      <Rubric id="d1e82828" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The relationship that links to a Transportation Act (target) from another Act (source) indicating that the subject of the source Act entered into the source Act by means of the target Transportation act.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82857-1" kind="short">
+         <Label xml:lang="en-US">arrival</Label>
+      </Rubric>
+      <Rubric id="d1e82857-2" kind="preferred">
+         <Label xml:lang="en-US">arrival</Label>
+      </Rubric>
+   </Class>
+   <Class code="DEP" kind="concept">
+      <Meta name="internalId" value="17912"/>
+      <Meta name="isDocumentCharacteristic" value="false"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="departureFor"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship" value="departedBy"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="EAAC_____"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="EAAC_____"/>
+      <SuperClass code="STEP"/>
+      <Rubric id="d1e82868" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The relationship that links to a Transportation Act (target) from another Act (source) indicating that the subject of the source Act departed from the source Act by means of the target Transportation act.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82897-1" kind="short">
+         <Label xml:lang="en-US">departure</Label>
+      </Rubric>
+      <Rubric id="d1e82897-2" kind="preferred">
+         <Label xml:lang="en-US">departure</Label>
+      </Rubric>
+   </Class>
+   <Class code="QUALF" kind="concept">
+      <Meta name="internalId" value="23598"/>
+      <Meta name="appliesTo" value="any Act"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship" value="qualifies"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="hasQualifier"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="DBA______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="DBA______"/>
+      <SuperClass code="SUBJ"/>
+      <Rubric id="d1e82908" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The target observation qualifies (refines) the semantics of the source observation.</p>
+            <p>
+               <i>UsageNote:</i>This is not intended to replace concept refinement and qualification via vocabulary. It is used when there are multiple components which together provide the complete understanding of the source Act.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82943-1" kind="short">
+         <Label xml:lang="en-US">has qualifier</Label>
+      </Rubric>
+      <Rubric id="d1e82943-2" kind="preferred">
+         <Label xml:lang="en-US">has qualifier</Label>
+      </Rubric>
+   </Class>
+   <Class code="ADJUNCT" kind="concept">
+      <Meta name="internalId" value="23310"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="adjunctiveTreatmentFor"/>
+      <SuperClass code="TREAT"/>
+      <Rubric id="d1e82955" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>The source act is intended to offer an additional treatment for the management or cure of a pre-existing adverse situation described by the target act. This is not limited to diseases but can apply to any adverse situation or condition of medical or technical nature. It is not a requirement that the non-adjunctive treatment is explicitly specified.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e82978-1" kind="short">
+         <Label xml:lang="en-US">adjunctive treatment</Label>
+      </Rubric>
+      <Rubric id="d1e82978-2" kind="preferred">
+         <Label xml:lang="en-US">adjunctive treatment</Label>
+      </Rubric>
+   </Class>
+   <Class code="MTREAT" kind="concept">
+      <Meta name="internalId" value="23308"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="maintenanceTreatmentFor"/>
+      <SuperClass code="TREAT"/>
+      <Rubric id="d1e82990" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>The source act is intended to provide long term maintenance improvement or management of a pre-existing adverse situation described by the target act. This is not limited to diseases but can apply to any adverse situation or condition of medical or technical nature.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e83013-1" kind="short">
+         <Label xml:lang="en-US">maintenance treatment</Label>
+      </Rubric>
+      <Rubric id="d1e83013-2" kind="preferred">
+         <Label xml:lang="en-US">maintenance treatment</Label>
+      </Rubric>
+   </Class>
+   <Class code="PALLTREAT" kind="concept">
+      <Meta name="internalId" value="23309"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="palliativeTreatmentFor"/>
+      <SuperClass code="TREAT"/>
+      <Rubric id="d1e83025" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>The source act is intended to provide palliation for the effects of the target act.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e83048-1" kind="short">
+         <Label xml:lang="en-US">palliates</Label>
+      </Rubric>
+      <Rubric id="d1e83048-2" kind="preferred">
+         <Label xml:lang="en-US">palliates</Label>
+      </Rubric>
+   </Class>
+   <Class code="SYMP" kind="concept">
+      <Meta name="internalId" value="21645"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="symptomaticTreatmentFor"/>
+      <SuperClass code="TREAT"/>
+      <Rubric id="d1e83060" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>The source act is intented to provide symptomatic relief for the effects of the target act.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e83086-1" kind="short">
+         <Label xml:lang="en-US">symptomatic relief</Label>
+      </Rubric>
+      <Rubric id="d1e83086-2" kind="preferred">
+         <Label xml:lang="en-US">symptomatic relief</Label>
+      </Rubric>
+   </Class>
+   <Class code="VRXCRPT" kind="concept">
+      <Meta name="internalId" value="18661"/>
+      <Meta name="isDocumentCharacteristic" value="true"/>
+      <Meta name="Name:Act:inboundRelationship:ActRelationship"
+            value="verbatimExcerpt"/>
+      <Meta name="Name:Act:outboundRelationship:ActRelationship"
+            value="verbatimExcerptFrom"/>
+      <Meta name="Sort:Act:inboundRelationship:ActRelationship" value="BMA______"/>
+      <Meta name="Sort:Act:outboundRelationship:ActRelationship" value="BMA______"/>
+      <SuperClass code="XCRPT"/>
+      <Rubric id="d1e83097" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The source is a direct quote from the target.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e83126-1" kind="short">
+         <Label xml:lang="en-US">Excerpt verbatim</Label>
+      </Rubric>
+      <Rubric id="d1e83126-2" kind="preferred">
+         <Label xml:lang="en-US">Excerpt verbatim</Label>
+      </Rubric>
+   </Class>
+</ClaML>

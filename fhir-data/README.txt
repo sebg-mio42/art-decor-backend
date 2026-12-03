@@ -1,0 +1,1 @@
+This directory is created by the FHIR package, and contains cached FHIR data

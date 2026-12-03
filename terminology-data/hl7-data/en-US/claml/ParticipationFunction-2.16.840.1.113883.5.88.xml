@@ -1,0 +1,817 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ClaML version="2.0.0">
+   <Meta name="statusCode" value="active"/>
+   <Meta name="hl7CoreMifPackage" value="DEFN=UV=VO=1360-20160323"/>
+   <Meta name="releaseDate" value="2016-03-23"/>
+   <Meta name="publisherVersionId" value="134"/>
+   <Meta name="hl7MaintainedIndicator" value="true"/>
+   <Meta name="completeCodesIndicator" value="true"/>
+   <Meta name="hl7ApprovedIndicator" value="true"/>
+   <Meta name="custodianOrganisation" value="HL7"/>
+   <Meta name="custodianOrganisationLogo" value="HL7NL-logo40.png"/>
+   <Meta name="custodianOrganisationUrl" value="http://www.hl7.nl"/>
+   <Identifier authority="hl7.org" uid="2.16.840.1.113883.5.88"/>
+   <Title name="ParticipationFunction" date="2016-03-23" version="1.000">This code is used to specify the exact function an actor had in a service in all necessary detail. This domain may include local extensions (CWE).</Title>
+   <Authors>
+      <Author name="Responsible">Health Level 7</Author>
+      <Author name="Sponsor">Health Level Seven</Author>
+   </Authors>
+   <ClassKinds>
+      <ClassKind name="abstract"/>
+      <ClassKind name="concept"/>
+   </ClassKinds>
+   <RubricKinds>
+      <RubricKind name="definition"/>
+      <RubricKind name="description"/>
+      <RubricKind name="header"/>
+      <RubricKind name="preferred"/>
+      <RubricKind name="short"/>
+   </RubricKinds>
+   <Class code="_AuthorizedParticipationFunction" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="22338"/>
+      <SubClass code="_AuthorizedReceiverParticipationFunction"/>
+      <SubClass code="_ConsenterParticipationFunction"/>
+      <SubClass code="_OverriderParticipationFunction"/>
+      <Rubric id="d1e195156" kind="definition">
+         <Label xml:lang="en-US">
+            <p>This code is used to specify the exact function an actor is authorized to have in a service in all necessary detail.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195169-1" kind="short">
+         <Label xml:lang="en-US">AuthorizedParticipationFunction</Label>
+      </Rubric>
+      <Rubric id="d1e195169-2" kind="preferred">
+         <Label xml:lang="en-US">AuthorizedParticipationFunction</Label>
+      </Rubric>
+   </Class>
+   <Class code="_CoverageParticipationFunction" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="22222"/>
+      <SubClass code="_PayorParticipationFunction"/>
+      <SubClass code="_SponsorParticipationFunction"/>
+      <SubClass code="_UnderwriterParticipationFunction"/>
+      <Rubric id="d1e195181" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Set of codes indicating the manner in which sponsors, underwriters, and payers participate in a policy or program.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195197-1" kind="short">
+         <Label xml:lang="en-US">CoverageParticipationFunction</Label>
+      </Rubric>
+      <Rubric id="d1e195197-2" kind="preferred">
+         <Label xml:lang="en-US">CoverageParticipationFunction</Label>
+      </Rubric>
+   </Class>
+   <Class code="ADMPHYS" kind="concept">
+      <Meta name="internalId" value="10278"/>
+      <Rubric id="d1e195208" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A physician who admitted a patient to a hospital or other care unit that is the context of this service.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195221-1" kind="short">
+         <Label xml:lang="en-US">admitting physician</Label>
+      </Rubric>
+      <Rubric id="d1e195221-2" kind="preferred">
+         <Label xml:lang="en-US">admitting physician</Label>
+      </Rubric>
+   </Class>
+   <Class code="ANEST" kind="concept">
+      <Meta name="internalId" value="10274"/>
+      <Rubric id="d1e195232" kind="definition">
+         <Label xml:lang="en-US">
+            <p>In a typical anesthesia setting an anesthesiologist or anesthesia resident in charge of the anesthesia and life support, but only a witness to the surgical procedure itself. To clarify responsibilities anesthesia should always be represented as a separate service related to the surgery.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195245-1" kind="short">
+         <Label xml:lang="en-US">anesthesist</Label>
+      </Rubric>
+      <Rubric id="d1e195245-2" kind="preferred">
+         <Label xml:lang="en-US">anesthesist</Label>
+      </Rubric>
+   </Class>
+   <Class code="ANRS" kind="concept">
+      <Meta name="internalId" value="10275"/>
+      <Rubric id="d1e195256" kind="definition">
+         <Label xml:lang="en-US">
+            <p>In a typical anesthesia setting the nurse principally assisting the anesthesiologist during the critical periods.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195269-1" kind="short">
+         <Label xml:lang="en-US">anesthesia nurse</Label>
+      </Rubric>
+      <Rubric id="d1e195269-2" kind="preferred">
+         <Label xml:lang="en-US">anesthesia nurse</Label>
+      </Rubric>
+   </Class>
+   <Class code="ASSEMBLER" kind="concept">
+      <Meta name="internalId" value="23655"/>
+      <Rubric id="d1e195280" kind="definition">
+         <Label xml:lang="en-US">A device that operates independently of an author on custodian's algorithms for data extraction of existing information for purpose of generating a new artifact. <p>
+               <i>UsageConstraint:</i>ASSEMBLER ParticipationFunction should be used with DEV (device) ParticipationType.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195296-1" kind="short">
+         <Label xml:lang="en-US">assembly software</Label>
+      </Rubric>
+      <Rubric id="d1e195296-2" kind="preferred">
+         <Label xml:lang="en-US">assembly software</Label>
+      </Rubric>
+   </Class>
+   <Class code="ATTPHYS" kind="concept">
+      <Meta name="internalId" value="10277"/>
+      <Rubric id="d1e195307" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A physician who is primarily responsible for a patient during the hospitalization, which is the context of the service.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195320-1" kind="short">
+         <Label xml:lang="en-US">attending physician</Label>
+      </Rubric>
+      <Rubric id="d1e195320-2" kind="preferred">
+         <Label xml:lang="en-US">attending physician</Label>
+      </Rubric>
+   </Class>
+   <Class code="COMPOSER" kind="concept">
+      <Meta name="internalId" value="23722"/>
+      <Rubric id="d1e195332" kind="definition">
+         <Label xml:lang="en-US">A device used by an author to record new information, which may also be used by the author to select existing information for aggregation with newly recorded information for the purpose of generating a new artifact. <p>
+               <i>UsageConstraint:</i>COMPOSER ParticipationFunction should be used with DEV (device) ParticipationType.</p>
+            <p>
+               <i>Usage Note:</i>This code will enable implementers to more specifically represent the manner in which a Device participated in and facilitated the generation of a CDA Clinical Document or a CDA Entry by the responsible Author, which is comprised of the Author's newly entered content, and may include the pre-existing content selected by the Author, for the purpose of establishing the provenance and accountability for these acts.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195354-1" kind="short">
+         <Label xml:lang="en-US">composer software</Label>
+      </Rubric>
+      <Rubric id="d1e195354-2" kind="preferred">
+         <Label xml:lang="en-US">composer software</Label>
+      </Rubric>
+   </Class>
+   <Class code="DISPHYS" kind="concept">
+      <Meta name="internalId" value="10279"/>
+      <Rubric id="d1e195365" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A physician who discharged a patient from a hospital or other care unit that is the context of this service.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195378-1" kind="short">
+         <Label xml:lang="en-US">discharging physician</Label>
+      </Rubric>
+      <Rubric id="d1e195378-2" kind="preferred">
+         <Label xml:lang="en-US">discharging physician</Label>
+      </Rubric>
+   </Class>
+   <Class code="FASST" kind="concept">
+      <Meta name="internalId" value="10269"/>
+      <Rubric id="d1e195389" kind="definition">
+         <Label xml:lang="en-US">
+            <p>In a typical surgery setting the assistant facing the primary surgeon. The first assistant performs parts of the operation and assists in others (e.g., incision, approach, electrocoutering, ligatures, sutures).</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195402-1" kind="short">
+         <Label xml:lang="en-US">first assistant surgeon</Label>
+      </Rubric>
+      <Rubric id="d1e195402-2" kind="preferred">
+         <Label xml:lang="en-US">first assistant surgeon</Label>
+      </Rubric>
+   </Class>
+   <Class code="MDWF" kind="concept">
+      <Meta name="internalId" value="10276"/>
+      <Rubric id="d1e195413" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A person (usually female) helping a woman deliver a baby. Responsibilities vary locally, ranging from a mere optional assistant to a full required participant, responsible for (normal) births and pre- and post-natal care for both mother and baby.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195426-1" kind="short">
+         <Label xml:lang="en-US">midwife</Label>
+      </Rubric>
+      <Rubric id="d1e195426-2" kind="preferred">
+         <Label xml:lang="en-US">midwife</Label>
+      </Rubric>
+   </Class>
+   <Class code="NASST" kind="concept">
+      <Meta name="internalId" value="10273"/>
+      <Rubric id="d1e195437" kind="definition">
+         <Label xml:lang="en-US">
+            <p>In a typical surgery setting the non-sterile nurse handles material supply from the stock, forwards specimen to pathology, and helps with other non-sterile tasks (e.g., phone calls, etc.).</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195450-1" kind="short">
+         <Label xml:lang="en-US">nurse assistant</Label>
+      </Rubric>
+      <Rubric id="d1e195450-2" kind="preferred">
+         <Label xml:lang="en-US">nurse assistant</Label>
+      </Rubric>
+   </Class>
+   <Class code="PCP" kind="concept">
+      <Meta name="internalId" value="10281"/>
+      <Rubric id="d1e195461" kind="definition">
+         <Label xml:lang="en-US">
+            <p>The healthcare provider that holds primary responsibility for the overall care of a patient.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195474-1" kind="short">
+         <Label xml:lang="en-US">primary care physician</Label>
+      </Rubric>
+      <Rubric id="d1e195474-2" kind="preferred">
+         <Label xml:lang="en-US">primary care physician</Label>
+      </Rubric>
+   </Class>
+   <Class code="PRISURG" kind="concept">
+      <Meta name="internalId" value="10268"/>
+      <Rubric id="d1e195486" kind="definition">
+         <Label xml:lang="en-US">
+            <p>In a typical surgery setting the primary performing surgeon.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195499-1" kind="short">
+         <Label xml:lang="en-US">primary surgeon</Label>
+      </Rubric>
+      <Rubric id="d1e195499-2" kind="preferred">
+         <Label xml:lang="en-US">primary surgeon</Label>
+      </Rubric>
+   </Class>
+   <Class code="REVIEWER" kind="concept">
+      <Meta name="internalId" value="23656"/>
+      <Rubric id="d1e195510" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A verifier who is accountable for reviewing and asserting that the verification of an Act complies with jurisdictional or organizational policy.</p>
+            <p>
+               <i>UsageConstraint:</i>UsageConstraint: Specifies the exact function that an actor is authorized to have as a verifier of an Act. Connotes that a specialized verifier asserts compliance for veracity of the review per jurisdictional or organizational policy. E.g., The Provider who takes responsibility for authenticity of a record submitted to a payer.</p>
+            <p>REVIEW ParticipationFunction should be used with VFR (verifier)</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195532-1" kind="short">
+         <Label xml:lang="en-US">reviewer</Label>
+      </Rubric>
+      <Rubric id="d1e195532-2" kind="preferred">
+         <Label xml:lang="en-US">reviewer</Label>
+      </Rubric>
+   </Class>
+   <Class code="RNDPHYS" kind="concept">
+      <Meta name="internalId" value="10280"/>
+      <Rubric id="d1e195543" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A physician who made rounds on a patient in a hospital or other care center.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195556-1" kind="short">
+         <Label xml:lang="en-US">rounding physician</Label>
+      </Rubric>
+      <Rubric id="d1e195556-2" kind="preferred">
+         <Label xml:lang="en-US">rounding physician</Label>
+      </Rubric>
+   </Class>
+   <Class code="SASST" kind="concept">
+      <Meta name="internalId" value="10270"/>
+      <Rubric id="d1e195567" kind="definition">
+         <Label xml:lang="en-US">
+            <p>In a typical surgery setting the assistant who primarily holds the hooks.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195580-1" kind="short">
+         <Label xml:lang="en-US">second assistant surgeon</Label>
+      </Rubric>
+      <Rubric id="d1e195580-2" kind="preferred">
+         <Label xml:lang="en-US">second assistant surgeon</Label>
+      </Rubric>
+   </Class>
+   <Class code="SNRS" kind="concept">
+      <Meta name="internalId" value="10271"/>
+      <Rubric id="d1e195591" kind="definition">
+         <Label xml:lang="en-US">
+            <p>In a typical surgery setting the nurse in charge of the instrumentation.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195604-1" kind="short">
+         <Label xml:lang="en-US">scrub nurse</Label>
+      </Rubric>
+      <Rubric id="d1e195604-2" kind="preferred">
+         <Label xml:lang="en-US">scrub nurse</Label>
+      </Rubric>
+   </Class>
+   <Class code="TASST" kind="concept">
+      <Meta name="internalId" value="10272"/>
+      <Rubric id="d1e195615" kind="definition">
+         <Label xml:lang="en-US">
+            <p>In a typical surgery setting there is rarely a third assistant (e.g., in some Hip operations the third assistant postures the affected leg).</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195628-1" kind="short">
+         <Label xml:lang="en-US">third assistant</Label>
+      </Rubric>
+      <Rubric id="d1e195628-2" kind="preferred">
+         <Label xml:lang="en-US">third assistant</Label>
+      </Rubric>
+   </Class>
+   <Class code="_AuthorizedReceiverParticipationFunction" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="22341"/>
+      <SuperClass code="_AuthorizedParticipationFunction"/>
+      <SubClass code="AUCG"/>
+      <SubClass code="AULR"/>
+      <SubClass code="AUTM"/>
+      <SubClass code="AUWA"/>
+      <Rubric id="d1e195640" kind="definition">
+         <Label xml:lang="en-US">
+            <p>This code is used to specify the exact function an actor is authorized to have as a receiver of information that is the subject of a consent directive or consent override.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195658-1" kind="short">
+         <Label xml:lang="en-US">AuthorizedReceiverParticipationFunction</Label>
+      </Rubric>
+      <Rubric id="d1e195658-2" kind="preferred">
+         <Label xml:lang="en-US">AuthorizedReceiverParticipationFunction</Label>
+      </Rubric>
+   </Class>
+   <Class code="_ConsenterParticipationFunction" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="22339"/>
+      <SuperClass code="_AuthorizedParticipationFunction"/>
+      <SubClass code="GRDCON"/>
+      <SubClass code="POACON"/>
+      <SubClass code="PRCON"/>
+      <SubClass code="PROMSK"/>
+      <SubClass code="SUBCON"/>
+      <Rubric id="d1e195669" kind="definition">
+         <Label xml:lang="en-US">
+            <p>This code is used to specify the exact function an actor is authorized to have in authoring a consent directive.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195687-1" kind="short">
+         <Label xml:lang="en-US">ConsenterParticipationFunction</Label>
+      </Rubric>
+      <Rubric id="d1e195687-2" kind="preferred">
+         <Label xml:lang="en-US">ConsenterParticipationFunction</Label>
+      </Rubric>
+   </Class>
+   <Class code="_OverriderParticipationFunction" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="22340"/>
+      <SuperClass code="_AuthorizedParticipationFunction"/>
+      <SubClass code="AUCOV"/>
+      <SubClass code="AUEMROV"/>
+      <Rubric id="d1e195698" kind="definition">
+         <Label xml:lang="en-US">
+            <p>This code is used to specify the exact function an actor is authorized to have in authoring a consent override.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195716-1" kind="short">
+         <Label xml:lang="en-US">OverriderParticipationFunction</Label>
+      </Rubric>
+      <Rubric id="d1e195716-2" kind="preferred">
+         <Label xml:lang="en-US">OverriderParticipationFunction</Label>
+      </Rubric>
+   </Class>
+   <Class code="AUCG" kind="concept">
+      <Meta name="internalId" value="22900"/>
+      <SuperClass code="_AuthorizedReceiverParticipationFunction"/>
+      <Rubric id="d1e195727" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Caregiver authorized to receive patient health information.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195748-1" kind="short">
+         <Label xml:lang="en-US">caregiver information receiver</Label>
+      </Rubric>
+      <Rubric id="d1e195748-2" kind="preferred">
+         <Label xml:lang="en-US">caregiver information receiver</Label>
+      </Rubric>
+   </Class>
+   <Class code="AULR" kind="concept">
+      <Meta name="internalId" value="22901"/>
+      <SuperClass code="_AuthorizedReceiverParticipationFunction"/>
+      <Rubric id="d1e195759" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Provider with legitimate relationship authorized to receive patient health information.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195780-1" kind="short">
+         <Label xml:lang="en-US">legitimate relationship information receiver</Label>
+      </Rubric>
+      <Rubric id="d1e195780-2" kind="preferred">
+         <Label xml:lang="en-US">legitimate relationship information receiver</Label>
+      </Rubric>
+   </Class>
+   <Class code="AUTM" kind="concept">
+      <Meta name="internalId" value="22902"/>
+      <SuperClass code="_AuthorizedReceiverParticipationFunction"/>
+      <Rubric id="d1e195791" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Member of care team authorized to receive patient health information.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195812-1" kind="short">
+         <Label xml:lang="en-US">care team information receiver</Label>
+      </Rubric>
+      <Rubric id="d1e195812-2" kind="preferred">
+         <Label xml:lang="en-US">care team information receiver</Label>
+      </Rubric>
+   </Class>
+   <Class code="AUWA" kind="concept">
+      <Meta name="internalId" value="22903"/>
+      <SuperClass code="_AuthorizedReceiverParticipationFunction"/>
+      <Rubric id="d1e195824" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Entities within specified work area authorized to receive patient health information.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195845-1" kind="short">
+         <Label xml:lang="en-US">work area information receiver</Label>
+      </Rubric>
+      <Rubric id="d1e195845-2" kind="preferred">
+         <Label xml:lang="en-US">work area information receiver</Label>
+      </Rubric>
+   </Class>
+   <Class code="GRDCON" kind="concept">
+      <Meta name="internalId" value="22894"/>
+      <SuperClass code="_ConsenterParticipationFunction"/>
+      <Rubric id="d1e195856" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Legal guardian of the subject of consent authorized to author a consent directive for the subject of consent.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195877-1" kind="short">
+         <Label xml:lang="en-US">legal guardian consent author</Label>
+      </Rubric>
+      <Rubric id="d1e195877-2" kind="preferred">
+         <Label xml:lang="en-US">legal guardian consent author</Label>
+      </Rubric>
+   </Class>
+   <Class code="POACON" kind="concept">
+      <Meta name="internalId" value="22896"/>
+      <SuperClass code="_ConsenterParticipationFunction"/>
+      <Rubric id="d1e195888" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Person authorized with healthcare power of attorney to author a consent directive for the subject of consent.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195909-1" kind="short">
+         <Label xml:lang="en-US">healthcare power of attorney consent author</Label>
+      </Rubric>
+      <Rubric id="d1e195909-2" kind="preferred">
+         <Label xml:lang="en-US">healthcare power of attorney consent author</Label>
+      </Rubric>
+   </Class>
+   <Class code="PRCON" kind="concept">
+      <Meta name="internalId" value="22895"/>
+      <SuperClass code="_ConsenterParticipationFunction"/>
+      <Rubric id="d1e195920" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Personal representative of the subject of consent authorized to author a consent directive for the subject of consent.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195941-1" kind="short">
+         <Label xml:lang="en-US">personal representative consent author</Label>
+      </Rubric>
+      <Rubric id="d1e195941-2" kind="preferred">
+         <Label xml:lang="en-US">personal representative consent author</Label>
+      </Rubric>
+   </Class>
+   <Class code="PROMSK" kind="concept">
+      <Meta name="internalId" value="22897"/>
+      <SuperClass code="_ConsenterParticipationFunction"/>
+      <Rubric id="d1e195952" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Provider authorized to mask information to protect the patient, a third party, or to ensure that the provider has consulted with the patient prior to release of this information.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e195973-1" kind="short">
+         <Label xml:lang="en-US">authorized provider masking author</Label>
+      </Rubric>
+      <Rubric id="d1e195973-2" kind="preferred">
+         <Label xml:lang="en-US">authorized provider masking author</Label>
+      </Rubric>
+   </Class>
+   <Class code="SUBCON" kind="concept">
+      <Meta name="internalId" value="22893"/>
+      <SuperClass code="_ConsenterParticipationFunction"/>
+      <Rubric id="d1e195984" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Subject of consent authorized to author a consent directive.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196005-1" kind="short">
+         <Label xml:lang="en-US">subject of consent author</Label>
+      </Rubric>
+      <Rubric id="d1e196005-2" kind="preferred">
+         <Label xml:lang="en-US">subject of consent author</Label>
+      </Rubric>
+   </Class>
+   <Class code="_PayorParticipationFunction" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="22223"/>
+      <SuperClass code="_CoverageParticipationFunction"/>
+      <SubClass code="CLMADJ"/>
+      <SubClass code="ENROLL"/>
+      <SubClass code="FFSMGT"/>
+      <SubClass code="MCMGT"/>
+      <SubClass code="PROVMGT"/>
+      <SubClass code="UMGT"/>
+      <Rubric id="d1e196017" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Set of codes indicating the manner in which payors participate in a policy or program.&lt;/</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196038-1" kind="short">
+         <Label xml:lang="en-US">PayorParticipationFunction</Label>
+      </Rubric>
+      <Rubric id="d1e196038-2" kind="preferred">
+         <Label xml:lang="en-US">PayorParticipationFunction</Label>
+      </Rubric>
+   </Class>
+   <Class code="_SponsorParticipationFunction" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="22224"/>
+      <SuperClass code="_CoverageParticipationFunction"/>
+      <SubClass code="FULINRD"/>
+      <SubClass code="SELFINRD"/>
+      <Rubric id="d1e196049" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Set of codes indicating the manner in which sponsors participate in a policy or program. NOTE: use only when the Sponsor is not further specified with a SponsorRoleType as being either a fully insured sponsor or a self insured sponsor.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196070-1" kind="short">
+         <Label xml:lang="en-US">SponsorParticipationFunction</Label>
+      </Rubric>
+      <Rubric id="d1e196070-2" kind="preferred">
+         <Label xml:lang="en-US">SponsorParticipationFunction</Label>
+      </Rubric>
+   </Class>
+   <Class code="_UnderwriterParticipationFunction" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="22225"/>
+      <SuperClass code="_CoverageParticipationFunction"/>
+      <SubClass code="PAYORCNTR"/>
+      <SubClass code="REINS"/>
+      <SubClass code="RETROCES"/>
+      <SubClass code="SUBCTRT"/>
+      <SubClass code="UNDERWRTNG"/>
+      <Rubric id="d1e196081" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Set of codes indicating the manner in which underwriters participate in a policy or program.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196102-1" kind="short">
+         <Label xml:lang="en-US">UnderwriterParticipationFunction</Label>
+      </Rubric>
+      <Rubric id="d1e196102-2" kind="preferred">
+         <Label xml:lang="en-US">UnderwriterParticipationFunction</Label>
+      </Rubric>
+   </Class>
+   <Class code="AUCOV" kind="concept">
+      <Meta name="internalId" value="22898"/>
+      <SuperClass code="_OverriderParticipationFunction"/>
+      <Rubric id="d1e196113" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Entity authorized to override a consent directive.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196134-1" kind="short">
+         <Label xml:lang="en-US">consent overrider</Label>
+      </Rubric>
+      <Rubric id="d1e196134-2" kind="preferred">
+         <Label xml:lang="en-US">consent overrider</Label>
+      </Rubric>
+   </Class>
+   <Class code="AUEMROV" kind="concept">
+      <Meta name="internalId" value="22899"/>
+      <SuperClass code="_OverriderParticipationFunction"/>
+      <Rubric id="d1e196145" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Entity authorized to override a consent directive or privacy policy in an emergency.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196166-1" kind="short">
+         <Label xml:lang="en-US">emergency overrider</Label>
+      </Rubric>
+      <Rubric id="d1e196166-2" kind="preferred">
+         <Label xml:lang="en-US">emergency overrider</Label>
+      </Rubric>
+   </Class>
+   <Class code="CLMADJ" kind="concept">
+      <Meta name="internalId" value="22226"/>
+      <SuperClass code="_PayorParticipationFunction"/>
+      <Rubric id="d1e196177" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Manages all operations required to adjudicate fee for service claims or managed care encounter reports.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196198-1" kind="short">
+         <Label xml:lang="en-US">claims adjudication</Label>
+      </Rubric>
+      <Rubric id="d1e196198-2" kind="preferred">
+         <Label xml:lang="en-US">claims adjudication</Label>
+      </Rubric>
+   </Class>
+   <Class code="ENROLL" kind="concept">
+      <Meta name="internalId" value="22229"/>
+      <SuperClass code="_PayorParticipationFunction"/>
+      <Rubric id="d1e196210" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Managing the enrollment of covered parties.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196231-1" kind="short">
+         <Label xml:lang="en-US">enrollment broker</Label>
+      </Rubric>
+      <Rubric id="d1e196231-2" kind="preferred">
+         <Label xml:lang="en-US">enrollment broker</Label>
+      </Rubric>
+   </Class>
+   <Class code="FFSMGT" kind="concept">
+      <Meta name="internalId" value="22228"/>
+      <SuperClass code="_PayorParticipationFunction"/>
+      <Rubric id="d1e196242" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Managing all operations required to administer a fee for service or indemnity health plan including enrolling covered parties and providing customer service, provider contracting, claims payment, care management and utilization review.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196263-1" kind="short">
+         <Label xml:lang="en-US">ffs management</Label>
+      </Rubric>
+      <Rubric id="d1e196263-2" kind="preferred">
+         <Label xml:lang="en-US">ffs management</Label>
+      </Rubric>
+   </Class>
+   <Class code="MCMGT" kind="concept">
+      <Meta name="internalId" value="22227"/>
+      <SuperClass code="_PayorParticipationFunction"/>
+      <Rubric id="d1e196274" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Managing all operations required to administer a managed care plan including enrolling covered parties and providing customer service,, provider contracting, claims payment, care management and utilization review.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196295-1" kind="short">
+         <Label xml:lang="en-US">managed care management</Label>
+      </Rubric>
+      <Rubric id="d1e196295-2" kind="preferred">
+         <Label xml:lang="en-US">managed care management</Label>
+      </Rubric>
+   </Class>
+   <Class code="PROVMGT" kind="concept">
+      <Meta name="internalId" value="22230"/>
+      <SuperClass code="_PayorParticipationFunction"/>
+      <Rubric id="d1e196306" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Managing provider contracting, provider services, credentialing, profiling, performance measures, and ensuring network adequacy.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196327-1" kind="short">
+         <Label xml:lang="en-US">provider management</Label>
+      </Rubric>
+      <Rubric id="d1e196327-2" kind="preferred">
+         <Label xml:lang="en-US">provider management</Label>
+      </Rubric>
+   </Class>
+   <Class code="UMGT" kind="concept">
+      <Meta name="internalId" value="22231"/>
+      <SuperClass code="_PayorParticipationFunction"/>
+      <Rubric id="d1e196338" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Managing utilization of services by ensuring that providers adhere to, e.g., payeraTMs clinical protocols for medical appropriateness and standards of medical necessity. May include management of authorizations for services and referrals.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196359-1" kind="short">
+         <Label xml:lang="en-US">utilization management</Label>
+      </Rubric>
+      <Rubric id="d1e196359-2" kind="preferred">
+         <Label xml:lang="en-US">utilization management</Label>
+      </Rubric>
+   </Class>
+   <Class code="FULINRD" kind="concept">
+      <Meta name="internalId" value="22232"/>
+      <SuperClass code="_SponsorParticipationFunction"/>
+      <Rubric id="d1e196370" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Responsibility taken by a sponsor to contract with one or more underwriters for the assumption of full responsibility for the risk and administration of a policy or program.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196391-1" kind="short">
+         <Label xml:lang="en-US">fully insured</Label>
+      </Rubric>
+      <Rubric id="d1e196391-2" kind="preferred">
+         <Label xml:lang="en-US">fully insured</Label>
+      </Rubric>
+   </Class>
+   <Class code="SELFINRD" kind="concept">
+      <Meta name="internalId" value="22233"/>
+      <SuperClass code="_SponsorParticipationFunction"/>
+      <Rubric id="d1e196403" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Responsibility taken by a sponsor to organize the underwriting of risk and administration of a policy or program.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196424-1" kind="short">
+         <Label xml:lang="en-US">self insured</Label>
+      </Rubric>
+      <Rubric id="d1e196424-2" kind="preferred">
+         <Label xml:lang="en-US">self insured</Label>
+      </Rubric>
+   </Class>
+   <Class code="PAYORCNTR" kind="concept">
+      <Meta name="internalId" value="22234"/>
+      <SuperClass code="_UnderwriterParticipationFunction"/>
+      <Rubric id="d1e196435" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Contracting for the provision and administration of health services to payors while retaining the risk for coverage. Contracting may be for all provision and administration; or for provision of certain types of services; for provision of services by region; and by types of administration, e.g., claims adjudication, enrollment, provider management, and utilization management. Typically done by underwriters for sponsors who need coverage provided to covered parties in multiple regions. The underwriter may act as the payor in some, but not all of the regions in which coverage is provided.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196456-1" kind="short">
+         <Label xml:lang="en-US">payor contracting</Label>
+      </Rubric>
+      <Rubric id="d1e196456-2" kind="preferred">
+         <Label xml:lang="en-US">payor contracting</Label>
+      </Rubric>
+   </Class>
+   <Class code="REINS" kind="concept">
+      <Meta name="internalId" value="22235"/>
+      <SuperClass code="_UnderwriterParticipationFunction"/>
+      <Rubric id="d1e196467" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Underwriting reinsurance for another underwriter for the policy or program.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196488-1" kind="short">
+         <Label xml:lang="en-US">reinsures</Label>
+      </Rubric>
+      <Rubric id="d1e196488-2" kind="preferred">
+         <Label xml:lang="en-US">reinsures</Label>
+      </Rubric>
+   </Class>
+   <Class code="RETROCES" kind="concept">
+      <Meta name="internalId" value="22236"/>
+      <SuperClass code="_UnderwriterParticipationFunction"/>
+      <Rubric id="d1e196499" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Underwriting reinsurance for another reinsurer.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196520-1" kind="short">
+         <Label xml:lang="en-US">retrocessionaires</Label>
+      </Rubric>
+      <Rubric id="d1e196520-2" kind="preferred">
+         <Label xml:lang="en-US">retrocessionaires</Label>
+      </Rubric>
+   </Class>
+   <Class code="SUBCTRT" kind="concept">
+      <Meta name="internalId" value="22237"/>
+      <SuperClass code="_UnderwriterParticipationFunction"/>
+      <Rubric id="d1e196531" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Delegating risk for a policy or program to one or more subcontracting underwriters, e.g., a major health insurer may delegate risk for provision of coverage under a national health plan to other underwriters by region .</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196552-1" kind="short">
+         <Label xml:lang="en-US">subcontracting risk</Label>
+      </Rubric>
+      <Rubric id="d1e196552-2" kind="preferred">
+         <Label xml:lang="en-US">subcontracting risk</Label>
+      </Rubric>
+   </Class>
+   <Class code="UNDERWRTNG" kind="concept">
+      <Meta name="internalId" value="22238"/>
+      <SuperClass code="_UnderwriterParticipationFunction"/>
+      <Rubric id="d1e196563" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Definition:</b>Provision of underwriting analysis for another underwriter without assumption of risk.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196584-1" kind="short">
+         <Label xml:lang="en-US">underwriting</Label>
+      </Rubric>
+      <Rubric id="d1e196584-2" kind="preferred">
+         <Label xml:lang="en-US">underwriting</Label>
+      </Rubric>
+   </Class>
+</ClaML>

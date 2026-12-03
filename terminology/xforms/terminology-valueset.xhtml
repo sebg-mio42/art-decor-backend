@@ -1,0 +1,1819 @@
+<!--
+    Copyright © ART-DECOR Expert Group and ART-DECOR Open Tools
+    see https://docs.art-decor.org/copyright and https://docs.art-decor.org/licenses
+    
+    This program is free software; you can redistribute it and/or modify it under the terms of the
+    GNU Lesser General Public License as published by the Free Software Foundation; either version
+    2.1 of the License, or (at your option) any later version.
+    
+    This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+    without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    See the GNU Lesser General Public License for more details.
+    
+    The full text of the license is available at http://www.gnu.org/copyleft/lesser.html
+-->
+<xhtml:html xmlns:xforms="http://www.w3.org/2002/xforms" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xi="http://www.w3.org/2001/XInclude-doc" xmlns:widget="http://orbeon.org/oxf/xml/widget" xmlns:svg="http://www.w3.org/2000/svg" xmlns:f="http://orbeon.org/oxf/xml/formatting" xmlns:xxi="http://orbeon.org/oxf/xml/xinclude" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:fr="http://orbeon.org/oxf/xml/form-runner" xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="snomed-ct" xsi:schemaLocation="http://www.w3.org/1999/xhtml https://raw.github.com/orbeon/orbeon-forms/master/src/main/resources/org/orbeon/oxf/xml/schemas/xhtml1-transitional-orbeon.xsd">
+   <xhtml:head>
+      <xhtml:script type="text/javascript">
+         function getDocHeight(doc) {
+            doc = doc || document;
+            // stackoverflow.com/questions/...
+            var body = doc.body, html = doc.documentElement;
+            var height = Math.max( body.scrollHeight, body.offsetHeight, 
+            html.clientHeight, html.scrollHeight, html.offsetHeight );
+            return height;
+         }
+         function setIframeHeight(id) {
+            var ifrm = document.getElementById(id);
+            var doc = ifrm.contentDocument? ifrm.contentDocument: 
+            ifrm.contentWindow.document;
+            ifrm.style.visibility = 'hidden';
+            ifrm.style.height = "10px"; // reset to minimal height ...
+            ifrm.style.height = getDocHeight( doc ) + "px";
+            ifrm.style.visibility = 'visible';
+         }
+        </xhtml:script>
+      <xhtml:style type="text/css">
+            div.terminology-h2 {
+            float: left;
+            color:#656565;
+            font-size:1.2em;
+            font-weight:bold;
+            }        
+            div.terminology-h1 {
+            float: left;
+            color:#353535;
+            font-size:1.3em;
+            font-weight:bold;
+            }        
+            div.concept-h1 {
+            color:#353535;
+            font-size:1.3em;
+            font-weight:bold;
+            vertical-align:middle;
+            align-content: center;
+            height: 100%;
+            }
+            td.terminology-results-heading{
+            background-image:url('img/menu_background.png'), url('img/menu_background.png');
+            padding-left:1em;
+            padding-right:1em;
+            padding-top:0.2em;
+            padding-bottom:.2em;
+            margin-top:1em;
+            margin-bottom:0em;
+            border-bottom:solid 1px #cccccc;
+            border-top:solid 1px #cccccc;
+            vertical-align:middle;
+            }
+            td.terminology-heading{
+            background-image:url('img/menu_background.png'), url('img/menu_background.png');
+            padding-left:1em;
+            padding-right:1em;
+            padding-top:.2em;
+            padding-bottom:.2em;
+            margin-top:1em;
+            margin-bottom:0em;
+            border-bottom:solid 1px #cccccc;
+            }            
+            td.terminology-codesystem-heading{
+            padding-left:0.2em;
+            padding-right:1em;
+            padding-top:.2em;
+            padding-bottom:.2em;
+            margin-top:1em;
+            margin-bottom:0em;
+            background: #f6f6f6;
+            border-bottom:solid 2px #cccccc;
+            vertical-align:middle;
+            }
+            td.abstract{
+            font-style:italic;
+            }
+            td.retired{
+            color:#ff9aa8;
+            }            
+            td.concept-selected {
+            font-weight:bold;
+            background-color:#faf6f0;
+            color:#e16e22;
+            } 
+            div.navigate-parent{
+            background-image:url('img/menu_background.png'), url('img/menu_background.png');
+            border-radius: 5px 5px;
+            -moz-border-radius: 5px;
+            -webkit-border-radius: 5px;
+            box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.1);
+            -webkit-box-shadow: 3px 3px rgba(0, 0, 0, 0.1);
+            -moz-box-shadow: 3px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e6aa83;
+            padding: 0.2em;
+            padding-left: 0.8em;
+            width: 70%;
+            margin-left: 0.4em ;
+            }                   
+            div.navigate-child{
+            background-image:url('img/menu_background.png'), url('img/menu_background.png');
+            border-radius: 5px 5px;
+            -moz-border-radius: 5px;
+            -webkit-border-radius: 5px;
+            box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.1);
+            -webkit-box-shadow: 3px 3px rgba(0, 0, 0, 0.1);
+            -moz-box-shadow: 3px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e6aa83;
+            padding: 0.2em;
+            padding-left: 0.8em;
+            width: 70%;
+            margin-left: 8em;
+            }
+            div.parent-scroll{
+            height:110px;
+            overflow-y:auto;
+            }
+            div.parent{
+            border-radius: 5px 5px;
+            -moz-border-radius: 5px;
+            -webkit-border-radius: 5px;
+            box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.1);
+            -webkit-box-shadow: 3px 3px rgba(0, 0, 0, 0.1);
+            -moz-box-shadow: 3px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e6aa83;
+            width:80%;
+            margin-left: 0.4em ;
+            padding-top:0.4em;
+            padding-bottom:0.4em;
+            padding-left:0.4em;
+            padding-right:0.8em;
+            }
+            .parent-row-even{
+            background-color: #f0f0f0;
+            }
+            div.child-scroll{
+            height:600px;
+            overflow-y:auto;
+            }
+            div.child{
+            border-radius: 5px 5px;
+            -moz-border-radius: 5px;
+            -webkit-border-radius: 5px;
+            box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.1);
+            -webkit-box-shadow: 3px 3px rgba(0, 0, 0, 0.1);
+            -moz-box-shadow: 3px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e6aa83;
+            width:80%;
+            margin-left: 8em ;
+            padding-top:0.4em;
+            padding-bottom:0.4em;
+            padding-left:0.4em;
+            padding-right:0.8em;
+            }
+            div.codesystem-description{
+            background: #f6f6f6;
+            padding-top: 0.4em;
+            padding-bottom: 0.2em;
+            padding-right: 0.2em;
+            padding-left: 0.5em;
+            border-bottom:solid 1px #cccccc;
+            }
+            div.concept{
+            border-radius: 5px 5px;
+            -moz-border-radius: 5px;
+            -webkit-border-radius: 5px;
+            box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.1);
+            -webkit-box-shadow: 5px 5px rgba(0, 0, 0, 0.1);
+            -moz-box-shadow: 5px 5px rgba(0, 0, 0, 0.1);
+            background: white;
+            border: 1px solid #e6aa83;
+            padding: 0.5em;
+            margin-left: 2em;
+            margin-right: 1em;
+            margin-top: 1em;
+            margin-bottom: 1em;
+            }
+            div.concept-designation-pref{
+            border-radius: 5px 5px;
+            -moz-border-radius: 5px;
+            -webkit-border-radius: 5px;
+            background: #f6f6f6;
+            padding: 0.2em;
+            padding-left: 0.5em;
+            }
+            div.concept-designation-syn{
+            border-radius: 5px 5px;
+            -moz-border-radius: 5px;
+            -webkit-border-radius: 5px;
+            background: #e5e5e5;
+            padding: 0.2em;
+            padding-left: 0.5em;
+            }
+            div.concept-definition{
+            border-radius: 5px 5px;
+            -moz-border-radius: 5px;
+            -webkit-border-radius: 5px;
+            background: #e9e9e9;
+            padding: 0.2em;
+            padding-left: 0.5em;
+            margin-top: 0.5em;
+            margin-bottom: 0.5em;
+            }            
+            div.relation-grp{
+            border-radius: 5px 5px;
+            -moz-border-radius: 5px;
+            -webkit-border-radius: 5px;
+            background: #e9e9e9;
+            padding: 0.2em;
+            padding-left: 0.5em;
+            margin-bottom:0.2em;
+            }
+            span.subcount{
+            border-radius: 5px 5px;
+            -moz-border-radius: 5px;
+            -webkit-border-radius: 5px;
+            background: #dad6d0;
+            margin-right: 0.2em;
+            padding-left: 0.4em;
+            padding-right: 0.4em;
+            float: right;
+            }        
+            span.code-selected {
+            color:#e16e22;
+            font-weight:bold;
+            }                    
+            span.concept-code{
+            border-radius:5px 5px;
+            -moz-border-radius:5px;
+            -webkit-border-radius:5px;
+            background:#ebebeb;
+            margin-left: 0.2em;
+            padding-left: 0.4em;
+            padding-right: 0.4em;
+            margin-right: 0.6em;
+            float:left;
+            }            
+            span.concept-code-0{
+            border-radius:5px 5px;
+            -moz-border-radius:5px;
+            -webkit-border-radius:5px;
+            background:#ebebeb;
+            margin-left: 0.2em;
+            padding-left: 0.4em;
+            padding-right: 0.4em;
+            margin-right: 0.6em;
+            }            
+            span.concept-code-1{
+            border-radius:5px 5px;
+            -moz-border-radius:5px;
+            -webkit-border-radius:5px;
+            background:#ebebeb;
+            margin-left: 2.2em;
+            padding-left: 0.4em;
+            padding-right: 0.4em;
+            margin-right: 0.6em;
+            }            
+            span.concept-code-2{
+            border-radius:5px 5px;
+            -moz-border-radius:5px;
+            -webkit-border-radius:5px;
+            background:#ebebeb;
+            margin-left: 4.2em;
+            padding-left: 0.4em;
+            padding-right: 0.4em;
+            margin-right: 0.6em;
+            }              
+            span.concept-code-3{
+            border-radius:5px 5px;
+            -moz-border-radius:5px;
+            -webkit-border-radius:5px;
+            background:#ebebeb;
+            margin-left: 6.2em;
+            padding-left: 0.4em;
+            padding-right: 0.4em;
+            margin-right: 0.6em;
+            }                 
+            span.concept-code-4{
+            border-radius:5px 5px;
+            -moz-border-radius:5px;
+            -webkit-border-radius:5px;
+            background:#ebebeb;
+            margin-left: 8.2em;
+            padding-left: 0.4em;
+            padding-right: 0.4em;
+            margin-right: 0.6em;
+            }               
+            span.relation-type{
+            border-radius:5px 5px;
+            -moz-border-radius:5px;
+            -webkit-border-radius:5px;
+            background:#d0d0d0;
+            margin-right: 0.2em;
+            padding-left: 0.4em;
+            padding-right: 0.4em;
+            margin-right: 0.6em;
+            width:90%;
+            float:left;
+            }            
+            span.concept-label{
+            border-radius:5px 5px;
+            -moz-border-radius:5px;
+            -webkit-border-radius:5px;
+            background:#e0e0e0;
+            margin-left: 0.2em;
+            padding-left: 0.4em;
+            padding-right: 0.4em;
+            margin-right: 0.6em;
+            float:left;
+            }               
+            span.search-label{
+            border-radius:5px 5px;
+            -moz-border-radius:5px;
+            -webkit-border-radius:5px;
+            background:#e0e0e0;
+            margin-left: 0.2em;
+            padding-left: 0.4em;
+            padding-right: 0.4em;
+            padding-top: 0.3em;
+            padding-bottom: 0.3em;
+            margin-right: 0.6em;
+            color:#656565;
+            }             
+            td.loinc-label{
+            background:#e0e0e0;
+            color:#656565;
+            }  
+            td.norm
+            .xforms-select-appearance-full span { display: block; clear: both } 
+        </xhtml:style>
+      <xhtml:title>
+         <xforms:output ref="$resources/terminology"/>
+      </xhtml:title>
+      <xforms:model>
+         <!-- instance with logo -->
+         <xforms:instance id="logo" xxforms:exclude-result-prefixes="#all">
+            <logo>art-decor-logo40.png</logo>
+         </xforms:instance>
+         <!-- Variable with path to art-exist for use by form -->
+         <xxforms:variable name="art-exist" select="xxforms:property('art.exist.url')"/>
+         <!-- Variable with path to terminology-eXist used to pass to client as link for services (SNOMED, LOINC) -->
+         <xxforms:variable name="terminology-exist" select="xxforms:property('terminology.exist.url')"/>
+         <xxforms:variable name="terminology-external-exist" select="xxforms:property('terminology.external.exist.url')"/>
+         <!-- resources for internationalization -->
+         <xforms:instance id="resources-instance">
+            <dummy/>
+         </xforms:instance>
+         <!-- submission for loading resources -->
+         <xforms:submission id="get-resources-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-form-resources.xquery?packageRoot=terminology" replace="instance" instance="resources-instance" xxforms:readonly="true">
+            <xforms:message ev:event="xforms-submit-error" level="modal">
+                    A submission error occurred:<xforms:output value="event('error-type')"/>; Status: <xforms:output value="event('response-status-code')"/>; URI: <xforms:output value="event('resource-uri')"/>; Headers: <xforms:output value="event('response-headers')"/>; Body: <xforms:output value="event('response-body')"/>
+            </xforms:message>
+         </xforms:submission>
+         <!-- language -->
+         <xforms:instance id="language">
+            <language/>
+         </xforms:instance>
+          
+          
+         <!-- instance for help, temporary solution, must move to db -->
+         <xforms:instance id="help-instance">
+            <help-files>
+               <search language="en-US">
+                  <div class="h3">Finding Terms</div>
+                  <p>Finding terms with the least amount of keystrokes possible, that is the goal.<br/> To achieve this goal the search field offers a combination of wildcard and exact match searches.</p>
+                  <b>General Properties</b>
+                  <ul>
+                     <li> Searches starting with lower case letters will also find terms starting with upper case letters. </li>
+                     <li> Results are ordered by wordcount and term length. </li>
+                     <li> Starting a search term with lower case will perform a wildcard search. </li>
+                     <li> Single term wildcard searches require a minimum of 4 keystrokes. </li>
+                     <li> Starting a search term with upper case will perform an exact match search. </li>
+                     <li> Single term exact match searches require a minimum of 2 keystrokes. </li>
+                  </ul>
+                  <b>Examples</b>
+                  <table width="100%">
+                     <tr>
+                        <td class="floating-label">Searching for</td>
+                        <td class="floating-label">Enter</td>
+                     </tr>
+                     <tr>
+                        <td>Salbutamol</td>
+                        <td>salb</td>
+                     </tr>
+                     <tr>
+                        <td>Pneumonia</td>
+                        <td>pneu</td>
+                     </tr>
+                     <tr>
+                        <td>Acute asthma</td>
+                        <td>acu ast</td>
+                     </tr>
+                     <tr>
+                        <td>Medication review</td>
+                        <td>med rev</td>
+                     </tr>
+                     <tr>
+                        <td>Pain lower back</td>
+                        <td>pa lo ba</td>
+                     </tr>
+                     <tr>
+                        <td>Oxazepam tablets 10mg</td>
+                        <td>ox ta 10</td>
+                     </tr>
+                     <tr>
+                        <td>Haemoglobin A</td>
+                        <td>hae A</td>
+                     </tr>
+                     <tr>
+                        <td>WCC (White blood cell count)</td>
+                        <td>WCC</td>
+                     </tr>
+                     <tr>
+                        <td>Hb (Hemoglobin)</td>
+                        <td>Hb</td>
+                     </tr>
+                     <tr>
+                        <td>FH: Asthma (Family history: Asthma)</td>
+                        <td>FH as</td>
+                     </tr>
+                  </table>
+               </search>
+               <search language="nl-NL">
+                  <div class="h3">Termen vinden</div>
+                  <p>Termen vinden met zo weinig mogelijk toetsaanslagen, dat is het doel.<br/> Om dit te bereiken ondersteunt het zoekveld het zoeken op exacte overeenkomst en het zogenaamde 'wildcard' zoeken.</p>
+                  <b>Algemene Eigenschappen</b>
+                  <ul>
+                     <li> Bij zoektermen met kleine letters worden ook overeenkomende termen met hoofdletters gevonden. </li>
+                     <li> Resultaten worden gesorteerd op aantal woorden en lengte van de term. </li>
+                     <li> Als een zoekterm met een kleine letter begint dan wordt gezocht naar termen beginnend met de zoekterm (wildcard). </li>
+                     <li> Wanneer de opdracht bestaat uit één enkele zoekterm beginnend met een kleine letter, dan moet deze minimaal vier letters bevatten. </li>
+                     <li> Als een zoekterm begint met een hoofdletter dan dan wordt gezocht naar termen die exact overeenkomen.. </li>
+                     <li> Wanneer de opdracht bestaat uit één enkele zoekterm beginnend met een hoofdletter, dan moet deze minimaal twee letters bevatten. </li>
+                  </ul>
+                  <b>Voorbeelden</b>
+                  <table width="100%">
+                     <tr>
+                        <td class="floating-label">U zoekt</td>
+                        <td class="floating-label">Toets</td>
+                     </tr>
+                     <tr>
+                        <td>Salbutamol</td>
+                        <td>salb</td>
+                     </tr>
+                     <tr>
+                        <td>Pneumonia</td>
+                        <td>pneu</td>
+                     </tr>
+                     <tr>
+                        <td>Acute asthma</td>
+                        <td>acu ast</td>
+                     </tr>
+                     <tr>
+                        <td>Medication review</td>
+                        <td>med rev</td>
+                     </tr>
+                     <tr>
+                        <td>Pain lower back</td>
+                        <td>pa lo ba</td>
+                     </tr>
+                     <tr>
+                        <td>Oxazepam tablets 10mg</td>
+                        <td>ox ta 10</td>
+                     </tr>
+                     <tr>
+                        <td>Haemoglobin A</td>
+                        <td>hae A</td>
+                     </tr>
+                     <tr>
+                        <td>WCC (White blood cell count)</td>
+                        <td>WCC</td>
+                     </tr>
+                     <tr>
+                        <td>Hb (Hemoglobin)</td>
+                        <td>Hb</td>
+                     </tr>
+                     <tr>
+                        <td>FH: Asthma (Family history: Asthma)</td>
+                        <td>FH as</td>
+                     </tr>
+                  </table>
+                  <div class="h3">Tips voor het navigeren van concepten</div>
+                  <p>Door met de rechter muisknop op een link te klikken kan de link in een nieuw venster worden geopend, <br/> op deze wijze is het mogelijk om een concept te bekijken zonder het oorspronkelijke concept uit het oog te verliezen.</p>
+                  <p>Met behulp van de toestcombinatie ALT + 'Pijl naar links' kunt U snel terug navigeren naar waar U begonnen was.</p>
+               </search>
+               <search language="de-DE">
+                  <div class="h3">Suchen von Begriffen</div>
+                  <p>Begriffe durch die Eingabe nur weniger Zeichen zu finden - das ist das Ziel.<br/> Um dieses Ziel zu erreichen bietet das Suchfeld die Möglichkeit nach Wildcards und mit exakter Übereinstimmung zu suchen.</p>
+                  <b>Allgemeine Eigenschaften</b>
+                  <ul>
+                     <li> Suchen beginnend mit Kleinbuchstaben finden auch Begriffe beginnend mit Großbuchstaben. </li>
+                     <li> Die Treffer sind nach Anzahl der Begriff und der Länge der Begriffe geordnet. </li>
+                     <li> Beginnen Sie den Suchbegriff mit Kleinbuchstaben wird eine Wildcard-Suche ausgeführt. </li>
+                     <li> Suche nach Begriffen mit Wildcards erfordern ein Minimum von vier Zeichen. </li>
+                     <li> Starten Sie einen Suchbegriff mit Großbuchstaben wird nach exakter Übereinstimmung gesucht. </li>
+                     <li> Suche nach Begriffen mit exakter Übereinstimmung erfordern ein Minimum von zwei Zeichen. </li>
+                  </ul>
+                  <b>Beispiele</b>
+                  <table width="100%">
+                     <tr>
+                        <td class="floating-label">Suche nach</td>
+                        <td class="floating-label">Eingabe</td>
+                     </tr>
+                     <tr>
+                        <td>Salbutamol</td>
+                        <td>salb</td>
+                     </tr>
+                     <tr>
+                        <td>Pneumonia</td>
+                        <td>pneu</td>
+                     </tr>
+                     <tr>
+                        <td>Acute asthma</td>
+                        <td>acu ast</td>
+                     </tr>
+                     <tr>
+                        <td>Medication review</td>
+                        <td>med rev</td>
+                     </tr>
+                     <tr>
+                        <td>Pain lower back</td>
+                        <td>pa lo ba</td>
+                     </tr>
+                     <tr>
+                        <td>Oxazepam tablets 10mg</td>
+                        <td>ox ta 10</td>
+                     </tr>
+                     <tr>
+                        <td>Haemoglobin A</td>
+                        <td>hae A</td>
+                     </tr>
+                     <tr>
+                        <td>WCC (White blood cell count)</td>
+                        <td>WCC</td>
+                     </tr>
+                     <tr>
+                        <td>Hb (Hemoglobin)</td>
+                        <td>Hb</td>
+                     </tr>
+                     <tr>
+                        <td>FH: Asthma (Family history: Asthma)</td>
+                        <td>FH as</td>
+                     </tr>
+                  </table>
+               </search>
+            </help-files>
+         </xforms:instance>
+
+         <!-- language list -->
+         <xforms:instance id="language-list" xxforms:exclude-result-prefixes="#all">
+            <languages/>
+         </xforms:instance>
+         <xforms:bind nodeset="instance('language-list')/language">
+            <xforms:bind nodeset="@display" type="xs:boolean"/>
+            <xforms:bind nodeset="@search" type="xs:boolean"/>
+            <xforms:bind nodeset="@preferred" type="xs:boolean"/>
+         </xforms:bind>
+
+         <!-- get language list -->
+         <xforms:submission id="get-language-list" resource="{$terminology-exist}/modules/get-language-list.xquery" method="get" instance="language-list" replace="instance">
+            <xforms:message ev:event="xforms-submit-error" level="modal">
+                    A submission error occurred:<xforms:output value="event('error-type')"/>; Status: <xforms:output value="event('response-status-code')"/>; URI: <xforms:output value="event('resource-uri')"/>; Headers: <xforms:output value="event('response-headers')"/>; Body: <xforms:output value="event('response-body')"/>
+            </xforms:message>
+         </xforms:submission>
+         <!-- codesystem list -->
+         <xforms:instance id="codesystem-list" xxforms:exclude-result-prefixes="#all">
+            <codeSystems/>
+         </xforms:instance>
+         <!-- get codesystem list -->
+         <xforms:submission id="get-codesystem-list" resource="{$terminology-exist}/modules/get-stable-codesystem-list.xquery" method="get" instance="codesystem-list" replace="instance">
+            <xforms:message ev:event="xforms-submit-error" level="modal">
+                    A submission error occurred:<xforms:output value="event('error-type')"/>; Status: <xforms:output value="event('response-status-code')"/>; URI: <xforms:output value="event('resource-uri')"/>; Headers: <xforms:output value="event('response-headers')"/>; Body: <xforms:output value="event('response-body')"/>
+            </xforms:message>
+         </xforms:submission>
+         <!-- codesystem info -->
+         <xforms:instance id="codesystem-info" xxforms:exclude-result-prefixes="#all">
+            <codeSystem/>
+         </xforms:instance>
+         <!-- get codesystem info -->
+         <xforms:submission id="get-codesystem-info" resource="{$terminology-exist}/modules/get-stable-codesystem-info.xquery?codeSystem={instance('selected-concept')/@codeSystem}" method="get" instance="codesystem-info" replace="instance">
+            <xforms:message ev:event="xforms-submit-error" level="modal">
+                    A submission error occurred:<xforms:output value="event('error-type')"/>; Status: <xforms:output value="event('response-status-code')"/>; URI: <xforms:output value="event('resource-uri')"/>; Headers: <xforms:output value="event('response-headers')"/>; Body: <xforms:output value="event('response-body')"/>
+            </xforms:message>
+         </xforms:submission>
+
+
+         <!-- instance for selected valueset id -->
+         <xforms:instance id="selected-valueset" xxforms:exclude-result-prefixes="#all">
+            <id/>
+         </xforms:instance>
+         <!-- instance for selected valueset-->
+         <xforms:instance id="valueset" xxforms:exclude-result-prefixes="#all">
+            <valueset/>
+         </xforms:instance>
+         <!-- get valueset -->
+         <xforms:submission id="get-valueset" resource="{$terminology-exist}/modules/get-valueset.xquery?oid={instance('selected-valueset')}&amp;languages={string-join(instance('language-list')/language[@display='true']/@code,' ')}&amp;preferred={instance('language-list')/@preferred}" method="get" instance="valueset" replace="instance">
+            <xforms:message ev:event="xforms-submit-error" level="modal">
+               A submission error occurred:<xforms:output value="event('error-type')"/>; Status: <xforms:output value="event('response-status-code')"/>; URI: <xforms:output value="event('resource-uri')"/>; Headers: <xforms:output value="event('response-headers')"/>; Body: <xforms:output value="event('response-body')"/>
+            </xforms:message>
+<!--            <xforms:action ev:event="xforms-submit-done">
+               <xforms:action if="not(instance('valueset')/compose/include/concept/@code)">
+                  <xforms:setvalue ref="instance('selected-concept')/@code" value=""/>
+                  <xforms:setvalue ref="instance('selected-concept')/@codeSystem" value=""/>
+                  <xforms:send submission="get-codesystem-info"/>
+                  <xforms:send submission="get-concept"/>
+               </xforms:action>
+            </xforms:action>-->
+         </xforms:submission>
+         <!-- instance for valueset search string -->
+         <xforms:instance id="valueset-search" xxforms:exclude-result-prefixes="#all">
+            <root>
+               <search/>
+            </root>
+         </xforms:instance>
+         <xforms:instance id="valueset-resultset" xxforms:exclude-result-prefixes="#all">
+            <result current="0" count="0"/>
+         </xforms:instance>
+         <!-- submission for updating resultset -->
+         <xforms:submission id="update-valuesets" ref="instance('valueset-search')" action="{$terminology-exist}/modules/search-valueset.xquery?string={instance('valueset-search')/search}&amp;context={instance('context-list')/context[@id=instance('selected-context')]/@collection}&amp;projectIds={instance('context-list')/context[@id=instance('selected-context')]/@codeSystem}&amp;languages={string-join(instance('language-list')/language[@search='true']/@code,' ')}" method="get" instance="valueset-resultset" replace="instance">
+            <xforms:message ev:event="xforms-submit-error" level="modal">
+               A submission error occurred:<xforms:output value="event('error-type')"/>; Status: <xforms:output value="event('response-status-code')"/>; URI: <xforms:output value="event('resource-uri')"/>; Headers: <xforms:output value="event('response-headers')"/>; Body: <xforms:output value="event('response-body')"/>
+            </xforms:message>
+         </xforms:submission>
+
+
+
+         <!-- toplevel filter -->
+         <xforms:instance id="selected-toplevels" xxforms:exclude-result-prefixes="#all">
+            <ids/>
+         </xforms:instance>
+         <!-- refsets filter -->
+         <xforms:instance id="selected-refsets" xxforms:exclude-result-prefixes="#all">
+            <ids/>
+         </xforms:instance>
+         <!-- filter list -->
+         <xforms:instance id="filters" xxforms:exclude-result-prefixes="#all">
+            <filters/>
+         </xforms:instance>
+         <!-- submission for loading toplevel filter list -->
+         <xforms:submission id="get-filters" serialization="none" method="get" resource="{$terminology-exist}/snomed/modules/get-search-filters.xquery" replace="instance" instance="filters" xxforms:readonly="true"/>
+
+         <!-- instance for designation search string -->
+         <xforms:instance id="designation-search" xxforms:exclude-result-prefixes="#all">
+            <root>
+               <search/>
+            </root>
+         </xforms:instance>
+         <!--            <xforms:action ev:observer="designation-search" ev:event="xforms-insert xxforms-value-changed">
+                <xxforms:variable name="search-value" select="instance('designation-search')/search"/>
+                <xxforms:variable name="make-suggestion" select="(string-length($search-value) >= 4 and not(matches($search-value,'^[A-Z]|\s$|\s[a-z|0-9]$'))) or (string-length($search-value) >= 2 and not(matches($search-value,'^[a-z]|\s$')))  or matches($search-value,'^[0-9]+')"/>
+                <xforms:action if="$make-suggestion">
+                    <xforms:send submission="update-designations"/>
+                    <xforms:action if="xxforms:index('designations')>1">
+                        <xforms:setindex repeat="designations" index="1"/>
+                    </xforms:action>
+                </xforms:action>
+            </xforms:action>-->
+         <!-- instance for designation resultset -->
+         <xforms:instance id="designation-resultset" xxforms:exclude-result-prefixes="#all">
+            <result current="0" count="0"/>
+         </xforms:instance>
+         <!-- submission for updating resultset -->
+         <xforms:submission id="update-designations" ref="instance('designation-search')" action="{$terminology-exist}/modules/search-designation.xquery?string={instance('designation-search')/search}&amp;context={instance('context-list')/context[@id=instance('selected-context')]/@collection}&amp;codeSystemIds={instance('context-list')/context[@id=instance('selected-context')]/@codeSystem}&amp;toplevels={instance('selected-toplevels')}&amp;refsets={instance('selected-refsets')}&amp;languages={string-join(instance('language-list')/language[@search='true']/@code,' ')}" method="get" instance="designation-resultset" replace="instance">
+            <xforms:message ev:event="xforms-submit-error" level="modal">
+                    A submission error occurred:<xforms:output value="event('error-type')"/>; Status: <xforms:output value="event('response-status-code')"/>; URI: <xforms:output value="event('resource-uri')"/>; Headers: <xforms:output value="event('response-headers')"/>; Body: <xforms:output value="event('response-body')"/>
+            </xforms:message>
+         </xforms:submission>
+
+         <!-- go to next result when user presses ARROW DOWN -->
+         <xforms:action ev:observer="valuesets" ev:event="keydown-pressed">
+            <xforms:setindex repeat="valuesets" index="index('valuesets') + 1"/>
+         </xforms:action>
+         <!-- go to previous result when user presses ARROW UP -->
+         <xforms:action ev:observer="valuesets" ev:event="keyup-pressed">
+            <xforms:setindex repeat="valuesets" index="index('valuesets') - 1"/>
+         </xforms:action>
+
+
+
+         <!-- instance for selected concept -->
+         <xforms:instance id="selected-concept" xxforms:exclude-result-prefixes="#all">
+            <concept codeSystem="" code=""/>
+         </xforms:instance>
+         <!-- instance for concept or codesystem -->
+         <xforms:instance id="concept-codesystem" xxforms:readonly="true" xxforms:exclude-result-prefixes="#all">
+            <concept/>
+         </xforms:instance>
+         <!-- get concept -->
+         <xforms:submission id="get-concept" resource="{$terminology-exist}/modules/get-stable-concept.xquery?codeSystem={instance('selected-concept')/@codeSystem}&amp;code={instance('selected-concept')/@code}&amp;languages={string-join(instance('language-list')/language[@display='true']/@code,' ')}&amp;preferred={instance('language-list')/@preferred}" method="get" instance="concept-codesystem" replace="instance" xxforms:readonly="true">
+            <xforms:message ev:event="xforms-submit-error" level="modal">
+                    A submission error occurred:<xforms:output value="event('error-type')"/>; Status: <xforms:output value="event('response-status-code')"/>; URI: <xforms:output value="event('resource-uri')"/>; Headers: <xforms:output value="event('response-headers')"/>; Body: <xforms:output value="event('response-body')"/>
+            </xforms:message>
+         </xforms:submission>
+         <!-- get complete codesystem -->
+         <xforms:submission id="get-codesystem" resource="{$terminology-exist}/modules/get-stable-codesystem-for-display.xquery?codeSystem={instance('selected-concept')/@codeSystem}" method="get" instance="concept-codesystem" replace="instance">
+            <xforms:message ev:event="xforms-submit-error" level="modal">
+                    A submission error occurred:<xforms:output value="event('error-type')"/>; Status: <xforms:output value="event('response-status-code')"/>; URI: <xforms:output value="event('resource-uri')"/>; Headers: <xforms:output value="event('response-headers')"/>; Body: <xforms:output value="event('response-body')"/>
+            </xforms:message>
+            <xforms:action ev:event="xforms-submit-done">
+               <xforms:setindex repeat="concept-repeat" index="instance('concept-codesystem')/concept[@code=instance('selected-concept')/@code][1]/count(preceding-sibling::concept)+1"/>
+            </xforms:action>
+         </xforms:submission>
+
+         <!-- instance for focus, search or detail -->
+         <xforms:instance id="focus" xxforms:exclude-result-prefixes="#all">
+            <focus>search</focus>
+         </xforms:instance>
+
+         <!-- selected context -->
+         <xforms:instance id="selected-context" xxforms:exclude-result-prefixes="#all">
+            <selectedContext>1</selectedContext>
+         </xforms:instance>
+         <!-- context list -->
+         <xforms:instance id="context-list" xxforms:exclude-result-prefixes="#all">
+            <contextList>
+               <context id="1" collection="">*</context>
+               <context id="2" codeSystem="2.16.840.1.113883.6.96">SNOMED-CT</context>
+               <context id="3" codeSystem="2.16.840.1.113883.6.1">LOINC</context>
+               <context id="4" codeSystem="2.16.840.1.113883.6.90 2.16.840.1.113883.6.4711">ICD-10, ICNP</context>
+               <context id="5" collection="hl7">HL7v3</context>
+            </contextList>
+         </xforms:instance>
+         <xforms:action ev:event="xforms-model-construct-done">
+            <xforms:send submission="get-resources-submission"/>
+            <xforms:setvalue ref="instance('language')" value="if (string-length(xxforms:get-session-attribute('language'))&gt;0) then (xxforms:get-session-attribute('language')) else (instance('resources-instance')//resources[1]/@xml:lang/string())"/>
+            <xforms:insert context="." origin="xxforms:set-session-attribute('language', instance('language'))"/>
+            <xforms:setvalue ref="instance('selected-concept')" value="if (string-length(xxforms:get-request-parameter('conceptId'))&gt;0) then xxforms:get-request-parameter('conceptId') else ('')"/>
+            <xforms:send submission="get-codesystem-list"/>
+            <xforms:send submission="get-language-list"/>
+            <xforms:setvalue ref="instance('language-list')/@preferred" value="instance('language')"/>
+            <xforms:action xxforms:iterate="instance('language-list')/language">
+               <xforms:setvalue ref="context()/@display" value="context()/@code=instance('resources-instance')/resources/@xml:lang"/>
+            </xforms:action>
+         </xforms:action>
+         <xforms:action ev:event="xforms-ready">
+            <xxforms:script>
+                    function myKeydown(event) {
+                    var key = event.charCode ? event.charCode : event.keyCode ? event.keyCode : 0;
+                    switch (key) {
+                    case 38:
+                    YAHOO.util.Event.preventDefault(event);
+                    ORBEON.xforms.Document.dispatchEvent("valuesets", "keyup-pressed");
+                    break;
+                    case 40:
+                    YAHOO.util.Event.preventDefault(event);
+                    ORBEON.xforms.Document.dispatchEvent("valuesets", "keydown-pressed");
+                    break;
+                    }
+                    }
+                    /* This is a document wide listener, so regardless of focus in the document. 
+                    This means that it is not suitable for more fine grained control */
+                    YAHOO.util.Event.addListener(document, "keydown", myKeydown);
+                    //YAHOO.util.Event.addListener(document, "keyup", myKeydown);
+                </xxforms:script>
+            <!-- If we have something (e.g. nginx) proxying the X-Real-IP header we check that first -->
+            <xforms:action if="instance('request')/headers/header[name='x-real-ip']/value[not(.=('127.0.0.1','0:0:0:0:0:0:0:1'))]">
+               <!--<xforms:send submission="check-ip-x-real-ip"/>-->
+            </xforms:action>
+            <!-- Otherwise we are called directly and may use the normal REMOTE_ADDR -->
+            <xforms:action if="instance('request')[not(headers/header/name='x-real-ip')][not(remote-addr=('127.0.0.1','0:0:0:0:0:0:0:1'))]">
+               <!--<xforms:send submission="check-ip"/>-->
+            </xforms:action>
+            <!--                <xforms:action if="not(instance('selected-concept')='138875005')">
+                    <xforms:setvalue ref="instance('designation-search')/search" value="instance('selected-concept')"/>
+                </xforms:action>-->
+            <xforms:setfocus control="search-valueset" xxforms:readonly="true"/>
+         </xforms:action>
+         <xxforms:variable name="resources" select="instance('resources-instance')//resources[1]"/>
+      </xforms:model>
+   </xhtml:head>
+   <xhtml:body>
+      <!-- Filter dialog -->
+      <xxforms:dialog id="filter-dialog" neighbor="filter" appearance="minimal" visible="false">
+         <xhtml:table>
+            <xhtml:tr>
+               <xhtml:td>
+                  <xforms:select ref="instance('selected-toplevels')" appearance="full" id="filterList">
+                     <xforms:itemset nodeset="instance('filters')/topLevels/concept">
+                        <xforms:label ref="."/>
+                        <xforms:value ref="@id"/>
+                     </xforms:itemset>
+                     <xforms:action ev:event="xforms-value-changed">
+                        <xforms:send submission="update-designations"/>
+                        <xforms:action if="xxforms:index('designations')&gt;1">
+                           <xforms:setindex repeat="designations" index="1"/>
+                        </xforms:action>
+                     </xforms:action>
+                  </xforms:select>
+               </xhtml:td>
+               <xhtml:td>
+                  <xforms:select ref="instance('selected-refsets')" appearance="full" id="refsetFilterList">
+                     <xforms:itemset nodeset="instance('filters')/refsets/refset">
+                        <xforms:label ref="."/>
+                        <xforms:value ref="@id"/>
+                     </xforms:itemset>
+                     <xforms:action ev:event="xforms-value-changed">
+                        <xforms:send submission="update-designations"/>
+                        <xforms:action if="xxforms:index('designations')&gt;1">
+                           <xforms:setindex repeat="designations" index="1"/>
+                        </xforms:action>
+                     </xforms:action>
+                  </xforms:select>
+               </xhtml:td>
+            </xhtml:tr>
+         </xhtml:table>
+      </xxforms:dialog>
+      <!-- Language dialog -->
+      <xxforms:dialog id="language-dialog" appearance="full" level="modeless" close="true" draggable="true" visible="false">
+         <xforms:label ref="$resources/languages"/>
+         <xhtml:table style="margin-top:1.5em">
+            <xhtml:tr>
+               <xhtml:td class="terminology-results-heading">
+                  <xforms:output ref="$resources/language"/>
+               </xhtml:td>
+               <xhtml:td class="terminology-results-heading">
+                  <xforms:output ref="$resources/preferred"/>
+               </xhtml:td>
+               <xhtml:td class="terminology-results-heading">
+                  <xforms:output ref="$resources/show"/>
+               </xhtml:td>
+               <xhtml:td class="terminology-results-heading">
+                  <xforms:output ref="$resources/search"/>
+               </xhtml:td>
+            </xhtml:tr>
+            <xforms:repeat nodeset="instance('language-list')/language" id="languageRepeat">
+               <xforms:variable name="currentCode" select="@code"/>
+               <xhtml:tr class="not-selectable" style="border-bottom:solid 1px #cccccc;">
+                  <xhtml:td style="vertical-align:middle;font-family:Lucida Console;" align="right">
+                     <xforms:output ref="substring(@code,1,3)"/>
+                     <xhtml:img src="/img/flags/{lower-case(substring-after(@code,'-'))}.png" alt=""/>
+                  </xhtml:td>
+                  <xhtml:td style="padding:0.2em;vertical-align:middle;" align="center">
+                     <xforms:trigger appearance="minimal">
+                        <xforms:label>
+                           <xhtml:img src="/img/{if ($currentCode=instance('language-list')/@preferred) then 'node-sactive' else 'node-s'}.png" alt=""/>
+                        </xforms:label>
+                        <xforms:action ev:event="DOMActivate">
+                           <xforms:setvalue ref="instance('language-list')/@preferred" value="$currentCode"/>
+                           <xforms:send submission="get-concept"/>
+                        </xforms:action>
+                     </xforms:trigger>
+                  </xhtml:td>
+                  <xhtml:td style="padding:0.2em;vertical-align:middle;" align="center">
+                     <xforms:input ref="@display" class="auto-width">
+                        <xforms:action ev:event="xforms-value-changed">
+                           <xforms:send submission="get-concept"/>
+                        </xforms:action>
+                     </xforms:input>
+                  </xhtml:td>
+                  <xhtml:td style="padding:0.2em;vertical-align:middle;" align="center">
+                     <xforms:input ref="@search" class="auto-width">
+                        <xforms:action ev:event="xforms-value-changed">
+                           <xforms:send submission="update-designations"/>
+                        </xforms:action>
+                     </xforms:input>
+                  </xhtml:td>
+               </xhtml:tr>
+            </xforms:repeat>
+         </xhtml:table>
+      </xxforms:dialog>
+      <!-- License dialog -->
+      <xxforms:dialog id="license-dialog" appearance="full" level="modal" close="false" draggable="true" visible="false">
+         <xforms:label ref="$resources/license-agreement"/>
+         <xhtml:table width="700">
+            <xhtml:tr>
+               <xhtml:td>
+                  <xforms:output mediatype="text/html" ref="xxforms:serialize(instance('codesystem-info')/license/text, 'html')"/>
+               </xhtml:td>
+            </xhtml:tr>
+            <xhtml:tr>
+               <xhtml:td>
+                  <xhtml:div class="buttons">
+                     <xforms:trigger appearance="compact">
+                        <xforms:label>Accept</xforms:label>
+                        <xforms:action ev:event="DOMActivate">
+                           <xxforms:hide ev:event="DOMActivate" dialog="license-dialog"/>
+                        </xforms:action>
+                     </xforms:trigger>
+                  </xhtml:div>
+               </xhtml:td>
+            </xhtml:tr>
+         </xhtml:table>
+      </xxforms:dialog>
+      <!-- Help dialog -->
+      <xxforms:dialog id="help-dialog" appearance="full" level="modeless" close="true" draggable="true" visible="false">
+         <xforms:label ref="$resources/help"/>
+         <xhtml:table width="100%">
+            <xhtml:tr>
+               <xhtml:td>
+                  <xforms:output mediatype="text/html" ref="xxforms:serialize(instance('help-instance')/search[@language=instance('language')], 'html')"/>
+               </xhtml:td>
+            </xhtml:tr>
+            <xhtml:tr>
+               <xhtml:td>
+                  <xhtml:div style="float:right">
+                     <xforms:trigger appearance="compact">
+                        <xforms:label ref="$resources/close"/>
+                        <xforms:action ev:event="DOMActivate">
+                           <xxforms:hide ev:event="DOMActivate" dialog="help-dialog"/>
+                        </xforms:action>
+                     </xforms:trigger>
+                  </xhtml:div>
+               </xhtml:td>
+            </xhtml:tr>
+         </xhtml:table>
+      </xxforms:dialog>
+      <!-- main table style="width:1600px;height:800px" -->
+      <xhtml:table style="width:100%;">
+         <xhtml:tr>
+            <!-- VALUESET -->
+            <xhtml:td width="50%" style="padding-right:1em;">
+               <xhtml:table width="100%" style="border-bottom:1px solid #CCC;margin-top:0.8em;">
+                  <xhtml:tr>
+                     <xhtml:td class="terminology-results-heading" height="1%" colspan="3">
+                        <xhtml:div class="concept-h1">
+                           <xforms:output ref="$resources/valuesets"/>
+                        </xhtml:div>
+                     </xhtml:td>
+                  </xhtml:tr>
+                  <!-- SEARCH -->
+                  <xhtml:tr>
+                     <!-- refresh -->
+                     <xhtml:td style="vertical-align:middle;padding-top:0.6em;padding-bottom:0.6em;">
+                        <xhtml:span class="search-label">
+                           <xforms:output ref="$resources/searchterms"/>
+                        </xhtml:span>
+                        <!-- search input and filter -->
+                        <xforms:input class="top" ref="instance('valueset-search')/search" id="search-valueset" incremental="true">
+                           <xforms:action ev:event="xforms-value-changed">
+                              <xxforms:variable name="search-value" select="."/>
+                              <xxforms:variable name="make-suggestion" select="(string-length($search-value) &gt;= 3 and not(matches($search-value,'^[A-Z]|\s$|\s[a-z|0-9]$'))) or (string-length($search-value) &gt;= 1 and not(matches($search-value,'^[a-z]|\s$')))  or matches($search-value,'^[0-9]+')"/>
+                              <xforms:action if="$make-suggestion">
+                                 <xforms:send submission="update-valuesets"/>
+                                 <xforms:action if="xxforms:index('valuesets')&gt;1">
+                                    <xforms:setindex repeat="valuesets" index="1"/>
+                                 </xforms:action>
+                              </xforms:action>
+                           </xforms:action>
+                        </xforms:input>
+                     </xhtml:td>
+                     <!-- search context -->
+                     <xhtml:td style="vertical-align:middle;" align="right">
+                        <!--                        <xhtml:span class="search-label">
+                           <xforms:output ref="$resources/context"/>
+                        </xhtml:span>
+                        <xforms:select1 ref="instance('selected-context')" appearance="minimal" class="auto-width" id="context-select">
+                           <xforms:itemset nodeset="instance('context-list')/context">
+                              <xforms:label ref="."/>
+                              <xforms:value ref="@id"/>
+                           </xforms:itemset>
+                           <xforms:action ev:event="xforms-value-changed">
+                              <xforms:send if="string-length(instance('designation-search')/search)>1" submission="update-designations"/>
+                           </xforms:action>
+                        </xforms:select1>-->
+                     </xhtml:td>
+                     <!-- help and license buttons -->
+                     <xhtml:td style="vertical-align:middle;">
+                        <!--                        <xhtml:div style="float:right">
+                           <xforms:trigger appearance="compact" id="languageSelect">
+                              <xforms:label ref="$resources/languages"/>
+                              <xforms:action ev:event="DOMActivate">
+                                 <xxforms:show dialog="language-dialog"/>
+                              </xforms:action>
+                           </xforms:trigger>
+                           <xforms:trigger appearance="compact">
+                              <xforms:label ref="$resources/help"/>
+                              <xforms:action ev:event="DOMActivate">
+                                 <xxforms:show dialog="help-dialog"/>
+                              </xforms:action>
+                           </xforms:trigger>
+                        </xhtml:div>-->
+                     </xhtml:td>
+                  </xhtml:tr>
+                  <!-- SEARCH RESULTS HEADING -->
+                  <xhtml:tr>
+                     <xhtml:td class="terminology-results-heading" colspan="3">
+                        <xhtml:div class="terminology-h2">
+                           <xforms:output ref="concat($resources/results,' (',instance('valueset-resultset')/@current,' ',$resources/of,' ',instance('valueset-resultset')/@count,')')"/>
+                        </xhtml:div>
+                        <!-- buttons -->
+                        <xhtml:div class="buttons">
+                           <xforms:group ref=".[instance('current-resultset')=('snomed-nrc-concept-report','specialism-nrc-concept-report','search-result')]">
+                              <xforms:trigger appearance="compact" ref=".[instance('current-resultset-start') &gt; 1]">
+                                 <xforms:label>
+                                    &lt;&lt;
+                                 </xforms:label>
+                                 <xforms:action ev:event="DOMActivate">
+                                    <xforms:setvalue ref="instance('current-resultset-start')" value="1"/>
+                                    <xforms:send if="instance('current-resultset')='specialism-nrc-concept-report'" submission="get-specialism-nrc-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='snomed-nrc-concept-report'" submission="get-specialism-snomed-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='search-result'" submission="update-snomed-descriptions"/>
+                                 </xforms:action>
+                              </xforms:trigger>
+                              <xforms:trigger appearance="compact" ref=".[instance('current-resultset-start') &gt; 1]">
+                                 <xforms:label>
+                                    &lt;
+                                 </xforms:label>
+                                 <xforms:action ev:event="DOMActivate">
+                                    <xforms:setvalue ref="instance('current-resultset-start')" value="instance('current-resultset-start') - 50"/>
+                                    <xforms:send if="instance('current-resultset')='specialism-nrc-concept-report'" submission="get-specialism-nrc-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='snomed-nrc-concept-report'" submission="get-specialism-snomed-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='search-result'" submission="update-snomed-descriptions"/>
+                                 </xforms:action>
+                              </xforms:trigger>
+                              <xforms:trigger appearance="compact" ref=".[instance('current-resultset-start') &lt; xs:integer(instance('valueset-resultset')/@total div 50) * 50]">
+                                 <xforms:label>
+                                    &gt;
+                                 </xforms:label>
+                                 <xforms:action ev:event="DOMActivate">
+                                    <xforms:setvalue ref="instance('current-resultset-start')" value="instance('current-resultset-start') + 50"/>
+                                    <xforms:send if="instance('current-resultset')='specialism-nrc-concept-report'" submission="get-specialism-nrc-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='snomed-nrc-concept-report'" submission="get-specialism-snomed-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='search-result'" submission="update-snomed-descriptions"/>
+                                 </xforms:action>
+                              </xforms:trigger>
+                              <xforms:trigger appearance="compact">
+                                 <xforms:label>
+                                    &gt;&gt;
+                                 </xforms:label>
+                                 <xforms:action ev:event="DOMActivate">
+                                    <xforms:setvalue ref="instance('current-resultset-start')" value="xs:integer(instance('valueset-resultset')/@total div 50) * 50 + 1"/>
+                                    <xforms:send if="instance('current-resultset')='specialism-nrc-concept-report'" submission="get-specialism-nrc-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='snomed-nrc-concept-report'" submission="get-specialism-snomed-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='search-result'" submission="update-snomed-descriptions"/>
+                                 </xforms:action>
+                              </xforms:trigger>
+                           </xforms:group>
+                        </xhtml:div>
+                     </xhtml:td>
+                  </xhtml:tr>
+                  <!-- SEARCH RESULTS -->
+                  <xhtml:tr>
+                     <xhtml:td colspan="3">
+                        <xhtml:div class="navigate-seven">
+                           <xhtml:table width="100%">
+                              <xforms:repeat nodeset="instance('valueset-resultset')/name" id="valuesets" xxforms:external-events="keydown-pressed keyup-pressed">
+                                 <xhtml:tr class="{if (instance('focus')='search') then '' else 'not-selectable'}">
+                                    <xhtml:td width="55%">
+                                       <xforms:output ref="."/>
+                                    </xhtml:td>
+                                    <xhtml:td width="30%">
+                                       <xforms:output ref="@publisherName"/>
+                                    </xhtml:td>
+                                 </xhtml:tr>
+                                 <xforms:action ev:event="xxforms-index-changed xxforms-nodeset-changed">
+                                    <xforms:action if="instance('selected-valueset')!=instance('valueset-resultset')/name[index('valuesets')]/@valueSet">
+                                       <xforms:setvalue ref="instance('selected-valueset')" value="instance('valueset-resultset')/name[index('valuesets')]/@valueSet"/>
+                                       <xforms:setvalue ref="instance('focus')" value="'search'"/>
+                                       <xforms:send submission="get-valueset"/>
+                                       <xforms:setindex repeat="valueset-concept-repeat" index="1"/>
+                                    </xforms:action>
+                                 </xforms:action>
+                              </xforms:repeat>
+                           </xhtml:table>
+                        </xhtml:div>
+                     </xhtml:td>
+                  </xhtml:tr>
+               </xhtml:table>
+               <xhtml:div style="background: white;border:1px solid #CCC;margin-top:1.4em;padding-bottom:1em;min-height:400px;">
+                  <!-- ValueSet Header-->
+                  <xforms:group ref="instance('valueset')[name]">
+                     <xhtml:table width="100%" style="margin-bottom:2em;">
+                        <!-- heading -->
+                        <xhtml:tr>
+                           <xhtml:td colspan="3" class="terminology-codesystem-heading">
+                              <xhtml:table width="100%">
+                                 <xhtml:tr>
+                                    <xhtml:td valign="middle" align="left" style="vertical-align:middle;color:#353535;font-size:1.4em;font-weight:bold;padding-left:0.4em;">
+                                       <xforms:output ref="name[1]"/>
+                                    </xhtml:td>
+                                    <xhtml:td align="right" style="vertical-align:bottom;">
+                                       <xhtml:div class="buttons">
+                                          <xforms:trigger ref="license" appearance="minimal">
+                                             <xforms:label>
+                                                <xforms:output ref="$resources/license"/>
+                                             </xforms:label>
+                                             <xforms:action ev:event="DOMActivate">
+                                                <xxforms:show dialog="license-dialog"/>
+                                             </xforms:action>
+                                          </xforms:trigger>
+                                       </xhtml:div>
+                                    </xhtml:td>
+                                    <xhtml:td align="right" style="vertical-align:middle;color:#353535;font-size:1.2em;font-weight:bold;padding-left:0.4em;">
+                                       <xforms:output ref="publisher[1]"/>
+                                    </xhtml:td>
+                                 </xhtml:tr>
+                              </xhtml:table>
+                           </xhtml:td>
+                        </xhtml:tr>
+                        <xhtml:tr>
+                           <xhtml:td width="40%">
+                              <xhtml:div style="margin-top:0.4em;margin-bottom:0.4em;">
+                                 <xhtml:span class="concept-label">
+                                    <xforms:output ref="$resources/date"/>
+                                 </xhtml:span>
+                                 <xforms:output ref="@effectiveDate"/>
+                              </xhtml:div>
+                           </xhtml:td>
+                           <xhtml:td width="40%">
+                              <xhtml:div style="margin-top:0.4em;margin-bottom:0.4em;">
+                                 <xhtml:span class="concept-label">
+                                    <xforms:output ref="$resources/oid"/>
+                                 </xhtml:span>
+                                 <xforms:output ref="@oid"/>
+                              </xhtml:div>
+                           </xhtml:td>
+                           <xhtml:td width="20%">
+                              <xhtml:div style="margin-top:0.4em;margin-bottom:0.4em;">
+                                 <xhtml:span class="concept-label">
+                                    <xforms:output ref="$resources/count"/>
+                                 </xhtml:span>
+                                 <xforms:output ref="@count"/>
+                              </xhtml:div>
+                           </xhtml:td>
+                        </xhtml:tr>
+                        <xhtml:tr>
+                           <xhtml:td width="40%" colspan="3">
+                              <xhtml:div style="margin-top:0.4em;margin-bottom:0.4em;">
+                                 <xhtml:span class="concept-label">
+                                    <xforms:output ref="$resources/url"/>
+                                 </xhtml:span>
+                                 <xforms:output ref="@url"/>
+                              </xhtml:div>
+                           </xhtml:td>
+                        </xhtml:tr>
+                        <xhtml:tr>
+                           <xhtml:td colspan="3">
+                              <xhtml:div class="codesystem-description">
+                                 <xforms:output ref="description"/>
+                              </xhtml:div>
+                           </xhtml:td>
+                        </xhtml:tr>
+                     </xhtml:table>
+                     <xhtml:table width="100%">
+                        <xforms:repeat nodeset="compose/include/concept" id="valueset-concept-repeat">
+                           <xforms:variable name="valueSetConceptCode" select="@code"/>
+                           <xforms:variable name="valueSetConceptCodeSystem" select="@codeSystem"/>
+                           <xhtml:tr class="zebra-row-{if (position() mod 2 = 0) then 'even' else 'odd'}">
+                              <xhtml:td width="30%" class="{if (@abstract='true') then 'abstract' else()} {if (@statusCode='deprecated') then 'retired' else()}">
+                                 <xhtml:span class="concept-code-{@level}">
+                                    <xforms:output ref="@code"/>
+                                 </xhtml:span>
+                              </xhtml:td>
+                              <xhtml:td width="70%" class="{if (@abstract='true') then 'abstract' else()} {if (@statusCode='deprecated') then 'retired' else()}">
+                                 <xforms:output ref="designation"/>
+                              </xhtml:td>
+                           </xhtml:tr>
+                           <xforms:action ev:event="xxforms-index-changed xxforms-nodeset-changed">
+                              <xforms:action if="instance('selected-concept')/@code!=$valueSetConceptCode or instance('selected-concept')/@codeSystem!=$valueSetConceptCodeSystem">
+                                 <xforms:setvalue ref="instance('selected-concept')/@code" value="$valueSetConceptCode"/>
+                                 <xforms:action if="instance('selected-concept')/@codeSystem!=$valueSetConceptCodeSystem">
+                                    <xforms:setvalue ref="instance('selected-concept')/@codeSystem" value="$valueSetConceptCodeSystem"/>
+                                    <xforms:send submission="get-codesystem-info"/>
+                                 </xforms:action>
+                                 <xforms:send if="instance('codesystem-list')/codeSystem[@oid=instance('selected-concept')/@codeSystem]/@type='complex' or instance('codesystem-list')/codeSystem[@oid=instance('selected-concept')/@codeSystem]/xs:integer(@count) &gt;30" submission="get-concept"/>
+                                 <xforms:send if="instance('codesystem-list')/codeSystem[@oid=instance('selected-concept')/@codeSystem]/@type='simple' and instance('codesystem-list')/codeSystem[@oid=instance('selected-concept')/@codeSystem]/xs:integer(@count) &lt;31" submission="get-codesystem"/>
+                              </xforms:action>
+                           </xforms:action>
+                        </xforms:repeat>
+                     </xhtml:table>
+                  </xforms:group>
+               </xhtml:div>
+            </xhtml:td>
+            <!-- CODESYSTEM -->
+            <xhtml:td width="50%">
+               <!-- concept search -->
+               <xhtml:table width="100%" style="border-bottom:1px solid #CCC;margin-top:0.8em;">
+                  <xhtml:tr>
+                     <xhtml:td class="terminology-results-heading" height="1%" colspan="3">
+                        <xhtml:div class="concept-h1">
+                           <xforms:output ref="$resources/codesystems"/>
+                        </xhtml:div>
+                     </xhtml:td>
+                  </xhtml:tr>
+                  <!-- SEARCH -->
+                  <xhtml:tr>
+                     <!-- refresh -->
+                     <xhtml:td style="vertical-align:middle;padding-top:0.6em;padding-bottom:0.6em;">
+                        <xhtml:span class="search-label">
+                           <xforms:output ref="$resources/searchterms"/>
+                        </xhtml:span>
+                        <!--                    <xhtml:div class="buttons">
+                        <xforms:trigger appearance="minimal" id="refresh">
+                            <xforms:label class="control-label">
+                                <xhtml:img src="/img/arrow_refresh.png" alt="" align="right" />
+                            </xforms:label>
+                            <xforms:hint ref="$resources/refresh"/>
+                            <xforms:action ev:event="DOMActivate">
+                                <xforms:setvalue ref="instance('designation-search')/search" value="''"/>
+                                <xforms:setvalue ref="instance('selected-concept')" value="'138875005'"/>
+                                <xforms:send submission="get-concept-designation"/>
+                                <xforms:setfocus control="search-designation"/>
+                            </xforms:action>
+                        </xforms:trigger>
+                    </xhtml:div>-->
+                        <!-- search input and filter -->
+                        <xforms:input class="top" ref="instance('designation-search')/search" id="search-designation" incremental="true">
+                           <xforms:action ev:event="xforms-value-changed">
+                              <xxforms:variable name="search-value" select="."/>
+                              <xxforms:variable name="make-suggestion" select="(string-length($search-value) &gt;= 5 and not(matches($search-value,'^[A-Z]|\s$|\s[a-z|0-9]$'))) or (string-length($search-value) &gt;= 2 and not(matches($search-value,'^[a-z]|\s$')))  or matches($search-value,'^[0-9]+')"/>
+                              <xforms:action if="$make-suggestion">
+                                 <xforms:send submission="update-designations"/>
+                                 <xforms:action if="xxforms:index('designations')&gt;1">
+                                    <xforms:setindex repeat="designations" index="1"/>
+                                 </xforms:action>
+                              </xforms:action>
+                           </xforms:action>
+                        </xforms:input>
+                        <!--                    <xforms:trigger appearance="minimal" id="filter">
+                        <xforms:label class="control-label">
+                            <xhtml:img src="/img/filter.png" alt="" />
+                        </xforms:label>
+                        <xforms:hint ref="$resources/filter"/>
+                        <xforms:action ev:event="DOMActivate">
+                            <xxforms:show dialog="filter-dialog"/>
+                        </xforms:action>
+                    </xforms:trigger>-->
+                        <!--                    <xforms:group ref=".[string-length(instance('selected-toplevels'))>0 or string-length(instance('selected-refsets'))>0]">
+                        <xforms:trigger appearance="minimal">
+                            <xforms:label class="control-label">
+                                <xhtml:img src="/img/node-s.png" alt="" />
+                            </xforms:label>
+                            <xforms:hint ref="$resources/clear-filter"/>
+                            <xforms:action ev:event="DOMActivate">
+                                <xforms:setvalue ref="instance('selected-toplevels')" value="''"/>
+                                <xforms:setvalue ref="instance('selected-refsets')" value="''"/>
+                            </xforms:action>
+                        </xforms:trigger>
+                    </xforms:group>-->
+                     </xhtml:td>
+                     <!-- search context -->
+                     <xhtml:td style="vertical-align:middle;" align="right">
+                        <xhtml:span class="search-label">
+                           <xforms:output ref="$resources/context"/>
+                        </xhtml:span>
+                        <xforms:select1 ref="instance('selected-context')" appearance="minimal" class="auto-width" id="context-select">
+                           <xforms:itemset nodeset="instance('context-list')/context">
+                              <xforms:label ref="."/>
+                              <xforms:value ref="@id"/>
+                           </xforms:itemset>
+                           <xforms:action ev:event="xforms-value-changed">
+                              <xforms:send if="string-length(instance('designation-search')/search)&gt;1" submission="update-designations"/>
+                           </xforms:action>
+                        </xforms:select1>
+                     </xhtml:td>
+                     <!-- help and license buttons -->
+                     <xhtml:td style="vertical-align:middle;">
+                        <xhtml:div style="float:right">
+                           <xforms:trigger appearance="compact" id="languageSelect">
+                              <xforms:label ref="$resources/languages"/>
+                              <xforms:action ev:event="DOMActivate">
+                                 <xxforms:show dialog="language-dialog"/>
+                              </xforms:action>
+                           </xforms:trigger>
+                           <xforms:trigger appearance="compact">
+                              <xforms:label ref="$resources/help"/>
+                              <xforms:action ev:event="DOMActivate">
+                                 <xxforms:show dialog="help-dialog"/>
+                              </xforms:action>
+                           </xforms:trigger>
+                        </xhtml:div>
+                     </xhtml:td>
+                  </xhtml:tr>
+                  <!-- SEARCH RESULTS HEADING -->
+                  <xhtml:tr>
+                     <xhtml:td class="terminology-results-heading" colspan="3">
+                        <xhtml:div class="terminology-h2">
+                           <xforms:output ref="concat($resources/results,' (',instance('designation-resultset')/@current,' ',$resources/of,' ',instance('designation-resultset')/@count,')')"/>
+                        </xhtml:div>
+                        <xhtml:div class="buttons">
+                           <xforms:group ref=".[instance('current-resultset')=('snomed-nrc-concept-report','specialism-nrc-concept-report','search-result')]">
+                              <xforms:trigger appearance="compact" ref=".[instance('current-resultset-start') &gt; 1]">
+                                 <xforms:label>
+                               &lt;&lt;
+                            </xforms:label>
+                                 <xforms:action ev:event="DOMActivate">
+                                    <xforms:setvalue ref="instance('current-resultset-start')" value="1"/>
+                                    <xforms:send if="instance('current-resultset')='specialism-nrc-concept-report'" submission="get-specialism-nrc-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='snomed-nrc-concept-report'" submission="get-specialism-snomed-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='search-result'" submission="update-snomed-descriptions"/>
+                                 </xforms:action>
+                              </xforms:trigger>
+                              <xforms:trigger appearance="compact" ref=".[instance('current-resultset-start') &gt; 1]">
+                                 <xforms:label>
+                               &lt;
+                            </xforms:label>
+                                 <xforms:action ev:event="DOMActivate">
+                                    <xforms:setvalue ref="instance('current-resultset-start')" value="instance('current-resultset-start') - 50"/>
+                                    <xforms:send if="instance('current-resultset')='specialism-nrc-concept-report'" submission="get-specialism-nrc-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='snomed-nrc-concept-report'" submission="get-specialism-snomed-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='search-result'" submission="update-snomed-descriptions"/>
+                                 </xforms:action>
+                              </xforms:trigger>
+                              <xforms:trigger appearance="compact" ref=".[instance('current-resultset-start') &lt; xs:integer(instance('designation-resultset')/@total div 50) * 50]">
+                                 <xforms:label>
+                               &gt;
+                            </xforms:label>
+                                 <xforms:action ev:event="DOMActivate">
+                                    <xforms:setvalue ref="instance('current-resultset-start')" value="instance('current-resultset-start') + 50"/>
+                                    <xforms:send if="instance('current-resultset')='specialism-nrc-concept-report'" submission="get-specialism-nrc-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='snomed-nrc-concept-report'" submission="get-specialism-snomed-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='search-result'" submission="update-snomed-descriptions"/>
+                                 </xforms:action>
+                              </xforms:trigger>
+                              <xforms:trigger appearance="compact">
+                                 <xforms:label>
+                               &gt;&gt;
+                            </xforms:label>
+                                 <xforms:action ev:event="DOMActivate">
+                                    <xforms:setvalue ref="instance('current-resultset-start')" value="xs:integer(instance('designation-resultset')/@total div 50) * 50 + 1"/>
+                                    <xforms:send if="instance('current-resultset')='specialism-nrc-concept-report'" submission="get-specialism-nrc-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='snomed-nrc-concept-report'" submission="get-specialism-snomed-concept-report"/>
+                                    <xforms:send if="instance('current-resultset')='search-result'" submission="update-snomed-descriptions"/>
+                                 </xforms:action>
+                              </xforms:trigger>
+                           </xforms:group>
+                        </xhtml:div>
+                     </xhtml:td>
+                  </xhtml:tr>
+                  <!-- SEARCH RESULTS -->
+                  <xhtml:tr>
+                     <xhtml:td colspan="3">
+                        <xhtml:div class="navigate-seven">
+                           <xhtml:table width="100%">
+                              <xforms:repeat nodeset="instance('designation-resultset')/designation" id="designations">
+                                 <xhtml:tr class="{if (instance('focus')='search') then '' else 'not-selectable'}">
+                                    <xhtml:td width="15%" style="padding-left:0.8em;">
+                                       <xforms:output ref="@code"/>
+                                    </xhtml:td>
+                                    <xhtml:td width="55%">
+                                       <xforms:output ref="."/>
+                                    </xhtml:td>
+                                    <xhtml:td width="30%">
+                                       <xforms:output ref="@codeSystemName"/>
+                                    </xhtml:td>
+                                 </xhtml:tr>
+                                 <xforms:action ev:event="xxforms-index-changed xxforms-nodeset-changed">
+                                    <xforms:action if="instance('selected-concept')/@code!=instance('designation-resultset')/designation[index('designations')]/@code or instance('selected-concept')/@codeSystem!=instance('designation-resultset')/designation[index('designations')]/@codeSystem">
+                                       <xforms:setvalue ref="instance('selected-concept')/@code" value="instance('designation-resultset')/designation[index('designations')]/@code"/>
+                                       <xforms:action if="instance('selected-concept')/@codeSystem!=instance('designation-resultset')/designation[index('designations')]/@codeSystem">
+                                          <xforms:setvalue ref="instance('selected-concept')/@codeSystem" value="instance('designation-resultset')/designation[index('designations')]/@codeSystem"/>
+                                          <xforms:send submission="get-codesystem-info"/>
+                                       </xforms:action>
+                                       <xforms:setvalue ref="instance('focus')" value="'search'"/>
+                                       <xforms:send if="instance('codesystem-list')/codeSystem[@oid=instance('selected-concept')/@codeSystem]/@type='complex' or instance('codesystem-list')/codeSystem[@oid=instance('selected-concept')/@codeSystem]/xs:integer(@count) &gt;30" submission="get-concept"/>
+                                       <xforms:send if="instance('codesystem-list')/codeSystem[@oid=instance('selected-concept')/@codeSystem]/@type='simple' and instance('codesystem-list')/codeSystem[@oid=instance('selected-concept')/@codeSystem]/xs:integer(@count) &lt;31" submission="get-codesystem"/>
+                                    </xforms:action>
+                                 </xforms:action>
+                              </xforms:repeat>
+                           </xhtml:table>
+                        </xhtml:div>
+                     </xhtml:td>
+                  </xhtml:tr>
+               </xhtml:table>
+               <!-- Concept Details -->
+               <xhtml:div style="background: white;border:1px solid #CCC;margin-top:1.4em;padding-bottom:1em;min-height:400px;">
+                  <!-- Codesystem Header-->
+                  <xforms:group ref="instance('codesystem-info')[name]">
+                     <xhtml:table width="100%" style="margin-bottom:2em;">
+                        <!-- heading -->
+                        <xhtml:tr>
+                           <xhtml:td colspan="3" class="terminology-codesystem-heading">
+                              <xhtml:table width="100%">
+                                 <xhtml:tr>
+                                    <xhtml:td valign="middle" align="left" style="vertical-align:middle;color:#353535;font-size:1.4em;font-weight:bold;padding-left:0.4em;">
+                                       <xforms:output ref="name[1]"/>
+                                    </xhtml:td>
+                                    <xhtml:td align="right" style="vertical-align:bottom;">
+                                       <xhtml:div class="buttons">
+                                          <xforms:trigger ref="license" appearance="minimal">
+                                             <xforms:label>
+                                                <xforms:output ref="$resources/license"/>
+                                             </xforms:label>
+                                             <xforms:action ev:event="DOMActivate">
+                                                <xxforms:show dialog="license-dialog"/>
+                                             </xforms:action>
+                                          </xforms:trigger>
+                                       </xhtml:div>
+                                    </xhtml:td>
+                                    <xhtml:td align="right" width="15%">
+                                       <xforms:trigger appearance="minimal">
+                                          <xforms:label>
+                                             <xhtml:img src="/img/{instance('codesystem-info')/logo}" alt=""/>
+                                          </xforms:label>
+                                          <xforms:action ev:event="DOMActivate">
+                                             <xforms:load show="new" resource="{instance('codesystem-info')/logo/@link}"/>
+                                          </xforms:action>
+                                       </xforms:trigger>
+                                    </xhtml:td>
+                                 </xhtml:tr>
+                              </xhtml:table>
+                           </xhtml:td>
+                        </xhtml:tr>
+                        <xhtml:tr>
+                           <xhtml:td width="40%">
+                              <xhtml:div style="margin-top:0.4em;margin-bottom:0.4em;">
+                                 <xhtml:span class="concept-label">
+                                    <xforms:output ref="$resources/url"/>
+                                 </xhtml:span>
+                                 <xforms:output ref="@url"/>
+                              </xhtml:div>
+                           </xhtml:td>
+                           <xhtml:td width="40%">
+                              <xhtml:div style="margin-top:0.4em;margin-bottom:0.4em;">
+                                 <xhtml:span class="concept-label">
+                                    <xforms:output ref="$resources/oid"/>
+                                 </xhtml:span>
+                                 <xforms:output ref="@oid"/>
+                              </xhtml:div>
+                           </xhtml:td>
+                           <xhtml:td width="20%">
+                              <xhtml:div style="margin-top:0.4em;margin-bottom:0.4em;">
+                                 <xhtml:span class="concept-label">
+                                    <xforms:output ref="$resources/count"/>
+                                 </xhtml:span>
+                                 <xforms:output ref="@count"/>
+                              </xhtml:div>
+                           </xhtml:td>
+                        </xhtml:tr>
+                        <xhtml:tr>
+                           <xhtml:td colspan="3">
+                              <xhtml:div class="codesystem-description">
+                                 <xforms:output ref="description"/>
+                              </xhtml:div>
+                           </xhtml:td>
+                        </xhtml:tr>
+                     </xhtml:table>
+                  </xforms:group>
+                  <!-- Concept view -->
+                  <xforms:group ref="instance('concept-codesystem')[@code]">
+                     <xhtml:table width="100%">
+                        <!-- PARENTS -->
+                        <xhtml:tr>
+                           <xhtml:td>
+                              <xhtml:div class="{if (count(parent)&gt;6) then 'parent parent-scroll' else if (count(parent)=0) then '' else 'parent'}">
+                                 <xhtml:table width="100%">
+                                    <xforms:repeat nodeset="parent" id="parent-repeat">
+                                       <xhtml:tr class="not-selectable parent-row-{if (position() mod 2 = 0) then 'even' else ''}">
+                                          <xhtml:td width="15%">
+                                             <xhtml:span class="concept-code {if (@pCode=instance('valueset')//concept/@code) then 'code-selected' else()}">
+                                                <xforms:output ref="@pCode"/>
+                                             </xhtml:span>
+                                          </xhtml:td>
+                                          <xhtml:td>
+                                             <xforms:group ref=".[xs:integer(@subCount) &lt; 2500 or not(@subCount)]">
+                                                <xforms:trigger appearance="minimal">
+                                                   <xforms:label ref="label"/>
+                                                   <xforms:action ev:event="DOMActivate">
+                                                      <xforms:setvalue ref="instance('selected-concept')/@code" value="xxforms:repeat-current('parent-repeat')/@pCode"/>
+                                                      <xforms:setvalue ref="instance('focus')" value="'detail'"/>
+                                                      <xforms:send submission="get-concept"/>
+                                                   </xforms:action>
+                                                </xforms:trigger>
+                                             </xforms:group>
+                                             <xforms:group ref=".[xs:integer(@subCount) &gt;= 2500]">
+                                                <xforms:output ref="label"/>
+                                             </xforms:group>
+                                             <xhtml:span class="subcount">
+                                                <xforms:output ref="@subCount"/>
+                                             </xhtml:span>
+                                          </xhtml:td>
+                                       </xhtml:tr>
+                                    </xforms:repeat>
+                                 </xhtml:table>
+                              </xhtml:div>
+                           </xhtml:td>
+                        </xhtml:tr>
+                        <!-- CONCEPT -->
+                        <xhtml:tr>
+                           <xhtml:td width="100%">
+                              <xforms:group ref=".[@code]">
+                                 <xhtml:div class="concept">
+                                    <xforms:variable name="synLanguages" select="distinct-values(designation[@use='syn']/@languageCode)"/>
+                                    <xhtml:table width="100%">
+                                       <xhtml:tr>
+                                          <xhtml:td colspan="2" class="terminology-results-heading">
+                                             <xhtml:div class="concept-h1">
+                                                <xhtml:span class="concept-code {if (@code=instance('valueset')//concept/@code) then 'code-selected' else()}">
+                                                   <xforms:output ref="concat(@code,' ')"/>
+                                                </xhtml:span>
+                                                <xforms:output ref="if (designation[@use='fsn']) then designation[@use='fsn'] else designation[@use='pref']"/>
+                                                <xhtml:span style="float:right;vertical-align:middle;">
+                                                   <!--                                       <xhtml:span style="vertical-align:middle;margin-right:1em;">
+                                                            <xforms:trigger appearance="minimal" id="filter">
+                                                                <xforms:label class="control-label">
+                                                                    <xhtml:img src="/img/filter.png" alt="" />
+                                                                </xforms:label>
+                                                                <xforms:hint ref="$resources/filter"/>
+                                                                <xforms:action ev:event="DOMActivate">
+                                                                                                                                <xxforms:show dialog="filter-dialog"/>
+                                                                </xforms:action>
+                                                            </xforms:trigger>
+                                                        </xhtml:span>-->
+                                                   <xhtml:span class="subcount">
+                                                      <xforms:output ref="concat('L ',@level)"/>
+                                                   </xhtml:span>
+                                                </xhtml:span>
+                                             </xhtml:div>
+                                          </xhtml:td>
+                                       </xhtml:tr>
+                                       <!-- LOINC FSN -->
+                                       <xforms:group ref="designation[@use='lfsn'][@languageCode=instance('language-list')/@preferred]">
+                                          <xhtml:tr>
+                                             <xhtml:td width="6%" style="vertical-align:middle;font-family:Lucida Console;">
+                                                <xforms:output ref="substring(@languageCode,1,2)"/>
+                                                <xhtml:img src="/img/flags/{lower-case(substring-after(@languageCode,'-'))}.png" alt=""/>
+                                             </xhtml:td>
+                                             <xhtml:td>
+                                                <xhtml:div class="concept-designation-pref">
+                                                   <xhtml:table width="90%">
+                                                      <xhtml:tr>
+                                                         <xhtml:td class="loinc-label">
+                                                            <xforms:output ref="$resources/component"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td class="loinc-label">
+                                                            <xforms:output ref="$resources/property"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td class="loinc-label">
+                                                            <xforms:output ref="$resources/timing"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td class="loinc-label">
+                                                            <xforms:output ref="$resources/system"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td class="loinc-label">
+                                                            <xforms:output ref="$resources/scale"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td class="loinc-label">
+                                                            <xforms:output ref="$resources/method"/>
+                                                         </xhtml:td>
+                                                      </xhtml:tr>
+                                                      <xhtml:tr>
+                                                         <xhtml:td>
+                                                            <xforms:output ref="component"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td>
+                                                            <xforms:output ref="property"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td>
+                                                            <xforms:output ref="timing"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td>
+                                                            <xforms:output ref="system"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td>
+                                                            <xforms:output ref="scale"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td>
+                                                            <xforms:output ref="method"/>
+                                                         </xhtml:td>
+                                                      </xhtml:tr>
+                                                   </xhtml:table>
+                                                </xhtml:div>
+                                             </xhtml:td>
+                                          </xhtml:tr>
+                                       </xforms:group>
+                                       <!-- Preferred designations -->
+                                       <xforms:repeat nodeset="designation[@use='pref']">
+                                          <xhtml:tr class="not-selectable">
+                                             <xhtml:td width="6%" style="vertical-align:middle;font-family:Lucida Console;">
+                                                <xforms:output ref="substring(@languageCode,1,2)"/>
+                                                <xhtml:img src="/img/flags/{lower-case(substring-after(@languageCode,'-'))}.png" alt=""/>
+                                             </xhtml:td>
+                                             <xhtml:td>
+                                                <xhtml:div class="concept-designation-pref">
+                                                   <xforms:output ref="."/>
+                                                </xhtml:div>
+                                             </xhtml:td>
+                                          </xhtml:tr>
+                                       </xforms:repeat>
+                                       <!-- Synonyms -->
+                                       <xforms:repeat ref="$synLanguages">
+                                          <xforms:variable name="synLanguage" select="."/>
+                                          <xhtml:tr class="not-selectable">
+                                             <xhtml:td width="6%" style="vertical-align:middle;font-family:Lucida Console;">
+                                                <xforms:output ref="substring($synLanguage,1,2)"/>
+                                                <xhtml:img src="/img/flags/{lower-case(substring-after($synLanguage,'-'))}.png" alt=""/>
+                                             </xhtml:td>
+                                             <xhtml:td>
+                                                <xhtml:div class="concept-designation-syn">
+                                                   <xforms:output ref="string-join(instance('concept-codesystem')/designation[@use='syn'][@languageCode=$synLanguage],', ')"/>
+                                                </xhtml:div>
+                                             </xhtml:td>
+                                          </xhtml:tr>
+                                       </xforms:repeat>
+                                       <!-- LOINC attributes -->
+                                       <xforms:group ref="loinc">
+                                          <xhtml:tr>
+                                             <xhtml:td width="6%"/>
+                                             <xhtml:td>
+                                                <xhtml:div class="concept-designation-pref">
+                                                   <xhtml:table width="90%">
+                                                      <xhtml:tr>
+                                                         <xhtml:td class="loinc-label">
+                                                            <xforms:output ref="$resources/loinc_col_class"/>/<xforms:output ref="$resources/type"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td>
+                                                            <xforms:output ref="class"/>/
+                                                                    <xforms:output ref="classType"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td class="loinc-label">
+                                                            <xforms:output ref="$resources/loinc_col_versionfirstreleased"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td>
+                                                            <xforms:output ref="firstRelease"/>
+                                                         </xhtml:td>
+                                                      </xhtml:tr>
+                                                      <xhtml:tr>
+                                                         <xhtml:td class="loinc-label">
+                                                            <xforms:output ref="$resources/loinc_col_order_obs"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td>
+                                                            <xforms:output ref="orderObs"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td class="loinc-label">
+                                                            <xforms:output ref="$resources/loinc_col_versionlastchanged"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td>
+                                                            <xforms:output ref="lastChange"/>
+                                                         </xhtml:td>
+                                                      </xhtml:tr>
+                                                      <!--         <xhtml:tr>
+                                                                <xhtml:td class="loinc-label">
+                                                                    <xforms:output ref="$resources/loinc_col_VersionLastChanged"/>
+                                                                </xhtml:td>
+                                                                <xhtml:td class="loinc-label">
+                                                                    <xforms:output ref="lastChange"/>
+                                                                </xhtml:td>
+                                                                <xhtml:td class="loinc-label">
+                                                                    <xforms:output ref="$resources/VersionFirstReleased"/>
+                                                                </xhtml:td>
+                                                                <xhtml:td class="loinc-label">
+                                                                    <xforms:output ref="$resources/system"/>
+                                                                </xhtml:td>
+                                                            </xhtml:tr>-->
+                                                   </xhtml:table>
+                                                </xhtml:div>
+                                             </xhtml:td>
+                                          </xhtml:tr>
+                                       </xforms:group>
+                                       <!-- Valueset -->
+                                       <xforms:group ref="valueSetLink">
+                                          <xhtml:tr>
+                                             <xhtml:td width="6%"/>
+                                             <xhtml:td>
+                                                <xhtml:div class="concept-designation-pref">
+                                                   <xhtml:table width="90%">
+                                                      <xhtml:tr style="border-bottom:solid 1px black;">
+                                                         <xhtml:td style="font-weight:bold;">
+                                                            <xforms:output ref="@type"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td style="font-weight:bold;">
+                                                            <xforms:output ref="$resources/value-set"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td style="font-weight:bold;" colspan="2">
+                                                            <xhtml:span class="concept-code">
+                                                               <xforms:output ref="valueSet/@id"/>
+                                                            </xhtml:span>
+                                                            <xforms:output ref="valueSet/name[1]"/>
+                                                         </xhtml:td>
+                                                      </xhtml:tr>
+                                                      <xhtml:tr>
+                                                         <xhtml:td class="loinc-label">
+                                                            <xforms:output ref="$resources/seq-no"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td class="loinc-label">
+                                                            <xforms:output ref="$resources/code"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td class="loinc-label">
+                                                            <xforms:output ref="$resources/score"/>
+                                                         </xhtml:td>
+                                                         <xhtml:td class="loinc-label">
+                                                            <xforms:output ref="$resources/display-name"/>
+                                                         </xhtml:td>
+                                                      </xhtml:tr>
+                                                      <xforms:repeat nodeset="valueSet/compose/include/concept">
+                                                         <xhtml:tr class="not-selectable">
+                                                            <xhtml:td>
+                                                               <xforms:output ref="@seqNo"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td>
+                                                               <xforms:output ref="@code"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td>
+                                                               <xforms:output ref="@score"/>
+                                                            </xhtml:td>
+                                                            <xhtml:td>
+                                                               <xforms:output ref="designation[1]"/>
+                                                            </xhtml:td>
+                                                         </xhtml:tr>
+                                                      </xforms:repeat>
+                                                   </xhtml:table>
+                                                </xhtml:div>
+                                             </xhtml:td>
+                                          </xhtml:tr>
+                                       </xforms:group>
+
+                                       <!-- Definition -->
+                                       <xforms:repeat nodeset="definition">
+                                          <xhtml:tr class="not-selectable">
+                                             <xhtml:td width="6%" style="vertical-align:middle;font-family:Lucida Console;">
+                                                <xforms:output ref="substring(@languageCode,1,2)"/>
+                                                <xhtml:img src="/img/flags/{lower-case(substring-after(@languageCode,'-'))}.png" alt=""/>
+                                             </xhtml:td>
+                                             <xhtml:td>
+                                                <xhtml:div class="concept-definition">
+                                                   <xforms:output ref="."/>
+                                                </xhtml:div>
+                                             </xhtml:td>
+                                          </xhtml:tr>
+                                       </xforms:repeat>
+                                       <!-- relationship groups -->
+                                       <xforms:repeat nodeset="relGrp">
+                                          <xhtml:tr class="not-selectable">
+                                             <xhtml:td colspan="2" width="100%">
+                                                <xhtml:div class="relation-grp">
+                                                   <xhtml:table width="100%">
+                                                      <xforms:repeat nodeset="relation">
+                                                         <xhtml:tr class="not-selectable">
+                                                            <xhtml:td width="20%">
+                                                               <xhtml:span class="relation-type">
+                                                                  <xforms:output ref="@type"/>
+                                                               </xhtml:span>
+                                                            </xhtml:td>
+                                                            <xhtml:td>
+                                                               <xforms:output ref="label"/>
+                                                            </xhtml:td>
+                                                         </xhtml:tr>
+                                                      </xforms:repeat>
+                                                   </xhtml:table>
+                                                </xhtml:div>
+                                             </xhtml:td>
+                                          </xhtml:tr>
+                                       </xforms:repeat>
+                                    </xhtml:table>
+                                 </xhtml:div>
+                              </xforms:group>
+                           </xhtml:td>
+                        </xhtml:tr>
+                        <!-- CHILDREN -->
+                        <xhtml:tr>
+                           <xhtml:td width="100%">
+                              <xhtml:div class="{if (count(child)&gt;24) then 'child child-scroll' else if (count(child)=0) then '' else 'child'}">
+                                 <xhtml:table width="100%">
+                                    <xforms:repeat nodeset="child" id="child-repeat">
+                                       <xhtml:tr class="not-selectable parent-row-{if (position() mod 2 = 0) then 'even' else ''}">
+                                          <xhtml:td width="15%">
+                                             <xhtml:span class="concept-code {if (@cCode=instance('valueset')//concept/@code) then 'code-selected' else()}">
+                                                <xforms:output ref="@cCode"/>
+                                             </xhtml:span>
+                                          </xhtml:td>
+                                          <xhtml:td>
+                                             <xforms:group ref=".[xs:integer(@subCount) &lt; 2500 or not(@subCount)]">
+                                                <xforms:trigger appearance="minimal">
+                                                   <xforms:label ref="label"/>
+                                                   <xforms:action ev:event="DOMActivate">
+                                                      <xforms:setvalue ref="instance('selected-concept')/@code" value="xxforms:repeat-current('child-repeat')/@cCode"/>
+                                                      <xforms:setvalue ref="instance('focus')" value="'detail'"/>
+                                                      <xforms:send submission="get-concept"/>
+                                                   </xforms:action>
+                                                </xforms:trigger>
+                                             </xforms:group>
+                                             <xforms:group ref=".[xs:integer(@subCount) &gt;= 2500]">
+                                                <xforms:output ref="label"/>
+                                             </xforms:group>
+                                             <xforms:group ref=".[@subCount &gt; 0]">
+                                                <xhtml:span class="subcount">
+                                                   <xforms:output ref="@subCount"/>
+                                                </xhtml:span>
+                                             </xforms:group>
+                                          </xhtml:td>
+                                       </xhtml:tr>
+                                    </xforms:repeat>
+                                 </xhtml:table>
+                              </xhtml:div>
+                           </xhtml:td>
+                        </xhtml:tr>
+                     </xhtml:table>
+                  </xforms:group>
+                  <!-- CodeSystem view -->
+                  <xforms:group ref="instance('concept-codesystem')[concept]">
+                     <xhtml:table width="100%">
+                        <xforms:repeat nodeset="concept" id="concept-repeat">
+                           <xhtml:tr class="not-selectable zebra-row-{if (position() mod 2 = 0) then 'even' else 'odd'}">
+                              <xhtml:td width="20%" class="{if (@abstract='true') then 'abstract' else()} {if (@statusCode='deprecated') then 'retired' else()} {if (@code=instance('selected-concept')/@code) then 'concept-selected' else()}">
+                                 <xhtml:span class="concept-code-{@level}">
+                                    <xforms:output ref="@code"/>
+                                 </xhtml:span>
+                              </xhtml:td>
+                              <xhtml:td width="20%" class="{if (@abstract='true') then 'abstract' else()} {if (@statusCode='deprecated') then 'retired' else()} {if (@code=instance('selected-concept')/@code) then 'concept-selected' else()}">
+                                 <xforms:output ref="designation"/>
+                              </xhtml:td>
+                              <xhtml:td width="60%" class="{if (@code=instance('selected-concept')/@code) then 'concept-selected' else()}">
+                                 <xforms:output ref="definition"/>
+                              </xhtml:td>
+                           </xhtml:tr>
+                        </xforms:repeat>
+                     </xhtml:table>
+                  </xforms:group>
+               </xhtml:div>
+            </xhtml:td>
+         </xhtml:tr>
+      </xhtml:table>
+   </xhtml:body>
+</xhtml:html>

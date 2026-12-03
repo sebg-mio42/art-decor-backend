@@ -1,0 +1,66 @@
+<!--
+  Copyright (C) 2010 Orbeon, Inc.
+
+  This program is free software; you can redistribute it and/or modify it under the terms of the
+  GNU Lesser General Public License as published by the Free Software Foundation; either version
+  2.1 of the License, or (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+  without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+  See the GNU Lesser General Public License for more details.
+
+  The full text of the license is available at http://www.gnu.org/copyleft/lesser.html
+  -->
+<controller xmlns="http://www.orbeon.com/oxf/controller" matcher="regexp">
+
+    <!-- ==== Forward application services ========================================================================= -->
+
+    <service path="/([^/]+)/service/.+" model="apps/${1}/page-flow.xml" public-methods="#all"/>
+
+    <!-- ==== Files ================================================================================================ -->
+    <!-- Removed xsd for ADA -->
+    <files path="(?!/([^/]+)/service/).+\.(gif|css|pdf|json|js|coffee|map|png|jpg|htc|ico|swf|html|htm|txt)"/>
+
+    <!-- ==== Pages ================================================================================================ -->
+
+    <!-- Home application -->
+    <page path="/(welcome/?)?"><action><result page="home"/></action></page>
+    <page path="/session/logout"><action action="logout.xpl"><result page="home"/></action></page>
+    
+    <!--<page id="home" path="/home/" model="apps/home/page-flow.xml"/>-->
+<!--    <page id="home" path="/home" view="http://localhost:8877/exist/apps/art/modules/get-form.xq?form=home"/> -->
+<!-- uncomment to use terminology homepage -->
+          <page id="home" path-info="/home" view="http://localhost:8877/exist/apps/art/modules/get-form.xq?form=terminology-home"/>
+
+
+    <!-- Other applications -->
+    <!--<page path="/([^/]+)/.*" model="apps/${1}/page-flow.xml" public-methods="#all"/>-->
+
+    <!-- Need this line for form runner things like xforms:help. Work in conjunction with the them-main-art-decor.xsl xhtml:head/xhtml:link lines. Change both files or don't touch! -->
+    <page id="fr" path="/apps/fr/" model="apps/fr/page-flow.xml" public-methods="#all"/>
+
+    <!-- ADA regex, {hostname}/art-decor/ada/{project-prefix}/views/{form.xhtml?query} , i.e.: http://localhost:8080/art-decor/ada/demo1/meting_formulier.xhtml?id=f44fa79d-6673-425f-af0a-e30feaca5401 -->
+    <!-- Note: works for both ada and ada-data, hence no / -->
+    <page id="ada" path="(?!/apps)?/ada(.*)" view="http://localhost:8877/exist/apps/ada${1}"/>
+
+    <page id="fhir" path="(?!/apps)?/fhir(.*)" view="http://localhost:8877/exist/apps/fhir${1}"/>
+
+    <!-- 2016-01-19 No longer needed -->
+    <!--<page id="transaction" path="/transaction/([^/]*)" view="http://localhost:8877/exist/apps/art/modules/get-transaction-xforms.xquery?id=${1}"/>-->
+
+    <!-- ART-DECOR forms -->
+    <page id="art-decor" path="/([^/]+)" view="http://localhost:8877/exist/apps/art/modules/get-form.xq?form=${1}" model="request.xpl"/>
+    
+    <!-- ==== Epilogue and handlers ================================================================================ -->
+
+    <page id="not-found"    path="/not-found"    view="/config/not-found.xhtml"/>
+    <page id="unauthorized" path="/unauthorized" view="/config/unauthorized.xhtml"/>
+    <page id="error"        path="/error"        model="/config/error.xpl"/>
+
+    <not-found-handler      page="not-found"/>
+    <unauthorized-handler   page="unauthorized"/>
+    <error-handler          page="error"/>
+
+    <epilogue url="/config/epilogue.xpl"/>
+
+</controller>

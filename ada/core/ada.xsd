@@ -1,0 +1,309 @@
+<!-- 
+Copyright © ART-DECOR Expert Group and ART-DECOR Open Tools
+see https://docs.art-decor.org/copyright and https://docs.art-decor.org/licenses
+
+This program is free software; you can redistribute it and/or modify it under the terms 
+of the GNU Affero General Public Licenseas published by the Free Software Foundation; 
+either version 3 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; 
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. 
+See the GNU Affero General Public Licensefor more details.
+
+See http://www.gnu.org/licenses/
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+    <xs:element name="ada">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="project"/>
+                <xs:element ref="applications"/>
+            </xs:sequence>
+            <xs:attribute name="version">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">SemVer of this ada project e.g. 1.0.0. This is different from the project release version the project is based on, which is in project/@versionDate</xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <!-- https://semver.org/#is-there-a-suggested-regular-expression-regex-to-check-a-semver-string without non-capturing group markers ?: -->
+                        <xs:pattern value="(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-((0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(\.(0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(\+([0-9a-zA-Z-]+(\.[0-9a-zA-Z-]+)*))?"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="project">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="release" minOccurs="1">
+                    <xs:complexType>
+                        <xs:attribute name="baseUri" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="language" use="required" type="xs:NCName"/>
+            <xs:attribute name="prefix" use="required" type="xs:NCName"/>
+            <!-- versionDate is xs:string because this allows 'development' -->
+            <xs:attribute name="versionDate" use="required" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="applications">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="params" minOccurs="0" maxOccurs="1"/>
+                <xs:element ref="application" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="application">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="params" minOccurs="0" maxOccurs="1"/>
+                <xs:element ref="views" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="version"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="views">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="params" minOccurs="0" maxOccurs="1"/>
+                <xs:element ref="view" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="view">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="params" minOccurs="0" maxOccurs="1"/>
+                <xs:element ref="name" minOccurs="1" maxOccurs="1"/>
+                <xs:element name="indexOf" minOccurs="0" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element ref="concepts" minOccurs="0"/>
+                        </xs:sequence>
+                        <xs:attribute name="ref"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element ref="concepts" minOccurs="0"/>
+                <xs:element ref="controls" minOccurs="0"/>
+            </xs:sequence>
+            <xs:attribute name="id" use="optional"/>
+            <xs:attribute name="transactionId" use="optional">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">Required on crud views. Optional on index views</xs:documentation>
+                </xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="transactionEffectiveDate">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">Required on crud views. Optional on index views</xs:documentation>
+                </xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="language" use="optional" type="xs:NCName">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">Optional on crud views. Overrides project/@language</xs:documentation>
+                </xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="addComments" use="optional"/>
+            <xs:attribute name="errorSummary" use="optional"/>
+            <xs:attribute name="type" use="required">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="crud"/>
+                        <xs:enumeration value="index"/>
+                        <xs:enumeration value="list"/>
+                        <xs:enumeration value="search"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="target" use="required">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="xforms"/>
+                        <xs:enumeration value="xquery"/>
+                        <xs:enumeration value="html"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="name" type="xs:string"/>
+    <xs:element name="controls">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="button" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="concepts">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="concept" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="include" use="required">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="all"/>
+                        <xs:enumeration value="only"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="concept">
+        <xs:annotation>
+            <xs:documentation>Define overriding/additional properties/concepts for existing concepts in the dataset. SHALL have exactly one of @ref | @preceding-ref | @following-ref</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:any namespace="##any" processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="ref" use="optional">
+                <xs:annotation>
+                    <xs:documentation>Define overriding properties/concepts for this existing concept in the dataset</xs:documentation>
+                </xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="preceding-ref" use="optional">
+                <xs:annotation>
+                    <xs:documentation>Define additional concepts preceding this existing concept in the dataset</xs:documentation>
+                </xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="following-ref" use="optional">
+                <xs:annotation>
+                    <xs:documentation>Define additional concepts following this existing concept in the dataset</xs:documentation>
+                </xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="order" type="xs:positiveInteger"/>
+            <xs:attribute name="default" type="xs:string"/>
+            <xs:attribute name="minimumMultiplicity" type="xs:string"/>
+            <xs:attribute name="maximumMultiplicity" type="xs:string"/>
+            <xs:attribute name="conformance" type="xs:string"/>
+            <xs:attribute name="isMandatory" type="xs:string"/>
+            <xs:attribute name="notPresentWhen"/>
+            <xs:attribute name="widget">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="tab"/>
+                        <xs:enumeration value="collapse"/>
+                        <xs:enumeration value="radio"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="initial">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="open"/>
+                        <xs:enumeration value="closed"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="valueDomainType">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="count"/>
+                        <xs:enumeration value="code"/>
+                        <xs:enumeration value="ordinal"/>
+                        <xs:enumeration value="identifier"/>
+                        <xs:enumeration value="string"/>
+                        <xs:enumeration value="text"/>
+                        <xs:enumeration value="date"/>
+                        <xs:enumeration value="datetime"/>
+                        <xs:enumeration value="time"/>
+                        <xs:enumeration value="complex"/>
+                        <xs:enumeration value="quantity"/>
+                        <xs:enumeration value="duration"/>
+                        <xs:enumeration value="boolean"/>
+                        <xs:enumeration value="blob"/>
+                        <xs:enumeration value="decimal"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="adaId" type="xs:boolean">
+                <xs:annotation>
+                    <xs:documentation>If true will add the option for an attribute of type xs:ID</xs:documentation>
+                </xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="adaIdAndConceptRef" type="xs:boolean">
+                <xs:annotation>
+                    <xs:documentation>If true will add the option for an attribute of type xs:ID and add a preceding sibling concept so you may refer or populate</xs:documentation>
+                </xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="dobId" type="xs:boolean">
+                <xs:annotation>
+                    <xs:documentation>If true will add a fixed xs:ID to the element with value 'DOB' (Date of Birth) to mark this element as the element for date of birth which then allows for relative dates of type DOB+\d[YMD]</xs:documentation>
+                </xs:annotation>
+            </xs:attribute>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="button">
+        <xs:complexType>
+            <xs:attribute name="type">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="xml"/>
+                        <xs:enumeration value="edit"/>
+                        <xs:enumeration value="save"/>
+                        <xs:enumeration value="remove"/>
+                        <xs:enumeration value="new"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="condition">
+        <xs:complexType mixed="true">
+            <xs:attribute name="conformance" type="xs:NCName"/>
+            <xs:attribute name="isMandatory" type="xs:boolean"/>
+            <xs:attribute name="maximumMultiplicity" type="xs:integer"/>
+            <xs:attribute name="minimumMultiplicity" type="xs:integer"/>
+            <xs:attribute name="xpath" type="xs:anyURI"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="params">
+        <xs:annotation>
+            <xs:documentation xml:lang="en-US">Using a parameter you may override/extend certain behavior in creating the release file. You may define parameters at almost any level, but the parameter that is 'closest' to the item it needs to affect, counts.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="param" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="param">
+        <xs:complexType>
+            <xs:sequence/>
+            <xs:attribute name="name" type="ParameterValues" use="required"/>
+            <xs:attribute name="value" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:simpleType name="ParameterValues">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="overrideDatatypeDateTimeAsString">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">Using this parameter you can override valueDomain/@type='datetime', valueDomain/@type='date', valueDomain/@type='time' as string. 
+                        This supports forms that need parametrized dates like format-dateTime(current-dateTime(), '...') which are not valid dates in itself 
+                        The only other way to do this is by listing and overriding each concept separately using valueDomainType='string'.</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="overrideDatatypeTextAsString">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">Using this parameter you can override valueDomain/@type='text' as string. 
+                        This supports forms that do not want rich text as value for the concept values. 
+                        The only other way to do this is by listing and overriding each concept separately using valueDomainType='string'.</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="overrideContainsAsIdentifier">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">Using this parameter you can override concepts with a contains element, that do not have a valueDomain and are not marked for expansion 
+                        somewhere to be an item with valueDomain/@type='identifier'. This supports referencing identified 'objects' that live somewhere else although undefined where , like 
+                        health care provider or patient. The only other way to do this is by listing and overriding each concept separately.</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="activateIdColumnInIndexByDefault">
+                <xs:annotation>
+                    <xs:documentation xml:lang="en-US">Default is false. If set to true it activates the id column in index pages by default.</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

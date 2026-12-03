@@ -1,0 +1,1 @@
+This directory is created by the ADA package, and contains project data

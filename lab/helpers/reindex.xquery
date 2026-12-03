@@ -1,0 +1,1 @@
+xmldb:reindex('/db/apps/lab-data/data')

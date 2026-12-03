@@ -1,0 +1,559 @@
+<!--
+    Copyright © ART-DECOR Expert Group and ART-DECOR Open Tools
+    see https://docs.art-decor.org/copyright and https://docs.art-decor.org/licenses
+
+    This program is free software; you can redistribute it and/or modify it under the terms of the
+    GNU Lesser General Public License as published by the Free Software Foundation; either version
+    2.1 of the License, or (at your option) any later version.
+    
+    This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+    without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    See the GNU Lesser General Public License for more details.
+    
+    The full text of the license is available at http://www.gnu.org/copyleft/lesser.html
+    
+    
+--><xhtml:html xmlns:xforms="http://www.w3.org/2002/xforms" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xi="http://www.w3.org/2001/XInclude-doc" xmlns:widget="http://orbeon.org/oxf/xml/widget" xmlns:svg="http://www.w3.org/2000/svg" xmlns:f="http://orbeon.org/oxf/xml/formatting" xmlns:xxi="http://orbeon.org/oxf/xml/xinclude" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:fr="http://orbeon.org/oxf/xml/form-runner" xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="snomed-ct" xsi:schemaLocation="http://www.w3.org/1999/xhtml https://raw.github.com/orbeon/orbeon-forms/master/src/main/resources/org/orbeon/oxf/xml/schemas/xhtml1-transitional-orbeon.xsd">
+    <xhtml:head>
+        <xhtml:style type="text/css">
+            .xforms-select-appearance-full span { display: block; clear: both } 
+            
+            td.term-table{
+          
+               background-image : url('img/terminology-demo-background.png');
+               background-repeat: no-repeat;
+               width:1280px;
+               height:900px;
+            }
+            div.term-gp{
+               position:absolute;
+               top:250px;
+               left:200px;
+               width:350px;
+            }
+            div.gp-question{
+            position:absolute;
+            top:345px;
+            left:290px;
+            font-size: 4em;
+            }
+            div.term-patient{
+               position:absolute;
+               top:355px;
+               left:520px;
+               width:350px;
+            }
+            div.patient-question{
+               position:absolute;
+               top:420px;
+               left:618px;
+               width:350px;
+               font-size: 4em;
+            }
+            div.term-specialist{
+               position:absolute;
+               top:250px;
+               left:900px;
+               width:350px;
+            }
+            div.specialist-question{
+            position:absolute;
+            top:345px;
+            left:1020px;
+            font-size: 4em;
+            }
+            span.term-icd10code{
+               position:absolute;
+               left:20px;
+               font-size:1.2em;
+               color:white;
+               border-radius: 0px 0px 10px 10px;
+               -moz-border-radius: 0px 0px 10px 10px;
+               -webkit-border-radius: 0px 0px 10px 10px;
+               border: 1px solid #a6a5a9;
+               background: #a6a5a9;
+               width:300px;
+               height:20px;
+               padding-left:1em;
+               padding-top:0.2em;
+               }
+               
+               span.term-bigicd10code{
+               position:absolute;
+               left:20px;
+               font-size:1.2em;
+               color:white;
+               border-radius: 0px 0px 10px 10px;
+               -moz-border-radius: 0px 0px 10px 10px;
+               -webkit-border-radius: 0px 0px 10px 10px;
+               border: 1px solid #a6a5a9;
+               background: #a6a5a9;
+               width:300px;
+               height:50px;
+               padding-left:1em;
+               padding-top:0.2em;
+               }
+               span.term-code{
+               position:absolute;
+               left:20px;
+               font-size:1.2em;
+               color:white;
+               border-radius: 0px 0px 10px 10px;
+               -moz-border-radius: 0px 0px 10px 10px;
+               -webkit-border-radius: 0px 0px 10px 10px;
+               border: 1px solid #a6a5a9;
+               background: #a6a5a9;
+               width:180px;
+               height:20px;
+               padding-left:1em;
+               padding-top:0.2em;
+               }
+            .orbeon .term-search-gp .xforms-input input{
+               border-radius: 15px 15px;
+               -moz-border-radius: 15px;
+               -webkit-border-radius: 15px;
+               border: 3px solid #e06e21;
+               width: 350px;
+               font-size: 1.8em;
+            }  
+            .orbeon .term-search-patient .xforms-input input{
+               border-radius: 15px 15px;
+               -moz-border-radius: 15px;
+               -webkit-border-radius: 15px;
+               border: 3px solid #e06e21;
+               width: 350px;
+               font-size: 1.8em;
+            } 
+            .orbeon .term-search-specialist .xforms-input input{
+               border-radius: 15px 15px;
+               -moz-border-radius: 15px;
+               -webkit-border-radius: 15px;
+               border: 3px solid #e06e21;
+               width: 350px;
+               font-size: 1.8em;
+            } 
+            
+        </xhtml:style>
+        <xhtml:title>
+         Demo - Eenheid van taal
+      </xhtml:title>
+        <xforms:model>
+         <!-- instance with logo -->
+            <xforms:instance id="logo">
+                <logo href="https://www.nictiz.nl/terminologiecentrum/snomed-ct-release-center">nictiz-nrc-50.png</logo>
+            </xforms:instance>
+         <!-- Variable with path to art-exist for use by form -->
+            <xxforms:variable name="art-exist" select="xxforms:property('art.exist.url')"/>
+         <!-- Variable with path to terminology-eXist used to pass to client as link for services (SNOMED, LOINC) -->
+            <xxforms:variable name="terminology-exist" select="xxforms:property('terminology.exist.url')"/>
+            <xxforms:variable name="terminology-external-exist" select="xxforms:property('terminology.external.exist.url')"/>
+         <!-- resources for internationalization -->
+            <xforms:instance id="resources-instance">
+                <dummy/>
+            </xforms:instance>
+         <!-- submission for loading resources -->
+            <xforms:submission id="get-resources-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-form-resources.xquery?packageRoot=terminology" replace="instance" instance="resources-instance" xxforms:readonly="true">
+                <xforms:message ev:event="xforms-submit-error" level="modal">
+                    A submission error occurred:<xforms:output value="event('error-type')"/>; Status: <xforms:output value="event('response-status-code')"/>; URI: <xforms:output value="event('resource-uri')"/>; Headers: <xforms:output value="event('response-headers')"/>; Body: <xforms:output value="event('response-body')"/>
+                </xforms:message>
+            </xforms:submission>
+         <!-- language -->
+            <xforms:instance id="language">
+                <language/>
+            </xforms:instance>
+         <!-- instance for selected concept -->
+            <xforms:instance id="concept-navigation">
+                <id/>
+            </xforms:instance>
+         <!-- action types user/system -->
+            <xforms:instance id="gp-action-type">
+                <type>system</type>
+            </xforms:instance>
+            <xforms:instance id="patient-action-type">
+                <type>user</type>
+            </xforms:instance>
+            <xforms:instance id="specialist-action-type">
+                <type>system</type>
+            </xforms:instance>
+         <!-- instance for selected concept -->
+            <xforms:instance id="gp-selected-concept">
+                <concept code="" conceptId=""/>
+            </xforms:instance>
+            <xforms:instance id="patient-selected-concept">
+                <concept conceptId=""/>
+            </xforms:instance>
+            <xforms:instance id="specialist-selected-concept">
+                <concept conceptId=""/>
+            </xforms:instance>
+            <xforms:instance id="gp-questionmark">
+                <mark/>
+            </xforms:instance>
+            <xforms:instance id="patient-questionmark">
+                <mark/>
+            </xforms:instance>
+            <xforms:instance id="specialist-questionmark">
+                <mark/>
+            </xforms:instance>
+         <!-- instance for context concept -->
+            <xforms:instance id="snomed-concept" xxforms:exclude-result-prefixes="#all">
+                <dummy/>
+            </xforms:instance>
+         <!-- submission for loading context concept -->
+            <xforms:submission id="get-gp-snomed-concept" serialization="none" method="get" resource="{$terminology-exist}/snomed/modules/get-snomed-concept.xquery?id={instance('gp-selected-concept')/@conceptId}" replace="instance" instance="snomed-concept">
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:delete ref="instance('icd10-concept')/*"/>
+                    <xforms:send submission="get-class"/>
+                </xforms:action>
+            </xforms:submission>
+            <xforms:submission id="get-patient-snomed-concept" serialization="none" method="get" resource="{$terminology-exist}/snomed/modules/get-snomed-concept.xquery?id={instance('patient-selected-concept')/@conceptId}" replace="instance" instance="snomed-concept">
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:delete ref="instance('icd10-concept')/*"/>
+                    <xforms:send submission="get-class"/>
+                </xforms:action>
+            </xforms:submission>
+            <xforms:submission id="get-specialist-snomed-concept" serialization="none" method="get" resource="{$terminology-exist}/snomed/modules/get-snomed-concept.xquery?id={instance('specialist-selected-concept')/@conceptId}" replace="instance" instance="snomed-concept">
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:delete ref="instance('icd10-concept')/*"/>
+                    <xforms:send submission="get-class"/>
+                </xforms:action>
+            </xforms:submission>
+            <xforms:submission id="get-class" serialization="none" method="get" resource="{$terminology-exist}/claml/RetrieveClass?classificationId=2.16.840.1.113883.6.3.2&amp;code={instance('snomed-concept')//complexMaps/map[@refsetId='447562003']/group/map[@mapPriority='1']/@mapTarget}" replace="instance" instance="icd10-concept"/>
+            
+            <!-- instance for ICD10 concept -->
+            <xforms:instance id="icd10-concept" xxforms:exclude-result-prefixes="#all">
+                <dummy/>
+            </xforms:instance>
+            
+         <!-- instance for icpc concept -->
+            <xforms:instance id="icpc-concept" xxforms:exclude-result-prefixes="#all">
+                <dummy/>
+            </xforms:instance>
+         <!-- submission for loading context concept -->
+            <xforms:submission id="get-icpc-concept" serialization="none" method="get" resource="{$terminology-exist}/nictiz-demo/modules/get-snomed-icpc-map.xquery?conceptId={instance('snomed-concept')/concept/@conceptId}" replace="instance" instance="icpc-concept">
+                <xforms:message ev:event="xforms-submit-error" level="modal">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            <xforms:submission id="get-icpc-concept-by-code" serialization="none" method="get" resource="{$terminology-exist}/nictiz-demo/modules/get-icpc-concept.xquery?code={instance('gp-selected-concept')/@code}" replace="instance" instance="icpc-concept">
+                <xforms:message ev:event="xforms-submit-error" level="modal">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            <!-- instance for description search string -->
+            <xforms:instance id="description-search-instance">
+                <root>
+                    <search/>
+                </root>
+            </xforms:instance>
+         <!-- instance for description itemset -->
+            <xforms:instance id="description-itemset-instance">
+                <result current="1" count="1">
+                    <description count="3" length="17" effectiveTime="20030731" conceptId="" caseSignificanceId="900000000000017005" type="pref" fullName="SNOMED CT Concept (SNOMED RT+CTV3)"/>
+                </result>
+            </xforms:instance>
+         <!-- instance for concept -->
+            <xforms:instance id="concept-instance">
+                <dummy/>
+            </xforms:instance>
+         <!-- submission for updating resultset -->
+            <xforms:submission id="update-descriptions" ref="instance('description-search-instance')" action="{$terminology-exist}/nictiz-demo/modules/patient-snomed-search.xquery?string={instance('description-search-instance')/search}&amp;toplevels={instance('selected-toplevels')}&amp;refsets={instance('selected-refsets')}" method="get" instance="description-itemset-instance" replace="instance"/>
+            <xforms:instance id="specialist-search-instance">
+                <root>
+                    <search/>
+                </root>
+            </xforms:instance>
+            <xforms:instance id="specialist-description-itemset">
+                <result current="1" count="1">
+                    <description count="3" length="17" effectiveTime="20030731" conceptId="" caseSignificanceId="900000000000017005" type="pref" fullName="SNOMED CT Concept (SNOMED RT+CTV3)"/>
+                </result>
+            </xforms:instance>
+
+         <!-- submission for updating specialist resultset -->
+            <xforms:submission id="update-specialist-descriptions" ref="instance('specialist-search-instance')" action="{$terminology-exist}/nictiz-demo/modules/specialist-snomed-search.xquery?string={instance('specialist-search-instance')/search}&amp;toplevels=404684003&amp;refsets={instance('selected-refsets')}" method="get" instance="specialist-description-itemset" replace="instance"/>
+
+         <!-- instance for description search string -->
+            <xforms:instance id="icpc-search-instance">
+                <root>
+                    <search/>
+                </root>
+            </xforms:instance>
+
+         <!-- instance for description itemset -->
+            <xforms:instance id="icpc-itemset-instance">
+                <result current="1" count="1">
+                    <description conceptId=""/>
+                </result>
+            </xforms:instance>
+            <xforms:submission id="update-icpc-descriptions" ref="instance('icpc-search-instance')" action="{$terminology-exist}/nictiz-demo/modules/search-icpc-description.xquery?string={instance('icpc-search-instance')/search}" method="get" instance="icpc-itemset-instance" replace="instance">
+                <xforms:message ev:event="xforms-submit-error" level="modal">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            <xforms:action ev:event="xforms-model-construct-done">
+                <xforms:send submission="get-resources-submission"/>
+                <xforms:setvalue ref="instance('language')" value="if (string-length(xxforms:get-session-attribute('language'))&gt;0) then (xxforms:get-session-attribute('language')) else (instance('resources-instance')//resources[1]/@xml:lang/string())"/>
+                <xforms:insert context="." origin="xxforms:set-session-attribute('language', instance('language'))"/>
+            </xforms:action>
+            <xforms:action ev:event="xforms-ready">
+                <xforms:setfocus control="patient-autocomplete"/>
+            </xforms:action>
+            <xxforms:variable name="resources" select="instance('resources-instance')//resources[1]"/>
+        </xforms:model>
+    </xhtml:head>
+    <xhtml:body>
+        <xhtml:table>
+            <xhtml:tr>
+                <xhtml:td class="term-table">
+               <!-- GP -->
+                    <xhtml:div class="term-gp">
+                        <fr:autocomplete ref="instance('gp-selected-concept')/@code" labelref="instance('gp-selected-concept')" id="gp-autocomplete" dynamic-itemset="true" max-results-displayed="20" show-suggestions-button="false" class="term-search-gp">
+                            <xforms:itemset nodeset="instance('icpc-itemset-instance')/description">
+                                <xforms:label ref="."/>
+                                <xforms:value ref="@code"/>
+                            </xforms:itemset>
+                            <xforms:action ev:event="DOMFocusIn">
+                                <xforms:setvalue ref="instance('gp-action-type')" value="'user'"/>
+                                <xforms:setvalue ref="instance('patient-action-type')" value="'system'"/>
+                                <xforms:setvalue ref="instance('specialist-action-type')" value="'system'"/>
+                                <xforms:setvalue ref="instance('specialist-selected-concept')/@conceptId" value="''"/>
+                                <xforms:setvalue ref="instance('specialist-search-instance')/search" value="''"/>
+                                <xforms:setvalue ref="instance('gp-selected-concept')/@code" value="''"/>
+                                <xforms:setvalue ref="instance('icpc-search-instance')/search" value="''"/>
+                                <xforms:setvalue ref="instance('patient-selected-concept')/@conceptId" value="''"/>
+                                <xforms:setvalue ref="instance('description-search-instance')/search" value="''"/>
+                                <xforms:setvalue ref="instance('patient-questionmark')" value="''"/>
+                                <xforms:setvalue ref="instance('gp-questionmark')" value="''"/>
+                                <xforms:setvalue ref="instance('specialist-questionmark')" value="''"/>
+                            </xforms:action>
+                            <xforms:action ev:event="fr-search-changed">
+                                <xforms:var name="search-value" value="event('fr-search-value')"/>
+                                <xforms:var name="make-suggestion" value="(string-length($search-value) &gt;= 4 and not(matches($search-value,'^[A-Z]|\s$|\s[a-z|0-9]$'))) or (string-length($search-value) &gt;= 2 and not(matches($search-value,'^[a-z]|\s$')))  or matches($search-value,'^[0-9]+')"/>
+                                <xforms:action if="$make-suggestion and not($search-value=instance('icpc-itemset-instance')/description)">
+                                    <xforms:setvalue ref="instance('icpc-search-instance')/search" value="$search-value"/>
+                                    <xforms:send submission="update-icpc-descriptions"/>
+                                </xforms:action>
+                                <xforms:action if="not($make-suggestion)">
+                                    <xforms:delete ref="instance('icpc-itemset-instance')/description"/>
+                                    <xforms:action if="instance('gp-action-type')='user'">
+                                        <xforms:setvalue ref="instance('specialist-selected-concept')/@conceptId" value="''"/>
+                                        <xforms:setvalue ref="instance('specialist-search-instance')/search" value="''"/>
+                                        <xforms:setvalue ref="instance('patient-selected-concept')/@conceptId" value="''"/>
+                                        <xforms:setvalue ref="instance('description-search-instance')/search" value="''"/>
+                                        <xforms:setvalue ref="instance('patient-questionmark')" value="''"/>
+                                        <xforms:setvalue ref="instance('gp-questionmark')" value="''"/>
+                                        <xforms:setvalue ref="instance('specialist-questionmark')" value="''"/>
+                                    </xforms:action>
+                                </xforms:action>
+                            </xforms:action>
+                            <xforms:action ev:event="xforms-value-changed">
+                                <xforms:action if="instance('gp-action-type')='user' and string-length(instance('icpc-search-instance')/search)&gt;1">
+                                    <xforms:setvalue ref="instance('gp-selected-concept')/@conceptId" value="instance('icpc-itemset-instance')/description[@code=instance('gp-selected-concept')/@code]/@conceptId"/>
+                                    <xforms:send submission="get-gp-snomed-concept"/>
+                                    <xforms:send submission="get-icpc-concept-by-code"/>
+<!--                           <xforms:setvalue ref="instance('patient-action-type')" value="'system'"/>
+                           <xforms:setvalue ref="instance('specialist-action-type')" value="'system'"/>-->
+                                    <xforms:setvalue ref="instance('description-search-instance')/search" value="''"/>
+                                    <xforms:setvalue ref="instance('specialist-search-instance')/search" value="''"/>
+                                    <xforms:dispatch event="DOMActivate" targetid="patient-autocomplete" name="fr-set-label">
+                                        <xforms:property name="label" select="instance('snomed-concept')//desc[@languageRefsetId='15551000146102'][@type='pref']"/>
+                                    </xforms:dispatch>
+                                    
+                                    <xforms:action if="not(instance('snomed-concept')//desc[@languageRefsetId='15551000146102'][@type='pref'])">
+                                        <xforms:setvalue ref="instance('patient-questionmark')" value="'?'"/>
+                                    </xforms:action>
+                                    <xforms:action if="instance('snomed-concept')//desc[@languageRefsetId='15551000146102'][@type='pref']">
+                                        <xforms:setvalue ref="instance('patient-questionmark')" value="''"/>
+                                    </xforms:action>
+                                    <xforms:action if="not(instance('snomed-concept')//desc[@languageRefsetId='31000146106'][@type='pref'])">
+                                        <xforms:setvalue ref="instance('specialist-questionmark')" value="'?'"/>
+                                    </xforms:action>
+                                    <xforms:action if="instance('snomed-concept')//desc[@languageRefsetId='31000146106'][@type='pref']">
+                                        <xforms:setvalue ref="instance('specialist-questionmark')" value="''"/>
+                                    </xforms:action>
+                                    <xforms:dispatch event="DOMActivate" targetid="specialist-autocomplete" name="fr-set-label">
+                                        <xforms:property name="label" select="instance('snomed-concept')//desc[@languageRefsetId='31000146106'][@type='pref']"/>
+                                    </xforms:dispatch>
+                                </xforms:action>
+<!--                        <xforms:action if="instance('gp-action-type')='system'">
+                           <xforms:setvalue ref="instance('gp-action-type')" value="'user'"/>
+                        </xforms:action>-->
+                            </xforms:action>
+                            <xforms:label/>
+                        </fr:autocomplete>
+                        <xhtml:span class="term-code">
+                            NHG: <xforms:output ref="instance('gp-selected-concept')/@code"/>
+                        </xhtml:span>
+                    </xhtml:div>
+                    <xhtml:div class="gp-question">
+                        <xforms:output ref="instance('gp-questionmark')"/>
+                    </xhtml:div>
+               <!-- Patient -->
+                    <xhtml:div class="term-patient">
+                        <fr:autocomplete ref="instance('patient-selected-concept')/@conceptId" labelref="instance('patient-selected-concept')" id="patient-autocomplete" dynamic-itemset="true" max-results-displayed="20" show-suggestions-button="false" class="term-search-patient">
+                            <xforms:itemset nodeset="instance('description-itemset-instance')/description">
+                                <xforms:label ref="."/>
+                                <xforms:value ref="@conceptId"/>
+                            </xforms:itemset>
+                            <xforms:action ev:event="DOMFocusIn">
+                                <xforms:setvalue ref="instance('gp-action-type')" value="'system'"/>
+                                <xforms:setvalue ref="instance('patient-action-type')" value="'user'"/>
+                                <xforms:setvalue ref="instance('specialist-action-type')" value="'system'"/>
+                                <xforms:setvalue ref="instance('specialist-selected-concept')/@conceptId" value="''"/>
+                                <xforms:setvalue ref="instance('specialist-search-instance')/search" value="''"/>
+                                <xforms:setvalue ref="instance('gp-selected-concept')/@code" value="''"/>
+                                <xforms:setvalue ref="instance('icpc-search-instance')/search" value="''"/>
+                                <xforms:setvalue ref="instance('patient-selected-concept')/@conceptId" value="''"/>
+                                <xforms:setvalue ref="instance('description-search-instance')/search" value="''"/>
+                                <xforms:setvalue ref="instance('patient-questionmark')" value="''"/>
+                                <xforms:setvalue ref="instance('gp-questionmark')" value="''"/>
+                                <xforms:setvalue ref="instance('specialist-questionmark')" value="''"/>
+                            </xforms:action>
+                            <xforms:action ev:event="fr-search-changed">
+                                <xforms:var name="search-value" value="event('fr-search-value')"/>
+                                <xforms:var name="make-suggestion" value="(string-length($search-value) &gt;= 4 and not(matches($search-value,'^[A-Z]|\s$|\s[a-z|0-9]$'))) or (string-length($search-value) &gt;= 2 and not(matches($search-value,'^[a-z]|\s$')))  or matches($search-value,'^[0-9]+')"/>
+                                <xforms:action if="$make-suggestion">
+                                    <xforms:setvalue ref="instance('description-search-instance')/search" value="$search-value"/>
+                                    <xforms:send submission="update-descriptions"/>
+                                </xforms:action>
+                                <xforms:action if="not($make-suggestion)">
+                                    <xforms:delete ref="instance('description-itemset-instance')/description"/>
+<!--                           <xforms:setvalue ref="instance('patient-action-type')" value="'user'"/>-->
+                                    <xforms:action if="instance('patient-action-type')='user'">
+                                        <xforms:setvalue ref="instance('specialist-selected-concept')/@conceptId" value="''"/>
+                                        <xforms:setvalue ref="instance('specialist-search-instance')/search" value="''"/>
+                                        <xforms:setvalue ref="instance('gp-selected-concept')/@code" value="''"/>
+                                        <xforms:setvalue ref="instance('icpc-search-instance')/search" value="''"/>
+                                        <xforms:setvalue ref="instance('patient-questionmark')" value="''"/>
+                                        <xforms:setvalue ref="instance('gp-questionmark')" value="''"/>
+                                        <xforms:setvalue ref="instance('specialist-questionmark')" value="''"/>
+                                    </xforms:action>
+                                </xforms:action>
+                            </xforms:action>
+                            <xforms:action ev:event="xforms-value-changed">
+                                <xforms:action if="instance('patient-action-type')='user' and string-length(instance('description-search-instance')/search)&gt;1">
+                                    <xforms:send submission="get-patient-snomed-concept"/>
+<!--                           <xforms:setvalue ref="instance('gp-action-type')" value="'system'"/>
+                           <xforms:setvalue ref="instance('specialist-action-type')" value="'system'"/>-->
+                                    <xforms:setvalue ref="instance('icpc-search-instance')/search" value="''"/>
+                                    <xforms:setvalue ref="instance('specialist-search-instance')/search" value="''"/>
+                                    <xforms:action if="not(instance('snomed-concept')//desc[@languageRefsetId='31000146106'][@type='pref'])">
+                                        <xforms:setvalue ref="instance('specialist-questionmark')" value="'?'"/>
+                                    </xforms:action>
+                                    <xforms:action if="instance('snomed-concept')//desc[@languageRefsetId='31000146106'][@type='pref']">
+                                        <xforms:setvalue ref="instance('specialist-questionmark')" value="''"/>
+                                    </xforms:action>
+                                    <xforms:dispatch event="DOMActivate" targetid="specialist-autocomplete" name="fr-set-label">
+                                        <xforms:property name="label" select="instance('snomed-concept')//desc[@languageRefsetId='31000146106'][@type='pref']"/>
+                                    </xforms:dispatch>
+                                    <xforms:delete ref="instance('icpc-concept')/desc"/>
+                                    <xforms:send submission="get-icpc-concept"/>
+                                    <xforms:dispatch event="DOMActivate" targetid="gp-autocomplete" name="fr-set-label">
+                                        <xforms:property name="label" select="instance('icpc-concept')/desc"/>
+                                    </xforms:dispatch>
+                                    <xforms:action if="not(instance('icpc-concept')/desc)">
+                                        <xforms:setvalue ref="instance('gp-questionmark')" value="'?'"/>
+                                    </xforms:action>
+                                    <xforms:action if="instance('icpc-concept')/desc">
+                                        <xforms:setvalue ref="instance('gp-questionmark')" value="''"/>
+                                    </xforms:action>
+                                </xforms:action>
+<!--                        <xforms:action if="instance('patient-action-type')='system'">
+                           <xforms:setvalue ref="instance('patient-action-type')" value="'user'"/>
+                        </xforms:action>-->
+                            </xforms:action>
+                            <xforms:label/>
+                        </fr:autocomplete>
+                    </xhtml:div>
+                    <xhtml:div class="patient-question">
+                        <xforms:output ref="instance('patient-questionmark')"/>
+                    </xhtml:div>
+               <!-- Specialist -->
+                    <xhtml:div class="term-specialist">
+                        <fr:autocomplete ref="instance('specialist-selected-concept')/@conceptId" labelref="instance('specialist-selected-concept')" id="specialist-autocomplete" dynamic-itemset="true" max-results-displayed="20" show-suggestions-button="false" class="term-search-specialist">
+                            <xforms:itemset nodeset="instance('specialist-description-itemset')/description">
+                                <xforms:label ref="."/>
+                                <xforms:value ref="@conceptId"/>
+                            </xforms:itemset>
+                            <xforms:action ev:event="DOMFocusIn">
+                                <xforms:setvalue ref="instance('gp-action-type')" value="'system'"/>
+                                <xforms:setvalue ref="instance('patient-action-type')" value="'system'"/>
+                                <xforms:setvalue ref="instance('specialist-action-type')" value="'user'"/>
+                                <xforms:setvalue ref="instance('specialist-selected-concept')/@conceptId" value="''"/>
+                                <xforms:setvalue ref="instance('specialist-search-instance')/search" value="''"/>
+                                <xforms:setvalue ref="instance('gp-selected-concept')/@code" value="''"/>
+                                <xforms:setvalue ref="instance('icpc-search-instance')/search" value="''"/>
+                                <xforms:setvalue ref="instance('patient-selected-concept')/@conceptId" value="''"/>
+                                <xforms:setvalue ref="instance('description-search-instance')/search" value="''"/>
+                                <xforms:setvalue ref="instance('patient-questionmark')" value="''"/>
+                                <xforms:setvalue ref="instance('gp-questionmark')" value="''"/>
+                                <xforms:setvalue ref="instance('specialist-questionmark')" value="''"/>
+                            </xforms:action>
+                            <xforms:action ev:event="fr-search-changed">
+                                <xforms:var name="search-value" value="event('fr-search-value')"/>
+                                <xforms:var name="make-suggestion" value="(string-length($search-value) &gt;= 4 and not(matches($search-value,'^[A-Z]|\s$|\s[a-z|0-9]$'))) or (string-length($search-value) &gt;= 2 and not(matches($search-value,'^[a-z]|\s$')))  or matches($search-value,'^[0-9]+')"/>
+                                <xforms:action if="$make-suggestion">
+                                    <xforms:setvalue ref="instance('specialist-search-instance')/search" value="$search-value"/>
+                                    <xforms:send submission="update-specialist-descriptions"/>
+                                </xforms:action>
+                                <xforms:action if="not($make-suggestion)">
+                                    <xforms:delete ref="instance('specialist-description-itemset')/description"/>
+                                    <xforms:delete ref="instance('snomed-concept')/concept"/>
+                                    <xforms:delete ref="instance('icd10-concept')/*"/>
+<!--                           <xforms:setvalue ref="instance('specialist-action-type')" value="'user'"/>-->
+                                    <xforms:action if="instance('specialist-action-type')='user'">
+                                        <xforms:setvalue ref="instance('patient-selected-concept')/@conceptId" value="''"/>
+                                        <xforms:setvalue ref="instance('description-search-instance')/search" value="''"/>
+                                        <xforms:setvalue ref="instance('gp-selected-concept')/@code" value="''"/>
+                                        <xforms:setvalue ref="instance('icpc-search-instance')/search" value="''"/>
+                                        <xforms:setvalue ref="instance('patient-questionmark')" value="''"/>
+                                        <xforms:setvalue ref="instance('gp-questionmark')" value="''"/>
+                                        <xforms:setvalue ref="instance('specialist-questionmark')" value="''"/>
+                                    </xforms:action>
+                                </xforms:action>
+                            </xforms:action>
+                            <xforms:action ev:event="xforms-value-changed">
+                                <xforms:action if="instance('specialist-action-type')='user' and string-length(instance('specialist-search-instance')/search)&gt;1">
+                                    <xforms:send submission="get-specialist-snomed-concept"/>
+<!--                           <xforms:setvalue ref="instance('gp-action-type')" value="'system'"/>
+                           <xforms:setvalue ref="instance('patient-action-type')" value="'system'"/>-->
+                                    <xforms:setvalue ref="instance('icpc-search-instance')/search" value="''"/>
+                                    <xforms:setvalue ref="instance('description-search-instance')/search" value="''"/>
+                                    <xforms:dispatch event="DOMActivate" targetid="patient-autocomplete" name="fr-set-label">
+                                        <xforms:property name="label" select="instance('snomed-concept')//desc[@languageRefsetId='15551000146102'][@type='pref']"/>
+                                    </xforms:dispatch>
+                                    <xforms:action if="not(instance('snomed-concept')//desc[@languageRefsetId='15551000146102'][@type='pref'])">
+                                        <xforms:setvalue ref="instance('patient-questionmark')" value="'?'"/>
+                                    </xforms:action>
+                                    <xforms:action if="instance('snomed-concept')//desc[@languageRefsetId='15551000146102'][@type='pref']">
+                                        <xforms:setvalue ref="instance('patient-questionmark')" value="''"/>
+                                    </xforms:action>
+                                    <xforms:delete ref="instance('icpc-concept')/desc"/>
+                                    <xforms:send submission="get-icpc-concept"/>
+                                    <xforms:dispatch event="DOMActivate" targetid="gp-autocomplete" name="fr-set-label">
+                                        <xforms:property name="label" select="instance('icpc-concept')/desc"/>
+                                    </xforms:dispatch>
+                                    <xforms:action if="not(instance('icpc-concept')/desc)">
+                                        <xforms:setvalue ref="instance('gp-questionmark')" value="'?'"/>
+                                    </xforms:action>
+                                    <xforms:action if="instance('icpc-concept')/desc">
+                                        <xforms:setvalue ref="instance('gp-questionmark')" value="''"/>
+                                    </xforms:action>
+                                </xforms:action>
+<!--                        <xforms:action if="instance('specialist-action-type')='system'">
+                           <xforms:setvalue ref="instance('specialist-action-type')" value="'user'"/>
+                        </xforms:action>-->
+                            </xforms:action>
+                            <xforms:label/>
+                        </fr:autocomplete>
+                        <xhtml:span class="term-{if(string-length(instance('icd10-concept')/Rubric[@kind='preferred']/Label)&gt; 30) then 'bigicd10code' else 'icd10code'}">
+                            ICD-10: <xforms:output ref="instance('snomed-concept')//complexMaps/map[@refsetId='447562003']/group/map[@mapPriority='1']/@mapTarget"/> <xforms:output ref="instance('icd10-concept')/Rubric[@kind='preferred']/Label"/>
+                        </xhtml:span>
+                    </xhtml:div>
+                    <xhtml:div class="specialist-question">
+                        <xforms:output ref="instance('specialist-questionmark')"/>
+                    </xhtml:div>
+                </xhtml:td>
+            </xhtml:tr>
+        </xhtml:table>
+    </xhtml:body>
+</xhtml:html>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project default="xar" name="hl7_CDAr2">
+    <property name="project.title" value="HL7 - CDA Release 2 XML-materials"/>
+    <property name="project.version" value="1.4.12"/>
+    <property name="project.abbrev" value="hl7_CDAr2"/>
+    <property name="project.app" value="hl7_CDAr2"/>
+    <property name="project.uri" value="http://art-decor.org/ns/hl7/CDAr2"/>
+    <!-- This version relates to the version that the zip will be published under for HL7 -->
+    <property name="publish.version" value="4.1.0-beta.2"/>
+    <property name="build.dir" value="build"/>
+    
+    <target name="xar">
+        <!--<echo message="First rebuild index.html and zip files"/>
+        <antcall target="publish"/>-->
+        
+        <mkdir dir="${build.dir}"/>
+        <copy file="expath-pkg.xml.tmpl" tofile="expath-pkg.xml" filtering="true" overwrite="true">
+            <filterset>
+                <filter token="project.title" value="${project.title}"/>
+                <filter token="project.version" value="${project.version}"/>
+                <filter token="project.abbrev" value="${project.abbrev}"/>
+                <filter token="project.uri" value="${project.uri}"/>
+            </filterset>
+        </copy>
+        <zip basedir="." destfile="${build.dir}/${project.app}-${project.version}.xar" excludes="${build.dir}/* expath-pkg.xml.tmpl"/>
+    </target>
+    
+    <!-- This part is only to facilitate publication maintenance of the CDA XSL and has nothing to do with ART-DECOR per se -->
+    <property name="publish.temp" value="CDA"/>
+    <target name="publish">
+        <antcall target="buildindex"/>
+        
+        <echo message="Package contents in zips"/>
+        <mkdir dir="${publish.temp}"/>
+        <copy overwrite="true" todir="${publish.temp}">
+            <fileset dir="." includes="coreschemas/** css/** examples/** schemas/** xsl/** index.html"/>
+        </copy>
+        <zip basedir="${publish.temp}" destfile="${publish.temp}.zip"/>
+        <zip basedir="xsl" destfile="Sample_CDA_Style_Sheet-${publish.version}.zip"/>
+        <delete dir="${publish.temp}"/>
+    </target>
+    
+    <target name="buildindex">
+        <echo message="Building index.html: note you need to have tclsh installed"/>
+        <exec executable="tclsh" dir="." failifexecutionfails="false">
+            <arg file="./gendir.tcl"/>
+            <arg value="Sample_CDA_Style_Sheet-${publish.version}.zip"/>
+        </exec>
+    </target>
+</project>

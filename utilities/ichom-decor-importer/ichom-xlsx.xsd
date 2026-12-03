@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+    <xs:element name="xlsx">
+        <xs:annotation>
+            <xs:documentation>Root element. The exact element does not matter for the transform, but an XML Schema need to know the exact name in order to validate</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="row" type="rowType" minOccurs="0" maxOccurs="unbounded">
+                    <xs:unique name="col-name-unique">
+                        <xs:annotation>
+                            <xs:documentation>Column names SHALL be unique</xs:documentation>
+                        </xs:annotation>
+                        <xs:selector xpath="col"/>
+                        <xs:field xpath="@name"/>
+                    </xs:unique>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="exportDate" type="xs:dateTime">
+                <xs:annotation>
+                    <xs:documentation>Date the export was created. Format is ISO 8601 YYYY-MM-DDTHH:mm:SS+ZZ:zz</xs:documentation>
+                </xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="exportUser" type="xs:string">
+                <xs:annotation>
+                    <xs:documentation>User that did the export</xs:documentation>
+                </xs:annotation>
+            </xs:attribute>
+            <xs:attribute name="version" type="xs:string">
+                <xs:annotation>
+                    <xs:documentation>Version of the term structure</xs:documentation>
+                </xs:annotation>
+            </xs:attribute>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:complexType name="rowType">
+        <xs:annotation>
+            <xs:documentation>A row in the spreadsheet</xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="col" type="colType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:complexType name="colType" mixed="true">
+        <xs:annotation>
+            <xs:documentation>A named column or cell in the spreadsheet. Cell data is contained</xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:any namespace="##any" minOccurs="0" maxOccurs="unbounded" processContents="skip"/>
+        </xs:sequence>
+        <xs:attribute name="name" type="xs:string">
+            <xs:annotation>
+                <xs:documentation>Name of the column in the spreadsheet</xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+    </xs:complexType>
+</xs:schema>

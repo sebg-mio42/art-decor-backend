@@ -1,0 +1,279 @@
+<?xml-model href="https://assets.art-decor.org/ADAR/rv/DECOR.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<?xml-stylesheet type="text/xsl" href="https://assets.art-decor.org/ADAR/rv/DECOR2schematron.xsl"?>
+<decor xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://assets.art-decor.org/ADAR/rv/DECOR.xsd">
+    <project id="2.16.840.1.113883.3.1937.99.60.15" prefix="demo15-" experimental="true" defaultLanguage="en-US">
+        <name language="en-US" lastTranslated="2025-04-04T13:17:10">Demo 15: Use of Transaction Building Blocks (TBB)</name>
+        <desc language="en-US" lastTranslated="2025-04-04T13:17:10">This is a demo project with examples of Use of Transaction Building Blocks (TBB).</desc>
+        <copyright years="2026-" by="The ART-DECOR Expert Group" logo="art-decor-logo2.png" type="author">
+            <addrLine>The ART-DECOR Expert Group</addrLine>
+            <addrLine type="email">info@art-decor.org</addrLine>
+            <addrLine type="email">contact@art-decor.org</addrLine>
+            <addrLine type="uri">https://art-decor.org</addrLine>
+            <addrLine type="linkedin">https://www.linkedin.com/company/art-decor-org</addrLine>
+        </copyright>
+        <copyright years="2025-" by="ART-DECOR Open Tools GmbH" logo="art-decor-open-tools.jpg" type="reviewer">
+            <addrLine>ART-DECOR Open Tools GmbH</addrLine>
+            <addrLine type="email">info@art-decor-open-tools.net</addrLine>
+            <addrLine type="uri">https://art-decor-open-tools.net</addrLine>
+            <addrLine type="linkedin">https://www.linkedin.com/company/art-decor-open-tools</addrLine>
+        </copyright>
+        <author id="1" username="admin" notifier="off">Admin</author>
+        <author id="2" username="kai" email="info@kheitmann.de" notifier="on" effectiveDate="2025-03-27T19:06:39">dr Kai Heitmann</author>
+        <reference url="https://examples.art-decor.pub/demo15/"/>
+        <restURI for="FHIR" format="4.0">https://art-decor.org/fhir/4.0/</restURI>
+        <version date="2026-02-25T18:37:11" by="dr Kai Heitmann">
+            <desc language="en-US">Project created</desc>
+        </version>
+    </project>
+    <datasets>
+        <dataset id="2.16.840.1.113883.3.1937.99.60.15.1.1" effectiveDate="2026-01-03T00:00:00" statusCode="draft" versionLabel="v1" lastModifiedDate="2023-02-22T21:49:54">
+            <name language="en-US" lastTranslated="2023-02-22T15:42:51">Patient</name>
+            <desc language="en-US" lastTranslated="2023-02-22T15:42:51">Decor Demo 10 dataset: Patient</desc>
+            <concept id="2.16.840.1.113883.3.1937.99.60.15.2.11" effectiveDate="2026-01-03T00:00:00" statusCode="draft" type="group" lastModifiedDate="2023-02-22T21:49:54">
+                <name language="en-US" lastTranslated="2023-02-22T15:42:35">Patient</name>
+                <desc language="en-US" lastTranslated="2023-02-22T15:42:35"><p>Patient as a Person</p></desc>
+                <concept id="2.16.840.1.113883.3.1937.99.60.15.2.31" type="item" statusCode="draft" effectiveDate="2026-01-03T00:00:00">
+                    <name language="en-US">Name</name>
+                    <desc language="en-US">Name of the person, handled here as a simple string only</desc>
+                    <valueDomain type="string"/>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.15.2.30" type="item" statusCode="draft" effectiveDate="2026-01-03T00:00:00">
+                    <name language="en-US">Date of birth</name>
+                    <desc language="en-US">Date of birth of the person</desc>
+                    <valueDomain type="date"/>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.15.2.40" effectiveDate="2026-01-03T00:00:00" statusCode="draft" type="item" lastModifiedDate="2023-02-22T15:43:15">
+                    <name language="en-US" lastTranslated="2026-02-22T22:58:58">Gender</name>
+                    <desc language="en-US" lastTranslated="2026-02-22T22:58:58">Gender of the person, administraive and only a subset of choices here</desc>
+                    <valueDomain type="code">
+                        <conceptList id="2.16.840.1.113883.3.1937.99.60.15.2.40.20260103000000.0">
+                            <concept id="2.16.840.1.113883.3.1937.99.60.15.2.40.20260103000000.1" exception="false">
+                                <name language="en-US" lastTranslated="2026-02-22T22:59:37">male</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.60.15.2.40.20260103000000.2" exception="false">
+                                <name language="en-US" lastTranslated="2026-02-22T22:59:37">female</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.60.15.2.40.20260103000000.3" exception="false">
+                                <name language="en-US" lastTranslated="2026-02-22T22:59:37">divers</name>
+                            </concept>
+                        </conceptList>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.15.2.20" effectiveDate="2026-01-03T00:00:00" statusCode="draft" type="item" lastModifiedDate="2023-02-22T15:42:51">
+                    <name language="en-US" lastTranslated="2023-02-22T15:42:51">National Patient Identifier</name>
+                    <desc language="en-US" lastTranslated="2023-02-22T15:42:51">National Patient Identifier</desc>
+                    <valueDomain type="identifier"/>
+                </concept>
+            </concept>
+        </dataset>
+        <dataset id="2.16.840.1.113883.3.1937.99.60.15.1.2" effectiveDate="2026-01-03T00:00:00" statusCode="draft" lastModifiedDate="2026-02-25T19:29:18">
+            <name language="en-US">Vital Signs</name>
+            <desc language="en-US" lastTranslated="2026-02-25T19:29:18"><p>Decor Demo 10 dataset: Vital Signs, actually only two, for simplicity reasons.</p><p>It has two main groups:</p><ul><li><p>one for a rudimentary set of patient demographic data</p></li><li><p>one for a minimal set of vital signs, body weight, and heart rate</p></li></ul></desc>
+            <concept id="2.16.840.1.113883.3.1937.99.60.15.2.85" effectiveDate="2023-02-22T15:55:02" statusCode="draft" lastModifiedDate="2023-02-22T15:55:19">
+                <contains ref="2.16.840.1.113883.3.1937.99.60.15.2.11" flexibility="2026-01-03T00:00:00"/>
+            </concept>
+            <concept id="2.16.840.1.113883.3.1937.99.60.15.2.3" type="group" statusCode="draft" effectiveDate="2026-01-03T00:00:00" lastModifiedDate="2023-02-22T15:55:19">
+                <name language="en-US">Vital Signs</name>
+                <desc language="en-US">Set of Vital Signs to be used in the demo project</desc>
+                <concept id="2.16.840.1.113883.3.1937.99.60.15.2.80" effectiveDate="2026-01-03T00:00:00" statusCode="draft" type="item" lastModifiedDate="2026-06-27T18:00:10">
+                    <name language="en-US" lastTranslated="2026-06-27T18:00:10">Date</name>
+                    <desc language="en-US" lastTranslated="2026-06-27T18:00:10">Date when the measurement took place</desc>
+                    <operationalization language="en-US" lastTranslated="2026-06-27T18:00:10"><p>This shall be the dat when the measurement was performed, (not when documented).</p></operationalization>
+                    <valueDomain type="datetime"/>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.15.2.81" type="item" statusCode="draft" effectiveDate="2026-01-03T00:00:00">
+                    <name language="en-US">Body weight</name>
+                    <desc language="en-US">Body weight, measured in kg</desc>
+                    <valueDomain type="quantity">
+                        <property unit="kg"/>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.15.2.82" effectiveDate="2026-01-03T00:00:00" type="item" statusCode="draft">
+                    <name language="en-US">Heart rate</name>
+                    <desc language="en-US">Heart rate</desc>
+                    <valueDomain type="quantity">
+                        <property unit="/min"/>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.15.2.84" effectiveDate="2026-02-28T10:33:46" statusCode="draft" type="item" lastModifiedDate="2026-06-28T10:38:13">
+                    <name language="en-US" lastTranslated="2026-06-28T10:36:04">Pulse Regularity</name>
+                    <desc language="en-US" lastTranslated="2026-06-28T10:36:04"><p>Pulse rhythm regularity</p></desc>
+                    <operationalization language="en-US" lastTranslated="2026-02-28T10:38:13"><p>Place the tips of your first and second finger on the inside of the patient's wrist. Press gently against the pulse. Take your time to note any irregularities in strength or rhythm. If the pulse is regular and strong, <strong>measure the pulse for 30 seconds</strong>.</p></operationalization>
+                    <valueDomain type="code">
+                        <conceptList id="2.16.840.1.113883.3.1937.99.60.15.2.84.20260228103346.0">
+                            <concept id="2.16.840.1.113883.3.1937.99.60.15.2.84.20260228103346.1" exception="false">
+                                <name language="en-US" lastTranslated="2026-02-28T10:38:13">regular</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.60.15.2.84.20260228103346.2" exception="false">
+                                <name language="en-US" lastTranslated="2026-02-28T10:38:13">irregular</name>
+                            </concept>
+                        </conceptList>
+                    </valueDomain>
+                </concept>
+            </concept>
+        </dataset>
+    </datasets>
+    <scenarios>
+        <actors>
+            <actor id="2.16.840.1.113883.3.1937.99.60.15.7.1" type="person">
+                <name language="en-US">Patient</name>
+                <desc language="en-US">Patient performing the vital signs mesurement</desc>
+            </actor>
+            <actor id="2.16.840.1.113883.3.1937.99.60.15.7.2" type="person">
+                <name language="en-US">Gynecologist</name>
+                <desc language="en-US">Gynecologist performing the estimation of the delivery date</desc>
+            </actor>
+        </actors>
+        <scenario id="2.16.840.1.113883.3.1937.99.60.15.3.1" effectiveDate="2026-02-16T00:00:00" statusCode="draft" lastModifiedDate="2026-02-25T19:31:30">
+            <name language="en-US">Vital Signs</name>
+            <transaction id="2.16.840.1.113883.3.1937.99.60.15.4.1" effectiveDate="2026-02-16T00:00:00" statusCode="draft" type="group" lastModifiedDate="2026-02-25T19:30:14">
+                <name language="en-US" lastTranslated="2026-02-16T16:38:59">Daily Recording of base Vital Signs</name>
+                <trigger language="en-US" lastTranslated="2026-02-16T16:41:54"><p>Done daily around noon.</p></trigger>
+                <transaction id="2.16.840.1.113883.3.1937.99.60.15.4.2" effectiveDate="2026-02-16T00:00:00" statusCode="draft" type="stationary" label="recordvitalsigns" model="POCD_MT000040" lastModifiedDate="2026-02-25T19:30:14">
+                    <name language="en-US" lastTranslated="2026-02-16T16:38:59">Vital Signs Measurement</name>
+                    <desc language="en-US" lastTranslated="2026-02-16T17:03:25"><p>This is a single measurement of Vitals Signs, recorded in the APP of the patient, done daily, preferably at noon. This scenario does not contain a patient as it is used as a list of measurement in the patient's own and customised APP.</p><p>This scenario make use of the scenario <a
+                                href="sc::2.16.840.1.113883.3.1937.99.60.15.4.8/2023-02-23T00:00:00" class="__artdecor__a__inline__artifact __artdecor_sc" onclick="event.stopPropagation(); event.preventDefault(); return">Patient (typical)</a> which is designed as a Transaction Build Block that determines all elements from that scenario, taken over without any override.</p></desc>
+                    <trigger language="en-US" lastTranslated="2026-02-16T16:39:47"><p>Shall be done every day around noon, the doctor said.</p></trigger>
+                    <actors>
+                        <actor id="2.16.840.1.113883.3.1937.99.60.15.7.1" role="stationary"/>
+                    </actors>
+                    <representingTemplate sourceDataset="2.16.840.1.113883.3.1937.99.60.15.1.2" sourceDatasetFlexibility="2026-01-03T00:00:00">
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.85" flexibility="2023-02-22T15:55:02">
+                            <containedTransaction ref="2.16.840.1.113883.3.1937.99.60.15.4.8" flexibility="2023-02-23T00:00:00">
+                                <containedConcept ref="2.16.840.1.113883.3.1937.99.60.15.2.11" flexibility="2026-01-03T00:00:00"/>
+                            </containedTransaction>
+                        </concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.3" flexibility="2026-01-03T00:00:00" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R">
+                            <!--group 3 :: Vital Signs-->
+                        </concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.80" flexibility="2026-01-03T00:00:00" conformance="C">
+                            <!--item 80 :: Date-->
+                            <condition minimumMultiplicity="1" maximumMultiplicity="1" conformance="R" isMandatory="false">
+                                <desc language="en-US" lastTranslated="2026-02-17T11:11:17">If you know what the date is</desc>
+                            </condition>
+                            <condition minimumMultiplicity="0" maximumMultiplicity="0" conformance="NP" isMandatory="false">
+                                <desc language="en-US" lastTranslated="2026-02-17T11:11:17">Otherwise</desc>
+                            </condition>
+                        </concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.81" flexibility="2026-01-03T00:00:00" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R">
+                            <!--item 81 :: Body weight-->
+                        </concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.82" flexibility="2026-01-03T00:00:00" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R">
+                            <!--item 82 :: Heart rate-->
+                        </concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.84" flexibility="2026-02-28T10:33:46" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R">
+                            <!--item 84 :: Pulse Regularity-->
+                        </concept>
+                    </representingTemplate>
+                </transaction>
+            </transaction>
+            <transaction id="2.16.840.1.113883.3.1937.99.60.15.4.3" effectiveDate="2026-02-16T00:00:00" statusCode="draft" type="group" lastModifiedDate="2026-02-25T19:31:30">
+                <name language="en-US" lastTranslated="2026-02-16T16:38:59">Base Vital Signs Report</name>
+                <desc language="en-US" lastTranslated="2026-02-16T16:38:59">Base Vital Signs Report</desc>
+                <trigger language="en-US" lastTranslated="2026-02-16T16:41:54"><p>Done daily around noon.</p></trigger>
+                <transaction id="2.16.840.1.113883.3.1937.99.60.15.4.4" effectiveDate="2026-02-16T00:00:00" statusCode="draft" type="stationary" label="reportvitalsigns" model="POCD_MT000040" lastModifiedDate="2026-02-25T19:31:30">
+                    <name language="en-US" lastTranslated="2026-02-16T16:38:59">Vital Signs Report</name>
+                    <desc language="en-US" lastTranslated="2026-02-16T16:38:59"><p>Once a week or so a patient may send his Vital Signs Report. It contains himself as the mandatory patient information and a set of vital signs collected during the week.</p><p>This scenario make use of the scenario <a href="sc::2.16.840.1.113883.3.1937.99.60.15.4.8/2023-02-23T00:00:00"
+                                class="__artdecor__a__inline__artifact __artdecor_sc" onclick="event.stopPropagation(); event.preventDefault(); return">Patient (typical)</a> which is designed as a Transaction Build Block that determines all elements from that scenario, taken over without override of the "Patient" group as data about the patient him/herself is mandatory here.</p></desc>
+                    <trigger language="en-US" lastTranslated="2026-02-16T16:39:47"><p>Shall be done every day around noon, the doctor said.</p></trigger>
+                    <actors>
+                        <actor id="2.16.840.1.113883.3.1937.99.60.15.7.1" role="stationary"/>
+                    </actors>
+                    <representingTemplate sourceDataset="2.16.840.1.113883.3.1937.99.60.15.1.2" sourceDatasetFlexibility="2026-01-03T00:00:00">
+                        <!--group 85 :: Patient-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.85" flexibility="2023-02-22T15:55:02">
+                            <containedTransaction ref="2.16.840.1.113883.3.1937.99.60.15.4.8" flexibility="2023-02-23T00:00:00">
+                                <containedConcept ref="2.16.840.1.113883.3.1937.99.60.15.2.11" flexibility="2026-01-03T00:00:00" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R" isMandatory="true"/>
+                            </containedTransaction>
+                        </concept>
+                        <!--group 3 :: Vital Signs-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.3" flexibility="2026-01-03T00:00:00" minimumMultiplicity="1" maximumMultiplicity="*" conformance="R"/>
+                        <!--item 80 :: Date-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.80" flexibility="2026-01-03T00:00:00" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R"/>
+                        <!--item 81 :: Body weight-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.81" flexibility="2026-01-03T00:00:00" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R"/>
+                        <!--item 82 :: Heart rate-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.82" flexibility="2026-01-03T00:00:00" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R"/>
+                        <!--item 84 :: Pulse Regularity-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.84" flexibility="2026-02-28T10:33:46" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R"/>
+                    </representingTemplate>
+                </transaction>
+            </transaction>
+        </scenario>
+        <scenario id="2.16.840.1.113883.3.1937.99.60.15.3.3" effectiveDate="2023-02-23T00:00:00" statusCode="draft" lastModifiedDate="2026-02-25T19:28:39">
+            <name language="en-US">Patient</name>
+            <desc language="en-US" lastTranslated="2026-02-25T19:27:09"><p>Scenarios for "Patient"</p></desc>
+            <transaction id="2.16.840.1.113883.3.1937.99.60.15.4.7" effectiveDate="2023-02-23T00:00:00" statusCode="draft" type="group" lastModifiedDate="2026-02-25T19:28:39">
+                <name language="en-US" lastTranslated="2023-02-23T15:58:53">Registration</name>
+                <transaction id="2.16.840.1.113883.3.1937.99.60.15.4.8" effectiveDate="2023-02-23T00:00:00" statusCode="draft" type="stationary" lastModifiedDate="2026-02-25T19:28:39">
+                    <name language="en-US" lastTranslated="2023-02-23T15:58:53">Patient (typical)</name>
+                    <desc language="en-US" lastTranslated="2026-02-25T19:28:39"><p>A typical set of Patient information. The Patient him/herself is optional, Name and National Patient Identifier are required and Date of birth and Gender are Required if known, otherwise can be omitted.</p></desc>
+                    <actors>
+                        <actor id="2.16.840.1.113883.3.1937.99.60.15.7.1" role="sender"/>
+                    </actors>
+                    <representingTemplate sourceDataset="2.16.840.1.113883.3.1937.99.60.15.1.1" sourceDatasetFlexibility="2026-01-03T00:00:00">
+                        <!--group 11 :: Patient-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.11" flexibility="2026-01-03T00:00:00" minimumMultiplicity="0" maximumMultiplicity="1"/>
+                        <!--item 10 :: Name-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.31" flexibility="2026-01-03T00:00:00" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R"/>
+                        <!--item 30 :: Date of birth-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.30" flexibility="2026-01-03T00:00:00" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R"/>
+                        <!--item 40 :: Gender-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.40" flexibility="2026-01-03T00:00:00" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R"/>
+                        <!--item 20 :: National Patient Identifier-->
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.15.2.20" flexibility="2026-01-03T00:00:00" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R"/>
+                    </representingTemplate>
+                </transaction>
+            </transaction>
+        </scenario>
+    </scenarios>
+    <ids>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.1" type="DS" prefix="demo15-dataset-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.2" type="DE" prefix="demo15-dataelement-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.3" type="SC" prefix="demo15-scenario-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.4" type="TR" prefix="demo15-transaction-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.5" type="CS" prefix="demo15-codesystem-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.6" type="IS" prefix="demo15-issue-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.7" type="AC" prefix="demo15-actor-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.8" type="CL" prefix="demo15-conceptlist-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.9" type="EL" prefix="demo15-template-element-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.10" type="TM" prefix="demo15-template-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.11" type="VS" prefix="demo15-valueset-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.16" type="RL" prefix="demo15-rule-intern-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.18" type="SX" prefix="demo15-test-scenario-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.19" type="EX" prefix="demo15-example-instance-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.20" type="QX" prefix="demo15-qualification-test-instance-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.21" type="CM" prefix="demo15-community-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.22" type="TX" prefix="demo15-test-dataelement-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.24" type="MP" prefix="demo15-map-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.26" type="SD" prefix="demo15-structuredefinition-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.27" type="QQ" prefix="demo15-questionnaire-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.28" type="QR" prefix="demo15-questionnaire-response-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.15.29" type="IG" prefix="demo15-implementationguide-"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.1" type="DS"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.2" type="DE"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.3" type="SC"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.4" type="TR"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.5" type="CS"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.6" type="IS"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.7" type="AC"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.8" type="CL"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.9" type="EL"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.10" type="TM"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.11" type="VS"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.16" type="RL"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.18" type="SX"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.19" type="EX"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.20" type="QX"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.21" type="CM"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.22" type="TX"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.24" type="MP"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.26" type="SD"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.27" type="QQ"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.28" type="QR"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.15.29" type="IG"/>
+    </ids>
+    <terminology/>
+    <rules/>
+    <issues/>
+</decor>

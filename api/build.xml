@@ -1,0 +1,133 @@
+<project default="xar" name="ART-DECOR API">
+    <property name="project.title" value="ART-DECOR API"/>
+    <property name="project.version" value="3.10.4"/>
+    <property name="project.abbrev" value="ART-DECOR-API"/>
+    <property name="project.app" value="ART-DECOR-API"/>
+    <property name="project.uri" value="http://art-decor.org/ns/api"/>
+    <property name="project.description" value="The ART-DECOR API contains RESTful services for DECOR and Terminology objects"/>
+    <property name="project.author" value="ART-DECOR Expert Group"/>
+    <property name="project.author.email" value="support@art-decor.org"/>
+    <property name="project.website" value="https://art-decor.org"/>
+    <property name="project.status" value="beta"/>
+    <property name="project.license" value="LGPL-3.0-or-later"/>
+    <property name="project.license.url" value="http://www.gnu.org/licenses/lgpl-3.0-standalone.html"/>
+    <property name="project.copyright" value="true"/>
+    <!--<property name="dependency.art.version" value="2.2.5"/>-->
+    <property name="repo.type" value="application"/>
+    <property name="repo.target" value="api"/>
+    <property name="repo.prepare.script" value="pre-install.xql"/>
+    <property name="repo.finish.script" value="post-install.xql"/>
+    <!-- Do not forget to uncomment the <note>..</note> line in repo.xml.tmpl if you want to use this variable -->
+    <property name="repo.finish.note" value="If they did not exist yet, this installer created two users 'api-user' and 'api-admin' with ad hoc generated passwords."/>
+    <property name="project.uri.releasenotes" value="https://docs.art-decor.org/documentation/releasenotes/"/>
+    <property name="project.releasenotes" value=""/>
+    <property name="build.dir" value="build"/>
+    <property name="build.tmp.dir" value="tmp"/>
+    <target name="apidoc" description="Prepares the openAPI and schema json files in the build dir">
+        <copy file="${build.tmp.dir}/api.json" tofile="${build.dir}/api.json" filtering="true" overwrite="true">
+            <filterset>
+                <filter token="project.title" value="${project.title}"/>
+                <filter token="project.version" value="${project.version}"/>
+                <filter token="project.abbrev" value="${project.abbrev}"/>
+                <filter token="project.uri" value="${project.uri}"/>
+                <filter token="project.author" value="${project.author}"/>
+                <filter token="project.author.email" value="${project.author.email}"/>
+                <filter token="project.website" value="${project.website}"/>
+                <filter token="project.license" value="${project.license}"/>
+                <filter token="project.license.url" value="${project.license.url}"/>
+                <filter token="project.description" value="${project.description}"/>
+            </filterset>
+        </copy>
+        <copy file="${build.tmp.dir}/api-schema.json" tofile="${build.dir}/api-schema.json" filtering="false" overwrite="true"/>
+        <replaceregexp match="&quot;servers&quot;" replace="&quot;x-servers-not-used&quot;" flags="gm">
+            <fileset dir="${build.dir}">
+                <include name="api.json"/>
+            </fileset> 
+        </replaceregexp>
+    </target>
+    <target name="xar" description="Creates a xar for eXist-db installation in build dir. Prepares data in a tmp directory, which is recreated upon startup and deleted afterwards.">
+        <mkdir dir="${build.dir}"/>
+        <delete dir="${build.tmp.dir}"/>
+        <mkdir dir="${build.tmp.dir}"/>
+        <copy todir="${build.tmp.dir}">
+            <fileset dir=".">
+                <include name="*.*"/>
+                <include name="*/**"/>
+                <exclude name="*.tmpl"/>
+                <exclude name="**/*.tmpl"/>
+                <exclude name=".existdb.json"/>
+                <exclude name="package*"/>
+                <exclude name="build/**"/>
+                <exclude name="test/**"/>
+                <exclude name="tmp/**"/>
+                <exclude name="node_modules/**"/>
+            </fileset>
+        </copy>
+        <copy file="expath-pkg.xml.tmpl" tofile="${build.tmp.dir}/expath-pkg.xml" filtering="true" overwrite="true">
+            <filterset>
+                <filter token="project.title" value="${project.title}"/>
+                <filter token="project.version" value="${project.version}"/>
+                <filter token="project.abbrev" value="${project.abbrev}"/>
+                <filter token="project.uri" value="${project.uri}"/>
+                <!--<filter token="dependency.art.version" value="${dependency.art.version}"/>-->
+            </filterset>
+        </copy>
+        <!--<copy file="changelog.xml.tmpl" tofile="changelog.xml" filtering="true" overwrite="true" failonerror="false">
+            <filterset>
+                <filter token="project.version" value="${project.version}"/>
+                <filter token="project.uri.releasenotes" value="${project.uri.releasenotes}"/>
+            </filterset>
+        </copy>
+        <loadresource property="project.changelog" encoding="utf-8" failonerror="false">
+            <file file="changelog.xml"/>
+        </loadresource>-->
+        <copy file="repo.xml.tmpl" tofile="${build.tmp.dir}/repo.xml" filtering="true" overwrite="true">
+            <filterset>
+                <filter token="project.version" value="${project.version}"/>
+                
+                <filter token="project.description" value="${project.description}"/>
+                <filter token="project.author" value="${project.author}"/>
+                <filter token="project.website" value="${project.website}"/>
+                <filter token="project.status" value="${project.status}"/>
+                <filter token="project.license" value="${project.license}"/>
+                <filter token="project.copyright" value="${project.copyright}"/>
+                <filter token="repo.type" value="${repo.type}"/>
+                <filter token="repo.target" value="${repo.target}"/>
+                <filter token="repo.prepare.script" value="${repo.prepare.script}"/>
+                <filter token="repo.finish.script" value="${repo.finish.script}"/>
+                <filter token="repo.finish.note" value="${repo.finish.note}"/>
+                <!--<filter token="project.changelog" value="${project.changelog}"/>-->
+                <filter token="project.version" value="${project.version}"/>
+                <filter token="project.uri.releasenotes" value="${project.uri.releasenotes}"/>
+                <filter token="project.releasenotes" value="${project.releasenotes}"/>
+            </filterset>
+        </copy>
+        <copy file="modules/library/api.json" tofile="${build.tmp.dir}/modules/library/api.json" filtering="true" overwrite="true">
+            <filterset>
+                <filter token="project.version" value="${project.version}"/>
+                
+                <filter token="project.title" value="${project.title}"/>
+                <filter token="project.description" value="${project.description}"/>
+                <filter token="project.author" value="${project.author}"/>
+                <filter token="project.author.email" value="${project.author.email}"/>
+                <filter token="project.website" value="${project.website}"/>
+                <filter token="project.status" value="${project.status}"/>
+                <filter token="project.license" value="${project.license}"/>
+                <filter token="project.license.url" value="${project.license.url}"/>
+                <filter token="project.copyright" value="${project.copyright}"/>
+                <filter token="repo.type" value="${repo.type}"/>
+                <filter token="repo.target" value="${repo.target}"/>
+                <filter token="repo.prepare.script" value="${repo.prepare.script}"/>
+                <filter token="repo.finish.script" value="${repo.finish.script}"/>
+                <filter token="repo.finish.note" value="${repo.finish.note}"/>
+                <!--<filter token="project.changelog" value="${project.changelog}"/>-->
+                <filter token="project.version" value="${project.version}"/>
+                <filter token="project.uri.releasenotes" value="${project.uri.releasenotes}"/>
+            </filterset>
+        </copy>
+        <zip basedir="${build.tmp.dir}" destfile="${build.dir}/${project.app}-${project.version}.xar" excludes="${build.dir}/* *.tmpl **/*.tmpl .existdb.json package.json package-lock.json test/** node_modules/** tmp/**"/>
+        <delete file="expath-pkg.xml"/>
+        <delete file="repo.xml"/>
+        <delete dir="${build.tmp.dir}"/>
+    </target>
+</project>

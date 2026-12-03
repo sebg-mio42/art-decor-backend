@@ -1,0 +1,543 @@
+<?xml version='1.0' encoding='euc-kr'?>
+<?xml-stylesheet type="text/xsl" href="../../xsl/CDA.xsl"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:voc="urn:hl7-org:v3/voc"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="urn:hl7-org:v3 ../../schemas/CDA.xsd">
+	<typeId extension="POCD_HD000040" root="2.16.840.1.113883.1.3" /> 
+ <!-- 
+***********************************************************************************
+CDA Header 
+***********************************************************************************
+-->
+	<templateId root="2.16.410.1.113883.10.20.2" /> 
+	<id root="" extension="" /> 
+	<code code="11488-4" displayName="CONSULTATION NOTE" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" /> 
+	<title>진료의뢰서</title> 
+	<effectiveTime value="20080204012005" /> 
+	<confidentialityCode code="N" displayName="Normal" codeSystem="2.16.840.1.113883.5.25" codeSystemName="Confidentiality" /> 
+	<languageCode code="ko-KR" /> 
+
+<!--
+	***********************
+	Patient Information 
+	***********************
+--> 
+	<recordTarget>
+		<patientRole>
+			<id extension="7001011234567" root="2.16.840.1.113883.4.1" /> 
+			<id extension="0331234" root="1.2.410.200008.10" /> 
+			<addr>
+				<streetAddressLine>대구시 수성구 1-2</streetAddressLine> 
+				<city>대구</city> 
+				<country>대한민국</country> 
+			</addr>
+			<telecom value="tel:(053)123-4567" use="WP" /> 
+			<patient>
+				<name>
+					<given>은혜</given> 
+					<family>지</family> 
+				</name>
+				<administrativeGenderCode code="M" codeSystem="2.16.840.1.113883.5.1" /> 
+				<birthTime value="19700101" /> 
+			</patient>
+			<guardian>
+				<telecom value="tel:011-456-7890" use="HP" /> 
+			</guardian>
+		</patientRole>
+	</recordTarget>
+
+<!--
+	********************* 
+	Author Information 
+	********************* 
+-->
+	<author>
+		<assignedAuthor>
+			<assignedPerson>
+				<time value="2007040714" /> 
+				<id extension="KP00017" root="2.16.840.1.113883.4.8" /> 
+				<addr>
+					<streetAddressLine>대구시 송현동 1-2</streetAddressLine> 
+					<city>대구</city> 
+					<country>대한민국</country> 
+				</addr>
+				<telecom value="tel:(053)777-7582" use="WP" /> 
+				<name>
+					<given>성재</given> 
+					<family>김</family> 
+					<prefix>MD</prefix> 
+				</name>
+			</assignedPerson>
+		</assignedAuthor>
+	</author>
+
+<!--	
+	*********************************** 
+	Information Recipient Information 
+	*********************************** 
+-->
+	<informationRecipient>
+		<intendedRecipient>
+			<id extension="KP00017" root="2.16.840.1.113883.4.8" /> 
+			<addr>
+				<streetAddressLine>대구시 송현동 1-2</streetAddressLine> 
+				<city>대구</city> 
+				<country>대한민국</country> 
+			</addr>
+			<telecom value="tel:(053)777-7582" use="WP"/> 
+			<assignedPerson>
+				<name>
+					<given>진료</given> 
+					<family>최</family> 
+					<prefix>MD</prefix> 
+				</name>
+			</assignedPerson>
+			<receivedOrganization>
+				<id extension="C0001" root="not yet" /> 
+				<name>가야병원</name> 
+				<telecom value="031-222-2222" /> 
+				<addr>
+					<streetAddressLine>대구시 봉덕동 1-2</streetAddressLine> 
+					<city>대구</city> 
+					<country>대한민국</country> 
+				</addr>
+			</receivedOrganization>
+		</intendedRecipient>
+	</informationRecipient>
+  
+  <!--
+	************************ 
+	Custodian Information 
+	************************ 
+-->
+	<custodian>
+		<assignedCustodian>
+			<representedCustodianOrganization>
+				<id root="1.2.410.200008.10" /> 
+				<name>건강병원</name> 
+				<telecom value="tel:(02)777-7582" use="WP" /> 
+				<addr>
+					<streetAddressLine>대구시 수성구 황금동 1-2</streetAddressLine> 
+					<city>대구</city> 
+					<country>대한민국</country> 
+				</addr>
+			</representedCustodianOrganization>
+		</assignedCustodian>
+	</custodian>
+
+<!--
+	******************************** 
+	LegalAuthenticator Information 
+	******************************** 
+-->
+	<legalAuthenticator>
+		<assignedEntity>
+			<time value="20080103171504" /> 
+			<id extension="1" root="기관 고유 관리체계" /> 
+			<addr>중구 동인동 111-11</addr> 
+			<telecom value="tel:(053)351-4567" use="WP" /> 
+			<assignedPerson>
+				<name>
+					<given>의사</given> 
+					<family>최</family> 
+				</name>
+			</assignedPerson>
+		</assignedEntity>
+	</legalAuthenticator>
+
+<!--
+***********************************************************************************
+ CDA Body
+***********************************************************************************
+-->
+	<component>
+		<structuredBody>		
+			
+			<!--회신진료소견 Section content -->
+			<component> 
+				<section> 
+					<templateId root="2.16.840.1.113883.10.20.2.7"/> 
+					<code codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" code="18776-5" displayName="ASSESSMENT AND PLAN"/> 
+					<title>ASSESSMENT AND PLAN</title> 
+					<text> 
+						<list listType="ordered"> 
+							<item>multiple LN at left level 3,4 있어 R/O Reactive LAP 로 Neck CT , FNA 등 검사 시행하였습니다.</item>
+							<item>시행 결과 R/O subacute necrotizing lymphadenitis 소견입니다.</item>
+							<item>하기와 같이 medication 처방하였습니다.</item> 
+							<item>한달후 외래 f/u 할 예정입니다. </item> 
+							<item>진료의뢰해주셔서 감사드립니다.</item> 
+						</list> 
+					</text> 
+				</section> 
+			</component> 
+			
+			<!-- 상병명 Section content -->
+			<component> 
+				<section> 
+				<templateId root= ""/> 
+				<code code='29548-5' codeSystem='2.16.840.1.113883.6.1 ' displayName='Diagonsis'/> 
+				<title>상병명</title> 
+				<text>
+					<list>
+						<item>상세불명의 급성편도염</item> 
+					</list>
+				</text>
+				<entry>
+					<observation classCode="COND" moodCode="EVN">
+						<value xsi:type='CD' code="J03.9" codeSystem="2.16.840.1.113883.6.3"   codeSystemName="KCD4" displayName="상세불명의 급성편도염" /> 
+						<statusCode code="completed" /> 
+						<effectiveTime value="20071206" /> 
+					</observation>
+				</entry>
+				</section> 
+			</component> 
+			
+			
+			<!-- 주요검사결과 Section content -->
+			<component> 
+				<section> 
+					<templateId root="2.16.840.1.113883.10.20.2.10"/> 
+					<code codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" code="29545-1" displayName="PHYSICAL FINDINGS"/> 
+					<title>PHYSICAL EXAMINATION</title>  
+					<text> 
+						<paragraph>Lymph node edema, cough, general weakness </paragraph> 
+					</text> 
+				</section> 
+			</component> 
+			
+			<!--치료 및 수술 결과 Section content -->
+			<component> 
+				<section> 
+					<templateId root="2.16.840.1.113883.10.20.1.12"/> 
+					<code codeSystem="2.16.840.1.113883.6.1" code="47519-4" displayName="HISTORY OF PROCEDURES"/> 
+					<title>수술 및 처치</title> 
+					<text> 
+						<table border='1'> 
+							<thead> 
+								<tr> 
+									<th>수술 및 처치</th><th>일시</th><th>장소</th> 
+								</tr> 
+							</thead> 
+							<tbody> 
+								<tr>
+									<td>Laparoscopic Cholecystectomy</td>
+									<td>2002년 9월28일</td> 
+									<td>대구병원</td> 
+								</tr> 
+								<tr>
+									<td>Cesarean Section</td>
+									<td>2003년 3월 2일</td> 
+									<td>강남병원</td> 
+								</tr> 
+							</tbody> 
+						</table> 
+					</text> 
+				</section> 
+			</component> 
+			
+			<!-- 투약정보 Section content -->
+			<component>
+				<section>    
+					<templateId root='2.16.840.1.113883.10.20.1.8'/>
+					<id root=' ' extension=' '/>
+					<code code='10160-0' displayName='HISTORY OF MEDICATION USE' codeSystem='2.16.840.1.113883.6.1' codeSystemName='LOINC'/>
+					<text>
+						<list listType="ordered"> 
+							<item><content ID="m1">Lisinopril 5 mg</content> 하루 1알 </item> 
+							<item><content ID="m2">Atenolol 25 mg</content> 하루 1알 </item> 
+							<item><content ID="m3">Furosemide 40 mg</content> 매일 4알씩</item> 
+							<item><content ID="m4">Gabapentin 300mg</content>이틀에 1알씩</item> 
+							<item><content ID="m5">Simvastatin (Zocor) 10 mg</content> 매일 1알씩</item> 
+						</list> 
+					</text>   
+                                        
+                  <!-- Drug Administration Information -->       
+					<entry typeCode="DRIV">
+						<substanceAdministration classCode="SBADM" moodCode="EVN">
+                            <templateId root="2.16.840.1.113883.10.20.1.24"/>
+							<id root="cdbd33f0-6cde-11db-9fe1-0800200c9a66"/>
+							<statusCode code="active"/>
+							<originalText> 
+							   <reference value="#m1"/> 
+							</originalText> 
+							<!-- 투여 시간(Administration Timing) -->
+							<effectiveTime xsi:type="IVL_TS">
+								<low value="20070201"/>
+								<high value="20070202"/>
+							</effectiveTime>
+							<effectiveTime xsi:type="PIVL_TS">
+								<period value="24" unit="h"/>
+							</effectiveTime>
+							<!-- 투여 경로(Route of Administration) -->
+							<routeCode code="PO" codeSystem="2.16.410.1.113883.5.112" codeSystemName="RouteOfAdministration"/>  
+					        <!-- 복용량(Dose) -->
+							<doseQuantity value="5" unit="mg"/>
+						    <!-- 약 형태(Product Form) 즉 투약 형태를 의미 -->
+						 	<administrationUnitCode code="100" codeSystem="2.16.410.1.113883.3.26.1.1" displayName="tablet"/>
+						</substanceAdministration>
+					</entry>
+					<entry typeCode="DRIV">
+						<substanceAdministration classCode="SBADM" moodCode="EVN">
+                            <templateId root="2.16.840.1.113883.10.20.1.24"/>
+							<id root="cdbd33f0-6cde-11db-9fe1-0800200c9a66"/>
+							<statusCode code="active"/>
+							<originalText> 
+							   <reference value="#m2"/> 
+							</originalText> 
+							<!-- 투여 시간(Administration Timing) -->
+							<effectiveTime xsi:type="IVL_TS">
+								<low value="20070201"/>
+								<high value="20070202"/>
+							</effectiveTime>
+							<effectiveTime xsi:type="PIVL_TS">
+								<period value="24" unit="h"/>
+							</effectiveTime>
+                    <!-- 투여 경로(Route of Administration) -->
+							<routeCode code="PO" codeSystem="2.16.410.1.113883.5.112" codeSystemName="RouteOfAdministration"/>  
+                    <!-- 복용량(Dose) -->
+							<doseQuantity value="25 " unit="mg"/>
+					<!-- 약 형태(Product Form) 즉 투약 형태를 의미 -->
+							<administrationUnitCode code="100" codeSystem="2.16.410.1.113883.3.26.1.1" displayName="tablet"/>
+						</substanceAdministration>
+					</entry>
+					<entry typeCode="DRIV">
+						<substanceAdministration classCode="SBADM" moodCode="EVN">
+                            <templateId root="2.16.840.1.113883.10.20.1.24"/>
+							<id root="cdbd33f0-6cde-11db-9fe1-0800200c9a66"/>
+							<statusCode code="active"/>
+							<originalText> 
+							   <reference value="#m3"/> 
+							</originalText> 
+							<!-- 투여 시간(Administration Timing) -->
+							<effectiveTime xsi:type="IVL_TS">
+								<low value="20070201"/>
+								<high value="20070202"/>
+							</effectiveTime>
+							<effectiveTime xsi:type="PIVL_TS">
+								<period value="6" unit="h"/>
+							</effectiveTime>
+                    <!-- 투여 경로(Route of Administration) -->
+							<routeCode code="PO" codeSystem="2.16.410.1.113883.5.112" codeSystemName="RouteOfAdministration"/>  
+                    <!-- 복용량(Dose) -->
+							<doseQuantity value="40 " unit="mg"/>
+					<!-- 약 형태(Product Form) 즉 투약 형태를 의미 -->
+							<administrationUnitCode code="100" codeSystem="2.16.410.1.113883.3.26.1.1" displayName="tablet"/>
+						</substanceAdministration>
+					</entry>
+					<entry typeCode="DRIV">
+						<substanceAdministration classCode="SBADM" moodCode="EVN">
+                            <templateId root="2.16.840.1.113883.10.20.1.24"/>
+							<id root="cdbd33f0-6cde-11db-9fe1-0800200c9a66"/>
+							<statusCode code="active"/>
+							<originalText> 
+							   <reference value="#m4"/> 
+							</originalText> 
+							<!-- 투여 시간(Administration Timing) -->
+							<effectiveTime xsi:type="IVL_TS">
+								<low value="20070201"/>
+								<high value="20070202"/>
+							</effectiveTime>
+							<effectiveTime xsi:type="PIVL_TS">
+								<period value="48" unit="h"/>
+							</effectiveTime>
+                    <!-- 투여 경로(Route of Administration) -->
+							<routeCode code="PO" codeSystem="2.16.410.1.113883.5.112" codeSystemName="RouteOfAdministration"/>  
+                    <!-- 복용량(Dose) -->
+							<doseQuantity value="300 " unit="mg"/>
+					<!-- 약 형태(Product Form) 즉 투약 형태를 의미 -->
+							<administrationUnitCode code="100" codeSystem="2.16.410.1.113883.3.26.1.1" displayName="tablet"/>
+						</substanceAdministration>
+					</entry>
+					<entry typeCode="DRIV">
+						<substanceAdministration classCode="SBADM" moodCode="EVN">
+                            <templateId root="2.16.840.1.113883.10.20.1.24"/>
+							<id root="cdbd33f0-6cde-11db-9fe1-0800200c9a66"/>
+							<statusCode code="active"/>
+							<originalText> 
+							   <reference value="#m5"/> 
+							</originalText> 
+							<!-- 투여 시간(Administration Timing) -->
+							<effectiveTime xsi:type="IVL_TS">
+								<low value="20070201"/>
+								<high value="20070202"/>
+							</effectiveTime>
+							<effectiveTime xsi:type="PIVL_TS">
+								<period value="24" unit="h"/>
+							</effectiveTime>
+                    <!-- 투여 경로(Route of Administration) -->
+							<routeCode code="PO" codeSystem="2.16.410.1.113883.5.112" codeSystemName="RouteOfAdministration"/>  
+                    <!-- 복용량(Dose) -->
+							<doseQuantity value="10 " unit="mg"/>
+					<!-- 약 형태(Product Form) 즉 투약 형태를 의미 -->
+							<administrationUnitCode code="100" codeSystem="2.16.410.1.113883.3.26.1.1" displayName="tablet"/>
+						</substanceAdministration>
+					</entry>
+					
+					<!-- 약물정보(Medication Information) -->
+					<entry> 
+						<substanceAdministration classCode="SBADM" moodCode="EVN"> 
+							<consumable> 
+								<manufacturedProduct> 
+									<manufacturedLabeledDrug> 
+										<code codeSystem="2.16.840.1.113883.6.69" codeSystemName="KDC"   code="00006-0019-58"  displayName="LISINOPRIL (PRINIVIL)--PO 5MG TAB"> 
+											<originalText> 
+												<reference value="#m1"/> 
+											</originalText> 
+										</code> 
+									</manufacturedLabeledDrug> 
+								</manufacturedProduct> 
+							</consumable> 
+						</substanceAdministration> 
+					</entry> 
+					<entry> 
+						<substanceAdministration classCode="SBADM" moodCode="EVN"> 
+							<consumable> 
+								<manufacturedProduct> 
+									<manufacturedLabeledDrug> 
+										<code codeSystem="2.16.840.1.113883.6.69" codeSystemName="KDC" code="00781-1078-01" displayName="ATENOLOL--PO 25MG TAB"> 
+											<originalText> 
+												<reference value="#m2"/> 
+											</originalText> 
+										</code> 
+									</manufacturedLabeledDrug> 
+								</manufacturedProduct> 
+							</consumable> 
+						</substanceAdministration> 
+					</entry> 
+					<entry> 
+						<substanceAdministration classCode="SBADM" moodCode="EVN"> 
+							<consumable> 
+								<manufacturedProduct> 
+									<manufacturedLabeledDrug> 
+										<code codeSystem="2.16.840.1.113883.6.69" codeSystemName="KDC" code="00054-4299-31" displayName="FUROSEMIDE--PO 40MG TAB"> 
+											<originalText> 
+												<reference value="#m3"/> 
+											</originalText> 
+										</code> 
+									</manufacturedLabeledDrug> 
+								</manufacturedProduct> 
+							</consumable> 
+						</substanceAdministration> 
+					</entry> 
+					<entry> 
+						<substanceAdministration classCode="SBADM" moodCode="EVN"> 
+							<consumable> 
+								<manufacturedProduct> 
+									<manufacturedLabeledDrug> 
+										<code codeSystem="2.16.840.1.113883.6.69" codeSystemName="KDC" code="00172-4441-70" displayName="GABAPENTIN--PO 300MG TAB"> 
+											<originalText> 
+												<reference value="#m4"/> 
+											</originalText> 
+										</code> 
+									</manufacturedLabeledDrug> 
+								</manufacturedProduct> 
+							</consumable>
+						</substanceAdministration>
+					</entry>
+					<entry>
+						<substanceAdministration classCode="SBADM" moodCode="EVN">
+							<consumable>
+								<manufacturedProduct>
+									<manufacturedLabeledDrug>
+										<code codeSystem="2.16.840.1.113883.6.69" codeSystemName="KDC" code="58177-0266-04" displayName="DOXAZOSIN (CARDURA)--PO 1MG TAB">
+											<originalText>
+												<reference value="#m5"/>
+											</originalText>
+										</code>
+									</manufacturedLabeledDrug>
+								</manufacturedProduct>
+							</consumable>
+						</substanceAdministration>
+					</entry> 
+				</section>
+			</component>
+			
+			<!--검사 소견 Section content-->  
+			<component>
+				<section>
+					<templateId root="2.16.840.1.113883.10.20.1.14"/>
+					<code codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINC" code="30954-2" displayName="RELEVANT DIAGNOSTIC TESTS AND/OR LABORATORY DATA"/> 
+					
+					
+					<!--검체검사 Section content-->  
+					<title>검사결과</title> 
+					<text> 
+						<item><content ID="lab1">Na</content>139 meq/l</item> 
+						<item><content ID="lab2">K</content>3.5 meq/l</item> 
+					</text> 
+					
+					<entry>
+						<templateId root='2.16.840.1.113883.10.20.1.24'/>
+						<component>
+							<observation typeCode='OBS' moodCode='EVN'>
+								<templateId root='1.3.6.1.4.1.19376.1.5.3.1.4.13'/>
+								<id root='' extension=''/>
+								<code code="15692-7" displayName="Sodium" codeSystem="2.16.840.1.113883.6.1" codeSystemName="LOINCl"/>
+								<text>
+									<reference value='#lab1'/>
+								</text>								
+								<!--검사시행상태-->
+								<statusCode code='completed'/>
+								<!--검사시행시각-->
+								<effectiveTime value='20020203001212'/> 								
+								<!--검사시행자정보-->
+								<author typeCode='AUT'>
+									<assignedAuthor typeCode='ASSIGNED'>
+										<id/>
+									</assignedAuthor> 
+								</author>
+							</observation>
+						</component>
+					</entry>
+					
+					<!--영상검사 Section content-->  
+					<title>영상검사결과</title> 
+					<text>
+						<table>
+							<tbody>
+								<tr>
+									<th>일자</th> 
+									<th>항목명</th> 
+									<th>검사결과</th> 
+								</tr>
+								<tr>
+									<td>2007-12-10</td> 
+									<td>Neck CT (3D, contrast)</td> 
+									<td>(가판독)R/O Reactive lymph node in right neck. R/O  Inflammatory lymphadenopathy such as Kikuchi's disease.</td> 
+								</tr>
+							</tbody>
+						</table>
+					</text> 
+					
+					<!--진단적검사 Section content-->  
+					<title>진단적검사결과</title> 
+					<text>
+						<table>
+							<tbody>
+								<tr>
+									<td>일자</td> 
+									<td>항목명</td> 
+									<td>검사결과</td> 
+								</tr>
+								<tr>
+									<td>2007-12-06</td> 
+									<td>세포비부인과검사</td> 
+									<td>1.채취부위:neck 
+									2.임상진단: MICRO (4 Pap, 1 DQ) DIAGNOSIS : Lymph node,   right neck, aspiration cytology 
+							: Satisfactory for evaluation Benign Mixed population of small and   large lymphoid cells and abundant karyorrhectic debris ;  favor subacute necrotizing lymphadenitis	</td> 
+								</tr>
+								<tr>
+									<td>2007-12-06</td> 
+									<td>분자병리학적검사</td> 
+									<td>Summary: Negative for M. tuberculosis complex</td> 
+								</tr>
+							</tbody>
+						</table>
+					</text>
+				</section>
+			</component>
+	    </structuredBody>
+	</component>
+</ClinicalDocument>
+
+

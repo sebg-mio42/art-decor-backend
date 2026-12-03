@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project default="xar" name="fhir">
+    <property name="project.title" value="FHIR 4.0.1 (R4) Server"/>
+    <property name="project.version" value="2.3.0"/>
+    <property name="project.abbrev" value="fhir-4.0"/>
+    <property name="project.app" value="fhir-4.0"/>
+    <property name="project.uri" value="http://art-decor.org/ns/fhir/4.0"/>
+    
+    <property name="project.description" value="The FHIR 4.0.1 (R4) package enables HL7 FHIR capabilities on ART"/>
+    <property name="project.author" value="ART-DECOR Expert Group"/>
+    <property name="project.website" value="https://art-decor.org"/>
+    <property name="project.status" value="beta"/>
+    <property name="project.license" value="GNU-LGPL"/>
+    <property name="project.copyright" value="true"/>
+    <property name="dependency.art.version" value="2.2.8"/>
+    <property name="repo.type" value="application"/>
+    <property name="repo.target" value="fhir/4.0"/>
+    <property name="repo.prepare.script" value="pre-install.xql"/>
+    <property name="repo.finish.script" value="post-install.xql"/>
+    <property name="build.dir" value="build"/>
+    <target name="xar">
+        <mkdir dir="${build.dir}"/>
+        <copy file="expath-pkg.xml.tmpl" tofile="expath-pkg.xml" filtering="true" overwrite="true">
+            <filterset>
+                <filter token="project.title" value="${project.title}"/>
+                <filter token="project.version" value="${project.version}"/>
+                <filter token="project.abbrev" value="${project.abbrev}"/>
+                <filter token="project.uri" value="${project.uri}"/>
+                <filter token="dependency.art.version" value="${dependency.art.version}"/>
+            </filterset>
+        </copy>
+        <copy file="repo.xml.tmpl" tofile="repo.xml" filtering="true" overwrite="true">
+            <filterset>
+                <filter token="project.version" value="${project.version}"/>
+                
+                <filter token="project.description" value="${project.description}"/>
+                <filter token="project.author" value="${project.author}"/>
+                <filter token="project.website" value="${project.website}"/>
+                <filter token="project.status" value="${project.status}"/>
+                <filter token="project.license" value="${project.license}"/>
+                <filter token="project.copyright" value="${project.copyright}"/>
+                <filter token="repo.type" value="${repo.type}"/>
+                <filter token="repo.target" value="${repo.target}"/>
+                <filter token="repo.prepare.script" value="${repo.prepare.script}"/>
+                <filter token="repo.finish.script" value="${repo.finish.script}"/>
+            </filterset>
+        </copy>
+        <zip basedir="." destfile="${build.dir}/${project.app}-v${project.version}.xar" excludes="${build.dir}/* resources/examples/** resources/examples-xml/**  resources/examples-json/** resources/examples-json-official/** *.tmpl"/>
+    </target>
+</project>

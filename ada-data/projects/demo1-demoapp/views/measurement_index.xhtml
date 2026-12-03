@@ -1,0 +1,350 @@
+<!--ADA XForms generator, 2026-06-19T14:19:25.253383+02:00-->
+<?xml-model href="http://www.oxygenxml.com/1999/xhtml/xhtml-xforms.nvdl" schematypens="http://purl.oclc.org/dsdl/nvdl/ns/structure/1.0"?>
+<xhtml:html xmlns:ada="http://www.art-decor.org/ada" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:fr="http://orbeon.org/oxf/xml/form-runner" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xxf="http://orbeon.org/oxf/xml/xforms">
+   <xhtml:head>
+      <xhtml:meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <xhtml:title>Measurement IndexSave</xhtml:title>
+      <xhtml:link rel="stylesheet" type="text/css" href="/forms/assets/ada.css" />
+      <xhtml:style type="text/css">
+                    .CodeMirror { max-width: 1204px !important; height: 100% !important; }
+                    span.plain textarea { padding: 4px 2px; height: 2.1em; resize: both; }
+                    div.adaSingle:not(.adaGroup):hover,
+                    div.adaMany:not(.adaGroup) div:hover {
+                        background-color: lightblue;
+                    }
+                </xhtml:style>
+      <xf:model id="adaxml">
+         <xf:instance id="data"><data></data></xf:instance>
+         <xf:action ev:observer="data" ev:event="xforms-insert xforms-delete xxforms-value-changed">
+            <xf:setvalue ref="instance('data-safe')">false</xf:setvalue>
+         </xf:action>
+         <xf:instance id="data-safe"><data>true</data></xf:instance>
+         <xf:bind nodeset="instance('data-safe')" readonly=". = 'true'"></xf:bind>
+         <xf:instance id="get-data-check-busy">
+            <processing>false</processing>
+         </xf:instance>
+         <xf:bind nodeset="instance('get-data-check-busy')" readonly=". = 'true'"></xf:bind>
+         <xxf:variable name="ada-exist" select="xxf:property('ada.exist.url')"></xxf:variable>
+         <xxf:variable name="ada-exist-external" select="xxf:property('ada.external.exist.url')"></xxf:variable>
+         <xxf:variable name="decor-external-exist" select="xxf:property('decor.external.exist.url')"></xxf:variable>
+         <xxf:variable name="update" select="contains(instance('data')/@rights, 'update')"></xxf:variable>
+         <xxf:variable name="delete" select="contains(instance('data')/@rights, 'delete')"></xxf:variable>
+         <xf:submission id="get-data" serialization="none" method="get" replace="instance" instance="data" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}" resource="{$ada-exist}/projects/demo1-demoapp?summary=true">
+            <xf:header>
+               <xf:name>Accept</xf:name>
+               <xf:value>application/xml</xf:value>
+            </xf:header>
+            <xf:message ev:event="xforms-submit-error" level="modal">A submission error occurred: <xf:output value="event('error-type')"></xf:output>; Status: <xf:output value="event('response-status-code')"></xf:output>; URI: <xf:output value="event('resource-uri')"></xf:output>; Headers: <xf:output value="event('response-headers')"></xf:output>; Body: <xf:output value="event('response-body')"></xf:output></xf:message>
+            <xf:setvalue ev:event="xforms-submit-done" ref="instance('data-safe')">true</xf:setvalue>
+            <xf:setvalue ev:event="xforms-submit-error xforms-submit-done" ref="instance('get-data-check-busy')" value="false()"></xf:setvalue>
+         </xf:submission>
+         <xf:instance id="selected-data"><data>measurement_form.xhtml</data></xf:instance>
+         <xf:instance id="data-choices"><data>
+               <form name="measurement_form.xhtml" desc="Measurement Form" transactionId="2.16.840.1.113883.3.1937.99.62.3.4.2" transactionEffectiveDate="2012-09-05T16:59:35"></form></data></xf:instance>
+         <xf:instance id="data-id">
+            <id></id>
+         </xf:instance>
+         <xf:instance id="rename-instance">
+            <rename app="demo1-demoapp" id="" newid="" active="false"></rename>
+         </xf:instance>
+         <xf:submission id="rename-data" method="post" ref="instance('rename-instance')" replace="none" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}" resource="{$ada-exist}/modules/rename-data.xquery">
+            <xf:message ev:event="xforms-submit-error" level="modal">A submission error occurred: 
+               <xf:output value="event('error-type')"></xf:output>; Status: 
+               <xf:output value="event('response-status-code')"></xf:output>; URI: 
+               <xf:output value="event('resource-uri')"></xf:output>; Headers: 
+               <xf:output value="event('response-headers')"></xf:output>; Body: 
+               <xf:output value="event('response-body')"></xf:output></xf:message>
+            <xf:action ev:event="xforms-submit-done">
+               <xf:setvalue ref="instance('rename-instance')/@active" value="false()"></xf:setvalue>
+               <xf:setvalue ref="instance('get-data-check-busy')" value="true()"></xf:setvalue>
+               <xf:send submission="get-data"></xf:send>
+            </xf:action>
+         </xf:submission>
+         <xf:submission id="remove-data" method="delete" replace="none" serialization="none" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}" resource="{$ada-exist}/projects/demo1-demoapp/{instance('data-id')/string()}">
+            <xf:message ev:event="xforms-submit-error" level="modal">A submission error occurred: <xf:output value="event('error-type')"></xf:output>; Status: <xf:output value="event('response-status-code')"></xf:output>; URI: <xf:output value="event('resource-uri')"></xf:output>; Headers: <xf:output value="event('response-headers')"></xf:output>; Body: <xf:output value="event('response-body')"></xf:output></xf:message>
+            <xf:action ev:event="xforms-submit-done">
+               <xf:setvalue ref="instance('get-data-check-busy')" value="true()"></xf:setvalue>
+               <xf:send submission="get-data"></xf:send>
+            </xf:action>
+         </xf:submission>
+         <xf:instance id="show-id">
+            <id>false</id>
+         </xf:instance>
+         <xf:instance id="show-desc">
+            <id>false</id>
+         </xf:instance>
+         <xf:action ev:event="xforms-model-construct-done">
+            <xf:setvalue ref="instance('get-data-check-busy')" value="true()"></xf:setvalue>
+            <xf:send submission="get-data"></xf:send>
+         </xf:action>
+         <xf:action ev:event="xforms-ready">
+            <xf:setvalue ref="instance('data-changed')">true</xf:setvalue>
+            <xf:setvalue ref="instance('data-safe')">true</xf:setvalue>
+         </xf:action>
+         <!-- Generic bindings-->
+         <xf:instance id="readonly">
+            <readonly>true</readonly>
+         </xf:instance>
+         <xf:bind nodeset="instance('readonly')" readonly="true()"></xf:bind>
+         <xxf:variable name="allIds" select="/*/descendant::*/@id"></xxf:variable>
+         <xf:bind nodeset="/*/descendant::*/@id" constraint=". = '' or (. castable as xs:ID and exactly-one($allIds[. = current()]))"></xf:bind>
+         <xf:bind nodeset="//*/@root" constraint=". = '' or matches(.,'^[0-2](\.(0|[1-9][0-9]*))*$')"></xf:bind>
+         <xf:bind nodeset="//*/@codeSystem" constraint=". = '' or matches(.,'^[0-2](\.(0|[1-9][0-9]*))*$')"></xf:bind>
+         <xxf:variable name="dba" select="tokenize(xxf:get-session-attribute('groups'), '\s') = 'dba'"></xxf:variable>
+         <xxf:variable name="editor" select="($dba or tokenize(xxf:get-session-attribute('groups'), '\s') = 'ada-user') and string-length(xxf:get-session-attribute('username')) gt 0"></xxf:variable>
+         <xxf:variable name="debug" select="$dba or tokenize(xxf:get-session-attribute('groups'), '\s') = 'debug'"></xxf:variable>
+      </xf:model>
+   </xhtml:head>
+   <xhtml:body style="background: none" class="ada">
+      <xf:group ref=".[not($editor)]">
+         <xhtml:div>You are not logged in!</xhtml:div>
+      </xf:group>
+      <xhtml:h1>Measurement Index</xhtml:h1>
+      <xhtml:div style="font-size: smaller;">This application is for demonstration purposes only. Never use real patient data.</xhtml:div>
+      <xhtml:table id="toprow" width="100%" style="background: transparent; margin-bottom: 20px; border: 0px; border-bottom: 2px solid black; border-top: 2px solid black;">
+         <xhtml:tr>
+            <xhtml:td width="50%" style="border-left: 0px; border-right: 0px;">
+               <xf:group ref=".[$editor]">
+                  <xf:trigger appearance="compact"><xf:label>New</xf:label><xf:action ev:event="DOMActivate">
+                        <xf:load resource="{instance('selected-data')}?id=new&amp;transactionId={instance('data-choices')/form[@name=instance('selected-data')]/@transactionId}&amp;transactionEffectiveDate={instance('data-choices')/form[@name=instance('selected-data')]/@transactionEffectiveDate}" show="new"></xf:load>
+                     </xf:action>
+                  </xf:trigger>
+               </xf:group>
+               <xf:group ref=".[count(distinct-values(instance('data')//resource/*/@shortName)) gt 1]">
+                  <xf:trigger><xf:label>Expand all</xf:label><xf:dispatch ev:event="DOMActivate" target="main-accordion" name="fr-show-all"></xf:dispatch>
+                  </xf:trigger>
+                  <xf:trigger><xf:label>Collapse all</xf:label><xf:dispatch ev:event="DOMActivate" target="main-accordion" name="fr-hide-all"></xf:dispatch>
+                  </xf:trigger>
+               </xf:group>
+               <xf:trigger ref="instance('get-data-check-busy')"><xf:label>Refresh [↻]</xf:label><xf:hint>Refresh List</xf:hint>
+                  <xf:action ev:event="DOMActivate">
+                     <xf:setvalue ref="instance('get-data-check-busy')" value="true()"></xf:setvalue>
+                     <xf:send submission="get-data"></xf:send>
+                  </xf:action>
+               </xf:trigger>
+               <xf:group ref="instance('get-data-check-busy')[. = 'true']"><xhtml:img src="/img/loader.gif" class="spinner" alt="Busy" style="margin-left: 5px;" /></xf:group>
+               <xf:trigger><xf:label>Admin</xf:label><xf:hint>Admin page for this project</xf:hint>
+                  <xf:action ev:event="DOMActivate">
+                     <xf:load resource="{$ada-exist-external}/modules/index-admin.xquery?app=demo1-demoapp&amp;language=en-US&amp;validate=false" show="new"></xf:load>
+                  </xf:action>
+               </xf:trigger>
+            </xhtml:td>
+            <xhtml:td width="25%" style="border-left: 0px; border-right: 0px;">
+               <xf:trigger appearance="minimal"><xf:label>Documentation</xf:label><xf:action ev:event="DOMActivate">
+                     <xf:load resource="https://decor.nictiz.nl/decor/services/RetrieveTransaction?id={instance('data-choices')/form[@name=instance('selected-data')]/@transactionId}&amp;language=en-US&amp;version=&amp;format=html" show="new"></xf:load>
+                  </xf:action>
+               </xf:trigger>
+            </xhtml:td>
+            <xhtml:td style="border-left: 0px; border-right: 0px;">
+               <xf:trigger ref=".[not(instance('show-id') = 'true')]" appearance="minimal"><xf:label>Id [+]</xf:label><xf:setvalue ev:event="DOMActivate" ref="instance('show-id')">true</xf:setvalue>
+               </xf:trigger>
+               <xf:trigger ref=".[not(instance('show-desc') = 'true')]" appearance="minimal"><xf:label>Description [+]</xf:label><xf:setvalue ev:event="DOMActivate" ref="instance('show-desc')">true</xf:setvalue>
+               </xf:trigger>
+               <xhtml:div style="float:right;"><xf:output ref="concat('User: ',xxf:get-session-attribute('username'),' ')"></xf:output><xf:group ref=".[$editor]">
+                     <xf:trigger appearance="minimal"><xf:label>Log out</xf:label><xf:action ev:event="DOMActivate">
+                           <xf:load resource="../../../../session/logout"></xf:load>
+                        </xf:action>
+                     </xf:trigger>
+                  </xf:group>
+                  <xf:group ref=".[not($editor)]">
+                     <xf:trigger appearance="minimal"><xf:label>Log in</xf:label><xf:action ev:event="DOMActivate">
+                           <xf:load resource="../../../../login?returnToUrl={encode-for-uri('ada-data/projects/demo1-demoapp/views/measurement_index.xhtml')}"></xf:load>
+                        </xf:action>
+                     </xf:trigger>
+                  </xf:group>
+               </xhtml:div>
+            </xhtml:td>
+         </xhtml:tr>
+      </xhtml:table>
+      <xf:group id="main-ui" appearance="full">
+         <xhtml:div class="adaForm">
+            <xxf:variable name="resources" select="//resource"></xxf:variable>
+            <xxf:variable name="formNames" select="distinct-values($resources/*/@formName)"></xxf:variable>
+            <xf:group ref=".[count($formNames) gt 1]">
+               <fr:accordion id="main-accordion" class="fr-accordion-lnf">
+                  <xf:repeat nodeset="xxf:sort($formNames, lower-case(.), 'text', 'ascending')" appearance="full" id="main_index_formNames">
+                     <xxf:variable name="formName" select="."></xxf:variable>
+                     <xxf:variable name="trid" select="$resources/*[@formName = $formName]/@transactionRef"></xxf:variable>
+                     <xxf:variable name="tred" select="$resources/*[@formName = $formName]/@transactionEffectiveDate"></xxf:variable>
+                     <xxf:variable name="longName" select="(instance('data-choices')/form[@transactionId = $trid][@transactionEffectiveDate = $tred]/@desc, $formName)[1]"></xxf:variable>
+                     <xxf:variable name="readonly" select="instance('data-choices')//form[@transactionId = $trid][@transactionEffectiveDate = $tred]/@readonly='true'"></xxf:variable>
+                     <fr:case selected="false"><fr:label><xf:output ref="concat($longName, ' (',count($resources/*[@formName = $formName]),') &gt;', if ($readonly) then ' (Read only)' else ())"></xf:output></fr:label><xhtml:table class="spaced" width="90%">
+                           <xhtml:tr>
+                              <xhtml:td class="item-label">Title</xhtml:td>
+                              <xf:group ref=".[instance('show-desc') = 'true']">
+                                 <xhtml:td class="item-label">Description 
+                                    <xf:trigger appearance="minimal"><xf:label>[-]</xf:label><xf:setvalue ev:event="DOMActivate" ref="instance('show-desc')">false</xf:setvalue>
+                                    </xf:trigger>
+                                 </xhtml:td>
+                              </xf:group>
+                              <xhtml:td class="item-label">Owner</xhtml:td>
+                              <xhtml:td class="item-label">Modified date</xhtml:td>
+                              <xf:group ref=".[instance('show-id') = 'true']">
+                                 <xhtml:td class="item-label">Id 
+                                    <xf:trigger appearance="minimal"><xf:label>[-]</xf:label><xf:setvalue ev:event="DOMActivate" ref="instance('show-id')">false</xf:setvalue>
+                                    </xf:trigger>
+                                 </xhtml:td>
+                              </xf:group>
+                              <xhtml:td class="item-label"></xhtml:td>
+                           </xhtml:tr>
+                           <xf:repeat nodeset="xxf:sort($resources/*[@formName = $formName], lower-case(@id), 'text', 'ascending')" appearance="full" id="main_index_multi">
+                              <xxf:variable name="trid" select="@transactionRef"></xxf:variable>
+                              <xxf:variable name="tred" select="@transactionEffectiveDate"></xxf:variable>
+                              <xxf:variable name="readonly" select="instance('data-choices')//form[@transactionId=$trid][@transactionEffectiveDate=$tred]/@readonly='true'"></xxf:variable>
+                              <xhtml:tr>
+                                 <xhtml:td><xf:output ref="@title">
+                                       <xf:help ref="context()/../@desc[not(. = '')]" mediatype="text/html"></xf:help></xf:output></xhtml:td>
+                                 <xf:group ref=".[instance('show-desc') = 'true']">
+                                    <xhtml:td><xf:output mediatype="text/html" ref="@desc"></xf:output></xhtml:td>
+                                 </xf:group>
+                                 <xhtml:td><xf:output ref="@owner/string()"></xf:output></xhtml:td>
+                                 <xhtml:td><xf:output ref="@last-update-date/string()" xxf:format="if (. castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(.),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (.)"></xf:output></xhtml:td>
+                                 <xf:group ref=".[instance('show-id') = 'true']">
+                                    <xhtml:td><xf:output ref="@id/string()"></xf:output><xf:group ref=".[$editor][xxf:get-session-attribute('username') = @owner][not($readonly)]">
+                                          <xf:trigger ref="@id[instance('rename-instance')/@active = 'false']"><xf:label>#</xf:label><xf:hint>Edit…</xf:hint>
+                                             <xf:action ev:event="DOMActivate">
+                                                <xf:setvalue ref="instance('rename-instance')/@id" value="context()"></xf:setvalue>
+                                                <xf:setvalue ref="instance('rename-instance')/@newid" value="''"></xf:setvalue>
+                                                <xf:setvalue ref="instance('rename-instance')/@active" value="true()"></xf:setvalue>
+                                             </xf:action>
+                                          </xf:trigger>
+                                          <xxf:variable name="oldid" select="@id"></xxf:variable>
+                                          <xf:group ref="instance('rename-instance')[@active = 'true'][@id = $oldid]">
+                                             <xhtml:div><xf:textarea ref="@newid" mediatype="text/plain" incremental="true" class="plain"><xf:label appearance="minimal">New</xf:label></xf:textarea></xhtml:div>
+                                             <xhtml:div>
+                                                <xf:trigger><xf:label>Cancel</xf:label><xf:action ev:event="DOMActivate">
+                                                      <xf:setvalue ref="context()/@active" value="false()"></xf:setvalue>
+                                                   </xf:action>
+                                                </xf:trigger>
+                                                <xf:trigger><xf:label>Save</xf:label><xf:send ev:event="DOMActivate" submission="rename-data" if=".[not(@id = @newid)][string-length(@newid) gt 0]"></xf:send>
+                                                </xf:trigger>
+                                             </xhtml:div>
+                                          </xf:group>
+                                       </xf:group>
+                                    </xhtml:td>
+                                 </xf:group>
+                                 <xhtml:td style="min-width: 400px; text-align: center;">
+                                    <xf:group ref=".[$editor][xxf:get-session-attribute('username') = @owner][not($readonly)]"><xhtml:span style="margin-right: 10px;">
+                                          <xf:trigger appearance="compact"><xf:label>Edit</xf:label><xf:action ev:event="DOMActivate">
+                                                <xf:load resource="{if (context()/@formName) then context()/@formName else ('measurement_form')}.xhtml?id={context()/@id}&amp;transactionId={context()/@transactionRef}&amp;transactionEffectiveDate={context()/@transactionEffectiveDate}" show="new"></xf:load>
+                                             </xf:action>
+                                          </xf:trigger></xhtml:span><xhtml:span style="margin-right: 10px;">
+                                          <xf:trigger><xf:label>Validate</xf:label><xf:hint>Validate this instance</xf:hint>
+                                             <xf:action ev:event="DOMActivate">
+                                                <xf:load resource="{$ada-exist-external}/modules/validate-data.xquery?app=demo1-demoapp&amp;id={context()/@id}" show="new"></xf:load>
+                                             </xf:action>
+                                          </xf:trigger></xhtml:span></xf:group><xhtml:span style="{if (.[$editor][xxf:get-session-attribute('username') = @owner]) then 'margin-left: 10px;' else ()} margin-right: 10px;">
+                                       <xf:trigger appearance="compact"><xf:label>Overview</xf:label><xf:action ev:event="DOMActivate">
+                                             <xf:load resource="{$ada-exist-external}/modules/get-html.xquery?id={context()/@id}&amp;app={context()/@app}" show="new"></xf:load>
+                                          </xf:action>
+                                       </xf:trigger></xhtml:span><xf:group ref=".[$editor][not($readonly)]"><xhtml:span style="margin-right: 10px;">
+                                          <xf:trigger appearance="compact"><xf:label>Duplicate</xf:label><xf:action ev:event="DOMActivate">
+                                                <xf:load resource="{if (context()/@formName) then context()/@formName else ('measurement_form')}.xhtml?id=new&amp;from={context()/@id}&amp;transactionId={context()/@transactionRef}&amp;transactionEffectiveDate={context()/@transactionEffectiveDate}" show="new"></xf:load>
+                                             </xf:action>
+                                          </xf:trigger></xhtml:span></xf:group>
+                                    <xf:group ref=".[$editor][xxf:get-session-attribute('username') = @owner][not($readonly)]"><xhtml:span style="margin-right: 10px;">
+                                          <xf:trigger appearance="compact"><xf:label>Delete</xf:label><xf:action ev:event="DOMActivate">
+                                                <xf:setvalue ref="instance('data-id')" value="context()/@id"></xf:setvalue>
+                                                <xf:send submission="remove-data"></xf:send>
+                                             </xf:action>
+                                          </xf:trigger></xhtml:span></xf:group>
+                                 </xhtml:td>
+                              </xhtml:tr>
+                           </xf:repeat>
+                        </xhtml:table>
+                     </fr:case>
+                  </xf:repeat>
+               </fr:accordion>
+            </xf:group>
+            <xf:group ref=".[count(distinct-values($resources/*/@formName)) le 1]">
+               <xxf:variable name="formName" select="."></xxf:variable>
+               <xhtml:table class="spaced" width="90%">
+                  <xhtml:tr>
+                     <xhtml:td class="item-label">Title</xhtml:td>
+                     <xf:group ref=".[instance('show-desc') = 'true']">
+                        <xhtml:td class="item-label">Description 
+                           <xf:trigger appearance="minimal"><xf:label>[-]</xf:label><xf:setvalue ev:event="DOMActivate" ref="instance('show-desc')">false</xf:setvalue>
+                           </xf:trigger>
+                        </xhtml:td>
+                     </xf:group>
+                     <xhtml:td class="item-label">Owner</xhtml:td>
+                     <xhtml:td class="item-label">Modified date</xhtml:td>
+                     <xf:group ref=".[instance('show-id') = 'true']">
+                        <xhtml:td class="item-label">Id 
+                           <xf:trigger appearance="minimal"><xf:label>[-]</xf:label><xf:setvalue ev:event="DOMActivate" ref="instance('show-id')">false</xf:setvalue>
+                           </xf:trigger>
+                        </xhtml:td>
+                     </xf:group>
+                     <xhtml:td class="item-label"></xhtml:td>
+                  </xhtml:tr>
+                  <xf:repeat nodeset="xxf:sort($resources/*, lower-case(@id), 'text', 'ascending')" appearance="full" id="main_index">
+                     <xxf:variable name="trid" select="@transactionRef"></xxf:variable>
+                     <xxf:variable name="tred" select="@transactionEffectiveDate"></xxf:variable>
+                     <xxf:variable name="readonly" select="instance('data-choices')//form[@transactionId=$trid][@transactionEffectiveDate=$tred]/@readonly='true'"></xxf:variable>
+                     <xhtml:tr>
+                        <xhtml:td><xf:output ref="@title">
+                              <xf:help ref="context()/../@desc[not(. = '')]" mediatype="text/html"></xf:help></xf:output></xhtml:td>
+                        <xf:group ref=".[instance('show-desc') = 'true']">
+                           <xhtml:td><xf:output mediatype="text/html" ref="@desc"></xf:output></xhtml:td>
+                        </xf:group>
+                        <xhtml:td><xf:output ref="@owner/string()"></xf:output></xhtml:td>
+                        <xhtml:td><xf:output ref="@last-update-date/string()" xxf:format="if (. castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(.),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (.)"></xf:output></xhtml:td>
+                        <xf:group ref=".[instance('show-id') = 'true']">
+                           <xhtml:td><xf:output ref="@id/string()"></xf:output><xf:group ref=".[$editor][xxf:get-session-attribute('username') = @owner][not($readonly)]">
+                                 <xf:trigger ref="@id[instance('rename-instance')/@active = 'false']"><xf:label>#</xf:label><xf:hint>Edit…</xf:hint>
+                                    <xf:action ev:event="DOMActivate">
+                                       <xf:setvalue ref="instance('rename-instance')/@id" value="context()"></xf:setvalue>
+                                       <xf:setvalue ref="instance('rename-instance')/@newid" value="''"></xf:setvalue>
+                                       <xf:setvalue ref="instance('rename-instance')/@active" value="true()"></xf:setvalue>
+                                    </xf:action>
+                                 </xf:trigger>
+                                 <xxf:variable name="oldid" select="@id"></xxf:variable>
+                                 <xf:group ref="instance('rename-instance')[@active = 'true'][@id = $oldid]">
+                                    <xhtml:div><xf:textarea ref="@newid" mediatype="text/plain" incremental="true" class="plain"><xf:label appearance="minimal">New</xf:label></xf:textarea></xhtml:div>
+                                    <xhtml:div>
+                                       <xf:trigger><xf:label>Cancel</xf:label><xf:action ev:event="DOMActivate">
+                                             <xf:setvalue ref="context()/@active" value="false()"></xf:setvalue>
+                                          </xf:action>
+                                       </xf:trigger>
+                                       <xf:trigger><xf:label>Save</xf:label><xf:send ev:event="DOMActivate" submission="rename-data" if=".[not(@id = @newid)][string-length(@newid) gt 0]"></xf:send>
+                                       </xf:trigger>
+                                    </xhtml:div>
+                                 </xf:group>
+                              </xf:group>
+                           </xhtml:td>
+                        </xf:group>
+                        <xhtml:td style="min-width: 400px; text-align: center;">
+                           <xf:group ref=".[$editor][xxf:get-session-attribute('username') = @owner][not($readonly)]"><xhtml:span style="margin-right: 10px;">
+                                 <xf:trigger appearance="compact"><xf:label>Edit</xf:label><xf:action ev:event="DOMActivate">
+                                       <xf:load resource="{if (context()/@formName) then context()/@formName else ('measurement_form')}.xhtml?id={context()/@id}&amp;transactionId={context()/@transactionRef}&amp;transactionEffectiveDate={context()/@transactionEffectiveDate}" show="new"></xf:load>
+                                    </xf:action>
+                                 </xf:trigger></xhtml:span><xhtml:span style="margin-right: 10px;">
+                                 <xf:trigger><xf:label>Validate</xf:label><xf:hint>Validate this instance</xf:hint>
+                                    <xf:action ev:event="DOMActivate">
+                                       <xf:load resource="{$ada-exist-external}/modules/validate-data.xquery?app=demo1-demoapp&amp;id={context()/@id}" show="new"></xf:load>
+                                    </xf:action>
+                                 </xf:trigger></xhtml:span></xf:group><xhtml:span style="{if (.[$editor][xxf:get-session-attribute('username') = @owner]) then 'margin-left: 10px;' else ()} margin-right: 10px;">
+                              <xf:trigger appearance="compact"><xf:label>Overview</xf:label><xf:action ev:event="DOMActivate">
+                                    <xf:load resource="{$ada-exist-external}/modules/get-html.xquery?id={context()/@id}&amp;app={context()/@app}" show="new"></xf:load>
+                                 </xf:action>
+                              </xf:trigger></xhtml:span><xf:group ref=".[$editor][not($readonly)]"><xhtml:span style="margin-right: 10px;">
+                                 <xf:trigger appearance="compact"><xf:label>Duplicate</xf:label><xf:action ev:event="DOMActivate">
+                                       <xf:load resource="{if (context()/@formName) then context()/@formName else ('measurement_form')}.xhtml?id=new&amp;from={context()/@id}&amp;transactionId={context()/@transactionRef}&amp;transactionEffectiveDate={context()/@transactionEffectiveDate}" show="new"></xf:load>
+                                    </xf:action>
+                                 </xf:trigger></xhtml:span></xf:group>
+                           <xf:group ref=".[$editor][xxf:get-session-attribute('username') = @owner][not($readonly)]"><xhtml:span style="margin-right: 10px;">
+                                 <xf:trigger appearance="compact"><xf:label>Delete</xf:label><xf:action ev:event="DOMActivate">
+                                       <xf:setvalue ref="instance('data-id')" value="context()/@id"></xf:setvalue>
+                                       <xf:send submission="remove-data"></xf:send>
+                                    </xf:action>
+                                 </xf:trigger></xhtml:span></xf:group>
+                        </xhtml:td>
+                     </xhtml:tr>
+                  </xf:repeat>
+               </xhtml:table>
+            </xf:group>
+         </xhtml:div>
+      </xf:group>
+      <fr:xforms-inspector></fr:xforms-inspector>
+   </xhtml:body>
+</xhtml:html>

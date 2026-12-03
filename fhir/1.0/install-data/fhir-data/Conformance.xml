@@ -1,0 +1,286 @@
+<entry type="Conformance" id="1" version="1" original-mime-type="application/xml+fhir">
+    <meta/>
+    <body>
+        <Conformance xmlns="http://hl7.org/fhir" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://hl7.org/fhir http://hl7.org/fhir/conformance.xsd">
+            <id value="1"/>
+            <meta>
+                <versionId value="1"/>
+                <lastUpdated value="{current-dateTime()}"/>
+            </meta>
+        {
+            let $csExtensionUri     := 'http://hl7.org/fhir/StructureDefinition/capabilitystatement-supported-system'
+            let $cs                 :=
+                <CapabilityStatement xmlns="http://hl7.org/fhir">
+                    {
+                        for $uri in (adfhir:getSnomedUri(), adfhir:getLoincUri(), adfhir:getClamlUris())
+                        return (
+                            comment {' ', replace($uri, '--', '-/-') ,' '},
+                            <extension url="{$csExtensionUri}">
+                                <valueUri value="{$uri}"/>
+                            </extension>
+                        )
+                    }
+                    <version value="1.0.0"/>
+                    <name value="ART-DECOR FHIR Capability Statement"/>
+                    <status value="active"/>
+                    <experimental value="false"/>
+                    <date value="{current-dateTime()}"/>
+                    <publisher value="ART-DECOR"/>
+                    <contact>
+                        <name value="ART-DECOR Expert Group"/>
+                        <telecom>
+                            <system value="other"/>
+                            <value value="https://art-decor.org/"/>
+                        </telecom>
+                    </contact>
+                    <description value="Standard Capability Statement for the open source Reference FHIR Server provided by the ART-DECOR Expert Group"/>
+                    <kind value="instance"/>
+                    <software>
+                        <name value="ART-DECOR FHIR {$getf:strFhirVersion} Server"/>
+                    </software>
+                    <implementation>
+                        <description value="ART-DECOR FHIR {$getf:strFhirVersion} Server"/>
+                    </implementation>
+                    <fhirVersion value="{$getf:strFhirVersion}"/>
+                    <format value="application/xml+fhir"/>
+                    <!--<format value="application/json+fhir"/>-->
+                    <rest>
+                        <mode value="server"/>
+                        <!-- Bundle -->
+                        <resource>
+                            <type value="Bundle"/>
+                            <!--<profile>
+                                <reference value="{$getf:strFhirServices}Profile/bundle"/>
+                            </profile>-->
+                            <interaction>
+                                <code value="read"/>
+                            </interaction>
+                            <readHistory value="false"/>
+                        </resource>
+                        <!-- CapabilityStatement -->
+                        <resource>
+                            <type value="CapabilityStatement"/>
+                            <!--<profile>
+                                <reference value="{$getf:strFhirServices}Profile/capabilitystatement"/>
+                            </profile>-->
+                            <interaction>
+                                <code value="read"/>
+                            </interaction>
+                            <readHistory value="false"/>
+                        </resource>
+                        <!-- NamingSystem -->
+                        <resource>
+                            <type value="NamingSystem"/>
+                            <!--<profile>
+                                <reference value="{$getf:strFhirServices}Profile/namingsystem"/>
+                            </profile>-->
+                            <interaction>
+                                <code value="read"/>
+                            </interaction>
+                            <interaction>
+                                <code value="vread"/>
+                            </interaction>
+                            <interaction>
+                                <code value="search-type"/>
+                            </interaction>
+                            <readHistory value="false"/>
+                            <searchParam>
+                                <name value="_id"/>
+                                <type value="token"/>
+                                <documentation value="Logical id of this artefact. Equals the oid/concat(dotNotation/@value,'--',ancestor::myoidregistry/@name)"/>
+                            </searchParam>
+                            <searchParam>
+                                <name value="id-type"/>
+                                <type value="token"/>
+                                <documentation value="The unique identifier type. Affects how param 'value' is used"/>
+                            </searchParam>
+                            <searchParam>
+                                <name value="value"/>
+                                <type value="string"/>
+                                <documentation value="The unique identifier. Equals the oid/dotNotation/@value and/or oid/additionalProperty[value/@value=$id-value][attribute/@value='HL7-FHIR-System-URI-Preferred']"/>
+                            </searchParam>
+                            <searchParam>
+                                <name value="description"/>
+                                <type value="string"/>
+                                <documentation value="The description for the object. Searches the oid/description/@value"/>
+                            </searchParam>
+                            <searchParam>
+                                <name value="publisher"/>
+                                <type value="string"/>
+                                <documentation value="Name of the publisher of the NamingSystem. Equals myoidregistry/@name"/>
+                            </searchParam>
+                        </resource>
+                        <!-- ValueSet -->
+                        <resource>
+                            <type value="ValueSet"/>
+                            <!--<profile>
+                                <reference value="{$getf:strFhirServices}Profile/valueset"/>
+                            </profile>-->
+                            <interaction>
+                                <code value="read"/>
+                            </interaction>
+                            <interaction>
+                                <code value="vread"/>
+                            </interaction>
+                            <interaction>
+                                <code value="search-type"/>
+                            </interaction>
+                            <readHistory value="false"/>
+                            <!-- ValueSet.id -->
+                            <searchParam>
+                                <name value="_id"/>
+                                <type value="token"/>
+                                <documentation value="Logical id of this artefact. The parameter cannot repeat or have multiple values. Equals the DECOR valueSet/concat(@id,'--',@effectiveDate). Search by DECOR valueSet/@id only yields no results."/>
+                            </searchParam>
+                            <!-- ValueSet.text -->
+                            <!--<searchParam>
+                                <name value="_text"/>
+                                <type value="string"/>
+                                <documentation value="General Text Search of the narrative portion"/>
+                            </searchParam>-->
+                            <!-- ValueSet.description -->
+                            <searchParam>
+                                <name value="description"/>
+                                <type value="string"/>
+                                <documentation value="Text search in the description of the value set. The parameter cannot repeat or have multiple values."/>
+                            </searchParam>
+                            <!-- ValueSet.identifier -->
+                            <searchParam>
+                                <name value="identifier"/>
+                                <type value="token"/>
+                                <documentation value="The identifier for the value set. The parameter cannot repeat or have multiple values. Equals the DECOR valueSet/@id"/>
+                            </searchParam>
+                            <!-- ValueSet.name -->
+                            <searchParam>
+                                <name value="name"/>
+                                <type value="string"/>
+                                <documentation value="The name of the value set. The parameter cannot repeat or have multiple values. Equals the valueSet/@name"/>
+                            </searchParam>
+                            <!-- ValueSet.title -->
+                            <searchParam>
+                                <name value="title"/>
+                                <type value="string"/>
+                                <documentation value="The title of the value set. The parameter cannot repeat or have multiple values. Equals the valueSet/@displayName"/>
+                            </searchParam>
+                            <!-- ValueSet.publisher -->
+                            <searchParam>
+                                <name value="publisher"/>
+                                <type value="string"/>
+                                <documentation value="Name of the publisher of the value set. The parameter cannot repeat or have multiple values. Equals the DECOR project prefix e.g. 'demo1-'"/>
+                            </searchParam>
+                            <!-- ValueSet.url -->
+                            <searchParam>
+                                <name value="url"/>
+                                <type value="string"/>
+                                <documentation value="The url of the value set. Equivalent to the (calculated) DECOR valueSet/@canonicalUri"/>
+                            </searchParam>
+                            <!-- ValueSet.version -->
+                            <searchParam>
+                                <name value="version"/>
+                                <type value="token"/>
+                                <documentation value="The version identifier of the value set. The parameter cannot repeat or have multiple values. Equals the DECOR valueSet/@effectiveDate"/>
+                            </searchParam>
+                            <!-- $expand -->
+                            <operation>
+                                <name value="expand"/>
+                                <definition value="http://hl7.org/fhir/OperationDefinition/ValueSet-expand"/>
+                                <documentation value="Provides expansion of a ValueSet definition containing max codes"/>
+                            </operation>
+                        </resource>
+                    </rest>
+                </CapabilityStatement>
+            
+            let $resources          := $cs/*:rest[*:mode/@value = 'server']/*:resource
+            let $interactionTypes   := 
+                for $interactionType in distinct-values($resources/*:interaction/*:code/@value) 
+                order by $interactionType 
+                return $interactionType
+            
+            return (
+                <text>
+                    <status value="generated"/>
+                    <div xmlns="http://www.w3.org/1999/xhtml">
+                        <h2>FHIR Reference Server Capability Statement</h2>
+                        <p>FHIR {$getf:strFhirVersionFull}</p>
+                        <h3>Supported interactions</h3>
+                        <table class="zebra-table" style="min-width: 50%;">
+                            <tr>
+                                <th>Resource Type</th>
+                                <th>Profile</th>
+                            {
+                                for $interactionType in $interactionTypes
+                                return
+                                    <th>{upper-case(substring($interactionType, 1, 1)) || substring($interactionType, 2)}</th>
+                            }
+                            </tr>
+                        {
+                            for $resource at $i in $resources
+                            let $resourceType       := string($resource/*:type/@value)
+                            order by $resourceType
+                            return (
+                                comment { ' ', $resourceType, ' '},
+                                <tr>
+                                {
+                                    if ($i mod 2 = 0) then attribute class {'zebra-row-even'} else ()
+                                }
+                                    <td>{if ($resource[*:searchParam]) then <a href="#{$resourceType}">{$resourceType}</a> else $resourceType}{if ($resourceType = 'Bundle') then ' [searchsets only]' else ()}</td>
+                                    <td>{if ($resource/*:profile/*:reference/@value) then for $p in $resource/*:profile return <div>{string($p)}</div> else 'none'}</td>
+                                {
+                                    for $interactionType in $interactionTypes
+                                    let $active     := if ($resource/*:interaction/*:code/@value = $interactionType) then 'X' else ()
+                                    return
+                                        <td align="center">{$active}</td>
+                                }
+                                </tr>
+                            
+                            )
+                        }
+                        </table>
+                        <h3>Supported Search Parameters</h3>
+                        <table class="zebra-table">
+                        {
+                            for $resource in $resources[*:searchParam]
+                            let $resourceType       := string($resource/*:type/@value)
+                            let $searchParams       :=
+                                for $searchParam in $resource/*:searchParam
+                                order by $searchParam/*:name/@value
+                                return $searchParam
+                            return (
+                                <tr>
+                                    <th colspan="3"><div id="{$resourceType}" style="font-weight: bold; text-decoration: underline; margin: 1em;">{$resourceType} Search Parameters</div></th>
+                                </tr>
+                                ,
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Documentation</th>
+                                </tr>
+                                ,
+                                for $searchParam at $i in $searchParams
+                                return
+                                    <tr>
+                                    {
+                                        if ($i mod 2 = 0) then attribute class {'zebra-row-even'} else ()
+                                    }
+                                        <td>{string($searchParam/*:name/@value)}</td>
+                                        <td>{string($searchParam/*:documentation/@value)}</td>
+                                    </tr>
+                            )
+                        }
+                        </table>
+                        <h3>Supported CodeSystems</h3>
+                        <ol>
+                        {
+                            for $uri in $cs/*:extension[@url = $csExtensionUri]/*:valueUri/@value
+                            return
+                                <li>{string($uri)}</li>
+                        }
+                        </ol>
+                    </div>
+                </text>
+                ,
+                $cs/node()
+            )
+        }
+        </Conformance>
+    </body>
+</entry>

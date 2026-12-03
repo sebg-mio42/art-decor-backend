@@ -1,0 +1,120 @@
+{
+  "description" : "",
+  "value" : {
+    "transaction" : "1360a198-4e41-4e8e-a0a1-984e410e8ed1",
+    "at" : "2021-10-18T18:07:03.705+02:00",
+    "isCda" : "false",
+    "schematron" : [ {
+      "report" : [ {
+        "message" : [ {
+          "schematron-output" : [ {
+            "schemaVersion" : "",
+            "active-pattern" : [ {
+              "document" : ""
+            }, {
+              "document" : "",
+              "name" : "m"
+            }, {
+              "id" : "template-2.16.840.1.113883.3.1937.99.62.3.10.16-2012-03-11T000000",
+              "document" : "",
+              "name" : "Meting met naam en BSN"
+            }, {
+              "id" : "template-2.16.840.1.113883.3.1937.99.62.3.10.16-2012-03-11T000000-closed",
+              "document" : "",
+              "name" : "Meting met naam en BSN"
+            }, {
+              "id" : "template-2.16.840.1.113883.3.1937.99.62.3.10.1-2011-01-28T000000",
+              "document" : "",
+              "name" : "Lichaamsgewicht"
+            }, {
+              "id" : "template-2.16.840.1.113883.3.1937.99.62.3.10.2-2011-01-28T000000",
+              "document" : "",
+              "name" : "Lichaamslengte"
+            } ],
+            "failed-assert" : [ {
+              "text" : [ "descendant-or-self::hl7:registrationProcess[not(@nullFlavor)]: Instance is expected to have the following element: %%2" ],
+              "see" : "http://decor.nictiz.nl/art-decor/decor-templates--demo1-?id=2.16.840.1.113883.3.1937.99.62.3.10.16",
+              "role" : "warning",
+              "location" : "/instance[1]",
+              "test" : "descendant-or-self::hl7:registrationProcess[not(@nullFlavor)]"
+            }, {
+              "text" : [ "(m): element hl7:registrationProcess[not(@nullFlavor)] is mandatory [min 1x]." ],
+              "see" : "http://decor.nictiz.nl/art-decor/decor-templates--demo1-?id=2.16.840.1.113883.3.1937.99.62.3.10.16",
+              "role" : "error",
+              "location" : "/instance[1]",
+              "test" : "count(hl7:registrationProcess[not(@nullFlavor)]) >= 1"
+            }, {
+              "text" : [ "(m)/d152e209-true-d1757e0: this element 'instance' is not defined, or not defined with this content. This may concern the templateId, code or id. Expected in this context: hl7:registrationProcess[not(@nullFlavor)] (rule-reference: d152e209-true-d1757e0)" ],
+              "see" : "http://decor.nictiz.nl/art-decor/decor-templates--demo1-?id=2.16.840.1.113883.3.1937.99.62.3.10.16",
+              "role" : "warning",
+              "location" : "/instance[1]",
+              "test" : "not(.)"
+            } ],
+            "ns-prefix-in-attribute-values" : [ {
+              "prefix" : "hl7",
+              "uri" : "urn:hl7-org:v3"
+            }, {
+              "prefix" : "cda",
+              "uri" : "urn:hl7-org:v3"
+            }, {
+              "prefix" : "xsi",
+              "uri" : "http://www.w3.org/2001/XMLSchema-instance"
+            }, {
+              "prefix" : "xs",
+              "uri" : "http://www.w3.org/2001/XMLSchema"
+            }, {
+              "prefix" : "ext",
+              "uri" : "urn:hl7-org:v3/ext"
+            }, {
+              "prefix" : "hl7nl",
+              "uri" : "urn:hl7-nl:v3"
+            }, {
+              "prefix" : "sdtc",
+              "uri" : "urn:hl7-org:sdtc"
+            }, {
+              "prefix" : "pharm",
+              "uri" : "urn:ihe:pharm:medication"
+            }, {
+              "prefix" : "xml",
+              "uri" : "http://www.w3.org/XML/1998/namespace"
+            } ],
+            "fired-rule" : [ {
+              "context" : "/"
+            }, {
+              "id" : "d152e209-false-d1259e0",
+              "fpi" : "RULC-1",
+              "context" : "/"
+            }, {
+              "id" : "d152e209-true-d1757e0",
+              "fpi" : "RUL-QQQ",
+              "context" : "/*[not(@xsi:nil = 'true')][not(self::hl7:registrationProcess[not(@nullFlavor)])]"
+            } ],
+            "title" : "Scenario: m - Measurement message (2.16.840.1.113883.3.1937.99.62.3.4.2)"
+          } ]
+        } ],
+        "status" : [ {
+          "#text" : "invalid",
+          "rulescnt" : "206"
+        } ]
+      } ]
+    } ],
+    "file" : [ "<instance>This is a test</instance>" ],
+    "schema-path" : "/db/apps/hl7/CDAr2/schemas_codeGen_flat/CDA.xsd",
+    "schema" : [ {
+      "report" : [ {
+        "duration" : [ {
+          "#text" : "0",
+          "unit" : "msec"
+        } ],
+        "message" : [ {
+          "column" : "1",
+          "line" : "1",
+          "#text" : "XML Schema validation only implemented for HL7 ClinicalDocument",
+          "level" : "Error"
+        } ],
+        "status" : [ "valid" ]
+      } ]
+    } ],
+    "schematron-path" : "/db/apps/decor/releases/demo1/development/8bb3d1f8-d874-48b2-b3d1-f8d874f8b236/demo1-m.sch"
+  }
+}

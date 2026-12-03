@@ -1,0 +1,76 @@
+{
+  "description" : "New check in progress. Check performed at .lastChecked, on project that was lastModified on .lastModified based on a compilation without filtering.",
+  "value" : {
+    "total" : "2",
+    "report" : [ {
+      "progress-percentage" : "0",
+      "checked" : "false",
+      "progress" : "Added to process queue ..."
+    }, {
+      "lastModified" : "2021-10-19T14:57:30.305+02:00",
+      "projectSchematron" : [ {
+        "report" : [ {
+          "message" : null,
+          "status" : [ {
+            "#text" : "valid",
+            "rulescnt" : "0"
+          } ]
+        } ]
+      } ],
+      "compiled" : "true",
+      "schema" : [ {
+        "report" : [ {
+          "duration" : [ {
+            "#text" : "186",
+            "unit" : "msec"
+          } ],
+          "message" : [ {
+            "column" : "104",
+            "line" : "878",
+            "#text" : "cvc-enumeration-valid: Value 'NL' is not facet-valid with respect to enumeration '[VS, DE, TM, TR, DS, SC, IS, CS, MP]'. It must be a value from the enumeration.",
+            "level" : "Error"
+          }, {
+            "column" : "104",
+            "line" : "878",
+            "#text" : "cvc-attribute.3: The value 'NL' of attribute 'type' on element 'object' is not valid with respect to its type, 'IssueObjectType'.",
+            "level" : "Error"
+          } ],
+          "status" : [ "invalid" ]
+        } ]
+      } ],
+      "schematron" : [ {
+        "report" : [ {
+          "message" : [ {
+            "successful-report" : [ {
+              "text" : [ "INFO: concept SHOULD have a name in all project languages because that's what it was compiled for. Found: en-US nl-NL. Missing: ru-RU de-DE en-GB. | Location <concept ident=\"demo1-\" id=\"2.16.840.1.113883.3.1937.99.62.3.2.6\" effectiveDate=\"2012-05-30T14:18:23\" statusCode=\"draft\" name=\"Person\"/>" ],
+              "test" : "$isDecorCompiled and $projectCompileLanguage = '*' and not(empty($missingnames))",
+              "role" : "info"
+            }, {
+              "text" : [ "INFO: concept SHOULD have a desc in all project languages because that's what it was compiled for. Found: en-US nl-NL. Missing: ru-RU de-DE en-GB. | Location <concept ident=\"demo1-\" id=\"2.16.840.1.113883.3.1937.99.62.3.2.6\" effectiveDate=\"2012-05-30T14:18:23\" statusCode=\"draft\" name=\"Person\"/>" ],
+              "test" : "$isDecorCompiled and not($de[@statusCode = 'final']) and $projectCompileLanguage = '*' and not(empty($missingdescriptions))",
+              "role" : "info"
+            } ],
+            "failed-assert" : [ {
+              "text" : [ "INFO: concept (type='item') is used in at least one transaction connected to a template, but does not have a templateAssociation. | Location <concept ident=\"demo1-\" id=\"2.16.840.1.113883.3.1937.99.62.3.2.14\" statusCode=\"draft\" effectiveDate=\"2012-05-30T14:18:23\" name=\"Number of children\"/>" ],
+              "test" : "not($isInTransactionWithConnectedTemplate and $allTemplates) or $isInTemplate",
+              "role" : "info"
+            }, {
+              "text" : [ "INFO: concept (type='group') is used in at least one transaction connected to a template, but does not have a templateAssociation. | Location <concept ident=\"demo1-\" id=\"2.16.840.1.113883.3.1937.99.62.3.2.18\" statusCode=\"draft\" effectiveDate=\"2011-01-28T00:00:00\" name=\"Gegevens gewichtstoename\"/>" ],
+              "test" : "not($isInTransactionWithConnectedTemplate and $allTemplates) or $isInTemplate",
+              "role" : "info"
+            } ]
+          } ],
+          "status" : [ {
+            "#text" : "info",
+            "rulescnt" : "39"
+          } ]
+        } ]
+      } ],
+      "lastChecked" : "2021-10-19T15:56:54.069+02:00",
+      "checked" : "true"
+    } ],
+    "artifact" : "REPORTS",
+    "current" : "1",
+    "all" : "2"
+  }
+}

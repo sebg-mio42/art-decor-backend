@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ClaML version="2.0.0">
+   <Meta name="statusCode" value="active"/>
+   <Meta name="hl7CoreMifPackage" value="DEFN=UV=VO=1360-20160323"/>
+   <Meta name="releaseDate" value="2016-03-23"/>
+   <Meta name="publisherVersionId" value="60"/>
+   <Meta name="hl7MaintainedIndicator" value="true"/>
+   <Meta name="completeCodesIndicator" value="true"/>
+   <Meta name="hl7ApprovedIndicator" value="true"/>
+   <Meta name="custodianOrganisation" value="HL7"/>
+   <Meta name="custodianOrganisationLogo" value="HL7NL-logo40.png"/>
+   <Meta name="custodianOrganisationUrl" value="http://www.hl7.nl"/>
+   <Identifier authority="hl7.org" uid="2.16.840.1.113883.5.1064"/>
+   <Title name="ParticipationMode" date="2016-03-23" version="1.000">A set of codes specifying the modality by which the Entity playing the Role is participating in the Act. Examples: Physically present, over the telephone, written communication. Rationale: Particularly for author (originator) participants this is used to specify whether the information represented by the act was initially provided verbally, (hand-)written, or electronically. Open Issue: There needs to be a reexamination of the hierarchies as there seems to be some muddling between ELECTRONIC and other concepts that involve electronic communication that are in other hierarchies.</Title>
+   <Authors>
+      <Author name="Responsible">Health Level 7</Author>
+      <Author name="Sponsor">Health Level Seven</Author>
+   </Authors>
+   <ClassKinds>
+      <ClassKind name="abstract"/>
+      <ClassKind name="concept"/>
+   </ClassKinds>
+   <RubricKinds>
+      <RubricKind name="definition"/>
+      <RubricKind name="description"/>
+      <RubricKind name="header"/>
+      <RubricKind name="preferred"/>
+      <RubricKind name="short"/>
+   </RubricKinds>
+   <Class code="ELECTRONIC" kind="concept">
+      <Meta name="internalId" value="16554"/>
+      <Rubric id="d1e196674" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by non-human-languaged based electronic signal</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196687-1" kind="short">
+         <Label xml:lang="en-US">electronic data</Label>
+      </Rubric>
+      <Rubric id="d1e196687-2" kind="preferred">
+         <Label xml:lang="en-US">electronic data</Label>
+      </Rubric>
+   </Class>
+   <Class code="PHYSICAL" kind="concept">
+      <Meta name="internalId" value="16556"/>
+      <Rubric id="d1e196699" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by direct action where subject and actor are in the same location. (The participation involves more than communication.)</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196712-1" kind="short">
+         <Label xml:lang="en-US">physical presence</Label>
+      </Rubric>
+      <Rubric id="d1e196712-2" kind="preferred">
+         <Label xml:lang="en-US">physical presence</Label>
+      </Rubric>
+   </Class>
+   <Class code="REMOTE" kind="concept">
+      <Meta name="internalId" value="16557"/>
+      <Rubric id="d1e196723" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by direct action where subject and actor are in separate locations, and the actions of the actor are transmitted by electronic or mechanical means. (The participation involves more than communication.)</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196736-1" kind="short">
+         <Label xml:lang="en-US">remote presence</Label>
+      </Rubric>
+      <Rubric id="d1e196736-2" kind="preferred">
+         <Label xml:lang="en-US">remote presence</Label>
+      </Rubric>
+   </Class>
+   <Class code="VERBAL" kind="concept">
+      <Meta name="internalId" value="16544"/>
+      <SubClass code="DICTATE"/>
+      <SubClass code="FACE"/>
+      <SubClass code="PHONE"/>
+      <SubClass code="VIDEOCONF"/>
+      <Rubric id="d1e196747" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by voice communication</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196760-1" kind="short">
+         <Label xml:lang="en-US">verbal</Label>
+      </Rubric>
+      <Rubric id="d1e196760-2" kind="preferred">
+         <Label xml:lang="en-US">verbal</Label>
+      </Rubric>
+   </Class>
+   <Class code="WRITTEN" kind="concept">
+      <Meta name="internalId" value="16549"/>
+      <SubClass code="FAXWRIT"/>
+      <SubClass code="HANDWRIT"/>
+      <SubClass code="MAILWRIT"/>
+      <SubClass code="ONLINEWRIT"/>
+      <SubClass code="TYPEWRIT"/>
+      <Rubric id="d1e196771" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by human language recorded on a physical material</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196784-1" kind="short">
+         <Label xml:lang="en-US">written</Label>
+      </Rubric>
+      <Rubric id="d1e196784-2" kind="preferred">
+         <Label xml:lang="en-US">written</Label>
+      </Rubric>
+   </Class>
+   <Class code="EMAILWRIT" kind="concept">
+      <Meta name="internalId" value="16553"/>
+      <SuperClass code="ONLINEWRIT"/>
+      <Rubric id="d1e196795" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by text or diagrams transmitted over an electronic mail system.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196813-1" kind="short">
+         <Label xml:lang="en-US">email</Label>
+      </Rubric>
+      <Rubric id="d1e196813-2" kind="preferred">
+         <Label xml:lang="en-US">email</Label>
+      </Rubric>
+   </Class>
+   <Class code="DICTATE" kind="concept">
+      <Meta name="internalId" value="16547"/>
+      <SuperClass code="VERBAL"/>
+      <Rubric id="d1e196824" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by pre-recorded voice. Communication is limited to one direction (from the recorder to recipient).</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196842-1" kind="short">
+         <Label xml:lang="en-US">dictated</Label>
+      </Rubric>
+      <Rubric id="d1e196842-2" kind="preferred">
+         <Label xml:lang="en-US">dictated</Label>
+      </Rubric>
+   </Class>
+   <Class code="FACE" kind="concept">
+      <Meta name="internalId" value="16545"/>
+      <SuperClass code="VERBAL"/>
+      <Rubric id="d1e196854" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by voice communication where parties speak to each other directly.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196872-1" kind="short">
+         <Label xml:lang="en-US">face-to-face</Label>
+      </Rubric>
+      <Rubric id="d1e196872-2" kind="preferred">
+         <Label xml:lang="en-US">face-to-face</Label>
+      </Rubric>
+   </Class>
+   <Class code="PHONE" kind="concept">
+      <Meta name="internalId" value="16546"/>
+      <SuperClass code="VERBAL"/>
+      <Rubric id="d1e196883" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by voice communication where the voices of the communicating parties are transported over an electronic medium</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196901-1" kind="short">
+         <Label xml:lang="en-US">telephone</Label>
+      </Rubric>
+      <Rubric id="d1e196901-2" kind="preferred">
+         <Label xml:lang="en-US">telephone</Label>
+      </Rubric>
+   </Class>
+   <Class code="VIDEOCONF" kind="concept">
+      <Meta name="internalId" value="16548"/>
+      <SuperClass code="VERBAL"/>
+      <Rubric id="d1e196912" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by voice and visual communication where the voices and images of the communicating parties are transported over an electronic medium</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196930-1" kind="short">
+         <Label xml:lang="en-US">videoconferencing</Label>
+      </Rubric>
+      <Rubric id="d1e196930-2" kind="preferred">
+         <Label xml:lang="en-US">videoconferencing</Label>
+      </Rubric>
+   </Class>
+   <Class code="FAXWRIT" kind="concept">
+      <Meta name="internalId" value="16552"/>
+      <SuperClass code="WRITTEN"/>
+      <Rubric id="d1e196941" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by text or diagrams printed on paper that have been transmitted over a fax device</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196959-1" kind="short">
+         <Label xml:lang="en-US">telefax</Label>
+      </Rubric>
+      <Rubric id="d1e196959-2" kind="preferred">
+         <Label xml:lang="en-US">telefax</Label>
+      </Rubric>
+   </Class>
+   <Class code="HANDWRIT" kind="concept">
+      <Meta name="internalId" value="16550"/>
+      <SuperClass code="WRITTEN"/>
+      <Rubric id="d1e196970" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by text or diagrams printed on paper or other recording medium</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e196988-1" kind="short">
+         <Label xml:lang="en-US">handwritten</Label>
+      </Rubric>
+      <Rubric id="d1e196988-2" kind="preferred">
+         <Label xml:lang="en-US">handwritten</Label>
+      </Rubric>
+   </Class>
+   <Class code="MAILWRIT" kind="concept">
+      <Meta name="internalId" value="23720"/>
+      <SuperClass code="WRITTEN"/>
+      <Rubric id="d1e196999" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by text or diagrams printed on paper transmitted physically (e.g. by courier service, postal service).</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e197017-1" kind="short">
+         <Label xml:lang="en-US">mail</Label>
+      </Rubric>
+      <Rubric id="d1e197017-2" kind="preferred">
+         <Label xml:lang="en-US">mail</Label>
+      </Rubric>
+   </Class>
+   <Class code="ONLINEWRIT" kind="concept">
+      <Meta name="internalId" value="23719"/>
+      <SuperClass code="WRITTEN"/>
+      <SubClass code="EMAILWRIT"/>
+      <Rubric id="d1e197029" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by text or diagrams submitted by computer network, e.g. online survey.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e197047-1" kind="short">
+         <Label xml:lang="en-US">online written</Label>
+      </Rubric>
+      <Rubric id="d1e197047-2" kind="preferred">
+         <Label xml:lang="en-US">online written</Label>
+      </Rubric>
+   </Class>
+   <Class code="TYPEWRIT" kind="concept">
+      <Meta name="internalId" value="16551"/>
+      <SuperClass code="WRITTEN"/>
+      <Rubric id="d1e197058" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Participation by text or diagrams printed on paper or other recording medium where the recording was performed using a typewriter, typesetter, computer or similar mechanism.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e197076-1" kind="short">
+         <Label xml:lang="en-US">typewritten</Label>
+      </Rubric>
+      <Rubric id="d1e197076-2" kind="preferred">
+         <Label xml:lang="en-US">typewritten</Label>
+      </Rubric>
+   </Class>
+</ClaML>

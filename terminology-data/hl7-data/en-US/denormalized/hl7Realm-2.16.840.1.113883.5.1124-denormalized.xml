@@ -1,0 +1,1161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ClaML-denormalized>
+   <Meta name="statusCode" value="active"/>
+   <Meta name="hl7CoreMifPackage" value="DEFN=UV=VO=1360-20160323"/>
+   <Meta name="releaseDate" value="2016-03-23"/>
+   <Meta name="publisherVersionId" value="887"/>
+   <Meta name="hl7MaintainedIndicator" value="true"/>
+   <Meta name="completeCodesIndicator" value="true"/>
+   <Meta name="hl7ApprovedIndicator" value="true"/>
+   <Meta name="custodianOrganisation" value="HL7"/>
+   <Meta name="custodianOrganisationLogo" value="HL7NL-logo40.png"/>
+   <Meta name="custodianOrganisationUrl" value="http://www.hl7.nl"/>
+   <Identifier authority="hl7.org" uid="2.16.840.1.113883.5.1124"/>
+   <Title name="hl7Realm" date="2016-03-23" version="1.000">Description: Coded concepts representing Binding Realms (used for Context Binding of terminology in HL7 models) and/or Namespace Realms (used to help ensure unique identification of HL7 artifacts). This code system is partitioned into three sections: Affiliate realms, Binding realms and Namespace realms. All affiliate realm codes may automatically be used as both binding realms and namespace realms. Furthermore, affiliate realms are the only realms that have authority over the creation of binding realms. (Note that 'affiliate' includes the idea of both international affiliates and the HL7 International organization.) All other codes must be associated with an owning affiliate realm and must appear as a specialization of _BindingRealm or _NamespaceRealm. For affiliates whose concepts align with nations, the country codes from ISO 3166-1 2-character alpha are used for the code when possible so these codes should not be used for other realm types. It is recommended that binding realm and namespace codes submitted by affiliates use the realm code as a prefix to avoid possible collisions with ISO codes. However, tooling does not currently support namepace realm codes greater than 2 characters. Open Issue: The name of the concept property "owningAffiliate" should be changed to better reflect that the property value is the human readable name of the organizational entity that manages the Realm identified by the Realm Code. Open Issue: In spite of the inability of tooling to process codes longer than 2 characters, there is at least one realm codes ('SOA') that was added that is 3 characters in length.</Title>
+   <Class code="rootClass">
+      <SubClass subCount="5" code="BindingRealms" kind="abstract">
+         <Rubric id="d1e145314-2" kind="preferred">
+            <Label xml:lang="en-US">binding realms</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass subCount="3" code="NamespaceRealms" kind="abstract">
+         <Rubric id="d1e145341-2" kind="preferred">
+            <Label xml:lang="en-US">namespace realms</Label>
+         </Rubric>
+      </SubClass>
+      <Rubric kind="preferred">
+         <Label xml:lang="en-US">hl7Realm</Label>
+      </Rubric>
+      <Rubric kind="description">
+         <Label xml:lang="en-US">Description: Coded concepts representing Binding Realms (used for Context Binding of terminology in HL7 models) and/or Namespace Realms (used to help ensure unique identification of HL7 artifacts). This code system is partitioned into three sections: Affiliate realms, Binding realms and Namespace realms. All affiliate realm codes may automatically be used as both binding realms and namespace realms. Furthermore, affiliate realms are the only realms that have authority over the creation of binding realms. (Note that 'affiliate' includes the idea of both international affiliates and the HL7 International organization.) All other codes must be associated with an owning affiliate realm and must appear as a specialization of _BindingRealm or _NamespaceRealm. For affiliates whose concepts align with nations, the country codes from ISO 3166-1 2-character alpha are used for the code when possible so these codes should not be used for other realm types. It is recommended that binding realm and namespace codes submitted by affiliates use the realm code as a prefix to avoid possible collisions with ISO codes. However, tooling does not currently support namepace realm codes greater than 2 characters. Open Issue: The name of the concept property "owningAffiliate" should be changed to better reflect that the property value is the human readable name of the organizational entity that manages the Realm identified by the Realm Code. Open Issue: In spite of the inability of tooling to process codes longer than 2 characters, there is at least one realm codes ('SOA') that was added that is 3 characters in length.</Label>
+      </Rubric>
+   </Class>
+   <Class code="BindingRealms" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="23214"/>
+      <SubClass code="AffiliateRealms" subCount="37">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="C1" subCount="0">
+         <Rubric id="d1e146636-2" kind="preferred">
+            <Label xml:lang="en-US">Unclassified Realm</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="GB" subCount="0">
+         <Rubric id="d1e146680-2" kind="preferred">
+            <Label xml:lang="en-US">Great Britain</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="R1" subCount="0">
+         <Rubric id="d1e146717-2" kind="preferred">
+            <Label xml:lang="en-US">Representative Realm</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="X1" subCount="0">
+         <Rubric id="d1e146755-2" kind="preferred">
+            <Label xml:lang="en-US">Example Realm</Label>
+         </Rubric>
+      </SubClass>
+      <Rubric id="d1e145298" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Concepts that can be used as Binding Realms when creating Binding Statements. These codes are permitted to appear in the InfrastructureRoot.realmCode attribute.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145314-1" kind="short">
+         <Label xml:lang="en-US">binding realms</Label>
+      </Rubric>
+      <Rubric id="d1e145314-2" kind="preferred">
+         <Label xml:lang="en-US">binding realms</Label>
+      </Rubric>
+   </Class>
+   <Class code="NamespaceRealms" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="23215"/>
+      <SubClass code="AffiliateRealms" subCount="37">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="GB" subCount="0">
+         <Rubric id="d1e146680-2" kind="preferred">
+            <Label xml:lang="en-US">Great Britain</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="ZZ" subCount="0">
+         <Rubric id="d1e146788-2" kind="preferred">
+            <Label xml:lang="en-US">Localized Version</Label>
+         </Rubric>
+      </SubClass>
+      <Rubric id="d1e145325" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Codes that can be used in the "realm" portion of HL7 v3 artifact identifiers.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145341-1" kind="short">
+         <Label xml:lang="en-US">namespace realms</Label>
+      </Rubric>
+      <Rubric id="d1e145341-2" kind="preferred">
+         <Label xml:lang="en-US">namespace realms</Label>
+      </Rubric>
+   </Class>
+   <Class code="AR" kind="concept">
+      <Meta name="internalId" value="22942"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145381" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Argentina</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145402-1" kind="short">
+         <Label xml:lang="en-US">Argentina</Label>
+      </Rubric>
+      <Rubric id="d1e145402-2" kind="preferred">
+         <Label xml:lang="en-US">Argentina</Label>
+      </Rubric>
+   </Class>
+   <Class code="AT" kind="concept">
+      <Meta name="internalId" value="22943"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145413" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Austria</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145434-1" kind="short">
+         <Label xml:lang="en-US">Austria</Label>
+      </Rubric>
+      <Rubric id="d1e145434-2" kind="preferred">
+         <Label xml:lang="en-US">Austria</Label>
+      </Rubric>
+   </Class>
+   <Class code="AU" kind="concept">
+      <Meta name="internalId" value="22944"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145446" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Australia</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145467-1" kind="short">
+         <Label xml:lang="en-US">Australia</Label>
+      </Rubric>
+      <Rubric id="d1e145467-2" kind="preferred">
+         <Label xml:lang="en-US">Australia</Label>
+      </Rubric>
+   </Class>
+   <Class code="BR" kind="concept">
+      <Meta name="internalId" value="22945"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145478" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Brazil</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145499-1" kind="short">
+         <Label xml:lang="en-US">Brazil</Label>
+      </Rubric>
+      <Rubric id="d1e145499-2" kind="preferred">
+         <Label xml:lang="en-US">Brazil</Label>
+      </Rubric>
+   </Class>
+   <Class code="CA" kind="concept">
+      <Meta name="internalId" value="22946"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145510" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Canada</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145531-1" kind="short">
+         <Label xml:lang="en-US">Canada</Label>
+      </Rubric>
+      <Rubric id="d1e145531-2" kind="preferred">
+         <Label xml:lang="en-US">Canada</Label>
+      </Rubric>
+   </Class>
+   <Class code="CH" kind="concept">
+      <Meta name="internalId" value="22947"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145542" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Switzerland</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145563-1" kind="short">
+         <Label xml:lang="en-US">Switzerland</Label>
+      </Rubric>
+      <Rubric id="d1e145563-2" kind="preferred">
+         <Label xml:lang="en-US">Switzerland</Label>
+      </Rubric>
+   </Class>
+   <Class code="CL" kind="concept">
+      <Meta name="internalId" value="22948"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145574" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Chile</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145595-1" kind="short">
+         <Label xml:lang="en-US">Chile</Label>
+      </Rubric>
+      <Rubric id="d1e145595-2" kind="preferred">
+         <Label xml:lang="en-US">Chile</Label>
+      </Rubric>
+   </Class>
+   <Class code="CN" kind="concept">
+      <Meta name="internalId" value="22949"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145606" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of China</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145627-1" kind="short">
+         <Label xml:lang="en-US">China</Label>
+      </Rubric>
+      <Rubric id="d1e145627-2" kind="preferred">
+         <Label xml:lang="en-US">China</Label>
+      </Rubric>
+   </Class>
+   <Class code="CO" kind="concept">
+      <Meta name="internalId" value="22977"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145639" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Localized Version</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145660-1" kind="short">
+         <Label xml:lang="en-US">Columbia</Label>
+      </Rubric>
+      <Rubric id="d1e145660-2" kind="preferred">
+         <Label xml:lang="en-US">Columbia</Label>
+      </Rubric>
+   </Class>
+   <Class code="CZ" kind="concept">
+      <Meta name="internalId" value="22950"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145671" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Czech Republic</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145692-1" kind="short">
+         <Label xml:lang="en-US">Czech Republic</Label>
+      </Rubric>
+      <Rubric id="d1e145692-2" kind="preferred">
+         <Label xml:lang="en-US">Czech Republic</Label>
+      </Rubric>
+   </Class>
+   <Class code="DE" kind="concept">
+      <Meta name="internalId" value="22951"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145703" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Germany</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145724-1" kind="short">
+         <Label xml:lang="en-US">Germany</Label>
+      </Rubric>
+      <Rubric id="d1e145724-2" kind="preferred">
+         <Label xml:lang="en-US">Germany</Label>
+      </Rubric>
+   </Class>
+   <Class code="DK" kind="concept">
+      <Meta name="internalId" value="22952"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145735" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Denmark</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145756-1" kind="short">
+         <Label xml:lang="en-US">Denmark</Label>
+      </Rubric>
+      <Rubric id="d1e145756-2" kind="preferred">
+         <Label xml:lang="en-US">Denmark</Label>
+      </Rubric>
+   </Class>
+   <Class code="ES" kind="concept">
+      <Meta name="internalId" value="22953"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145767" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Spain</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145788-1" kind="short">
+         <Label xml:lang="en-US">Spain</Label>
+      </Rubric>
+      <Rubric id="d1e145788-2" kind="preferred">
+         <Label xml:lang="en-US">Spain</Label>
+      </Rubric>
+   </Class>
+   <Class code="FI" kind="concept">
+      <Meta name="internalId" value="22954"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145799" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Finland</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145820-1" kind="short">
+         <Label xml:lang="en-US">Finland</Label>
+      </Rubric>
+      <Rubric id="d1e145820-2" kind="preferred">
+         <Label xml:lang="en-US">Finland</Label>
+      </Rubric>
+   </Class>
+   <Class code="FR" kind="concept">
+      <Meta name="internalId" value="22955"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145832" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of France</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145853-1" kind="short">
+         <Label xml:lang="en-US">France</Label>
+      </Rubric>
+      <Rubric id="d1e145853-2" kind="preferred">
+         <Label xml:lang="en-US">France</Label>
+      </Rubric>
+   </Class>
+   <Class code="GR" kind="concept">
+      <Meta name="internalId" value="22956"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145864" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Greece</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145885-1" kind="short">
+         <Label xml:lang="en-US">Greece</Label>
+      </Rubric>
+      <Rubric id="d1e145885-2" kind="preferred">
+         <Label xml:lang="en-US">Greece</Label>
+      </Rubric>
+   </Class>
+   <Class code="HR" kind="concept">
+      <Meta name="internalId" value="22957"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145896" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Croatia</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145917-1" kind="short">
+         <Label xml:lang="en-US">Croatia</Label>
+      </Rubric>
+      <Rubric id="d1e145917-2" kind="preferred">
+         <Label xml:lang="en-US">Croatia</Label>
+      </Rubric>
+   </Class>
+   <Class code="IE" kind="concept">
+      <Meta name="internalId" value="22958"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145928" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Ireland</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145949-1" kind="short">
+         <Label xml:lang="en-US">Ireland</Label>
+      </Rubric>
+      <Rubric id="d1e145949-2" kind="preferred">
+         <Label xml:lang="en-US">Ireland</Label>
+      </Rubric>
+   </Class>
+   <Class code="IN" kind="concept">
+      <Meta name="internalId" value="22959"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145960" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of India</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e145981-1" kind="short">
+         <Label xml:lang="en-US">India</Label>
+      </Rubric>
+      <Rubric id="d1e145981-2" kind="preferred">
+         <Label xml:lang="en-US">India</Label>
+      </Rubric>
+   </Class>
+   <Class code="IT" kind="concept">
+      <Meta name="internalId" value="22960"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e145992" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Italy</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146013-1" kind="short">
+         <Label xml:lang="en-US">Italy</Label>
+      </Rubric>
+      <Rubric id="d1e146013-2" kind="preferred">
+         <Label xml:lang="en-US">Italy</Label>
+      </Rubric>
+   </Class>
+   <Class code="JP" kind="concept">
+      <Meta name="internalId" value="22961"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146025" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Japan</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146046-1" kind="short">
+         <Label xml:lang="en-US">Japan</Label>
+      </Rubric>
+      <Rubric id="d1e146046-2" kind="preferred">
+         <Label xml:lang="en-US">Japan</Label>
+      </Rubric>
+   </Class>
+   <Class code="KR" kind="concept">
+      <Meta name="internalId" value="22962"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146057" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Korea</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146078-1" kind="short">
+         <Label xml:lang="en-US">Korea</Label>
+      </Rubric>
+      <Rubric id="d1e146078-2" kind="preferred">
+         <Label xml:lang="en-US">Korea</Label>
+      </Rubric>
+   </Class>
+   <Class code="LT" kind="concept">
+      <Meta name="internalId" value="22963"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146089" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Lithuania</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146110-1" kind="short">
+         <Label xml:lang="en-US">Lithuania</Label>
+      </Rubric>
+      <Rubric id="d1e146110-2" kind="preferred">
+         <Label xml:lang="en-US">Lithuania</Label>
+      </Rubric>
+   </Class>
+   <Class code="MX" kind="concept">
+      <Meta name="internalId" value="22964"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146121" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Mexico</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146142-1" kind="short">
+         <Label xml:lang="en-US">Mexico</Label>
+      </Rubric>
+      <Rubric id="d1e146142-2" kind="preferred">
+         <Label xml:lang="en-US">Mexico</Label>
+      </Rubric>
+   </Class>
+   <Class code="NL" kind="concept">
+      <Meta name="internalId" value="22965"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146153" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of The Netherlands</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146174-1" kind="short">
+         <Label xml:lang="en-US">The Netherlands</Label>
+      </Rubric>
+      <Rubric id="d1e146174-2" kind="preferred">
+         <Label xml:lang="en-US">The Netherlands</Label>
+      </Rubric>
+   </Class>
+   <Class code="NZ" kind="concept">
+      <Meta name="internalId" value="22966"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146185" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of New Zealand</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146206-1" kind="short">
+         <Label xml:lang="en-US">New Zealand</Label>
+      </Rubric>
+      <Rubric id="d1e146206-2" kind="preferred">
+         <Label xml:lang="en-US">New Zealand</Label>
+      </Rubric>
+   </Class>
+   <Class code="RO" kind="concept">
+      <Meta name="internalId" value="22967"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146218" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Romania</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146239-1" kind="short">
+         <Label xml:lang="en-US">Romania</Label>
+      </Rubric>
+      <Rubric id="d1e146239-2" kind="preferred">
+         <Label xml:lang="en-US">Romania</Label>
+      </Rubric>
+   </Class>
+   <Class code="RU" kind="concept">
+      <Meta name="internalId" value="22968"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146250" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Russian Federation</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146271-1" kind="short">
+         <Label xml:lang="en-US">Russian Federation</Label>
+      </Rubric>
+      <Rubric id="d1e146271-2" kind="preferred">
+         <Label xml:lang="en-US">Russian Federation</Label>
+      </Rubric>
+   </Class>
+   <Class code="SE" kind="concept">
+      <Meta name="internalId" value="22969"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146282" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Sweden</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146303-1" kind="short">
+         <Label xml:lang="en-US">Sweden</Label>
+      </Rubric>
+      <Rubric id="d1e146303-2" kind="preferred">
+         <Label xml:lang="en-US">Sweden</Label>
+      </Rubric>
+   </Class>
+   <Class code="SG" kind="concept">
+      <Meta name="internalId" value="22978"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146314" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Localized Version</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146335-1" kind="short">
+         <Label xml:lang="en-US">Singapore</Label>
+      </Rubric>
+      <Rubric id="d1e146335-2" kind="preferred">
+         <Label xml:lang="en-US">Singapore</Label>
+      </Rubric>
+   </Class>
+   <Class code="SOA" kind="concept">
+      <Meta name="internalId" value="22970"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146346" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Southern Africa</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146367-1" kind="short">
+         <Label xml:lang="en-US">Southern Africa</Label>
+      </Rubric>
+      <Rubric id="d1e146367-2" kind="preferred">
+         <Label xml:lang="en-US">Southern Africa</Label>
+      </Rubric>
+   </Class>
+   <Class code="TR" kind="concept">
+      <Meta name="internalId" value="22971"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146378" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Turkey</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146399-1" kind="short">
+         <Label xml:lang="en-US">Turkey</Label>
+      </Rubric>
+      <Rubric id="d1e146399-2" kind="preferred">
+         <Label xml:lang="en-US">Turkey</Label>
+      </Rubric>
+   </Class>
+   <Class code="TW" kind="concept">
+      <Meta name="internalId" value="22972"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146411" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Taiwan</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146432-1" kind="short">
+         <Label xml:lang="en-US">Taiwan</Label>
+      </Rubric>
+      <Rubric id="d1e146432-2" kind="preferred">
+         <Label xml:lang="en-US">Taiwan</Label>
+      </Rubric>
+   </Class>
+   <Class code="UK" kind="concept">
+      <Meta name="internalId" value="22973"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146443" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of United Kingdom</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146464-1" kind="short">
+         <Label xml:lang="en-US">United Kingdom</Label>
+      </Rubric>
+      <Rubric id="d1e146464-2" kind="preferred">
+         <Label xml:lang="en-US">United Kingdom</Label>
+      </Rubric>
+   </Class>
+   <Class code="US" kind="concept">
+      <Meta name="internalId" value="22975"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146475" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of United States of America</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146496-1" kind="short">
+         <Label xml:lang="en-US">United States of America</Label>
+      </Rubric>
+      <Rubric id="d1e146496-2" kind="preferred">
+         <Label xml:lang="en-US">United States of America</Label>
+      </Rubric>
+   </Class>
+   <Class code="UV" kind="concept">
+      <Meta name="internalId" value="22939"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146507" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Universal realm or context, used in every instance</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146528-1" kind="short">
+         <Label xml:lang="en-US">Universal</Label>
+      </Rubric>
+      <Rubric id="d1e146528-2" kind="preferred">
+         <Label xml:lang="en-US">Universal</Label>
+      </Rubric>
+   </Class>
+   <Class code="UY" kind="concept">
+      <Meta name="internalId" value="22976"/>
+      <SuperClass code="AffiliateRealms">
+         <Rubric id="d1e146597-2" kind="preferred">
+            <Label xml:lang="en-US">Affiliate Realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146539" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Uruguay</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146560-1" kind="short">
+         <Label xml:lang="en-US">Uruguay</Label>
+      </Rubric>
+      <Rubric id="d1e146560-2" kind="preferred">
+         <Label xml:lang="en-US">Uruguay</Label>
+      </Rubric>
+   </Class>
+   <Class code="AffiliateRealms" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="22941"/>
+      <SuperClass code="BindingRealms">
+         <Rubric id="d1e145314-2" kind="preferred">
+            <Label xml:lang="en-US">binding realms</Label>
+         </Rubric>
+      </SuperClass>
+      <SuperClass code="NamespaceRealms">
+         <Rubric id="d1e145341-2" kind="preferred">
+            <Label xml:lang="en-US">namespace realms</Label>
+         </Rubric>
+      </SuperClass>
+      <SubClass code="AR" subCount="0">
+         <Rubric id="d1e145402-2" kind="preferred">
+            <Label xml:lang="en-US">Argentina</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="AT" subCount="0">
+         <Rubric id="d1e145434-2" kind="preferred">
+            <Label xml:lang="en-US">Austria</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="AU" subCount="0">
+         <Rubric id="d1e145467-2" kind="preferred">
+            <Label xml:lang="en-US">Australia</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="BR" subCount="0">
+         <Rubric id="d1e145499-2" kind="preferred">
+            <Label xml:lang="en-US">Brazil</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="CA" subCount="0">
+         <Rubric id="d1e145531-2" kind="preferred">
+            <Label xml:lang="en-US">Canada</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="CH" subCount="0">
+         <Rubric id="d1e145563-2" kind="preferred">
+            <Label xml:lang="en-US">Switzerland</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="CL" subCount="0">
+         <Rubric id="d1e145595-2" kind="preferred">
+            <Label xml:lang="en-US">Chile</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="CN" subCount="0">
+         <Rubric id="d1e145627-2" kind="preferred">
+            <Label xml:lang="en-US">China</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="CO" subCount="0">
+         <Rubric id="d1e145660-2" kind="preferred">
+            <Label xml:lang="en-US">Columbia</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="CZ" subCount="0">
+         <Rubric id="d1e145692-2" kind="preferred">
+            <Label xml:lang="en-US">Czech Republic</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="DE" subCount="0">
+         <Rubric id="d1e145724-2" kind="preferred">
+            <Label xml:lang="en-US">Germany</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="DK" subCount="0">
+         <Rubric id="d1e145756-2" kind="preferred">
+            <Label xml:lang="en-US">Denmark</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="ES" subCount="0">
+         <Rubric id="d1e145788-2" kind="preferred">
+            <Label xml:lang="en-US">Spain</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="FI" subCount="0">
+         <Rubric id="d1e145820-2" kind="preferred">
+            <Label xml:lang="en-US">Finland</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="FR" subCount="0">
+         <Rubric id="d1e145853-2" kind="preferred">
+            <Label xml:lang="en-US">France</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="GR" subCount="0">
+         <Rubric id="d1e145885-2" kind="preferred">
+            <Label xml:lang="en-US">Greece</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="HR" subCount="0">
+         <Rubric id="d1e145917-2" kind="preferred">
+            <Label xml:lang="en-US">Croatia</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="IE" subCount="0">
+         <Rubric id="d1e145949-2" kind="preferred">
+            <Label xml:lang="en-US">Ireland</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="IN" subCount="0">
+         <Rubric id="d1e145981-2" kind="preferred">
+            <Label xml:lang="en-US">India</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="IT" subCount="0">
+         <Rubric id="d1e146013-2" kind="preferred">
+            <Label xml:lang="en-US">Italy</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="JP" subCount="0">
+         <Rubric id="d1e146046-2" kind="preferred">
+            <Label xml:lang="en-US">Japan</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="KR" subCount="0">
+         <Rubric id="d1e146078-2" kind="preferred">
+            <Label xml:lang="en-US">Korea</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="LT" subCount="0">
+         <Rubric id="d1e146110-2" kind="preferred">
+            <Label xml:lang="en-US">Lithuania</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="MX" subCount="0">
+         <Rubric id="d1e146142-2" kind="preferred">
+            <Label xml:lang="en-US">Mexico</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="NL" subCount="0">
+         <Rubric id="d1e146174-2" kind="preferred">
+            <Label xml:lang="en-US">The Netherlands</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="NZ" subCount="0">
+         <Rubric id="d1e146206-2" kind="preferred">
+            <Label xml:lang="en-US">New Zealand</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="RO" subCount="0">
+         <Rubric id="d1e146239-2" kind="preferred">
+            <Label xml:lang="en-US">Romania</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="RU" subCount="0">
+         <Rubric id="d1e146271-2" kind="preferred">
+            <Label xml:lang="en-US">Russian Federation</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="SE" subCount="0">
+         <Rubric id="d1e146303-2" kind="preferred">
+            <Label xml:lang="en-US">Sweden</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="SG" subCount="0">
+         <Rubric id="d1e146335-2" kind="preferred">
+            <Label xml:lang="en-US">Singapore</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="SOA" subCount="0">
+         <Rubric id="d1e146367-2" kind="preferred">
+            <Label xml:lang="en-US">Southern Africa</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="TR" subCount="0">
+         <Rubric id="d1e146399-2" kind="preferred">
+            <Label xml:lang="en-US">Turkey</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="TW" subCount="0">
+         <Rubric id="d1e146432-2" kind="preferred">
+            <Label xml:lang="en-US">Taiwan</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="UK" subCount="0">
+         <Rubric id="d1e146464-2" kind="preferred">
+            <Label xml:lang="en-US">United Kingdom</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="US" subCount="0">
+         <Rubric id="d1e146496-2" kind="preferred">
+            <Label xml:lang="en-US">United States of America</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="UV" subCount="0">
+         <Rubric id="d1e146528-2" kind="preferred">
+            <Label xml:lang="en-US">Universal</Label>
+         </Rubric>
+      </SubClass>
+      <SubClass code="UY" subCount="0">
+         <Rubric id="d1e146560-2" kind="preferred">
+            <Label xml:lang="en-US">Uruguay</Label>
+         </Rubric>
+      </SubClass>
+      <Rubric id="d1e146571" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm codes for official HL7 organizational bodies. This includes both the HL7 International organization as well as all recognized international affiliates (past and present). These groups have the ability to bind vocabulary and develop artifacts. As well, they have the ability to have "ownership" over other binding realms and namespace realms via the owningAffiliate property of those other realm codes.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146597-1" kind="short">
+         <Label xml:lang="en-US">Affiliate Realms</Label>
+      </Rubric>
+      <Rubric id="d1e146597-2" kind="preferred">
+         <Label xml:lang="en-US">Affiliate Realms</Label>
+      </Rubric>
+   </Class>
+   <Class code="C1" kind="concept">
+      <Meta name="internalId" value="22937"/>
+      <SuperClass code="BindingRealms">
+         <Rubric id="d1e145314-2" kind="preferred">
+            <Label xml:lang="en-US">binding realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146610" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Unclassified Realm</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146636-1" kind="short">
+         <Label xml:lang="en-US">Unclassified Realm</Label>
+      </Rubric>
+      <Rubric id="d1e146636-2" kind="preferred">
+         <Label xml:lang="en-US">Unclassified Realm</Label>
+      </Rubric>
+   </Class>
+   <Class code="GB" kind="concept">
+      <Meta name="internalId" value="22974"/>
+      <SuperClass code="BindingRealms">
+         <Rubric id="d1e145314-2" kind="preferred">
+            <Label xml:lang="en-US">binding realms</Label>
+         </Rubric>
+      </SuperClass>
+      <SuperClass code="NamespaceRealms">
+         <Rubric id="d1e145341-2" kind="preferred">
+            <Label xml:lang="en-US">namespace realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146648" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Great Britain</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146680-1" kind="short">
+         <Label xml:lang="en-US">Great Britain</Label>
+      </Rubric>
+      <Rubric id="d1e146680-2" kind="preferred">
+         <Label xml:lang="en-US">Great Britain</Label>
+      </Rubric>
+   </Class>
+   <Class code="R1" kind="concept">
+      <Meta name="internalId" value="22938"/>
+      <SuperClass code="BindingRealms">
+         <Rubric id="d1e145314-2" kind="preferred">
+            <Label xml:lang="en-US">binding realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146691" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Representative Realm</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146717-1" kind="short">
+         <Label xml:lang="en-US">Representative Realm</Label>
+      </Rubric>
+      <Rubric id="d1e146717-2" kind="preferred">
+         <Label xml:lang="en-US">Representative Realm</Label>
+      </Rubric>
+   </Class>
+   <Class code="X1" kind="concept">
+      <Meta name="internalId" value="22940"/>
+      <SuperClass code="BindingRealms">
+         <Rubric id="d1e145314-2" kind="preferred">
+            <Label xml:lang="en-US">binding realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146729" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Realm code for use of Example Realm</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146755-1" kind="short">
+         <Label xml:lang="en-US">Example Realm</Label>
+      </Rubric>
+      <Rubric id="d1e146755-2" kind="preferred">
+         <Label xml:lang="en-US">Example Realm</Label>
+      </Rubric>
+   </Class>
+   <Class code="ZZ" kind="concept">
+      <Meta name="internalId" value="22935"/>
+      <SuperClass code="NamespaceRealms">
+         <Rubric id="d1e145341-2" kind="preferred">
+            <Label xml:lang="en-US">namespace realms</Label>
+         </Rubric>
+      </SuperClass>
+      <Rubric id="d1e146767" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>An artifact created for local use only. This realm namespace has no owning affiliate. Its use is uncontrolled, i.e. anyone can create artifacts using this realm namespace. Because of this, there is a significant likelihood of artifact identifier collisions. Implementers are encouraged to register their artifacts under an affiliate owned and controlled namespace to avoid such collision problems where possible.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e146788-1" kind="short">
+         <Label xml:lang="en-US">Localized Version</Label>
+      </Rubric>
+      <Rubric id="d1e146788-2" kind="preferred">
+         <Label xml:lang="en-US">Localized Version</Label>
+      </Rubric>
+   </Class>
+</ClaML-denormalized>

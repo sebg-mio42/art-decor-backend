@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project default="xar" name="terminology-snomed-data">
+    <property name="project.title" value="Terminology Data - SNOMED CT"/>
+    <property name="project.version" value="14.1.1"/>
+    <property name="project.abbrev" value="snomed-data"/>
+    <property name="project.app" value="terminology-snomed-data"/>
+    <property name="project.uri" value="http://art-decor.org/ns/terminology-data/snomed-data"/>
+    <property name="build.dir" value="build"/>
+    <target name="xar">
+        <mkdir dir="${build.dir}"/>
+        <copy file="expath-pkg.xml.tmpl" tofile="expath-pkg.xml" filtering="true" overwrite="true">
+            <filterset>
+                <filter token="project.title" value="${project.title}"/>
+                <filter token="project.version" value="${project.version}"/>
+                <filter token="project.abbrev" value="${project.abbrev}"/>
+                <filter token="project.uri" value="${project.uri}"/>
+            </filterset>
+        </copy>
+        <zip basedir="." destfile="${build.dir}/${project.app}-${project.version}.xar" excludes="${build.dir}/* expath-pkg.xml.tmpl"/>
+    </target>
+</project>

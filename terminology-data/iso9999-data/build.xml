@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project default="xar" name="terminology-iso9999-data">
+    <property name="project.title" value="Terminology Data - ISO 9999"/>
+    <property name="project.version" value="0.2.1"/>
+    <property name="project.abbrev" value="iso9999-data"/>
+    <property name="project.app" value="terminology-iso9999-data"/>
+    <property name="project.uri" value="http://art-decor.org/ns/terminology-data/iso9999-data"/>
+    <property name="build.dir" value="build"/>
+    <target name="xar">
+        <mkdir dir="${build.dir}"/>
+        <copy file="expath-pkg.xml.tmpl" tofile="expath-pkg.xml" filtering="true" overwrite="true">
+            <filterset>
+                <filter token="project.title" value="${project.title}"/>
+                <filter token="project.version" value="${project.version}"/>
+                <filter token="project.abbrev" value="${project.abbrev}"/>
+                <filter token="project.uri" value="${project.uri}"/>
+            </filterset>
+        </copy>
+        <zip basedir="." destfile="${build.dir}/${project.app}-${project.version}.xar" excludes="${build.dir}/* expath-pkg.xml.tmpl"/>
+    </target>
+</project>

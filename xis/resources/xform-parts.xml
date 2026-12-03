@@ -1,0 +1,206 @@
+<!--
+    Copyright © ART-DECOR Expert Group and ART-DECOR Open Tools
+    see https://docs.art-decor.org/copyright and https://docs.art-decor.org/licenses
+    
+    This program is free software; you can redistribute it and/or modify it under the terms of the
+    GNU Lesser General Public License as published by the Free Software Foundation; either version
+    2.1 of the License, or (at your option) any later version.
+    
+    This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+    without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    See the GNU Lesser General Public License for more details.
+    
+    The full text of the license is available at http://www.gnu.org/copyleft/lesser.html
+-->
+<parts xmlns:xforms="http://www.w3.org/2002/xforms" xmlns:widget="http://orbeon.org/oxf/xml/widget" xmlns:f="http://orbeon.org/oxf/xml/formatting" xmlns:fr="http://orbeon.org/oxf/xml/form-runner" xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <!-- 
+      Alternative Message Viewer selection
+      Used in:
+      messages.xhtml
+      
+      Requires variables:
+     
+      Requires instances:
+      instance('xml-sets-instance')
+      instance('xml-set-navigation')
+      instance('xml-viewer-navigation')
+   -->
+    <part id="message-viewer-selection">
+        <xforms:group ref=".[instance('xml-sets-instance')/version[viewer]]">
+            <xhtml:table width="100%" class="detail spaced">
+                <xhtml:tr>
+                    <xhtml:td class="item-label" rowspan="2">
+                        <xforms:output ref="$resources/choose-viewer">
+                            <xforms:help ref="$resources/choose-viewer-help"/>
+                        </xforms:output>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xhtml:span style="margin-right: 10px; font-weight: bold;">
+                            <xforms:select1 ref="instance('xml-set-navigation')" appearance="minimal" class="auto-width">
+                                <xforms:label ref="$resources/hl7-resources" class="hidden"/>
+                                <xforms:item>
+                                    <xforms:label ref="concat('--',$resources/default,'--')"/>
+                                    <xforms:value/>
+                                </xforms:item>
+                                <xforms:itemset nodeset="xxforms:sort(instance('xml-sets-instance')/version[viewer],lower-case(@name),'text','ascending')">
+                                    <xforms:label ref="@name"/>
+                                    <xforms:value ref="@name"/>
+                                </xforms:itemset>
+                            </xforms:select1>
+                        </xhtml:span>
+                        <xforms:group ref=".[string-length(instance('xml-set-navigation'))&gt;0]">
+                            <xforms:select1 ref="instance('xml-viewer-navigation')" appearance="minimal" class="auto-width">
+                                <xforms:label ref="$resources/html-display" class="hidden"/>
+                                <xforms:item>
+                                    <xforms:label ref="concat('--',$resources/default,'--')"/>
+                                    <xforms:value/>
+                                </xforms:item>
+                                <xforms:itemset nodeset="xxforms:sort(instance('xml-sets-instance')/version[@name = instance('xml-set-navigation')]/viewer,lower-case(@name),'text','ascending')">
+                                    <xforms:label ref="@viewer"/>
+                                    <xforms:value ref="@viewer"/>
+                                </xforms:itemset>
+                            </xforms:select1>
+                        </xforms:group>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td>
+                        <xforms:group ref="instance('xml-sets-instance')/version[@name = instance('xml-set-navigation')]/viewer[@viewer = instance('xml-viewer-navigation')]">
+                            <xforms:output ref="if (desc[@language = $resources/@xml:lang]) then desc[@language = $resources/@xml:lang] else desc[1]" media="text/html"/>
+                        </xforms:group>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+        </xforms:group>
+    </part>
+    <!-- 
+      Dialog for delete test/validation data only or all account data
+      Used in:
+      messages.xhtml
+      test-accounts.xhtml
+      
+      Requires variables:
+      $resources/delete-account-data
+      
+      Requires instances:
+      instance('delete-account-data-instance')
+      instance('message-type-list-instance')
+      
+      Requires submissions:
+      delete-account-data-submission
+   -->
+    <part id="delete-account-data-dialog">
+        <!-- Dialog for deleting account data -->
+        <xxforms:dialog id="delete-account-data-dialog" appearance="full" level="modal" close="true" draggable="true" visible="false">
+            <xforms:label ref="$resources/delete-account-data"/>
+            <xhtml:table width="500">
+                <xhtml:tr>
+                    <xhtml:td colspan="2">
+                        <xforms:output ref="$resources/delete-account-data-main-text"/>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td class="item-label">
+                        <xforms:output ref="$resources/file"/>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xforms:group ref="instance('delete-account-data-instance')/file[string-length() gt 0]">
+                            <xforms:output ref="."/>
+                        </xforms:group>
+                        <xforms:group ref="instance('delete-account-data-instance')[not(file[string-length() gt 0])]">
+                            <xhtml:i>
+                                <xforms:output ref="$resources/all"/>
+                            </xhtml:i>
+                        </xforms:group>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td class="item-label">
+                        <xforms:output ref="$resources/root-name"/>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xforms:group ref="instance('delete-account-data-instance')[file[string-length() gt 0]]">
+                            <xhtml:i>
+                                <xforms:output ref="rootelement"/>
+                            </xhtml:i>
+                        </xforms:group>
+                        <xforms:group ref="instance('delete-account-data-instance')[not(file[string-length() gt 0])]">
+                            <xforms:select1 ref="rootelement" appearance="minimal" class="auto-width">
+                                <xforms:item>
+                                    <xforms:label ref="$resources/not-set"/>
+                                    <xforms:value ref="''"/>
+                                </xforms:item>
+                                <xforms:itemset nodeset="xxforms:sort(instance('message-type-list-instance')/message,lower-case(@rootelement),'text','ascending')">
+                                    <xforms:label ref="string-join((@rootelement, @rootname), ' ')"/>
+                                    <xforms:value ref="@rootelement"/>
+                                </xforms:itemset>
+                            </xforms:select1>
+                        </xforms:group>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td class="item-label">
+                        <xforms:output ref="$resources/before-date"/>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xforms:input ref="instance('delete-account-data-instance')/beforedate">
+                            <xforms:label ref="$resources/before-date" class="hidden"/>
+                        </xforms:input>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td class="item-label" rowspan="2">
+                        <xforms:output ref="$resources/delete"/>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xforms:select1 ref="instance('delete-account-data-instance')/type" appearance="full">
+                            <xforms:label ref="$resources/delete" class="hidden"/>
+                            <xforms:item>
+                                <xforms:label ref="$resources/delete-account-type-all"/>
+                                <xforms:value ref="'all'"/>
+                            </xforms:item>
+                            <xforms:item>
+                                <xforms:label ref="$resources/delete-account-type-validation-only"/>
+                                <xforms:value ref="'validation-only'"/>
+                            </xforms:item>
+                            <xforms:item>
+                                <xforms:label ref="$resources/delete-account-type-renderings-only"/>
+                                <xforms:value ref="'renderings-only'"/>
+                            </xforms:item>
+                        </xforms:select1>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td>
+                        <xforms:group ref="instance('delete-account-data-instance')[type='all']">
+                            <xforms:output ref="$resources/delete-account-type-all-hint"/>
+                        </xforms:group>
+                        <xforms:group ref="instance('delete-account-data-instance')[type='validation-only']">
+                            <xforms:output ref="$resources/delete-account-type-validation-only-hint"/>
+                        </xforms:group>
+                        <xforms:group ref="instance('delete-account-data-instance')[type='renderings-only']">
+                            <xforms:output ref="$resources/delete-account-type-renderings-only-hint"/>
+                        </xforms:group>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td colspan="2">
+                        <xhtml:div class="buttons">
+                            <xforms:trigger appearance="compact">
+                                <xforms:label ref="$resources/cancel"/>
+                                <xxforms:hide ev:event="DOMActivate" dialog="delete-account-data-dialog"/>
+                            </xforms:trigger>
+                            <xforms:trigger appearance="compact">
+                                <xforms:label ref="$resources/delete"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xforms:send submission="delete-account-data-submission"/>
+                                    <xxforms:hide dialog="delete-account-data-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                        </xhtml:div>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+        </xxforms:dialog>
+    </part>
+</parts>

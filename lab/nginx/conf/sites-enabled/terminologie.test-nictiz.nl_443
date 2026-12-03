@@ -1,0 +1,165 @@
+    # virtual host configuration for terminologie, reverse proxy to tomcat
+    server {
+        listen 443 default ssl;
+        keepalive_timeout   70;
+
+        server_name terminologie.test-nictiz.nl;
+
+        error_page 404 502 503 504 /50x.html;
+
+        # fix for error: upstream timed out (110: Connection timed out
+        # increase proxy timeout for the whole server
+        proxy_read_timeout 300;
+
+        location = /50x.html {
+           root   html;
+           allow all;
+        }
+
+   ssl_certificate  /etc/letsencrypt/live/terminologie.test-nictiz.nl/fullchain.pem;
+   ssl_certificate_key  /etc/letsencrypt/live/terminologie.test-nictiz.nl/privkey.pem;
+   ssl_protocols       TLSv1 TLSv1.1 TLSv1.2;
+   ssl_prefer_server_ciphers on;
+   ssl_session_cache   shared:SSL:10m;
+   ssl_session_timeout 10m;
+   ssl_ciphers 'AES256+EECDH:AES256+EDH';
+
+    # rewrite /exist/apps/api to port 8877/
+    location /exist/apps/api {
+        proxy_connect_timeout       900;
+        proxy_send_timeout          900;
+        proxy_read_timeout          900;
+        send_timeout                900;
+        proxy_pass http://localhost:8877;
+    }
+    # end of location /exist
+
+    # rewrite /exist/apps/api to port 8877/
+    location /exist/apps/lab-data {
+        proxy_connect_timeout       900;
+        proxy_send_timeout          900;
+        proxy_read_timeout          900;
+        send_timeout                900;
+        proxy_pass http://localhost:8877;
+    }
+    # end of location
+
+
+  # TEST
+
+        # rewrite terminologie.nictiz.nl/art-decor to orbeon port 8080/art-decor
+        location /SnomedToDutchTranslation {
+                proxy_pass http://localhost:8080/SnomedToDutchTranslation;
+        }
+        # end of location /SnomedToDutchTranslation
+  # TEST
+
+        charset utf-8;
+        # access_log /srv/www/vhosts/terminologie_nginx/logs/access.log main;
+        access_log logs/terminologie_nginx.access.log main;
+
+### art-decor packages
+
+        # rewrite decor.nictiz.nl/ada-data
+        location /ada-data {
+                proxy_pass http://localhost:8877/ada-data;
+        }
+        # end of location /ada-data
+
+        # rewrite decor.nictiz.nl/ada
+        location /ada {
+                proxy_pass http://localhost:8877/ada;
+        }
+        # end of location /ada
+
+        # rewrite decor.nictiz.nl/art to orbeon port 8080/art-decor
+        location /art {
+                proxy_pass http://localhost:8877/art;
+                # proxy_pass http://localhost:8080/art-decor;
+        }
+        # end of location /art
+
+        # rewrite decor.nictiz.nl/decor to port 8877/
+        location /decor/ {
+                proxy_pass http://localhost:8877/decor/;
+        }
+        # end of location /decor
+
+        # rewrite decor.nictiz.nl/fhir to port 8877/
+        location /fhir/ {
+                proxy_pass http://localhost:8877/fhir/;
+        }
+        # end of location /fhir
+
+### art-decor packages
+
+        # redirect terminologie.nictiz.nl to /art-decor/home
+        location / {
+            return 301 https://$host/art-decor/home;
+        }
+        # end of location / block
+
+        # redirect terminologie.nictiz.nl/snomed to /art-decor/snomed-ct
+        location /snomed {
+            return 301 https://$host/art-decor/snomed-ct;
+        }
+        # end of location /snomed block
+
+        # rewrite terminologie.nictiz.nl/art-decor to orbeon port 8080/art-decor
+        location /art-decor {
+                proxy_pass http://localhost:8080/art-decor;
+        }
+        # end of location /art-decor
+
+
+        # rewrite /lab to port 8877/
+        location /lab {
+                proxy_pass http://localhost:8877/exist/apps/lab;
+        }
+        # end of location /lab
+
+        # rewrite terminologie.nictiz.nl/services to port 8877
+           location /services/viewConcept {
+             # rewrite ^/services$ /services break;
+             proxy_set_header Host $host;
+             proxy_set_header X-Real-IP $remote_addr;
+             proxy_set_header X-Forwarded-Proto https;
+             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+             proxy_pass http://127.0.0.1:8877/services/viewConcept;
+       }
+       # end of location /services/viewConcept block
+
+        # rewrite terminologie.nictiz.nl/terminology to port 8877
+           location /terminology {
+             proxy_set_header Host $host;
+             proxy_set_header X-Real-IP $remote_addr;
+             proxy_set_header X-Forwarded-Proto https;
+             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+             proxy_pass http://127.0.0.1:8877/terminology;
+       }
+       # end of location /terminology block
+
+        # rewrite terminologie.nictiz.nl/dhd to port 8877
+           location /dhd {
+             proxy_set_header Host $host;
+             proxy_set_header X-Real-IP $remote_addr;
+             proxy_set_header X-Forwarded-Proto https;
+             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+             proxy_pass http://127.0.0.1:8877/dhd;
+       }
+       # end of location /dhd block
+
+# serve static content
+       location /favicon.ico {
+           root /usr/share/tomcat_terminologie/webapps/ROOT/;
+       }
+
+        location ~* ^/img/.+.(jpg|jpeg|gif|png|ico)$ {
+            root /usr/share/tomcat_terminologie/webapps/art-decor/WEB-INF/resources/;
+        }
+        # end of static location block for /img
+
+    }
+    # end of server block for terminologie
+
+

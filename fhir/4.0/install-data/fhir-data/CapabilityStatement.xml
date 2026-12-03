@@ -1,0 +1,734 @@
+<entry type="CapabilityStatement" id="1" version="1" original-mime-type="application/fhir+xml">
+    <meta/>
+    <body>
+        <CapabilityStatement xmlns="http://hl7.org/fhir" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://hl7.org/fhir http://hl7.org/fhir/R4/capabilitystatement.xsd">
+            <id value="1"/>
+            <meta>
+                <versionId value="1"/>
+                <lastUpdated value="{current-dateTime()}"/>
+            </meta>
+        {
+            let $csExtensionUri     := 'http://hl7.org/fhir/StructureDefinition/capabilitystatement-supported-system'
+            let $cs                 :=
+                <CapabilityStatement xmlns="http://hl7.org/fhir">
+                    {
+                        for $uri in (adfhir:getSnomedUri(), adfhir:getLoincUri(), adfhir:getClamlUris())
+                        return (
+                            comment {' ', replace($uri, '--', '-/-') ,' '},
+                            <extension url="{$csExtensionUri}">
+                                <valueUri value="{$uri}"/>
+                            </extension>
+                        )
+                    }
+                    <version value="1.0.0"/>
+                    <name value="ART-DECOR FHIR Capability Statement"/>
+                    <status value="active"/>
+                    <experimental value="false"/>
+                    <date value="{current-dateTime()}"/>
+                    <publisher value="ART-DECOR"/>
+                    <contact>
+                        <name value="ART-DECOR Expert Group"/>
+                        <telecom>
+                            <system value="other"/>
+                            <value value="https://art-decor.org/"/>
+                        </telecom>
+                    </contact>
+                    <description value="Standard Capability Statement for the open source Reference FHIR Server provided by the ART-DECOR Expert Group"/>
+                    <kind value="instance"/>
+                    <software>
+                        <name value="ART-DECOR FHIR {$getf:strFhirVersion} Server"/>
+                    </software>
+                    <implementation>
+                        <description value="ART-DECOR FHIR {$getf:strFhirVersion} Server"/>
+                    </implementation>
+                    <fhirVersion value="{$getf:strFhirVersion}"/>
+                    <format value="application/xml+fhir"/>
+                    <!--<format value="application/json+fhir"/>-->
+                    <rest>
+                        <mode value="server"/>
+                        <!-- Bundle -->
+                        <resource>
+                            <type value="Bundle"/>
+                            <!--<profile>
+                                <reference value="{$getf:strFhirServices}Profile/bundle"/>
+                            </profile>-->
+                            <interaction>
+                                <code value="read"/>
+                            </interaction>
+                            <readHistory value="false"/>
+                        </resource>
+                        <!-- CapabilityStatement -->
+                        <resource>
+                            <type value="CapabilityStatement"/>
+                            <!--<profile>
+                                <reference value="{$getf:strFhirServices}Profile/capabilitystatement"/>
+                            </profile>-->
+                            <interaction>
+                                <code value="read"/>
+                            </interaction>
+                            <readHistory value="false"/>
+                        </resource>
+                        <!-- CodeSystem -->
+                        <resource>
+                            <type value="CodeSystem"/>
+                            <!--<profile>
+                                <reference value="{$getf:strFhirServices}Profile/valueset"/>
+                            </profile>-->
+                            <interaction>
+                                <code value="read"/>
+                            </interaction>
+                            <interaction>
+                                <code value="vread"/>
+                            </interaction>
+                            <interaction>
+                                <code value="search-type"/>
+                            </interaction>
+                            <readHistory value="false"/>
+                            <!-- CodeSystem.id -->
+                            <searchParam>
+                                <name value="_id"/>
+                                <type value="token"/>
+                                <documentation value="Logical id of this artefact. Equals the DECOR codeSystem/concat(@id,'--',@effectiveDate)"/>
+                            </searchParam>
+                            <!-- CodeSystem.text -->
+                            <searchParam>
+                                <name value="_text"/>
+                                <type value="string"/>
+                                <documentation value="General Text Search of the narrative portion"/>
+                            </searchParam>
+                            <!-- CodeSystem.description -->
+                            <searchParam>
+                                <name value="description"/>
+                                <type value="string"/>
+                                <documentation value="Text search in the description of the code system"/>
+                            </searchParam>
+                            <!-- CodeSystem.identifier -->
+                            <searchParam>
+                                <name value="identifier"/>
+                                <type value="token"/>
+                                <documentation value="The identifier for the code system. Equals the DECOR codeSystem/@id"/>
+                            </searchParam>
+                            <!-- CodeSystem.name -->
+                            <searchParam>
+                                <name value="name"/>
+                                <type value="string"/>
+                                <documentation value="The name of the code system. Equals the codeSystem/@name or codeSystem/@displayName"/>
+                            </searchParam>
+                            <!-- CodeSystem.publisher -->
+                            <searchParam>
+                                <name value="publisher"/>
+                                <type value="string"/>
+                                <documentation value="Name of the publisher of the code system. Equals the DECOR project prefix"/>
+                            </searchParam>
+                            <!-- CodeSystem.status -->
+                            <searchParam>
+                                <name value="status"/>
+                                <type value="token"/>
+                                <documentation value="The status of the code system. Equivalent to the DECOR codeSystem/@statusCode"/>
+                            </searchParam>
+                            <!-- CodeSystem.version -->
+                            <searchParam>
+                                <name value="version"/>
+                                <type value="token"/>
+                                <documentation value="The version identifier of the code system. Equals the DECOR codeSystem/@effectiveDate"/>
+                            </searchParam>
+                        </resource>
+                        <!-- ConceptMap -->
+                        <resource>
+                            <type value="ConceptMap"/>
+                            <!--<profile>
+                                <reference value="{$getf:strFhirServices}Profile/conceptmap"/>
+                            </profile>-->
+                            <interaction>
+                                <code value="read"/>
+                            </interaction>
+                            <interaction>
+                                <code value="vread"/>
+                            </interaction>
+                            <interaction>
+                                <code value="search-type"/>
+                            </interaction>
+                            <readHistory value="false"/>
+                            <!-- ConceptMap.id -->
+                            <searchParam>
+                                <name value="_id"/>
+                                <type value="token"/>
+                                <documentation value="Logical id of this artefact. Equals the DECOR ConceptMap/concat(@id,'--',@effectiveDate)"/>
+                            </searchParam>
+                            <!-- ConceptMap.description -->
+                            <searchParam>
+                                <name value="description"/>
+                                <type value="string"/>
+                                <documentation value="Text search in the description of the ConceptMap"/>
+                            </searchParam>
+                            <!-- ConceptMap.identifier -->
+                            <searchParam>
+                                <name value="identifier"/>
+                                <type value="token"/>
+                                <documentation value="The identifier for the ConceptMap. Equals the DECOR ConceptMap/@id"/>
+                            </searchParam>
+                            <!-- ConceptMap.jurisdiction -->
+                            <searchParam>
+                                <name value="jurisdiction"/>
+                                <type value="token"/>
+                                <documentation value="Text search in the jurisdiction of the ConceptMap"/>
+                            </searchParam>
+                            <!-- ConceptMap.name -->
+                            <searchParam>
+                                <name value="name"/>
+                                <type value="string"/>
+                                <documentation value="The name of the ConceptMap. Equals the ConceptMap/name"/>
+                            </searchParam>
+                            <!-- ConceptMap.publisher -->
+                            <searchParam>
+                                <name value="publisher"/>
+                                <type value="string"/>
+                                <documentation value="Name of the publisher of the ConceptMap"/>
+                            </searchParam>
+                            <!-- ConceptMap.status -->
+                            <searchParam>
+                                <name value="status"/>
+                                <type value="token"/>
+                                <documentation value="The status of the ConceptMap. Equivalent to the DECOR ConceptMap/@statusCode"/>
+                            </searchParam>
+                            <!-- ConceptMap.source -->
+                            <searchParam>
+                                <name value="source"/>
+                                <type value="reference"/>
+                                <documentation value="The source value set that contains the concepts that are being mapped. Equivalent to the DECOR ConceptMap/sourceScope/@canonicalUri"/>
+                            </searchParam>
+                            <!-- ConceptMap.source-system -->
+                            <searchParam>
+                                <name value="source-system"/>
+                                <type value="uri"/>
+                                <documentation value="Source system where concepts to be mapped are defined. Equivalent to the DECOR ConceptMap/group/source/@codeSystem"/>
+                            </searchParam>
+                            <!-- ConceptMap.source-code -->
+                            <searchParam>
+                                <name value="source-code"/>
+                                <type value="uri"/>
+                                <documentation value="Identifies element being mapped. Equivalent to the DECOR ConceptMap/group//element/@code"/>
+                            </searchParam>
+                            <!-- ConceptMap.target -->
+                            <searchParam>
+                                <name value="target"/>
+                                <type value="reference"/>
+                                <documentation value="The target value set that contains the concepts that are being mapped. Equivalent to the DECOR ConceptMap/targetScope/@canonicalUri"/>
+                            </searchParam>
+                            <!-- ConceptMap.target-system -->
+                            <searchParam>
+                                <name value="target-system"/>
+                                <type value="uri"/>
+                                <documentation value="Target system where concepts to be mapped are defined. Equivalent to the DECOR ConceptMap/group/target/@codeSystem"/>
+                            </searchParam>
+                            <!-- ConceptMap.target-code -->
+                            <searchParam>
+                                <name value="target-code"/>
+                                <type value="uri"/>
+                                <documentation value="Code that identifies the target element. Equivalent to the DECOR ConceptMap/group//target/@code"/>
+                            </searchParam>
+                            <!-- ConceptMap.title -->
+                            <searchParam>
+                                <name value="title"/>
+                                <type value="string"/>
+                                <documentation value="The title of the ConceptMap. Equivalent to the DECOR ConceptMap/name"/>
+                            </searchParam>
+                            <!-- ConceptMap.url -->
+                            <searchParam>
+                                <name value="url"/>
+                                <type value="string"/>
+                                <documentation value="The url of the ConceptMap. Equivalent to the DECOR ConceptMap/@canonicalUri"/>
+                            </searchParam>
+                            <!-- ConceptMap.version -->
+                            <searchParam>
+                                <name value="version"/>
+                                <type value="token"/>
+                                <documentation value="The version identifier of the value set. Equals the DECOR ConceptMap/@versionLabel"/>
+                            </searchParam>
+                        </resource>
+                        <!-- NamingSystem -->
+                        <resource>
+                            <type value="NamingSystem"/>
+                            <!--<profile>
+                                <reference value="{$getf:strFhirServices}Profile/namingsystem"/>
+                            </profile>-->
+                            <interaction>
+                                <code value="read"/>
+                            </interaction>
+                            <interaction>
+                                <code value="vread"/>
+                            </interaction>
+                            <interaction>
+                                <code value="search-type"/>
+                            </interaction>
+                            <readHistory value="false"/>
+                            <searchParam>
+                                <name value="_id"/>
+                                <type value="token"/>
+                                <documentation value="Logical id of this artefact. Equals the oid/concat(dotNotation/@value,'--',ancestor::myoidregistry/@name)"/>
+                            </searchParam>
+                            <searchParam>
+                                <name value="id-type"/>
+                                <type value="token"/>
+                                <documentation value="The unique identifier type. Affects how param 'value' is used"/>
+                            </searchParam>
+                            <searchParam>
+                                <name value="value"/>
+                                <type value="string"/>
+                                <documentation value="The unique identifier. Equals the oid/dotNotation/@value and/or oid/additionalProperty[value/@value=$id-value][attribute/@value='HL7-FHIR-System-URI-Preferred']"/>
+                            </searchParam>
+                            <searchParam>
+                                <name value="description"/>
+                                <type value="string"/>
+                                <documentation value="The description for the object. Searches the oid/description/@value"/>
+                            </searchParam>
+                            <searchParam>
+                                <name value="publisher"/>
+                                <type value="string"/>
+                                <documentation value="Name of the publisher of the NamingSystem. Equals myoidregistry/@name"/>
+                            </searchParam>
+                        </resource>
+                        <!-- Questionnaire -->
+                        <resource>
+                            <type value="Questionnaire"/>
+                            <!--<profile>
+                                <reference value="{$getf:strFhirServices}Profile/questionnaire"/>
+                            </profile>-->
+                            <interaction>
+                                <code value="read"/>
+                            </interaction>
+                            <interaction>
+                                <code value="vread"/>
+                            </interaction>
+                            <interaction>
+                                <code value="search-type"/>
+                            </interaction>
+                            <readHistory value="false"/>
+                            <!-- Questionnaire.id -->
+                            <searchParam>
+                                <name value="_id"/>
+                                <type value="token"/>
+                                <documentation value="Logical id of this artefact. Equals the DECOR questionnaire/concat(@id,'--',@effectiveDate)"/>
+                            </searchParam>
+                            <!-- Questionnaire.code -->
+                            <searchParam>
+                                <name value="code"/>
+                                <type value="string"/>
+                                <documentation value="The name of the questionnaire. Equals the questionnaire/code"/>
+                            </searchParam>
+                            <!-- Questionnaire.description -->
+                            <searchParam>
+                                <name value="description"/>
+                                <type value="string"/>
+                                <documentation value="Text search in the description of the questionnaire"/>
+                            </searchParam>
+                            <!-- Questionnaire.identifier -->
+                            <searchParam>
+                                <name value="identifier"/>
+                                <type value="token"/>
+                                <documentation value="The identifier for the questionnaire. Equals the DECOR questionnaire/@id"/>
+                            </searchParam>
+                            <!-- Questionnaire.jurisdiction -->
+                            <searchParam>
+                                <name value="jurisdiction"/>
+                                <type value="token"/>
+                                <documentation value="Text search in the jurisdiction of the questionnaire"/>
+                            </searchParam>
+                            <!-- Questionnaire.name -->
+                            <searchParam>
+                                <name value="name"/>
+                                <type value="string"/>
+                                <documentation value="The name of the questionnaire. Equals the questionnaire/name"/>
+                            </searchParam>
+                            <!-- Questionnaire.publisher -->
+                            <searchParam>
+                                <name value="publisher"/>
+                                <type value="string"/>
+                                <documentation value="Name of the publisher of the questionnaire"/>
+                            </searchParam>
+                            <!-- Questionnaire.status -->
+                            <searchParam>
+                                <name value="status"/>
+                                <type value="token"/>
+                                <documentation value="The status of the questionnaire. Equivalent to the DECOR questionnaire/@statusCode"/>
+                            </searchParam>
+                            <!-- Questionnaire.subjectType -->
+                            <searchParam>
+                                <name value="subjectType"/>
+                                <type value="token"/>
+                                <documentation value="The subjectType of the questionnaire. Equivalent to the DECOR questionnaire/subjectType"/>
+                            </searchParam>
+                            <!-- Questionnaire.title -->
+                            <searchParam>
+                                <name value="title"/>
+                                <type value="string"/>
+                                <documentation value="The title of the questionnaire. Equivalent to the DECOR questionnaire/name"/>
+                            </searchParam>
+                            <!-- Questionnaire.url -->
+                            <searchParam>
+                                <name value="url"/>
+                                <type value="string"/>
+                                <documentation value="The url of the questionnaire. Equivalent to the DECOR questionnaire/@canonicalUri"/>
+                            </searchParam>
+                            <!-- Questionnaire.version -->
+                            <searchParam>
+                                <name value="version"/>
+                                <type value="token"/>
+                                <documentation value="The version identifier of the value set. Equals the DECOR questionnaire/@versionLabel"/>
+                            </searchParam>
+                        </resource>
+                        <!-- QuestionnaireResponse -->
+                        <resource>
+                            <type value="QuestionnaireResponse"/>
+                            <interaction>
+                                <code value="read"/>
+                            </interaction>
+                            <interaction>
+                                <code value="vread"/>
+                            </interaction>
+                            <interaction>
+                                <code value="search-type"/>
+                            </interaction>
+                            <readHistory value="false"/>
+                            <!-- QuestionnaireResponse.id -->
+                            <searchParam>
+                                <name value="_id"/>
+                                <type value="token"/>
+                                <documentation value="Logical id of this artefact. Equals the DECOR questionnaire/concat(@id,'--',@effectiveDate)"/>
+                            </searchParam>
+                            <!-- QuestionnaireResponse.author -->
+                            <searchParam>
+                                <name value="author"/>
+                                <type value="reference"/>
+                                <documentation value="The author of the questionnaire response"/>
+                            </searchParam>
+                            <!-- QuestionnaireResponse.authored -->
+                            <searchParam>
+                                <name value="authored"/>
+                                <type value="date"/>
+                                <documentation value="When the questionnaire response was last changed"/>
+                            </searchParam>
+                            <!-- QuestionnaireResponse.based-on -->
+                            <searchParam>
+                                <name value="based-on"/>
+                                <type value="reference"/>
+                                <documentation value="Plan/proposal/order fulfilled by this questionnaire response"/>
+                            </searchParam>
+                            <!-- QuestionnaireResponse.encounter -->
+                            <searchParam>
+                                <name value="encounter"/>
+                                <type value="reference"/>
+                                <documentation value="Encounter associated with the questionnaire response"/>
+                            </searchParam>
+                            <!-- QuestionnaireResponse.identifier -->
+                            <searchParam>
+                                <name value="identifier"/>
+                                <type value="token"/>
+                                <documentation value="The unique identifier for the questionnaire response"/>
+                            </searchParam>
+                            <!-- QuestionnaireResponse.part-of -->
+                            <searchParam>
+                                <name value="part-of"/>
+                                <type value="reference"/>
+                                <documentation value="Procedure or observation this questionnaire response was performed as a part of"/>
+                            </searchParam>
+                            <!-- QuestionnaireResponse.patient -->
+                            <searchParam>
+                                <name value="patient"/>
+                                <type value="reference"/>
+                                <documentation value="The patient that is the subject of the questionnaire response"/>
+                            </searchParam>
+                            <!-- QuestionnaireResponse.questionnaire -->
+                            <searchParam>
+                                <name value="questionnaire"/>
+                                <type value="reference"/>
+                                <documentation value="The questionnaire the answers are provided for"/>
+                            </searchParam>
+                            <!-- QuestionnaireResponse.source -->
+                            <searchParam>
+                                <name value="source"/>
+                                <type value="reference"/>
+                                <documentation value="The individual providing the information reflected in the questionnaire respose"/>
+                            </searchParam>
+                            <!-- QuestionnaireResponse.status -->
+                            <searchParam>
+                                <name value="status"/>
+                                <type value="token"/>
+                                <documentation value="The status of the questionnaire response"/>
+                            </searchParam>
+                            <!-- QuestionnaireResponse.subject -->
+                            <searchParam>
+                                <name value="subject"/>
+                                <type value="reference"/>
+                                <documentation value="The subject of the questionnaire response"/>
+                            </searchParam>
+                        </resource>
+                        <!-- ValueSet -->
+                        <resource>
+                            <type value="ValueSet"/>
+                            <!--<profile>
+                                <reference value="{$getf:strFhirServices}Profile/valueset"/>
+                            </profile>-->
+                            <interaction>
+                                <code value="read"/>
+                            </interaction>
+                            <interaction>
+                                <code value="vread"/>
+                            </interaction>
+                            <interaction>
+                                <code value="search-type"/>
+                            </interaction>
+                            <readHistory value="false"/>
+                            <!-- ValueSet.id -->
+                            <searchParam>
+                                <name value="_id"/>
+                                <type value="token"/>
+                                <documentation value="Logical id of this artefact. The parameter cannot repeat or have multiple values. Equals the DECOR valueSet/concat(@id,'--',@effectiveDate). Search by DECOR valueSet/@id only yields no results."/>
+                            </searchParam>
+                            <!-- ValueSet.text -->
+                            <!--<searchParam>
+                                <name value="_text"/>
+                                <type value="string"/>
+                                <documentation value="General Text Search of the narrative portion"/>
+                            </searchParam>-->
+                            <!-- ValueSet.description -->
+                            <searchParam>
+                                <name value="description"/>
+                                <type value="string"/>
+                                <documentation value="Text search in the description of the value set. The parameter cannot repeat or have multiple values."/>
+                            </searchParam>
+                            <!-- ValueSet.identifier -->
+                            <searchParam>
+                                <name value="identifier"/>
+                                <type value="token"/>
+                                <documentation value="The identifier for the value set. The parameter cannot repeat or have multiple values. Equals the DECOR valueSet/@id"/>
+                            </searchParam>
+                            <!-- ValueSet.name -->
+                            <searchParam>
+                                <name value="name"/>
+                                <type value="string"/>
+                                <documentation value="The name of the value set. The parameter cannot repeat or have multiple values. Equals the valueSet/@name"/>
+                            </searchParam>
+                            <!-- ValueSet.title -->
+                            <searchParam>
+                                <name value="title"/>
+                                <type value="string"/>
+                                <documentation value="The title of the value set. The parameter cannot repeat or have multiple values. Equals the valueSet/@displayName"/>
+                            </searchParam>
+                            <!-- ValueSet.effective -->
+                            <searchParam>
+                                <name value="effective"/>
+                                <type value="string"/>
+                                <documentation value="The time during which the ValueSet is intended to be in use. The parameter cannot repeat or have multiple values. Compares to valueSet/@effectiveDate and valueSet/@expirationDate. Allowed comparators: eq, ne, gt, ge, lt, le, sa, eb, ap (+/- 3 days). Shall be used in combination with any other search parameter. Server wide searches for 'any ValueSet' based just this parameter are not supported."/>
+                            </searchParam>
+                            <!-- ValueSet.publisher -->
+                            <searchParam>
+                                <name value="publisher"/>
+                                <type value="string"/>
+                                <documentation value="Name of the publisher of the value set. The parameter cannot repeat or have multiple values. Equals the DECOR project prefix e.g. 'demo1-'"/>
+                            </searchParam>
+                            <!-- ValueSet.reference -->
+                            <searchParam>
+                                <name value="reference"/>
+                                <type value="string"/>
+                                <documentation value="A code system included or excluded in the value set or an imported value set. The parameter cannot repeat or have multiple values. Equals valueSet/conceptList//(@codeSystem | @ref). Uri with |version is supported"/>
+                            </searchParam>
+                            <!-- ValueSet.status -->
+                            <searchParam>
+                                <name value="status"/>
+                                <type value="token"/>
+                                <documentation value="The status of the value set. The parameter cannot repeat or have multiple values. Equivalent to the DECOR valueSet/@statusCode. FHIR status: draft = DECOR status 'draft', 'new', 'pending' | active = DECOR status 'final' | retired = DECOR status 'deprecated', 'cancelled', 'rejected' | unknown != DECOR status. If no matching DECOR exists, then no ValueSet can be found."/>
+                            </searchParam>
+                            <!-- ValueSet.url -->
+                            <searchParam>
+                                <name value="url"/>
+                                <type value="string"/>
+                                <documentation value="The url of the value set. Equivalent to the (calculated) DECOR valueSet/@canonicalUri"/>
+                            </searchParam>
+                            <!-- ValueSet.version -->
+                            <searchParam>
+                                <name value="version"/>
+                                <type value="token"/>
+                                <documentation value="The version identifier of the value set. The parameter cannot repeat or have multiple values. Equals the DECOR valueSet/@effectiveDate"/>
+                            </searchParam>
+                            <!-- $expand -->
+                            <operation>
+                                <name value="expand"/>
+                                <definition value="http://hl7.org/fhir/OperationDefinition/ValueSet-expand"/>
+                                <documentation value="Provides expansion of a ValueSet definition containing max codes"/>
+                            </operation>
+                        </resource>
+                        <!-- ActorDefinition -->
+                        <resource>
+                            <type value="ActorDefinition"/>
+                            <!--<profile>
+                                <reference value="{$getf:strFhirServices}Profile/valueset"/>
+                            </profile>-->
+                            <interaction>
+                                <code value="read"/>
+                            </interaction>
+                            <interaction>
+                                <code value="vread"/>
+                            </interaction>
+                            <interaction>
+                                <code value="search-type"/>
+                            </interaction>
+                            <readHistory value="false"/>
+                            <!-- ActorDefinition.id -->
+                            <searchParam>
+                                <name value="_id"/>
+                                <type value="token"/>
+                                <documentation value="Logical id of this artefact. The parameter cannot repeat or have multiple values. Equals the DECOR ActorDefinition/concat(@id,'--',@effectiveDate). Search by DECOR ActorDefinition/@id only yields no results."/>
+                            </searchParam>
+                            <!-- ActorDefinition.text -->
+                            <!--<searchParam>
+                                <name value="_text"/>
+                                <type value="string"/>
+                                <documentation value="General Text Search of the narrative portion"/>
+                            </searchParam>-->
+                            <!-- ActorDefinition.description -->
+                            <searchParam>
+                                <name value="description"/>
+                                <type value="string"/>
+                                <documentation value="Text search in the description of the actor definition. The parameter cannot repeat or have multiple values."/>
+                            </searchParam>
+                            <!-- ActorDefinition.identifier -->
+                            <searchParam>
+                                <name value="identifier"/>
+                                <type value="token"/>
+                                <documentation value="The identifier for the actor definition. The parameter cannot repeat or have multiple values. Equals the DECOR actor/@id"/>
+                            </searchParam>
+                            <!-- ActorDefinition.title -->
+                            <searchParam>
+                                <name value="title"/>
+                                <type value="string"/>
+                                <documentation value="The title of the actor definition. The parameter cannot repeat or have multiple values. Equals the actor/name"/>
+                            </searchParam>
+                            <!-- ActorDefinition.publisher -->
+                            <searchParam>
+                                <name value="publisher"/>
+                                <type value="string"/>
+                                <documentation value="Name of the publisher of the actor definition. The parameter cannot repeat or have multiple values. Equals the DECOR project prefix e.g. 'demo1-'"/>
+                            </searchParam>
+                            <!-- ActorDefinition.type -->
+                            <searchParam>
+                                <name value="type"/>
+                                <type value="token"/>
+                                <documentation value="The type of the actor definition. The parameter cannot repeat or have multiple values."/>
+                            </searchParam>
+                            <!-- ActorDefinition.url -->
+                            <searchParam>
+                                <name value="url"/>
+                                <type value="uri"/>
+                                <documentation value="The url of the actor definition. Equivalent to the (calculated) DECOR actor/@canonicalUri"/>
+                            </searchParam>
+                            <!-- ActorDefinition.reference -->
+                            <searchParam>
+                                <name value="reference"/>
+                                <type value="uri"/>
+                                <documentation value="The reference of the actor definition. Equivalent to the (calculated) DECOR actor/relationship/@canonicalUri"/>
+                            </searchParam>
+                            <!--<!-\- ActorDefinition.version -\->
+                            <searchParam>
+                                <name value="version"/>
+                                <type value="token"/>
+                                <documentation value="The version identifier of the actor definition. The parameter cannot repeat or have multiple values. Equals the DECOR ActorDefinition/@effectiveDate"/>
+                            </searchParam>-->
+                        </resource>
+                    </rest>
+                </CapabilityStatement>
+            
+            let $resources          := $cs/*:rest[*:mode/@value = 'server']/*:resource
+            let $interactionTypes   := 
+                for $interactionType in distinct-values($resources/*:interaction/*:code/@value) 
+                order by $interactionType 
+                return $interactionType
+            
+            return (
+                <text>
+                    <status value="generated"/>
+                    <div xmlns="http://www.w3.org/1999/xhtml">
+                        <h2>FHIR Reference Server Capability Statement</h2>
+                        <p>FHIR {$getf:strFhirVersionFull}</p>
+                        <h3>Supported interactions</h3>
+                        <table class="zebra-table" style="min-width: 50%;">
+                            <tr>
+                                <th>Resource Type</th>
+                                <th>Profile</th>
+                            {
+                                for $interactionType in $interactionTypes
+                                return
+                                    <th>{upper-case(substring($interactionType, 1, 1)) || substring($interactionType, 2)}</th>
+                            }
+                            </tr>
+                        {
+                            for $resource at $i in $resources
+                            let $resourceType       := string($resource/*:type/@value)
+                            order by $resourceType
+                            return (
+                                comment { ' ', $resourceType, ' '},
+                                <tr>
+                                {
+                                    if ($i mod 2 = 0) then attribute class {'zebra-row-even'} else ()
+                                }
+                                    <td>{if ($resource[*:searchParam]) then <a href="#{$resourceType}">{$resourceType}</a> else $resourceType}{if ($resourceType = 'Bundle') then ' [searchsets only]' else ()}</td>
+                                    <td>{if ($resource/*:profile/*:reference/@value) then for $p in $resource/*:profile return <div>{string($p)}</div> else 'none'}</td>
+                                {
+                                    for $interactionType in $interactionTypes
+                                    let $active     := if ($resource/*:interaction/*:code/@value = $interactionType) then 'X' else ()
+                                    return
+                                        <td align="center">{$active}</td>
+                                }
+                                </tr>
+                            
+                            )
+                        }
+                        </table>
+                        <h3>Supported Search Parameters</h3>
+                        <table class="zebra-table">
+                        {
+                            for $resource in $resources[*:searchParam]
+                            let $resourceType       := string($resource/*:type/@value)
+                            let $searchParams       :=
+                                for $searchParam in $resource/*:searchParam
+                                order by $searchParam/*:name/@value
+                                return $searchParam
+                            return (
+                                <tr>
+                                    <th colspan="3"><div id="{$resourceType}" style="font-weight: bold; text-decoration: underline; margin: 1em;">{$resourceType} Search Parameters</div></th>
+                                </tr>
+                                ,
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Documentation</th>
+                                </tr>
+                                ,
+                                for $searchParam at $i in $searchParams
+                                return
+                                    <tr>
+                                    {
+                                        if ($i mod 2 = 0) then attribute class {'zebra-row-even'} else ()
+                                    }
+                                        <td>{string($searchParam/*:name/@value)}</td>
+                                        <td>{string($searchParam/*:documentation/@value)}</td>
+                                    </tr>
+                            )
+                        }
+                        </table>
+                        <h3>Supported CodeSystems</h3>
+                        <ol>
+                        {
+                            for $uri in $cs/*:extension[@url = $csExtensionUri]/*:valueUri/@value
+                            return
+                                <li>{string($uri)}</li>
+                        }
+                        </ol>
+                    </div>
+                </text>
+                ,
+                $cs/node()
+            )
+        }
+        </CapabilityStatement>
+    </body>
+</entry>

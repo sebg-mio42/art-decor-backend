@@ -1,0 +1,857 @@
+<!--ADA XForms generator, 2026-06-19T14:19:25.253383+02:00-->
+<?xml-model href="http://www.oxygenxml.com/1999/xhtml/xhtml-xforms.nvdl" schematypens="http://purl.oclc.org/dsdl/nvdl/ns/structure/1.0"?>
+<xhtml:html xmlns:ada="http://www.art-decor.org/ada" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:fr="http://orbeon.org/oxf/xml/form-runner" xmlns:xf="http://www.w3.org/2002/xforms" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xxf="http://orbeon.org/oxf/xml/xforms">
+   <xhtml:head>
+      <xhtml:meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <xhtml:title>Measurement FormSave</xhtml:title>
+      <xhtml:link rel="stylesheet" type="text/css" href="/forms/assets/ada.css" />
+      <xhtml:style type="text/css">
+                    .CodeMirror { max-width: 1204px !important; height: 100% !important; }
+                    span.plain textarea { padding: 4px 2px; height: 2.1em; resize: both; }
+                    div.adaSingle:not(.adaGroup):hover,
+                    div.adaMany:not(.adaGroup) div:hover {
+                        background-color: lightblue;
+                    }
+                </xhtml:style>
+      <xf:model id="adaxml" schema="../schemas/measurement_message.xsd">
+         <xf:instance id="data"><data></data></xf:instance>
+         <xf:action ev:observer="data" ev:event="xforms-insert xforms-delete xxforms-value-changed">
+            <xf:setvalue ref="instance('data-safe')">false</xf:setvalue>
+         </xf:action>
+         <xf:instance id="data-safe"><data>true</data></xf:instance>
+         <xf:bind nodeset="instance('data-safe')" readonly=". = 'true'"></xf:bind>
+         <xf:instance id="get-data-check-busy">
+            <processing>false</processing>
+         </xf:instance>
+         <xf:bind nodeset="instance('get-data-check-busy')" readonly=". = 'true'"></xf:bind>
+         <xxf:variable name="ada-exist" select="xxf:property('ada.exist.url')"></xxf:variable>
+         <xxf:variable name="ada-exist-external" select="xxf:property('ada.external.exist.url')"></xxf:variable>
+         <xxf:variable name="decor-external-exist" select="xxf:property('decor.external.exist.url')"></xxf:variable>
+         <xxf:variable name="update" select="contains(instance('data')/@rights, 'update')"></xxf:variable>
+         <xxf:variable name="delete" select="contains(instance('data')/@rights, 'delete')"></xxf:variable>
+         <xf:instance id="new" src="../new/measurement_form.xml"></xf:instance>
+         <xf:instance id="summary-instance"><data></data></xf:instance>
+         <xf:submission id="get-summary" mode="asynchronous" serialization="none" method="get" replace="instance" resource="{$ada-exist}/projects/demo1-demoapp?summary=ids&amp;contextid={xxf:get-request-parameter('id')}" instance="summary-instance" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}">
+            <xf:header>
+               <xf:name>Accept</xf:name>
+               <xf:value>application/xml</xf:value>
+            </xf:header>
+            <xf:message ev:event="xforms-submit-error" level="modal">A submission error occurred: 
+               <xf:output value="event('error-type')"></xf:output>; Status: 
+               <xf:output value="event('response-status-code')"></xf:output>; URI: 
+               <xf:output value="event('resource-uri')"></xf:output>; Headers: 
+               <xf:output value="event('response-headers')"></xf:output>; Body: 
+               <xf:output value="event('response-body')"></xf:output></xf:message>
+            <xf:setvalue ev:event="xforms-submit-done" ref="instance('data-safe')">true</xf:setvalue>
+         </xf:submission>
+         <xf:submission id="get-data" serialization="none" method="get" replace="instance" instance="data" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}" resource="{$ada-exist}/projects/demo1-demoapp/{xxf:get-request-parameter('id')}?{for $from in xxf:get-request-parameter('from')[string-length()&gt;0] return concat('from=',$from,'&amp;')}&amp;transactionId={xxf:get-request-parameter('transactionId')}&amp;transactionEffectiveDate={xxf:get-request-parameter('transactionEffectiveDate')}">
+            <xf:header>
+               <xf:name>Accept</xf:name>
+               <xf:value>application/xml</xf:value>
+            </xf:header>
+            <xf:message ev:event="xforms-submit-error" level="modal">A submission error occurred: <xf:output value="event('error-type')"></xf:output>; Status: <xf:output value="event('response-status-code')"></xf:output>; URI: <xf:output value="event('resource-uri')"></xf:output>; Headers: <xf:output value="event('response-headers')"></xf:output>; Body: <xf:output value="event('response-body')"></xf:output></xf:message>
+            <xf:setvalue ev:event="xforms-submit-done" ref="instance('data-safe')">true</xf:setvalue>
+         </xf:submission>
+         <xf:submission id="save-data" ref="instance('data')" method="post" replace="instance" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}" resource="{$ada-exist}/projects/demo1-demoapp">
+            <xf:message ev:event="xforms-submit-error" level="modal">A submission error occurred: <xf:output value="event('error-type')"></xf:output>; Status: <xf:output value="event('response-status-code')"></xf:output>; URI: <xf:output value="event('resource-uri')"></xf:output>; Headers: <xf:output value="event('response-headers')"></xf:output>; Body: <xf:output value="event('response-body')"></xf:output></xf:message>
+            <xf:action ev:event="xforms-submit-done">
+               <xf:setvalue if="xxf:get-request-parameter('id') = 'new'" ref="instance('data')[@rights = '']">update</xf:setvalue>
+               <xf:setvalue ref="instance('data-changed')">true</xf:setvalue>
+               <xf:setvalue ref="instance('data-safe')">true</xf:setvalue>
+               <xf:send submission="get-summary"></xf:send>
+            </xf:action>
+         </xf:submission>
+         <xf:submission id="save-data-and-close" ref="instance('data')" method="post" replace="none" validate="true" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}" resource="{$ada-exist}/projects/demo1-demoapp">
+            <xf:message ev:event="xforms-submit-error" level="modal">A submission error occurred: <xf:output value="event('error-type')"></xf:output>; Status: <xf:output value="event('response-status-code')"></xf:output>; URI: <xf:output value="event('resource-uri')"></xf:output>; Headers: <xf:output value="event('response-headers')"></xf:output>; Body: <xf:output value="event('response-body')"></xf:output></xf:message>
+            <xf:action ev:event="xforms-submit-done"><xxf:script>window.close();</xxf:script></xf:action>
+         </xf:submission>
+         <xf:submission id="save-draft-data" ref="instance('data')" method="post" replace="instance" validate="false" relevant="false" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}" resource="{$ada-exist}/projects/demo1-demoapp">
+            <xf:message ev:event="xforms-submit-error" level="modal">A submission error occurred: <xf:output value="event('error-type')"></xf:output>; Status: <xf:output value="event('response-status-code')"></xf:output>; URI: <xf:output value="event('resource-uri')"></xf:output>; Headers: <xf:output value="event('response-headers')"></xf:output>; Body: <xf:output value="event('response-body')"></xf:output></xf:message>
+            <xf:action ev:event="xforms-submit-done">
+               <xf:setvalue if="xxf:get-request-parameter('id') = 'new'" ref="instance('data')[@rights = '']">update</xf:setvalue>
+               <xf:setvalue ref="instance('data-changed')">true</xf:setvalue>
+               <xf:setvalue ref="instance('data-safe')">true</xf:setvalue>
+               <xf:send submission="get-summary"></xf:send>
+            </xf:action>
+         </xf:submission>
+         <xf:submission id="save-draft-data-and-close" ref="instance('data')" method="post" replace="none" validate="false" relevant="false" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}" resource="{$ada-exist}/projects/demo1-demoapp">
+            <xf:message ev:event="xforms-submit-error" level="modal">A submission error occurred: <xf:output value="event('error-type')"></xf:output>; Status: <xf:output value="event('response-status-code')"></xf:output>; URI: <xf:output value="event('resource-uri')"></xf:output>; Headers: <xf:output value="event('response-headers')"></xf:output>; Body: <xf:output value="event('response-body')"></xf:output></xf:message>
+            <xf:action ev:event="xforms-submit-done"><xxf:script>window.close();</xxf:script></xf:action>
+         </xf:submission>
+         <xf:submission id="remove-data" ref="instance('data')" method="delete" replace="none" serialization="none" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}" resource="{$ada-exist}/projects/demo1-demoapp/{instance('data')/@id/string()}">
+            <xf:message ev:event="xforms-submit-error" level="modal">A submission error occurred: <xf:output value="event('error-type')"></xf:output>; Status: <xf:output value="event('response-status-code')"></xf:output>; URI: <xf:output value="event('resource-uri')"></xf:output>; Headers: <xf:output value="event('response-headers')"></xf:output>; Body: <xf:output value="event('response-body')"></xf:output></xf:message>
+            <xf:action ev:event="xforms-submit-done"><xxf:script>window.close();</xxf:script></xf:action>
+         </xf:submission>
+         <xf:instance id="validation" xxf:exclude-result-prefixes="#all">
+            <dummy></dummy>
+         </xf:instance>
+         <xf:submission id="validate-data" ref="instance('data')" method="post" replace="instance" instance="validation" validate="false" relevant="false" xxf:username="{xxf:get-session-attribute('username')}" xxf:password="{xxf:get-session-attribute('password')}" resource="{$ada-exist}/modules/validate-data.xquery">
+            <xf:message ev:event="xforms-submit-error" level="modal">A submission error occurred: <xf:output value="event('error-type')"></xf:output>; Status: <xf:output value="event('response-status-code')"></xf:output>; URI: <xf:output value="event('resource-uri')"></xf:output>; Headers: <xf:output value="event('response-headers')"></xf:output>; Body: <xf:output value="event('response-body')"></xf:output></xf:message>
+         </xf:submission>
+         <xf:instance id="selected-data"><data>measurement_form.xhtml</data></xf:instance>
+         <xf:instance id="data-choices"><data>
+               <form name="measurement_form.xhtml" desc="Measurement Form" transactionId="2.16.840.1.113883.3.1937.99.62.3.4.2" transactionEffectiveDate="2012-09-05T16:59:35"></form></data></xf:instance>
+         <xf:instance id="data-changed">
+            <updated>false</updated>
+         </xf:instance>
+         <xf:action ev:observer="data-changed" ev:event="xxforms-value-changed" if="instance('data-changed') = 'true'"><!-- delete concepts that are not hidden, that have a preceding hidden concept with the same id (means optional) and has no data -->
+            <xf:delete nodeset="instance('data')/descendant::*[not(@hidden | *)][@conceptId = preceding-sibling::*[@hidden]/@conceptId][string-length(string-join(@value|@code|@originalText|@nullFlavor,'')) = 0]"></xf:delete>
+            <!-- delete concept groups that are not hidden, that have a preceding hidden concept with the same id (means optional), and have no descendant concepts with data -->
+            <xf:delete context="instance('data')/descendant::*[not(@hidden)][*][@conceptId = preceding-sibling::*[@hidden]/@conceptId][not(descendant::*[not(@hidden)][string-length(string-join(@value|@code|@originalText|@nullFlavor,'')) gt 0])]"></xf:delete>
+            <xf:setvalue ref="instance('data-changed')">false</xf:setvalue>
+         </xf:action>
+         <xf:instance id="originalId" xxf:exclude-result-prefixes="#all">
+            <adaextension>
+               <old_id></old_id>
+            </adaextension>
+         </xf:instance>
+         <xf:instance id="nullFlavorSelection">
+            <nullFlavors>
+               <enumeration value="NI">no information</enumeration>
+               <enumeration value="INV">invalid</enumeration>
+               <enumeration value="DER">derived</enumeration>
+               <enumeration value="OTH">other</enumeration>
+               <enumeration value="NINF">negative infinity</enumeration>
+               <enumeration value="PINF">positive infinity</enumeration>
+               <enumeration value="UNC">un-encoded</enumeration>
+               <enumeration value="MSK">masked</enumeration>
+               <enumeration value="NA">not applicable</enumeration>
+               <enumeration value="UNK">unknown</enumeration>
+               <enumeration value="ASKU">asked but unknown</enumeration>
+               <enumeration value="NAV">not available</enumeration>
+               <enumeration value="NASK">not asked</enumeration>
+               <enumeration value="QS">sufficient quantity</enumeration>
+               <enumeration value="TRC">trace</enumeration>
+            </nullFlavors>
+         </xf:instance>
+         <xf:instance id="datatypeSelection">
+            <DataSetValueType>
+               <enumeration value="string"><label language="nl-NL">String</label><label language="en-US">String</label><label language="de-DE">Zeichenkette</label></enumeration>
+               <enumeration value="code"><label language="nl-NL">Code</label><label language="en-US">Code</label><label language="de-DE">Kode</label></enumeration>
+               <enumeration value="identifier"><label language="nl-NL">Identificatie</label><label language="en-US">Identifier</label><label language="de-DE">Identifikator</label></enumeration>
+               <enumeration value="date"><label language="nl-NL">Datum</label><label language="en-US">Date</label><label language="de-DE">Datum</label></enumeration>
+               <enumeration value="datetime"><label language="nl-NL">Datum/tijd</label><label language="en-US">Date/time</label><label language="de-DE">Datum/Zeit</label></enumeration>
+               <enumeration value="time"><label language="nl-NL">Tijd</label><label language="en-US">Time</label><label language="de-DE">Zeit</label></enumeration>
+               <enumeration value="quantity"><label language="nl-NL">Hoeveelheid</label><label language="en-US">Quantity</label><label language="de-DE">Quantität</label></enumeration>
+               <enumeration value="duration"><label language="nl-NL">Tijdsduur</label><label language="en-US">Duration</label><label language="de-DE">Dauer</label></enumeration>
+               <enumeration value="boolean"><label language="nl-NL">Boolean</label><label language="en-US">Boolean</label><label language="de-DE">Boolescher Wert</label></enumeration>
+               <enumeration value="count"><label language="nl-NL">Aantal</label><label language="en-US">Count</label><label language="de-DE">Zähler</label></enumeration>
+               <enumeration value="ordinal"><label language="nl-NL">Ordinaal</label><label language="en-US">Ordinal</label><label language="de-DE">Ordinalzahl</label></enumeration>
+               <enumeration value="text"><label language="nl-NL">Tekst</label><label language="en-US">Text</label><label language="de-DE">Text</label></enumeration>
+               <enumeration value="decimal"><label language="nl-NL">Decimaal getal</label><label language="en-US">Decimal number</label><label language="de-DE">Dezimalzahl</label></enumeration>
+               <enumeration value="blob"><label language="nl-NL">Binair</label><label language="en-US">Binary</label><label language="de-DE">Binärinformation</label></enumeration>
+               <enumeration value="complex"><label language="nl-NL">Samengestelde gegevens</label><label language="en-US">Collection of data</label><label language="de-DE">Zusammenstellung von Daten</label></enumeration>
+               <enumeration value="reference"><label language="nl-NL">Verwijzing</label><label language="en-US">Reference</label><label language="de-DE">Referenz</label><label language="pl-PL">Reference</label></enumeration>
+            </DataSetValueType>
+         </xf:instance>
+         <xf:action ev:event="xforms-model-construct-done">
+            <xf:setvalue ref="instance('get-data-check-busy')" value="true()"></xf:setvalue>
+            <xf:send submission="get-data"></xf:send>
+            <xf:send submission="get-summary"></xf:send>
+         </xf:action>
+         <xf:action ev:event="xforms-ready">
+            <xf:setvalue ref="instance('data-changed')">true</xf:setvalue>
+            <xf:setvalue ref="instance('data-safe')">true</xf:setvalue>
+         </xf:action>
+         <!--doTheBindings for: weight-->
+         <xf:bind nodeset="//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.3']/@value" constraint=". = '' or (. castable as xs:decimal and ((../@unit = 'kg' and xs:decimal(.) ge 25 and xs:decimal(.) le 240)))"></xf:bind>
+         <!--doTheBindings for: weight_gain-->
+         <xf:bind nodeset="//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.13']/@value" constraint=". castable as xs:boolean"></xf:bind>
+         <!--doTheBindings for: size_weight_gain-->
+         <xf:bind nodeset="//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.19']/@value" constraint=". = '' or (. castable as xs:decimal)"></xf:bind>
+         <!--doTheBindings for: cause_weight_gain-->
+         <xf:bind nodeset="//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.20']/@value" type="xf:string"></xf:bind>
+         <!--doTheBindings for: length-->
+         <xf:bind nodeset="//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.15']/@value" constraint=". = '' or (. castable as xs:decimal and ((../@unit = 'm' and xs:decimal(.) ge 0 and xs:decimal(.) le 3 and matches(.,'^-?\d+(\.\d{2,999})$')) or (../@unit = 'cm' and xs:decimal(.) ge 0 and xs:decimal(.) le 300 and matches(.,'^-?\d+$'))))"></xf:bind>
+         <!--doTheBindings for: datetime-->
+         <xf:bind nodeset="//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.2']/@value" type="xf:dateTime"></xf:bind>
+         <!--doTheBindings for: comments-->
+         <xf:bind nodeset="//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.17']/@value" type="xf:string"></xf:bind>
+         <!--doTheBindings for: name-->
+         <xf:bind nodeset="//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.4']/@value" constraint="if (../@datatype = 'boolean') then (. = '' or . castable as xs:boolean) else if (../@datatype = ('quantity', 'decimal', 'duration')) then (. = '' or . castable as xs:decimal) else if (../@datatype = 'count') then (. = '' or . castable as xs:integer) else if (../@datatype = 'reference') then (. = '' or .= /*//*[not(@hidden)][string-length(@id) gt 0]/@id or .=instance('summary-instance')//@compositeId) else (true())"></xf:bind>
+         <!--doTheBindings for: bsn-->
+         <xf:bind nodeset="//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.7']/@value" type="xs:string"></xf:bind>
+         <!--doTheBindings for: date_of_birth-->
+         <xf:bind nodeset="//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.8']/@value" type="xf:date"></xf:bind>
+         <!--doTheBindings for: number_of_children-->
+         <xf:bind nodeset="//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.14']/@value" type="xf:nonNegativeInteger"></xf:bind>
+         <!-- Generic bindings-->
+         <xf:instance id="readonly">
+            <readonly>true</readonly>
+         </xf:instance>
+         <xf:bind nodeset="instance('readonly')" readonly="true()"></xf:bind>
+         <xxf:variable name="allIds" select="/*/descendant::*/@id"></xxf:variable>
+         <xf:bind nodeset="/*/descendant::*/@id" constraint=". = '' or (. castable as xs:ID and exactly-one($allIds[. = current()]))"></xf:bind>
+         <xf:bind nodeset="//*/@root" constraint=". = '' or matches(.,'^[0-2](\.(0|[1-9][0-9]*))*$')"></xf:bind>
+         <xf:bind nodeset="//*/@codeSystem" constraint=". = '' or matches(.,'^[0-2](\.(0|[1-9][0-9]*))*$')"></xf:bind>
+         <!--doTheConditions for: weight_gain_data-->
+         <xf:bind nodeset="//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.18']" relevant="not(../weight_gain/@value='false')"></xf:bind>
+         <!--doTheConditions for: measured_by-->
+         <xf:bind nodeset="//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.5']" relevant="not(string-length(../lengte/@value)&gt;0)"></xf:bind>
+         <xxf:variable name="dba" select="tokenize(xxf:get-session-attribute('groups'), '\s') = 'dba'"></xxf:variable>
+         <xxf:variable name="editor" select="($dba or tokenize(xxf:get-session-attribute('groups'), '\s') = 'ada-user') and string-length(xxf:get-session-attribute('username')) gt 0"></xxf:variable>
+         <xxf:variable name="debug" select="$dba or tokenize(xxf:get-session-attribute('groups'), '\s') = 'debug'"></xxf:variable>
+      </xf:model>
+   </xhtml:head>
+   <xhtml:body style="background: none" class="ada">
+      <xf:group ref=".[not($editor)]">
+         <xhtml:div>You are not logged in!</xhtml:div>
+      </xf:group>
+      <xhtml:h1>Measurement Form</xhtml:h1>
+      <xhtml:div style="font-size: smaller;">This application is for demonstration purposes only. Never use real patient data.</xhtml:div>
+      <xhtml:table id="toprow" width="100%" style="background: transparent; margin-bottom: 20px; border: 0px; border-bottom: 2px solid black; border-top: 2px solid black;">
+         <xhtml:tr>
+            <xhtml:td width="50%" style="border-left: 0px; border-right: 0px;">
+               <xhtml:div>
+                  <xf:trigger><xf:label>Expand all</xf:label><xf:dispatch ev:event="DOMActivate" target="main-accordion" name="fr-show-all"></xf:dispatch>
+                  </xf:trigger>
+                  <xf:trigger><xf:label>Collapse all</xf:label><xf:dispatch ev:event="DOMActivate" target="main-accordion" name="fr-hide-all"></xf:dispatch>
+                  </xf:trigger>
+                  <xf:trigger ref=".[instance('data')/descendant::*[not(@hidden | *)][@conceptId = preceding-sibling::*[@hidden]/@conceptId][string-length(string-join(@value|@code|@originalText|@nullFlavor,'')) = 0]]" id="removeOptionalEmptyConcepts"><xf:label>Remove empty elements and groups</xf:label><xf:setvalue ev:event="DOMActivate" ref="instance('data-changed')" value="'true'"></xf:setvalue>
+                  </xf:trigger>
+                  <xf:trigger><xf:label>Validate</xf:label><xf:hint>Validate this instance</xf:hint>
+                     <xf:action ev:event="DOMActivate">
+                        <xf:send submission="validate-data"></xf:send>
+                     </xf:action>
+                  </xf:trigger>
+               </xhtml:div>
+            </xhtml:td>
+            <xhtml:td width="25%" style="border-left: 0px; border-right: 0px;">
+               <xf:trigger appearance="minimal"><xf:label>Documentation</xf:label><xf:action ev:event="DOMActivate">
+                     <xf:load resource="https://decor.nictiz.nl/decor/services/RetrieveTransaction?id={instance('data-choices')/form[@name=instance('selected-data')]/@transactionId}&amp;language=en-US&amp;version=&amp;format=html" show="new"></xf:load>
+                  </xf:action>
+               </xf:trigger>
+            </xhtml:td>
+            <xhtml:td style="border-left: 0px; border-right: 0px;">
+               <xhtml:div style="float:right;"><xf:output ref="concat('User: ',xxf:get-session-attribute('username'),' ')"></xf:output><xf:group ref=".[$editor]">
+                     <xf:trigger appearance="minimal"><xf:label>Log out</xf:label><xf:action ev:event="DOMActivate">
+                           <xf:load resource="../../../../session/logout"></xf:load>
+                        </xf:action>
+                     </xf:trigger>
+                  </xf:group>
+                  <xf:group ref=".[not($editor)]">
+                     <xf:trigger appearance="minimal"><xf:label>Log in</xf:label><xf:action ev:event="DOMActivate">
+                           <xf:load resource="../../../../login?returnToUrl={encode-for-uri('ada-data/projects/demo1-demoapp/views/measurement_form.xhtml')}"></xf:load>
+                        </xf:action>
+                     </xf:trigger>
+                  </xf:group>
+               </xhtml:div>
+            </xhtml:td>
+         </xhtml:tr>
+      </xhtml:table>
+      <xf:group id="main-ui" appearance="full">
+         <xhtml:div class="adaForm">
+            <xf:group ref="instance('validation')[not(self::dummy)]">
+               <fr:accordion class="fr-accordion-lnf">
+                  <fr:case selected="false"><fr:label ref="concat('Validate: ', status, if (status = 'valid') then () else concat(' (', count(message), ')'))"></fr:label><xhtml:span style="font-weight: bold;"><xf:output ref="concat('Result: ', status)"></xf:output></xhtml:span><xf:group ref=".[message]">
+                        <xhtml:table border="1" cellpadding="5">
+                           <xhtml:tr>
+                              <xhtml:th style="font-weight: bold;">Level</xhtml:th>
+                              <xhtml:th style="font-weight: bold;">Line</xhtml:th>
+                              <xhtml:th style="font-weight: bold;">Column</xhtml:th>
+                              <xhtml:th style="font-weight: bold;">Message</xhtml:th>
+                           </xhtml:tr>
+                           <xf:repeat nodeset="message">
+                              <tr>
+                                 <td><xf:output ref="@level"></xf:output></td>
+                                 <td><xf:output ref="@line"></xf:output></td>
+                                 <td><xf:output ref="@column"></xf:output></td>
+                                 <td><xf:output ref="."></xf:output></td>
+                              </tr>
+                           </xf:repeat>
+                        </xhtml:table>
+                     </xf:group>
+                  </fr:case>
+               </fr:accordion>
+            </xf:group>
+            <xhtml:div class="adaSingle adaGroup"><xf:textarea ref="@title" mediatype="text/plain" incremental="true" class="plain"><xf:label>Title</xf:label><xf:help>Title for this record (optional).</xf:help></xf:textarea></xhtml:div>
+            <fr:accordion class="fr-accordion-lnf">
+               <fr:case selected="false"><fr:label ref="concat('Description: ', if (string-length(@desc) = 0) then '-' else substring(@desc, 1, 50))"></fr:label><xf:trigger ref=".[not(@desc)]"><xf:label>[+] Description</xf:label><xf:insert ev:event="DOMActivate" nodeset="@*" origin="xxf:attribute('desc', '')"></xf:insert>
+                  </xf:trigger><xf:textarea ref="@desc" mediatype="text/html" incremental="true"><xf:label>Description</xf:label><xf:help>Description for this record (optional).</xf:help></xf:textarea></fr:case>
+            </fr:accordion>
+            <xhtml:hr style="margin: 1em 0;" />
+            <fr:accordion id="main-accordion" class="fr-accordion-lnf"><!--doTheForm for concept_group: measurement-->
+               <fr:case selected="true"><fr:label ref=" concat('Measurement', ' (', count(*[@conceptId = '2.16.840.1.113883.3.1937.99.62.3.2.1'][not(@hidden = 'true')]), ')')"></fr:label>
+                  <!--doTheForm for concept: measurement 0..* --><xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.1']" appearance="full">
+                     <xhtml:div class="adaMany adaGroup">
+                        <xf:repeat nodeset="../measurement" appearance="full" id="repeat-measurement-2.16.840.1.113883.3.1937.99.62.3.2.1">
+                           <xhtml:div class="adaRow">
+                              <xhtml:h3>
+                                 <xf:group ref=".[not(@hidden)][following-sibling::measurement]">
+                                    <xf:trigger appearance="compact"><xf:label><xhtml:img src="/img/move_task_down.png" alt="" /></xf:label><xf:hint></xf:hint>
+                                       <xf:action ev:event="DOMActivate">
+                                          <xxf:variable name="this" select="context()"></xxf:variable>
+                                          <xxf:variable name="other" select="context()/following-sibling::measurement[1]"></xxf:variable>
+                                          <xf:insert nodeset="$other" position="after" origin="$this"></xf:insert>
+                                          <xf:delete nodeset="$this"></xf:delete>
+                                       </xf:action>
+                                    </xf:trigger>
+                                 </xf:group>
+                                 <xf:group ref=".[not(@hidden)][preceding-sibling::measurement]">
+                                    <xf:trigger><xf:label><xhtml:img src="/img/move_task_up.png" alt="" /></xf:label><xf:hint></xf:hint>
+                                       <xf:action ev:event="DOMActivate">
+                                          <xxf:variable name="this" select="context()"></xxf:variable>
+                                          <xxf:variable name="other" select="context()/preceding-sibling::measurement[1]"></xxf:variable>
+                                          <xf:insert nodeset="$other" position="before" origin="$this"></xf:insert>
+                                          <xf:delete nodeset="$this"></xf:delete>
+                                       </xf:action>
+                                    </xf:trigger>
+                                 </xf:group>
+                                 <xf:trigger><xf:label><xhtml:img src="/img/plus.png" alt="" /></xf:label><xf:hint>Add after current</xf:hint>
+                                    <xf:insert ev:event="DOMActivate" nodeset="." position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.1'][not(@hidden)][1]"></xf:insert>
+                                 </xf:trigger><xf:output ref="'Measurement'">
+                                    <xf:help>Measurement of body weight on a specific date</xf:help></xf:output></xhtml:h3>
+                              <xxf:variable name="theInternal" select="//*[@datatype = 'reference'][@value = current()/@id]"></xxf:variable>
+                              <xxf:variable name="theExternal" select="instance('summary-instance')//*[ends-with(@reference, concat('#', current()/@id))]"></xxf:variable>
+                              <xf:trigger ref=".[empty($theInternal | $theExternal)]"><xf:label>[-] Measurement</xf:label><xf:action ev:event="DOMActivate">
+                                    <xf:setvalue ref="@value"></xf:setvalue>
+                                    <xf:delete nodeset="."></xf:delete>
+                                 </xf:action>
+                              </xf:trigger>
+                              <xf:trigger ref="instance('readonly')[exists($theInternal | $theExternal)]"><xf:label>[*] Measurement</xf:label><xf:hint ref="concat('Delete disabled. This concept is, or underlying concepts are, still in use in ', count($theInternal), ' local and ', count($theExternal), ' external locations.')"></xf:hint>
+                              </xf:trigger>
+                              <!--doTheForm for concept: weight 1..1 M-->
+                              <xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.3']" appearance="full">
+                                 <xhtml:div class="adaSingle">
+                                    <xf:group ref="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.3'][last()][@hidden]" appearance="full">
+                                       <xf:trigger><xf:label>[+] Weight</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.3']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.3'][not(@hidden)][1]"></xf:insert>
+                                       </xf:trigger>
+                                    </xf:group>
+                                    <xf:group ref="../weight"><xhtml:span class="orbeon ada"><xhtml:label class="xforms-label">Weight</xhtml:label></xhtml:span>
+                                       <!--Template typeIsQuantity--><xf:textarea mediatype="text/plain" incremental="true" class="plain" ref="@value"><!--Template addInputDetails--><xf:label class="hidden">Weight</xf:label><xf:help>Weight measurement</xf:help><xf:alert ref="concat('Value must be: quantity kg (&gt;= 25) (&amp;lt;= 240)', if (../@datatype) then concat(' (', ../@datatype, ')') else ())"></xf:alert><xf:delete ev:event="xforms-value-changed" if="context() != ''" ref="context()/../@nullFlavor"></xf:delete></xf:textarea><xf:output ref="'kg'">
+                                          <xf:hint>unit</xf:hint></xf:output></xf:group>
+                                 </xhtml:div>
+                              </xf:group>
+                              <!--doTheForm for concept: weight_gain 0..1 -->
+                              <xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.13']" appearance="full">
+                                 <xhtml:div class="adaSingle">
+                                    <xf:group ref="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.13'][last()][@hidden]" appearance="full">
+                                       <xf:trigger><xf:label>[+] Weight gain</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.13']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.13'][not(@hidden)][1]"></xf:insert>
+                                       </xf:trigger>
+                                    </xf:group>
+                                    <xf:group ref="../weight_gain"><xhtml:span class="orbeon ada"><xhtml:label class="xforms-label">Weight gain</xhtml:label></xhtml:span><xf:select1 appearance="full" ref="@value"><!--Template addInputDetails--><xf:label class="hidden">Weight gain</xf:label><xf:help>Is there a weight gain?</xf:help>
+                                          <xf:alert ref="concat('Value must be: boolean', if (../@datatype) then concat(' (', ../@datatype, ')') else ())"></xf:alert>
+                                          <xf:item><xf:label>Yes</xf:label><xf:value>true</xf:value>
+                                          </xf:item>
+                                          <xf:item><xf:label>No</xf:label><xf:value>false</xf:value>
+                                          </xf:item>
+                                          <xf:item><xf:label><xf:output ref="if (. = ('true', 'false')) then '---' else concat('-',.,'-')"></xf:output></xf:label><xf:value></xf:value>
+                                          </xf:item>
+                                          <xf:delete ev:event="xforms-value-changed" if="context() != ''" ref="context()/../@nullFlavor"></xf:delete>
+                                          <xf:insert ev:event="xforms-value-changed" if="context() = ''" nodeset="context()/..[not(@nullFlavor)]/@*" origin="xxf:attribute('nullFlavor', '')"></xf:insert>
+                                       </xf:select1>
+                                       <xxf:variable name="theIds" select="descendant-or-self::*/@id"></xxf:variable>
+                                       <xxf:variable name="theRefs" select="$theIds/concat(instance('data')/@id, '#', .)"></xxf:variable>
+                                       <xxf:variable name="theInternal" select="//*[@datatype = 'reference'][@value = $theIds]"></xxf:variable>
+                                       <xxf:variable name="theExternal" select="instance('summary-instance')//*[@reference = $theRefs]"></xxf:variable>
+                                       <xf:trigger ref=".[empty($theInternal | $theExternal)]"><xf:label>[-] Weight gain</xf:label><xf:delete ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.13'][not(@hidden)]"></xf:delete>
+                                       </xf:trigger>
+                                       <xf:trigger ref="instance('readonly')[exists($theInternal | $theExternal)]"><xf:label>[*] Weight gain</xf:label><xf:hint ref="concat('Delete disabled. This concept is, or underlying concepts are, still in use in ', count($theInternal), ' local and ', count($theExternal), ' external locations.')"></xf:hint>
+                                       </xf:trigger>
+                                    </xf:group>
+                                 </xhtml:div>
+                              </xf:group>
+                              <!--doTheForm for concept_group: weight_gain_data-->
+                              <fr:accordion class="fr-accordion-lnf">
+                                 <fr:case><fr:label ref=" concat('Weight gain data', ' (', count(*[@conceptId = '2.16.840.1.113883.3.1937.99.62.3.2.18'][not(@hidden = 'true')]), ')')"></fr:label>
+                                    <!--doTheForm for concept: weight_gain_data 0..1 C--><xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.18']" appearance="full">
+                                       <xhtml:div class="adaSingle adaGroup">
+                                          <xhtml:h3>
+                                             <xf:group ref=".[not(@hidden)][following-sibling::weight_gain_data]">
+                                                <xf:trigger appearance="compact"><xf:label><xhtml:img src="/img/move_task_down.png" alt="" /></xf:label><xf:hint></xf:hint>
+                                                   <xf:action ev:event="DOMActivate">
+                                                      <xxf:variable name="this" select="context()"></xxf:variable>
+                                                      <xxf:variable name="other" select="context()/following-sibling::weight_gain_data[1]"></xxf:variable>
+                                                      <xf:insert nodeset="$other" position="after" origin="$this"></xf:insert>
+                                                      <xf:delete nodeset="$this"></xf:delete>
+                                                   </xf:action>
+                                                </xf:trigger>
+                                             </xf:group>
+                                             <xf:group ref=".[not(@hidden)][preceding-sibling::weight_gain_data]">
+                                                <xf:trigger><xf:label><xhtml:img src="/img/move_task_up.png" alt="" /></xf:label><xf:hint></xf:hint>
+                                                   <xf:action ev:event="DOMActivate">
+                                                      <xxf:variable name="this" select="context()"></xxf:variable>
+                                                      <xxf:variable name="other" select="context()/preceding-sibling::weight_gain_data[1]"></xxf:variable>
+                                                      <xf:insert nodeset="$other" position="before" origin="$this"></xf:insert>
+                                                      <xf:delete nodeset="$this"></xf:delete>
+                                                   </xf:action>
+                                                </xf:trigger>
+                                             </xf:group><xf:output ref="'Weight gain data'">
+                                                <xf:help>Weight gain data</xf:help></xf:output></xhtml:h3>
+                                          <xf:group ref="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.18'][last()][@hidden]" appearance="full">
+                                             <xf:trigger><xf:label>[+] Weight gain data</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.18']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.18'][not(@hidden)][1]"></xf:insert>
+                                             </xf:trigger>
+                                          </xf:group>
+                                          <xf:group ref="../weight_gain_data">
+                                             <xxf:variable name="theIds" select="descendant-or-self::*/@id"></xxf:variable>
+                                             <xxf:variable name="theRefs" select="$theIds/concat(instance('data')/@id, '#', .)"></xxf:variable>
+                                             <xxf:variable name="theInternal" select="//*[@datatype = 'reference'][@value = $theIds]"></xxf:variable>
+                                             <xxf:variable name="theExternal" select="instance('summary-instance')//*[@reference = $theRefs]"></xxf:variable>
+                                             <xf:trigger ref=".[empty($theInternal | $theExternal)]"><xf:label>[-] Weight gain data</xf:label><xf:delete ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.18'][not(@hidden)]"></xf:delete>
+                                             </xf:trigger>
+                                             <xf:trigger ref="instance('readonly')[exists($theInternal | $theExternal)]"><xf:label>[*] Weight gain data</xf:label><xf:hint ref="concat('Delete disabled. This concept is, or underlying concepts are, still in use in ', count($theInternal), ' local and ', count($theExternal), ' external locations.')"></xf:hint>
+                                             </xf:trigger>
+                                             <!--doTheForm for concept: size_weight_gain 0..1 -->
+                                             <xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.19']" appearance="full">
+                                                <xhtml:div class="adaSingle">
+                                                   <xf:group ref="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.19'][last()][@hidden]" appearance="full">
+                                                      <xf:trigger><xf:label>[+] Size weight gain</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.19']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.19'][not(@hidden)][1]"></xf:insert>
+                                                      </xf:trigger>
+                                                   </xf:group>
+                                                   <xf:group ref="../size_weight_gain"><xhtml:span class="orbeon ada"><xhtml:label class="xforms-label">Size weight gain</xhtml:label></xhtml:span>
+                                                      <!--Template typeIsQuantity--><xf:textarea mediatype="text/plain" incremental="true" class="plain" ref="@value"><!--Template addInputDetails--><xf:label class="hidden">Size weight gain</xf:label><xf:help>-</xf:help><xf:alert ref="concat('Value must be: quantity g, kg', if (../@datatype) then concat(' (', ../@datatype, ')') else ())"></xf:alert><xf:delete ev:event="xforms-value-changed" if="context() != ''" ref="context()/../@nullFlavor"></xf:delete><xf:insert ev:event="xforms-value-changed" if="context() = ''" nodeset="context()/..[not(@nullFlavor)]/@*" origin="xxf:attribute('nullFlavor', '')"></xf:insert></xf:textarea><xf:select1 ref="@unit" class="adaUnit">
+                                                         <xf:item><xf:label>g</xf:label><xf:value>g</xf:value>
+                                                         </xf:item>
+                                                         <xf:item><xf:label>kg</xf:label><xf:value>kg</xf:value>
+                                                         </xf:item>
+                                                      </xf:select1>
+                                                      <xxf:variable name="theIds" select="descendant-or-self::*/@id"></xxf:variable>
+                                                      <xxf:variable name="theRefs" select="$theIds/concat(instance('data')/@id, '#', .)"></xxf:variable>
+                                                      <xxf:variable name="theInternal" select="//*[@datatype = 'reference'][@value = $theIds]"></xxf:variable>
+                                                      <xxf:variable name="theExternal" select="instance('summary-instance')//*[@reference = $theRefs]"></xxf:variable>
+                                                      <xf:trigger ref=".[empty($theInternal | $theExternal)]"><xf:label>[-] Size weight gain</xf:label><xf:delete ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.19'][not(@hidden)]"></xf:delete>
+                                                      </xf:trigger>
+                                                      <xf:trigger ref="instance('readonly')[exists($theInternal | $theExternal)]"><xf:label>[*] Size weight gain</xf:label><xf:hint ref="concat('Delete disabled. This concept is, or underlying concepts are, still in use in ', count($theInternal), ' local and ', count($theExternal), ' external locations.')"></xf:hint>
+                                                      </xf:trigger>
+                                                   </xf:group>
+                                                </xhtml:div>
+                                             </xf:group>
+                                             <!--doTheForm for concept: cause_weight_gain 0..1 C-->
+                                             <xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.20']" appearance="full">
+                                                <xhtml:div class="adaSingle">
+                                                   <xf:group ref="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.20'][last()][@hidden]" appearance="full">
+                                                      <xf:trigger><xf:label>[+] Cause weight gain</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.20']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.20'][not(@hidden)][1]"></xf:insert>
+                                                      </xf:trigger>
+                                                   </xf:group>
+                                                   <xf:group ref="../cause_weight_gain"><xhtml:span class="orbeon ada"><xhtml:label class="xforms-label">Cause weight gain</xhtml:label></xhtml:span>
+                                                      <!--Template typeIsOther--><xf:textarea mediatype="text/plain" incremental="true" class="plain" ref="@value"><!--Template addInputDetails--><xf:label class="hidden">Cause weight gain</xf:label><xf:help>-</xf:help><xf:alert ref="concat('Value must be: string', if (../@datatype) then concat(' (', ../@datatype, ')') else ())"></xf:alert><xf:delete ev:event="xforms-value-changed" if="context() != ''" ref="context()/../@nullFlavor"></xf:delete><xf:insert ev:event="xforms-value-changed" if="context() = ''" nodeset="context()/..[not(@nullFlavor)]/@*" origin="xxf:attribute('nullFlavor', '')"></xf:insert></xf:textarea><xf:select1 ref="@nullFlavor"><xf:label class="hidden">nullFlavor</xf:label><xf:item><xf:label>-----</xf:label><xf:value></xf:value>
+                                                         </xf:item>
+                                                         <xf:itemset nodeset="instance('nullFlavorSelection')/*"><xf:label ref="."></xf:label><xf:value ref="@value"></xf:value>
+                                                         </xf:itemset>
+                                                         <xf:hint>nullFlavor</xf:hint>
+                                                         <xf:help>nullFlavor is the code that signifies why information is missing.</xf:help>
+                                                         <xf:action ev:event="xforms-value-changed">
+                                                            <xf:delete if="context() != ''" nodeset="context()/../@value"></xf:delete>
+                                                            <xf:insert if="context() = '' and not(context()/../@value)" nodeset="context()/../@*" origin="xxf:attribute('value', '')"></xf:insert>
+                                                         </xf:action>
+                                                      </xf:select1>
+                                                      <xxf:variable name="theIds" select="descendant-or-self::*/@id"></xxf:variable>
+                                                      <xxf:variable name="theRefs" select="$theIds/concat(instance('data')/@id, '#', .)"></xxf:variable>
+                                                      <xxf:variable name="theInternal" select="//*[@datatype = 'reference'][@value = $theIds]"></xxf:variable>
+                                                      <xxf:variable name="theExternal" select="instance('summary-instance')//*[@reference = $theRefs]"></xxf:variable>
+                                                      <xf:trigger ref=".[empty($theInternal | $theExternal)]"><xf:label>[-] Cause weight gain</xf:label><xf:delete ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.20'][not(@hidden)]"></xf:delete>
+                                                      </xf:trigger>
+                                                      <xf:trigger ref="instance('readonly')[exists($theInternal | $theExternal)]"><xf:label>[*] Cause weight gain</xf:label><xf:hint ref="concat('Delete disabled. This concept is, or underlying concepts are, still in use in ', count($theInternal), ' local and ', count($theExternal), ' external locations.')"></xf:hint>
+                                                      </xf:trigger>
+                                                   </xf:group>
+                                                </xhtml:div>
+                                             </xf:group>
+                                          </xf:group>
+                                       </xhtml:div>
+                                    </xf:group>
+                                 </fr:case>
+                              </fr:accordion>
+                              <!--doTheForm for concept: length 0..1 -->
+                              <xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.15']" appearance="full">
+                                 <xhtml:div class="adaSingle">
+                                    <xf:group ref="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.15'][last()][@hidden]" appearance="full">
+                                       <xf:trigger><xf:label>[+] Length</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.15']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.15'][not(@hidden)][1]"></xf:insert>
+                                       </xf:trigger>
+                                    </xf:group>
+                                    <xf:group ref="../length"><xhtml:span class="orbeon ada"><xhtml:label class="xforms-label">Length</xhtml:label></xhtml:span>
+                                       <!--Template typeIsQuantity--><xf:textarea mediatype="text/plain" incremental="true" class="plain" ref="@value"><!--Template addInputDetails--><xf:label class="hidden">Length</xf:label><xf:help>Body length</xf:help><xf:alert ref="concat('Value must be: quantity m (&gt;= 0) (&amp;lt;= 3) (Decimals 2), cm (&gt;= 0) (&amp;lt;= 300) (Decimals 0!)', if (../@datatype) then concat(' (', ../@datatype, ')') else ())"></xf:alert><xf:delete ev:event="xforms-value-changed" if="context() != ''" ref="context()/../@nullFlavor"></xf:delete><xf:insert ev:event="xforms-value-changed" if="context() = ''" nodeset="context()/..[not(@nullFlavor)]/@*" origin="xxf:attribute('nullFlavor', '')"></xf:insert></xf:textarea><xf:select1 ref="@unit" class="adaUnit">
+                                          <xf:item><xf:label>m</xf:label><xf:value>m</xf:value>
+                                          </xf:item>
+                                          <xf:item><xf:label>cm</xf:label><xf:value>cm</xf:value>
+                                          </xf:item>
+                                       </xf:select1>
+                                       <xxf:variable name="theIds" select="descendant-or-self::*/@id"></xxf:variable>
+                                       <xxf:variable name="theRefs" select="$theIds/concat(instance('data')/@id, '#', .)"></xxf:variable>
+                                       <xxf:variable name="theInternal" select="//*[@datatype = 'reference'][@value = $theIds]"></xxf:variable>
+                                       <xxf:variable name="theExternal" select="instance('summary-instance')//*[@reference = $theRefs]"></xxf:variable>
+                                       <xf:trigger ref=".[empty($theInternal | $theExternal)]"><xf:label>[-] Length</xf:label><xf:delete ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.15'][not(@hidden)]"></xf:delete>
+                                       </xf:trigger>
+                                       <xf:trigger ref="instance('readonly')[exists($theInternal | $theExternal)]"><xf:label>[*] Length</xf:label><xf:hint ref="concat('Delete disabled. This concept is, or underlying concepts are, still in use in ', count($theInternal), ' local and ', count($theExternal), ' external locations.')"></xf:hint>
+                                       </xf:trigger>
+                                    </xf:group>
+                                 </xhtml:div>
+                              </xf:group>
+                              <!--doTheForm for concept: datetime 0..1 -->
+                              <xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.2']" appearance="full">
+                                 <xhtml:div class="adaSingle">
+                                    <xf:group ref="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.2'][last()][@hidden]" appearance="full">
+                                       <xf:trigger><xf:label>[+] Datetime</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.2']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.2'][not(@hidden)][1]"></xf:insert>
+                                       </xf:trigger>
+                                    </xf:group>
+                                    <xf:group ref="../datetime"><xhtml:span class="orbeon ada"><xhtml:label class="xforms-label">Datetime</xhtml:label></xhtml:span>
+                                       <!--Template typeIsOther--><xf:textarea mediatype="text/plain" incremental="true" class="plain" ref="@value"><!--Template addInputDetails--><xf:label class="hidden">Datetime</xf:label><xf:help>Date of the measurement</xf:help><xf:alert ref="concat('Value must be: datetime', if (../@datatype) then concat(' (', ../@datatype, ')') else ())"></xf:alert><xf:delete ev:event="xforms-value-changed" if="context() != ''" ref="context()/../@nullFlavor"></xf:delete><xf:insert ev:event="xforms-value-changed" if="context() = ''" nodeset="context()/..[not(@nullFlavor)]/@*" origin="xxf:attribute('nullFlavor', '')"></xf:insert></xf:textarea><xxf:variable name="theIds" select="descendant-or-self::*/@id"></xxf:variable>
+                                       <xxf:variable name="theRefs" select="$theIds/concat(instance('data')/@id, '#', .)"></xxf:variable>
+                                       <xxf:variable name="theInternal" select="//*[@datatype = 'reference'][@value = $theIds]"></xxf:variable>
+                                       <xxf:variable name="theExternal" select="instance('summary-instance')//*[@reference = $theRefs]"></xxf:variable>
+                                       <xf:trigger ref=".[empty($theInternal | $theExternal)]"><xf:label>[-] Datetime</xf:label><xf:delete ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.2'][not(@hidden)]"></xf:delete>
+                                       </xf:trigger>
+                                       <xf:trigger ref="instance('readonly')[exists($theInternal | $theExternal)]"><xf:label>[*] Datetime</xf:label><xf:hint ref="concat('Delete disabled. This concept is, or underlying concepts are, still in use in ', count($theInternal), ' local and ', count($theExternal), ' external locations.')"></xf:hint>
+                                       </xf:trigger>
+                                    </xf:group>
+                                 </xhtml:div>
+                              </xf:group>
+                              <!--doTheForm for concept: measured_by 0..1 -->
+                              <xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.5']" appearance="full">
+                                 <xhtml:div class="adaSingle">
+                                    <xf:group ref="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.5'][last()][@hidden]" appearance="full">
+                                       <xf:trigger><xf:label>[+] Measured by</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.5']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.5'][not(@hidden)][1]"></xf:insert>
+                                       </xf:trigger>
+                                    </xf:group>
+                                    <xf:group ref="../measured_by"><xhtml:span class="orbeon ada"><xhtml:label class="xforms-label">Measured by</xhtml:label></xhtml:span>
+                                       <!--Template typeIsCodeOrOrdinal--><xf:select1 appearance="full" ref="@value"><!--Template addInputDetails--><xf:label class="hidden">Measured by</xf:label><xf:help>Person who performed the measurement</xf:help>
+                                          <xf:alert ref="concat('Value must be: code', if (../@datatype) then concat(' (', ../@datatype, ')') else ())"></xf:alert>
+                                          <xf:item><xf:label>-----</xf:label><xf:value></xf:value>
+                                          </xf:item>
+                                          <xf:item><xf:label>Patient</xf:label><xf:value>1</xf:value>
+                                          </xf:item>
+                                          <xf:item><xf:label>[abstract] Care Provider</xf:label><xf:value>2</xf:value>
+                                          </xf:item>
+                                          <xf:item><xf:label>-  Home care provider</xf:label><xf:value>3</xf:value>
+                                          </xf:item>
+                                          <xf:item><xf:label>[abstract] Physician</xf:label><xf:value>4</xf:value>
+                                          </xf:item>
+                                          <xf:item><xf:label>-  General Practitioner</xf:label><xf:value>5</xf:value>
+                                          </xf:item>
+                                          <xf:item><xf:label>Personal network</xf:label><xf:value>6</xf:value>
+                                          </xf:item>
+                                          <xf:item><xf:label>[deprecated] Other</xf:label><xf:value>7</xf:value>
+                                          </xf:item>
+                                          <xf:action ev:event="xforms-value-changed" if="not(context() = '')">
+                                             <xf:setvalue ref="context()/../@code" value="''"></xf:setvalue>
+                                             <xf:setvalue ref="context()/../@codeSystem" value="''"></xf:setvalue>
+                                             <xf:setvalue ref="context()/../@codeSystemName" value="''"></xf:setvalue>
+                                             <xf:setvalue ref="context()/../@codeSystemVersion" value="''"></xf:setvalue>
+                                             <xf:setvalue ref="context()/../@displayName" value="''"></xf:setvalue>
+                                             <xf:setvalue ref="context()/../@ordinal" value="''"></xf:setvalue>
+                                             <xf:setvalue ref="context()/../@originalText" value="''"></xf:setvalue>
+                                          </xf:action>
+                                          <xf:action ev:event="xforms-value-changed" if="context() = ''">
+                                             <xf:setvalue ref="context()/../@preferred" value="''"></xf:setvalue>
+                                          </xf:action>
+                                       </xf:select1>
+                                       <xf:group ref="@value[. = ('7')]"><xhtml:span class="xforms-alert xforms-active">This is an outdated value. Use for new registrations is discouraged.</xhtml:span></xf:group>
+                                       <xf:group ref="@value[. = ('2','4')]"><xhtml:span class="xforms-alert xforms-active">This is an abstract value. Abstract values serve only for structure in the value set
+                                             and are unsuitable for registration.</xhtml:span></xf:group>
+                                       <xf:group ref=".[@code = 'OTH'][@codeSystem = '2.16.840.1.113883.5.1008'] | .[@value = ('7')]"><xf:textarea ref="@originalText" appearance="minimal" mediatype="text/plain" incremental="true" class="plain"><xf:label appearance="minimal">Original Text</xf:label><xf:hint>Original Text</xf:hint><xf:help>(No defined code available - enter descriptive text here)</xf:help></xf:textarea></xf:group>
+                                       <xxf:variable name="theIds" select="descendant-or-self::*/@id"></xxf:variable>
+                                       <xxf:variable name="theRefs" select="$theIds/concat(instance('data')/@id, '#', .)"></xxf:variable>
+                                       <xxf:variable name="theInternal" select="//*[@datatype = 'reference'][@value = $theIds]"></xxf:variable>
+                                       <xxf:variable name="theExternal" select="instance('summary-instance')//*[@reference = $theRefs]"></xxf:variable>
+                                       <xf:trigger ref=".[empty($theInternal | $theExternal)]"><xf:label>[-] Measured by</xf:label><xf:delete ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.5'][not(@hidden)]"></xf:delete>
+                                       </xf:trigger>
+                                       <xf:trigger ref="instance('readonly')[exists($theInternal | $theExternal)]"><xf:label>[*] Measured by</xf:label><xf:hint ref="concat('Delete disabled. This concept is, or underlying concepts are, still in use in ', count($theInternal), ' local and ', count($theExternal), ' external locations.')"></xf:hint>
+                                       </xf:trigger>
+                                    </xf:group>
+                                 </xhtml:div>
+                              </xf:group>
+                              <!--doTheForm for concept: comments 0..* -->
+                              <xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.17']" appearance="full">
+                                 <xhtml:div class="adaMany">
+                                    <xf:repeat nodeset="../comments" appearance="full" id="repeat-comments-2.16.840.1.113883.3.1937.99.62.3.2.17">
+                                       <xhtml:div class="adaRow">
+                                          <xf:group ref=".[not(@hidden)][following-sibling::comments]">
+                                             <xf:trigger appearance="compact"><xf:label><xhtml:img src="/img/move_task_down.png" alt="" /></xf:label><xf:hint></xf:hint>
+                                                <xf:action ev:event="DOMActivate">
+                                                   <xxf:variable name="this" select="context()"></xxf:variable>
+                                                   <xxf:variable name="other" select="context()/following-sibling::comments[1]"></xxf:variable>
+                                                   <xf:insert nodeset="$other" position="after" origin="$this"></xf:insert>
+                                                   <xf:delete nodeset="$this"></xf:delete>
+                                                </xf:action>
+                                             </xf:trigger>
+                                          </xf:group>
+                                          <xf:group ref=".[not(@hidden)][preceding-sibling::comments]">
+                                             <xf:trigger><xf:label><xhtml:img src="/img/move_task_up.png" alt="" /></xf:label><xf:hint></xf:hint>
+                                                <xf:action ev:event="DOMActivate">
+                                                   <xxf:variable name="this" select="context()"></xxf:variable>
+                                                   <xxf:variable name="other" select="context()/preceding-sibling::comments[1]"></xxf:variable>
+                                                   <xf:insert nodeset="$other" position="before" origin="$this"></xf:insert>
+                                                   <xf:delete nodeset="$this"></xf:delete>
+                                                </xf:action>
+                                             </xf:trigger>
+                                          </xf:group><xhtml:span class="orbeon ada"><xhtml:label class="xforms-label">Comments</xhtml:label></xhtml:span>
+                                          <!--Template typeIsText--><xf:textarea mediatype="text/html" incremental="true" ref="@value"><!--Template addInputDetails--><xf:label class="hidden">Comments</xf:label><xf:help>-</xf:help><xf:alert ref="concat('Value must be: text', if (../@datatype) then concat(' (', ../@datatype, ')') else ())"></xf:alert><xf:delete ev:event="xforms-value-changed" if="context() != ''" ref="context()/../@nullFlavor"></xf:delete><xf:insert ev:event="xforms-value-changed" if="context() = ''" nodeset="context()/..[not(@nullFlavor)]/@*" origin="xxf:attribute('nullFlavor', '')"></xf:insert></xf:textarea><xxf:variable name="theInternal" select="//*[@datatype = 'reference'][@value = current()/@id]"></xxf:variable>
+                                          <xxf:variable name="theExternal" select="instance('summary-instance')//*[ends-with(@reference, concat('#', current()/@id))]"></xxf:variable>
+                                          <xf:trigger ref=".[empty($theInternal | $theExternal)]"><xf:label>[-] Comments</xf:label><xf:action ev:event="DOMActivate">
+                                                <xf:setvalue ref="@value"></xf:setvalue>
+                                                <xf:delete nodeset="."></xf:delete>
+                                             </xf:action>
+                                          </xf:trigger>
+                                          <xf:trigger ref="instance('readonly')[exists($theInternal | $theExternal)]"><xf:label>[*] Comments</xf:label><xf:hint ref="concat('Delete disabled. This concept is, or underlying concepts are, still in use in ', count($theInternal), ' local and ', count($theExternal), ' external locations.')"></xf:hint>
+                                          </xf:trigger>
+                                       </xhtml:div>
+                                    </xf:repeat>
+                                    <xf:trigger><xf:label>[+] Comments</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.17']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.17'][not(@hidden)][1]"></xf:insert>
+                                    </xf:trigger>
+                                 </xhtml:div>
+                              </xf:group>
+                           </xhtml:div>
+                        </xf:repeat>
+                        <xf:trigger><xf:label>[+] Measurement</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.1']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.1'][not(@hidden)][1]"></xf:insert>
+                        </xf:trigger>
+                     </xhtml:div>
+                  </xf:group>
+               </fr:case>
+               <!--doTheForm for concept_group: person-->
+               <fr:case selected="true"><fr:label ref=" concat('Person', ' (', count(*[@conceptId = '2.16.840.1.113883.3.1937.99.62.3.2.6'][not(@hidden = 'true')]), ')')"></fr:label>
+                  <!--doTheForm for concept: person 1..1 M--><xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.6']" appearance="full">
+                     <xhtml:div class="adaSingle adaGroup">
+                        <xhtml:h3>
+                           <xf:group ref=".[not(@hidden)][following-sibling::person]">
+                              <xf:trigger appearance="compact"><xf:label><xhtml:img src="/img/move_task_down.png" alt="" /></xf:label><xf:hint></xf:hint>
+                                 <xf:action ev:event="DOMActivate">
+                                    <xxf:variable name="this" select="context()"></xxf:variable>
+                                    <xxf:variable name="other" select="context()/following-sibling::person[1]"></xxf:variable>
+                                    <xf:insert nodeset="$other" position="after" origin="$this"></xf:insert>
+                                    <xf:delete nodeset="$this"></xf:delete>
+                                 </xf:action>
+                              </xf:trigger>
+                           </xf:group>
+                           <xf:group ref=".[not(@hidden)][preceding-sibling::person]">
+                              <xf:trigger><xf:label><xhtml:img src="/img/move_task_up.png" alt="" /></xf:label><xf:hint></xf:hint>
+                                 <xf:action ev:event="DOMActivate">
+                                    <xxf:variable name="this" select="context()"></xxf:variable>
+                                    <xxf:variable name="other" select="context()/preceding-sibling::person[1]"></xxf:variable>
+                                    <xf:insert nodeset="$other" position="before" origin="$this"></xf:insert>
+                                    <xf:delete nodeset="$this"></xf:delete>
+                                 </xf:action>
+                              </xf:trigger>
+                           </xf:group><xf:output ref="'Person'">
+                              <xf:help>Person</xf:help></xf:output><xhtml:span style="float:right;">
+                              <xxf:variable name="theId" select="@id"></xxf:variable>
+                              <xxf:variable name="theInternal" select="//*[@datatype = 'reference'][@value = $theId]"></xxf:variable>
+                              <xxf:variable name="theExternal" select="instance('summary-instance')//*[ends-with(@reference, concat('#', $theId))]"></xxf:variable>
+                              <xxf:variable name="theCount" select="count(//*[@conceptId][@id = $theId])"></xxf:variable><xf:textarea ref="../person/@id" mediatype="text/plain" incremental="true" class="plain"><xf:label appearance="minimal">Person Id</xf:label><xf:hint ref="if (.[string-length() gt 0][not(. castable as xs:ID)] or $theCount gt 1) then concat('Value must be: xs:ID - Unique in instance (occurence(s): ', $theCount, '), and starting with letter followed by letters, digits, ''-'', ''_''') else concat('Person Id. Is use in ', count($theInternal), ' local and ', count($theExternal), ' external locations. Local references are updated directly. External references are updated later at Save. Note: if any of those external references live file that people have open at point of Save, then they will persist the old value once they hit Save and thus be out of sync.')"></xf:hint><xf:alert>Value must be: xs:ID - Unique in instance, and starting with letter followed by letters, digits, '-', '_'</xf:alert><xf:setvalue ev:event="DOMFocusIn" ref="instance('originalId')/old_id" value="$theId"></xf:setvalue><xf:action ev:event="DOMFocusOut" if="not($theId = instance('originalId')/old_id) and $theId castable as xs:ID and count($allIds[. = $theId]) = 1"><xf:action xxf:iterate="//*[@datatype = 'reference'][@value = instance('originalId')/old_id]/@value"><xf:setvalue ref="." value="$theId"></xf:setvalue></xf:action><xf:insert if="not(../adaextension/old_id)" nodeset="../adaextension/node()" at="last()" position="after" origin="instance('originalId')/old_id"></xf:insert><xf:insert if="not(../adaextension)" nodeset="../node()" at="last()" position="after" origin="instance('originalId')"></xf:insert></xf:action><xf:delete ev:event="DOMFocusOut" if="$theId = ../adaextension/old_id" nodeset="../adaextension/old_id"></xf:delete></xf:textarea><xf:trigger ref="../person[empty($theInternal | $theExternal)]/@id"><xf:label>[-] Id</xf:label><xf:delete ev:event="DOMActivate" nodeset="context()"></xf:delete>
+                              </xf:trigger>
+                              <xf:trigger ref="instance('readonly')[exists($theInternal | $theExternal)]"><xf:label>[*] Id</xf:label><xf:hint ref="concat('Delete disabled. This concept is, or underlying concepts are, still in use in ', count($theInternal), ' local and ', count($theExternal), ' external locations.')"></xf:hint>
+                              </xf:trigger>
+                              <xf:trigger ref="../person[not(@id)]"><xf:label>[+] Id</xf:label><xf:action ev:event="DOMActivate">
+                                    <xf:insert nodeset="context()/@*" origin="xxf:attribute('id', '')"></xf:insert>
+                                 </xf:action>
+                              </xf:trigger></xhtml:span></xhtml:h3>
+                        <xf:group ref="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.6'][last()][@hidden]" appearance="full">
+                           <xf:trigger><xf:label>[+] Person</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.6']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.6'][not(@hidden)][1]"></xf:insert>
+                           </xf:trigger>
+                        </xf:group>
+                        <xf:group ref="../person"><!--doTheForm for concept: name 1..1 M-->
+                           <xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.4']" appearance="full">
+                              <xhtml:div class="adaSingle">
+                                 <xf:group ref="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.4'][last()][@hidden]" appearance="full">
+                                    <xf:trigger><xf:label>[+] Name</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.4']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.4'][not(@hidden)][1]"></xf:insert>
+                                    </xf:trigger>
+                                 </xf:group>
+                                 <xf:group ref="../name"><xhtml:span class="orbeon ada"><xhtml:label class="xforms-label">Name</xhtml:label></xhtml:span>
+                                    <!--Template typeIsComplex--><xf:select1 ref="@datatype" appearance="minimal" class="auto-width"><xf:label class="hidden">Name</xf:label><xf:help>Name of the person</xf:help>
+                                       <xf:hint>Datatype</xf:hint>
+                                       <xf:item><xf:label>-Unknown-</xf:label><xf:value></xf:value>
+                                       </xf:item>
+                                       <xf:itemset nodeset="instance('datatypeSelection')/enumeration"><xf:label ref="label[@language = 'en-US']"></xf:label><xf:value ref="@value"></xf:value>
+                                       </xf:itemset>
+                                       <xf:action ev:event="xforms-value-changed" if="context() = 'identifier'">
+                                          <xf:insert nodeset="context()/../@*" origin="xxf:attribute('value', '')" if="not(context()/../@value)"></xf:insert>
+                                          <xf:insert nodeset="context()/../@*" origin="xxf:attribute('root', '')" if="not(context()/../@root)"></xf:insert>
+                                          <xf:delete nodeset="context()/../(@unit | @ordinal | @code | @codeSystem | @codeSystemName | @codeSystemVersion | @displayName | @preferred | @originalText)"></xf:delete>
+                                       </xf:action>
+                                       <xf:action ev:event="xforms-value-changed" if="context() = 'quantity'">
+                                          <xf:insert nodeset="context()/../@*" origin="xxf:attribute('value', '')" if="not(context()/../@value)"></xf:insert>
+                                          <xf:insert nodeset="context()/../@*" origin="xxf:attribute('unit', '')" if="not(context()/../@unit)"></xf:insert>
+                                          <xf:delete nodeset="context()/../(@root | @ordinal | @code | @codeSystem | @codeSystemName | @codeSystemVersion | @displayName | @preferred | @originalText)"></xf:delete>
+                                       </xf:action>
+                                       <xf:action ev:event="xforms-value-changed" if="context() = 'code'">
+                                          <xf:setvalue ref="context()/../@value" value="''"></xf:setvalue>
+                                          <xf:insert nodeset="context()/../@*" origin="xxf:attribute('code', '')" if="not(context()/../@code)"></xf:insert>
+                                          <xf:insert nodeset="context()/../@*" origin="xxf:attribute('codeSystem', '')" if="not(context()/../@codeSystem)"></xf:insert>
+                                          <xf:insert nodeset="context()/../@*" origin="xxf:attribute('codeSystemName', '')" if="not(context()/../@codeSystemName)"></xf:insert>
+                                          <xf:insert nodeset="context()/../@*" origin="xxf:attribute('codeSystemVersion', '')" if="not(context()/../@codeSystemVersion)"></xf:insert>
+                                          <xf:insert nodeset="context()/../@*" origin="xxf:attribute('displayName', '')" if="not(context()/../@displayName)"></xf:insert>
+                                          <xf:insert nodeset="context()/../@*" origin="xxf:attribute('preferred', '')" if="not(context()/../@preferred)"></xf:insert>
+                                          <xf:delete nodeset="context()/../(@root | @unit | @nullFlavor)"></xf:delete>
+                                       </xf:action>
+                                       <xf:action ev:event="xforms-value-changed" if="not(context() = ('identifier', 'quantity', 'code'))">
+                                          <xf:insert nodeset="context()/../@*" origin="xxf:attribute('value', '')" if="not(context()/../@value)"></xf:insert>
+                                          <xf:delete nodeset="context()/../(@root | @unit | @ordinal | @code | @codeSystem | @codeSystemName | @codeSystemVersion | @displayName | @preferred | @originalText)"></xf:delete>
+                                       </xf:action>
+                                    </xf:select1>
+                                    <xf:trigger ref=".[not(@ordinal)]"><xf:label>[+] ord</xf:label><xf:hint>Activate ordinal attribute, leaving other attributes as-is</xf:hint>
+                                       <xf:action ev:event="DOMActivate">
+                                          <xf:insert nodeset="@*" origin="xxf:attribute('ordinal', '')" if="not(@ordinal)"></xf:insert>
+                                       </xf:action>
+                                    </xf:trigger>
+                                    <xf:trigger ref=".[@ordinal]"><xf:label>[-] ord</xf:label><xf:hint>Remove ordinal attribute, leaving other attributes as-is</xf:hint>
+                                       <xf:action ev:event="DOMActivate">
+                                          <xf:delete nodeset="@ordinal"></xf:delete>
+                                       </xf:action>
+                                    </xf:trigger>
+                                    <xf:trigger ref=".[@nullFlavor | @codeSystem[. = '2.16.840.1.113883.5.1008']]"><xf:label>[-] null</xf:label><xf:hint>Remove nullFlavor attribute, leaving other attributes as-is</xf:hint>
+                                       <xf:action ev:event="DOMActivate">
+                                          <xf:delete nodeset="@nullFlavor"></xf:delete>
+                                       </xf:action>
+                                    </xf:trigger>
+                                    <xf:group ref=".[not(@datatype = 'code')]">
+                                       <xf:group ref=".[@datatype = 'reference']"><!--Template typeIsReference-->
+                                          <xxf:variable name="internal" select="/*//*[not(@hidden)][@conceptId = ''][string-length(@id) gt 0]"></xxf:variable>
+                                          <xxf:variable name="external" select="instance('summary-instance')//*[@conceptId = ''][string-length(@compositeId) gt 0]"></xxf:variable>
+                                          <xf:select1 ref="@value"><!--Template addInputDetails--><xf:label class="hidden">Name</xf:label><xf:help>Name of the person</xf:help>
+                                             <xf:alert ref="concat('Value must be: complex', if (../@datatype) then concat(' (', ../@datatype, ')') else ())"></xf:alert>
+                                             <xf:item><xf:label>-----</xf:label><xf:value></xf:value>
+                                             </xf:item>
+                                             <xf:item><xf:label>--&gt; Internal references (<xf:output ref="count($internal)"></xf:output>)</xf:label><xf:value></xf:value>
+                                             </xf:item>
+                                             <xf:itemset nodeset="$internal"><xf:label ref="string-join((local-name(), @id, @title), ' - ')"></xf:label><xf:value ref="@id"></xf:value>
+                                             </xf:itemset>
+                                             <xf:item><xf:label>--&gt; External references (<xf:output ref="count($external)"></xf:output>)</xf:label><xf:value></xf:value>
+                                             </xf:item>
+                                             <xf:itemset nodeset="xxf:sort($external, local-name(), 'text', 'ascending')"><xf:label ref="concat(string-join((local-name(), @id, @title), ' - '), ' (', string-join((../local-name(), ../@id), ' '), ')')"></xf:label><xf:value ref="@compositeId"></xf:value>
+                                             </xf:itemset>
+                                             <xf:delete ev:event="xforms-value-changed" if="context() != ''" ref="context()/../@nullFlavor"></xf:delete>
+                                          </xf:select1>
+                                       </xf:group>
+                                       <xf:group ref=".[@datatype = 'text']"><xf:textarea mediatype="text/html" incremental="true" ref="@value"><!--Template addInputDetails--><xf:label class="hidden">Name</xf:label><xf:help>Name of the person</xf:help><xf:alert ref="concat('Value must be: complex', if (../@datatype) then concat(' (', ../@datatype, ')') else ())"></xf:alert><xf:delete nodeset="context()/../@nullFlavor" ev:event="xforms-value-changed" if="context() != ''"></xf:delete></xf:textarea></xf:group>
+                                       <xf:group ref=".[not(@datatype = ('reference', 'text'))]"><xf:textarea mediatype="text/plain" incremental="true" class="plain" ref="@value"><!--Template addInputDetails--><xf:label class="hidden">Name</xf:label><xf:help>Name of the person</xf:help><xf:alert ref="concat('Value must be: complex', if (../@datatype) then concat(' (', ../@datatype, ')') else ())"></xf:alert><xf:delete nodeset="context()/../@nullFlavor" ev:event="xforms-value-changed" if="context() != ''"></xf:delete></xf:textarea></xf:group>
+                                    </xf:group><xf:textarea ref=".[string-length(@root) gt 0 or @datatype = 'identifier']/@root" mediatype="text/plain" incremental="true" class="plain"><xf:label appearance="minimal">root</xf:label><xf:hint>root</xf:hint><xf:help>root is the identifier system. It is the system that the identifier value is drawn from.</xf:help><xf:alert>Value must be: complex</xf:alert></xf:textarea><xf:textarea ref=".[string-length(@unit) gt 0 or @datatype = ('quantity', 'duration')]/@unit" mediatype="text/plain" incremental="true" class="plain"><xf:label appearance="minimal">unit</xf:label><xf:hint>unit</xf:hint><xf:help>Unit for the value (kg/cm/l/...)</xf:help></xf:textarea>
+                                    <!-- No code list available --><xf:textarea ref=".[string-length(@code) gt 0 or @datatype = ('code', 'ordinal')]/@code" appearance="minimal" mediatype="text/plain" incremental="true" class="plain"><xf:label appearance="minimal">Code</xf:label><xf:hint>Code</xf:hint><xf:setvalue ev:event="xforms-value-changed" if="context() != ''" ref="context()/../@value" value="''"></xf:setvalue></xf:textarea><xf:select1 ref=".[string-length(@root) = 0][string-length(@unit) = 0][@codeSystem = '2.16.840.1.113883.5.1008']/@code"><xf:label class="hidden">Name</xf:label><xf:item><xf:label>-----</xf:label><xf:value></xf:value>
+                                       </xf:item>
+                                       <xf:itemset nodeset="instance('nullFlavorSelection')/*"><xf:label ref="."></xf:label><xf:value ref="@value"></xf:value>
+                                       </xf:itemset>
+                                       <xf:hint>nullFlavor</xf:hint>
+                                       <xf:help>nullFlavor is the code that signifies why information is missing.</xf:help>
+                                       <xf:action ev:event="xforms-value-changed">
+                                          <xf:delete if="context() != ''" nodeset="context()/../@value"></xf:delete>
+                                          <xf:insert if="context() = '' and not(context()/../@value)" nodeset="context()/../@*" origin="xxf:attribute('value', '')"></xf:insert>
+                                          <xf:setvalue ref="context()/../@displayName" value="instance('nullFlavorSelection')/*[@value = context()]"></xf:setvalue>
+                                          <xf:setvalue ref="context()/../@codeSystemName" value="'NullFlavor'"></xf:setvalue>
+                                          <xf:setvalue ref="context()/../@codeSystemVersion" value="''"></xf:setvalue>
+                                       </xf:action>
+                                    </xf:select1><xf:textarea ref=".[string-length(@codeSystem) gt 0 or @datatype = ('code', 'ordinal')]/@codeSystem" appearance="minimal" mediatype="text/plain" incremental="true" class="plain"><xf:label appearance="minimal">Code System</xf:label><xf:hint>Code System</xf:hint><xf:help>(No code list available)</xf:help></xf:textarea><xf:textarea ref=".[string-length(@displayName) gt 0 or @datatype = ('code', 'ordinal')]/@displayName" appearance="minimal" mediatype="text/plain" incremental="true" class="plain"><xf:label appearance="minimal">Display Name</xf:label><xf:hint>Display Name</xf:hint><xf:help>(No code list available)</xf:help></xf:textarea><xf:textarea ref="@ordinal" appearance="minimal" mediatype="text/plain" incremental="true" class="plain short-number"><xf:label appearance="minimal">Ordinal Value</xf:label><xf:alert>Value shall be an integer</xf:alert><xf:hint>Ordinal Value</xf:hint></xf:textarea><xf:group ref=".[string-length(@originalText) gt 0 or .[@code = 'OTH'][@codeSystem = '2.16.840.1.113883.5.1008']]"><xf:textarea ref="@originalText" appearance="minimal" mediatype="text/plain" incremental="true" class="plain"><xf:label appearance="minimal">Original Text</xf:label><xf:hint>Original Text</xf:hint><xf:help>(No defined code available - enter descriptive text here)</xf:help></xf:textarea></xf:group><xf:textarea ref=".[string-length(@codeSystemName) gt 0 or @datatype = ('code', 'ordinal')]/@codeSystemName" appearance="minimal" mediatype="text/plain" incremental="true" class="plain"><xf:label appearance="minimal">Code System Name</xf:label><xf:hint>Code System Name</xf:hint></xf:textarea><xf:textarea ref=".[string-length(@codeSystemVersion) gt 0 or @datatype = ('code', 'ordinal')]/@codeSystemVersion" appearance="minimal" mediatype="text/plain" incremental="true" class="plain"><xf:label appearance="minimal">Code System Version</xf:label><xf:hint>Code System Version</xf:hint></xf:textarea><xf:select1 ref=".[string-length(@preferred) gt 0 or @datatype = ('code', 'ordinal')]/@preferred" appearance="minimal" class="auto-width"><xf:label appearance="minimal" class="hidden">Preferred</xf:label><xf:hint>Preferred. Potentially relevant to distinguish between multiple values for the same
+                                          concept which is the preferred value. In a set there should be only one preferred
+                                          value.</xf:hint>
+                                       <xf:help>Preferred. Potentially relevant to distinguish between multiple values for the same
+                                          concept which is the preferred value. In a set there should be only one preferred
+                                          value.</xf:help>
+                                       <xf:item><xf:label>----</xf:label><xf:value ref="''"></xf:value>
+                                       </xf:item>
+                                       <xf:item><xf:label>Preferred Value</xf:label><xf:value ref="'true'"></xf:value>
+                                       </xf:item>
+                                       <xf:item><xf:label>Alternative Value</xf:label><xf:value ref="'false'"></xf:value>
+                                       </xf:item>
+                                    </xf:select1>
+                                 </xf:group>
+                              </xhtml:div>
+                           </xf:group>
+                           <!--doTheForm for concept: bsn 1..1 M-->
+                           <xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.7']" appearance="full">
+                              <xhtml:div class="adaSingle">
+                                 <xf:group ref="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.7'][last()][@hidden]" appearance="full">
+                                    <xf:trigger><xf:label>[+] BSN</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.7']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.7'][not(@hidden)][1]"></xf:insert>
+                                    </xf:trigger>
+                                 </xf:group>
+                                 <xf:group ref="../bsn"><xhtml:span class="orbeon ada"><xhtml:label class="xforms-label">BSN</xhtml:label></xhtml:span>
+                                    <!--Template typeIsIdentifier--><xf:textarea mediatype="text/plain" incremental="true" class="plain" ref="@value"><!--Template addInputDetails--><xf:label class="hidden">BSN</xf:label><xf:help>Dutch Social Security Number</xf:help><xf:alert ref="concat('Value must be: identifier', if (../@datatype) then concat(' (', ../@datatype, ')') else ())"></xf:alert><xf:delete ev:event="xforms-value-changed" if="context() != ''" ref="context()/../@nullFlavor"></xf:delete></xf:textarea><xf:select1 ref="@root">
+                                       <xf:hint>root</xf:hint>
+                                       <xf:item><xf:label>-----</xf:label><xf:value></xf:value>
+                                       </xf:item>
+                                       <xf:item><xf:label>United States of America Social Security Numbers</xf:label><xf:value>2.16.840.1.113883.4.1</xf:value>
+                                       </xf:item>
+                                    </xf:select1><xf:textarea ref="@root" mediatype="text/plain" incremental="true" class="plain"><xf:label appearance="minimal">root</xf:label><xf:hint>root</xf:hint><xf:help>root is the identifier system. It is the system that the identifier value is drawn from.</xf:help><xf:alert>Value must be: identifier</xf:alert></xf:textarea></xf:group>
+                              </xhtml:div>
+                           </xf:group>
+                           <!--doTheForm for concept: date_of_birth 0..1 -->
+                           <xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.8']" appearance="full">
+                              <xhtml:div class="adaSingle">
+                                 <xf:group ref="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.8'][last()][@hidden]" appearance="full">
+                                    <xf:trigger><xf:label>[+] Date of birth</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.8']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.8'][not(@hidden)][1]"></xf:insert>
+                                    </xf:trigger>
+                                 </xf:group>
+                                 <xf:group ref="../date_of_birth"><xhtml:span class="orbeon ada"><xhtml:label class="xforms-label">Date of birth</xhtml:label></xhtml:span>
+                                    <!--Template typeIsOther--><xf:textarea mediatype="text/plain" incremental="true" class="plain" ref="@value"><!--Template addInputDetails--><xf:label class="hidden">Date of birth</xf:label><xf:help>Date of birth of the person</xf:help><xf:alert ref="concat('Value must be: date', if (../@datatype) then concat(' (', ../@datatype, ')') else ())"></xf:alert><xf:delete ev:event="xforms-value-changed" if="context() != ''" ref="context()/../@nullFlavor"></xf:delete><xf:insert ev:event="xforms-value-changed" if="context() = ''" nodeset="context()/..[not(@nullFlavor)]/@*" origin="xxf:attribute('nullFlavor', '')"></xf:insert></xf:textarea><xxf:variable name="theIds" select="descendant-or-self::*/@id"></xxf:variable>
+                                    <xxf:variable name="theRefs" select="$theIds/concat(instance('data')/@id, '#', .)"></xxf:variable>
+                                    <xxf:variable name="theInternal" select="//*[@datatype = 'reference'][@value = $theIds]"></xxf:variable>
+                                    <xxf:variable name="theExternal" select="instance('summary-instance')//*[@reference = $theRefs]"></xxf:variable>
+                                    <xf:trigger ref=".[empty($theInternal | $theExternal)]"><xf:label>[-] Date of birth</xf:label><xf:delete ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.8'][not(@hidden)]"></xf:delete>
+                                    </xf:trigger>
+                                    <xf:trigger ref="instance('readonly')[exists($theInternal | $theExternal)]"><xf:label>[*] Date of birth</xf:label><xf:hint ref="concat('Delete disabled. This concept is, or underlying concepts are, still in use in ', count($theInternal), ' local and ', count($theExternal), ' external locations.')"></xf:hint>
+                                    </xf:trigger>
+                                 </xf:group>
+                              </xhtml:div>
+                           </xf:group>
+                           <!--doTheForm for concept: number_of_children 0..1 -->
+                           <xf:group ref="*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.14']" appearance="full">
+                              <xhtml:div class="adaSingle">
+                                 <xf:group ref="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.14'][last()][@hidden]" appearance="full">
+                                    <xf:trigger><xf:label>[+] Number of children</xf:label><xf:insert ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.14']" at="last()" position="after" origin="instance('new')//*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.14'][not(@hidden)][1]"></xf:insert>
+                                    </xf:trigger>
+                                 </xf:group>
+                                 <xf:group ref="../number_of_children"><xhtml:span class="orbeon ada"><xhtml:label class="xforms-label">Number of children</xhtml:label></xhtml:span>
+                                    <!--Template typeIsOther--><xf:textarea mediatype="text/plain" incremental="true" class="plain" ref="@value"><!--Template addInputDetails--><xf:label class="hidden">Number of children</xf:label><xf:help>Number of children</xf:help><xf:alert ref="concat('Value must be: count', if (../@datatype) then concat(' (', ../@datatype, ')') else ())"></xf:alert><xf:delete ev:event="xforms-value-changed" if="context() != ''" ref="context()/../@nullFlavor"></xf:delete><xf:insert ev:event="xforms-value-changed" if="context() = ''" nodeset="context()/..[not(@nullFlavor)]/@*" origin="xxf:attribute('nullFlavor', '')"></xf:insert></xf:textarea><xxf:variable name="theIds" select="descendant-or-self::*/@id"></xxf:variable>
+                                    <xxf:variable name="theRefs" select="$theIds/concat(instance('data')/@id, '#', .)"></xxf:variable>
+                                    <xxf:variable name="theInternal" select="//*[@datatype = 'reference'][@value = $theIds]"></xxf:variable>
+                                    <xxf:variable name="theExternal" select="instance('summary-instance')//*[@reference = $theRefs]"></xxf:variable>
+                                    <xf:trigger ref=".[empty($theInternal | $theExternal)]"><xf:label>[-] Number of children</xf:label><xf:delete ev:event="DOMActivate" nodeset="../*[@conceptId='2.16.840.1.113883.3.1937.99.62.3.2.14'][not(@hidden)]"></xf:delete>
+                                    </xf:trigger>
+                                    <xf:trigger ref="instance('readonly')[exists($theInternal | $theExternal)]"><xf:label>[*] Number of children</xf:label><xf:hint ref="concat('Delete disabled. This concept is, or underlying concepts are, still in use in ', count($theInternal), ' local and ', count($theExternal), ' external locations.')"></xf:hint>
+                                    </xf:trigger>
+                                 </xf:group>
+                              </xhtml:div>
+                           </xf:group>
+                        </xf:group>
+                     </xhtml:div>
+                  </xf:group>
+               </fr:case>
+            </fr:accordion>
+         </xhtml:div>
+         <fr:error-summary observer="main-ui" id="error-summary"><fr:label>Form errors</fr:label></fr:error-summary>
+         <xf:group ref=".[$update]">
+            <xf:trigger ref="instance('data-safe')"><xf:label>Save</xf:label><xf:action ev:event="DOMActivate">
+                  <xf:dispatch name="fr-visit-all" targetid="error-summary"></xf:dispatch>
+                  <xf:refresh></xf:refresh>
+                  <xf:dispatch name="fr-update" targetid="error-summary"></xf:dispatch>
+                  <xf:send submission="save-data"></xf:send>
+               </xf:action>
+            </xf:trigger>
+            <xf:trigger ref="instance('data-safe')"><xf:label>Save  &amp; Close</xf:label><xf:action ev:event="DOMActivate">
+                  <xf:dispatch name="fr-visit-all" targetid="error-summary"></xf:dispatch>
+                  <xf:refresh></xf:refresh>
+                  <xf:dispatch name="fr-update" targetid="error-summary"></xf:dispatch>
+                  <xf:send submission="save-data-and-close"></xf:send>
+               </xf:action>
+            </xf:trigger>
+            <xxf:variable name="duplicateIds" select="count($allIds) = count(distinct-values($allIds))"></xxf:variable>
+            <xf:trigger ref="instance('data-safe')"><xf:label>Save draft</xf:label><xf:action ev:event="DOMActivate" if="$duplicateIds">
+                  <xf:dispatch name="fr-visit-all" targetid="error-summary"></xf:dispatch>
+                  <xf:refresh></xf:refresh>
+                  <xf:dispatch name="fr-update" targetid="error-summary"></xf:dispatch>
+                  <xf:send submission="save-draft-data"></xf:send>
+               </xf:action>
+               <xf:message ev:event="DOMActivate" if="not($duplicateIds)">Saving disabled. First solve duplicate id entries. If you save like this, you'll run
+                  into an unfixable, inconsistent state</xf:message>
+            </xf:trigger>
+            <xf:trigger ref="instance('data-safe')"><xf:label>Save draft  &amp; Close</xf:label><xf:action ev:event="DOMActivate" if="$duplicateIds">
+                  <xf:dispatch name="fr-visit-all" targetid="error-summary"></xf:dispatch>
+                  <xf:refresh></xf:refresh>
+                  <xf:dispatch name="fr-update" targetid="error-summary"></xf:dispatch>
+                  <xf:send submission="save-draft-data-and-close"></xf:send>
+               </xf:action>
+               <xf:message ev:event="DOMActivate" if="not($duplicateIds)">Saving disabled. First solve duplicate id entries. If you save like this, you'll run
+                  into an unfixable, inconsistent state</xf:message>
+            </xf:trigger>
+         </xf:group>
+         <xf:trigger ref=".[instance('data')/descendant::*[not(@hidden | *)][@conceptId = preceding-sibling::*[@hidden]/@conceptId][string-length(string-join(@value|@code|@originalText|@nullFlavor,'')) = 0]]" id="removeOptionalEmptyConcepts2"><xf:label>Remove empty elements and groups</xf:label><xf:setvalue ev:event="DOMActivate" ref="instance('data-changed')" value="'true'"></xf:setvalue>
+         </xf:trigger>
+         <xf:group ref=".[$delete]">
+            <xf:trigger><xf:label>Remove</xf:label><xf:action ev:event="DOMActivate">
+                  <xf:send submission="remove-data"></xf:send>
+               </xf:action>
+            </xf:trigger>
+         </xf:group>
+         <xf:trigger><xf:label>Close</xf:label><xf:action ev:event="DOMActivate">
+               <xf:action ev:event="xforms-submit-done"><xxf:script>window.close();</xxf:script></xf:action>
+            </xf:action>
+         </xf:trigger>
+      </xf:group>
+      <fr:xforms-inspector></fr:xforms-inspector>
+   </xhtml:body>
+</xhtml:html>

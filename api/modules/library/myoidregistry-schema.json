@@ -1,0 +1,7062 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "description": "DECOR my OID registry schema",
+  "definitions": {
+    "HXIT": {
+      "type": "object",
+      "properties": {
+        "validTimeLow": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "validTimeHigh": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "controlInformationRoot": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "controlInformationExtension": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "ANY": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/HXIT"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "nullFlavor": {
+              "$ref": "#/definitions/NullFlavor",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "flavorId": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "updateMode": {
+              "$ref": "#/definitions/UpdateMode",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "TEL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "useablePeriod": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QSET_TS"
+              },
+              "maxItems": 1
+            },
+            "value": {
+              "type": "string",
+              "format": "uri",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "use": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TelecommunicationAddressUse"
+              },
+              "maxItems": 1
+            },
+            "capabilities": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TelecommunicationCapability"
+              },
+              "maxItems": 1
+            }
+          }
+        }
+      ]
+    },
+    "ST": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "translation": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 0
+            },
+            "value": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "language": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ED": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 1
+            },
+            "xml": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "array",
+                  "object"
+                ]
+              },
+              "maxItems": 1
+            },
+            "reference": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TEL"
+              },
+              "maxItems": 1
+            },
+            "integrityCheck": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 1
+            },
+            "thumbnail": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "maxItems": 1
+            },
+            "description": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ST"
+              },
+              "maxItems": 1
+            },
+            "translation": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 0
+            },
+            "value": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "mediaType": {
+              "type": "string",
+              "default": "text/plain",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "charset": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "language": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "compression": {
+              "$ref": "#/definitions/Compression"
+            },
+            "integrityCheckAlgorithm": {
+              "$ref": "#/definitions/IntegrityCheckAlgorithm"
+            }
+          }
+        }
+      ]
+    },
+    "QSET_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "array",
+          "items": {
+            "properties": {
+              "originalText": {
+                "type": "object"
+              }
+            }
+          },
+          "maxItems": 1
+        }
+      ]
+    },
+    "QSET_QTY": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "array",
+          "items": {
+            "properties": {
+              "originalText": {
+                "type": "object"
+              }
+            }
+          },
+          "maxItems": 1
+        }
+      ]
+    },
+    "IVL_QTY": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_QTY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QTY"
+              },
+              "maxItems": 1
+            },
+            "high": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QTY"
+              },
+              "maxItems": 1
+            },
+            "width": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QTY"
+              },
+              "maxItems": 1
+            },
+            "any": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QTY"
+              },
+              "maxItems": 1
+            },
+            "lowClosed": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            },
+            "highClosed": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "QTY": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expression": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ED"
+              },
+              "maxItems": 1
+            },
+            "originalText": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "maxItems": 1
+            },
+            "uncertainty": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "maxItems": 1
+            },
+            "uncertainRange": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "maxItems": 1
+            },
+            "uncertaintyType": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    "TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QTY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "IVL_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_TS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "low": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TS"
+              },
+              "maxItems": 1
+            },
+            "high": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TS"
+              },
+              "maxItems": 1
+            },
+            "width": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QTY"
+              },
+              "maxItems": 1
+            },
+            "any": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TS"
+              },
+              "maxItems": 1
+            },
+            "lowClosed": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            },
+            "highClosed": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "STOID": {
+      "description": "ST with fixed value pattern",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "translation": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 0
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^\\{?\\s*(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*\\s*\\}?$",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "language": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "XP": {
+      "type": "object",
+      "properties": {
+        "nullFlavor": {
+          "$ref": "#/definitions/NullFlavor"
+        },
+        "value": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "code": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "codeSystem": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "codeSystemVersion": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "language": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "ENXP": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/XP"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "$ref": "#/definitions/EntityNamePartType"
+            },
+            "qualifier": {
+              "$ref": "#/definitions/EntityNamePartQualifier"
+            }
+          }
+        }
+      ]
+    },
+    "EN": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "part": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ENXP"
+              },
+              "minItems": 0
+            },
+            "use": {
+              "$ref": "#/definitions/EntityNameUse"
+            }
+          }
+        }
+      ]
+    },
+    "ADXP": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/XP"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "$ref": "#/definitions/AddressPartType"
+            }
+          }
+        }
+      ]
+    },
+    "AD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "part": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ADXP"
+              },
+              "minItems": 0
+            },
+            "useablePeriod": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QSET_TS"
+              },
+              "maxItems": 1
+            },
+            "use": {
+              "$ref": "#/definitions/PostalAddressUse"
+            },
+            "isNotOrdered": {
+              "type": "boolean",
+              "default": "false"
+            }
+          }
+        }
+      ]
+    },
+    "PersonType": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EN"
+          },
+          "minItems": 1
+        },
+        "addr": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AD"
+          },
+          "minItems": 0
+        },
+        "telecom": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TEL"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "OrganizationType": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/STOID"
+          },
+          "minItems": 0
+        },
+        "name": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EN"
+          },
+          "minItems": 1
+        },
+        "addr": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AD"
+          },
+          "minItems": 0
+        },
+        "telecom": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TEL"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "STASN1": {
+      "description": "ST with fixed value pattern. A character string, with no translations allowed where the string is in ASN1 notation. X.680 : Information technology - Abstract Syntax Notation One (ASN.1): Specification of basic notation.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "translation": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 0
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^\\{?\\s*([a-z][a-zA-Z0-9\\-]*\\s*((\\s*(0|[1-9][0-9]*)\\s*\\))?|(0|[1-9][0-9]*))\\s*){2,}\\s*\\}?$",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "language": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "STIRI": {
+      "description": "ST with fixed value pattern.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "translation": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 0
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^.*$",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "language": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "STSYMB": {
+      "description": "ST with fixed value pattern. A character string, with no translations allowed where the string is a Symbolic name",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "translation": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 0
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^[a-z]([a-z]|[A-Z]|[0-9]|[\\-][^-])*([^-])?$",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "language": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "XReference": {
+      "type": "object",
+      "required": [
+        "xref"
+      ],
+      "properties": {
+        "xref": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "CD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "displayName": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ST"
+              },
+              "maxItems": 1
+            },
+            "originalText": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "maxItems": 1
+            },
+            "translation": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 0
+            },
+            "source": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/XReference"
+              },
+              "maxItems": 1
+            },
+            "code": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codeSystem": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codeSystemName": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codeSystemVersion": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "valueSet": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "valueSetVersion": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codingRationale": {
+              "$ref": "#/definitions/CodingRationale"
+            },
+            "id": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "OIDcategories": {
+      "description": "CD with fixed code for RoleStatus",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "displayName": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ST"
+              },
+              "maxItems": 1
+            },
+            "originalText": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "maxItems": 1
+            },
+            "translation": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 0
+            },
+            "source": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/XReference"
+              },
+              "maxItems": 1
+            },
+            "code": {
+              "$ref": "#/definitions/list_OIDcategories"
+            },
+            "codeSystem": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codeSystemName": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codeSystemVersion": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "valueSet": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "valueSetVersion": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codingRationale": {
+              "$ref": "#/definitions/CodingRationale"
+            },
+            "id": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "OIDstatusCodes": {
+      "description": "CD with fixed code for RoleStatus",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "displayName": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ST"
+              },
+              "maxItems": 1
+            },
+            "originalText": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "maxItems": 1
+            },
+            "translation": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 0
+            },
+            "source": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/XReference"
+              },
+              "maxItems": 1
+            },
+            "code": {
+              "$ref": "#/definitions/list_OIDstatusCodes"
+            },
+            "codeSystem": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codeSystemName": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codeSystemVersion": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "valueSet": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "valueSetVersion": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codingRationale": {
+              "$ref": "#/definitions/CodingRationale"
+            },
+            "id": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "RoleCodes": {
+      "description": "CD with fixed code for RoleCodes",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "displayName": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ST"
+              },
+              "maxItems": 1
+            },
+            "originalText": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "maxItems": 1
+            },
+            "translation": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 0
+            },
+            "source": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/XReference"
+              },
+              "maxItems": 1
+            },
+            "code": {
+              "$ref": "#/definitions/list_RoleCodes"
+            },
+            "codeSystem": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codeSystemName": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codeSystemVersion": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "valueSet": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "valueSetVersion": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codingRationale": {
+              "$ref": "#/definitions/CodingRationale"
+            },
+            "id": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "RegistrationAuthorityType": {
+      "type": "object",
+      "required": [
+        "code",
+        "scopingOrganization"
+      ],
+      "properties": {
+        "code": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RoleCodes"
+          },
+          "maxItems": 1
+        },
+        "person": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PersonType"
+          },
+          "maxItems": 1
+        },
+        "scopingOrganization": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OrganizationType"
+          },
+          "maxItems": 1
+        }
+      }
+    },
+    "RoleStatus": {
+      "description": "CD with fixed code for RoleStatus",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "displayName": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ST"
+              },
+              "maxItems": 1
+            },
+            "originalText": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "maxItems": 1
+            },
+            "translation": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 0
+            },
+            "source": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/XReference"
+              },
+              "maxItems": 1
+            },
+            "code": {
+              "$ref": "#/definitions/list_RoleStatus"
+            },
+            "codeSystem": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codeSystemName": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codeSystemVersion": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "valueSet": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "valueSetVersion": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codingRationale": {
+              "$ref": "#/definitions/CodingRationale"
+            },
+            "id": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ResponsibleAuthorityType": {
+      "type": "object",
+      "required": [
+        "code",
+        "statusCode",
+        "validTime",
+        "scopingOrganization"
+      ],
+      "properties": {
+        "code": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RoleCodes"
+          },
+          "maxItems": 1
+        },
+        "statusCode": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RoleStatus"
+          },
+          "maxItems": 1
+        },
+        "validTime": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/IVL_TS"
+          },
+          "minItems": 1
+        },
+        "person": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PersonType"
+          },
+          "maxItems": 1
+        },
+        "scopingOrganization": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OrganizationType"
+          },
+          "maxItems": 1
+        }
+      }
+    },
+    "SubmittingAuthorityType": {
+      "type": "object",
+      "required": [
+        "code",
+        "person",
+        "scopingOrganization"
+      ],
+      "properties": {
+        "code": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RoleCodes"
+          },
+          "maxItems": 1
+        },
+        "applicationDate": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TS"
+          },
+          "maxItems": 1
+        },
+        "person": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PersonType"
+          },
+          "maxItems": 1
+        },
+        "scopingOrganization": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OrganizationType"
+          },
+          "maxItems": 1
+        }
+      }
+    },
+    "STNT": {
+      "description": "ST without translation",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "language": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AdditionalPropertyType": {
+      "type": "object",
+      "required": [
+        "attribute",
+        "value"
+      ],
+      "properties": {
+        "attribute": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/STNT"
+          },
+          "maxItems": 1
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/STNT"
+          },
+          "maxItems": 1
+        }
+      }
+    },
+    "HistoryAnnotationType": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "annotationDate": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "maxItems": 1
+        },
+        "text": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ED"
+          },
+          "maxItems": 1
+        }
+      }
+    },
+    "ReferenceTypeCodes": {
+      "description": "CD with fixed code for ReferenceTypeCodes",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "displayName": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ST"
+              },
+              "maxItems": 1
+            },
+            "originalText": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "maxItems": 1
+            },
+            "translation": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 0
+            },
+            "source": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/XReference"
+              },
+              "maxItems": 1
+            },
+            "code": {
+              "$ref": "#/definitions/list_ReferenceTypeCodes"
+            },
+            "codeSystem": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codeSystemName": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codeSystemVersion": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "valueSet": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "valueSetVersion": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codingRationale": {
+              "$ref": "#/definitions/CodingRationale"
+            },
+            "id": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ReferenceType": {
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "properties": {
+        "ref": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TEL"
+          },
+          "maxItems": 1
+        },
+        "type": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ReferenceTypeCodes"
+          },
+          "maxItems": 1
+        },
+        "lastVisitedDate": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TS"
+          },
+          "maxItems": 1
+        }
+      }
+    },
+    "oid": {
+      "type": "object",
+      "required": [
+        "dotNotation",
+        "status",
+        "description",
+        "registrationAuthority",
+        "responsibleAuthority"
+      ],
+      "properties": {
+        "dotNotation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/STOID"
+          },
+          "maxItems": 1
+        },
+        "asn1Notation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/STASN1"
+          },
+          "maxItems": 1
+        },
+        "iriNotation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/STIRI"
+          },
+          "maxItems": 1
+        },
+        "symbolicName": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/STSYMB"
+          },
+          "maxItems": 1
+        },
+        "category": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OIDcategories"
+          },
+          "maxItems": 1
+        },
+        "status": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OIDstatusCodes"
+          },
+          "maxItems": 1
+        },
+        "creationDate": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TS"
+          },
+          "maxItems": 1
+        },
+        "lastModifiedDate": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TS"
+          },
+          "maxItems": 1
+        },
+        "realm": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CS"
+          },
+          "minItems": 0
+        },
+        "description": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ED"
+          },
+          "minItems": 1
+        },
+        "registrationAuthority": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RegistrationAuthorityType"
+          },
+          "maxItems": 1
+        },
+        "responsibleAuthority": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ResponsibleAuthorityType"
+          },
+          "minItems": 1
+        },
+        "submittingAuthority": {
+          "$ref": "#/definitions/SubmittingAuthorityType"
+        },
+        "additionalProperty": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AdditionalPropertyType"
+          },
+          "minItems": 0
+        },
+        "historyAnnotation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HistoryAnnotationType"
+          },
+          "minItems": 0
+        },
+        "reference": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ReferenceType"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "registry": {
+      "type": "object",
+      "required": [
+        "validTime",
+        "name",
+        "person",
+        "hostingOrganization"
+      ],
+      "properties": {
+        "validTime": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/IVL_TS"
+          },
+          "minItems": 1
+        },
+        "scopedOID": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/STOID"
+          },
+          "minItems": 0
+        },
+        "name": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ST"
+          },
+          "maxItems": 1
+        },
+        "description": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ED"
+          },
+          "minItems": 0
+        },
+        "lastModifiedDate": {
+          "$ref": "#/definitions/TS"
+        },
+        "person": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PersonType"
+          },
+          "minItems": 1
+        },
+        "hostingOrganization": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OrganizationType"
+          },
+          "minItems": 1
+        },
+        "oid": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/oid"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "author": {
+      "type": "object",
+      "required": [
+        "rights",
+        "username"
+      ],
+      "properties": {
+        "rights": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CommunityRightsType"
+          },
+          "maxItems": 1
+        },
+        "username": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "access": {
+      "type": "object",
+      "required": [
+        "author"
+      ],
+      "properties": {
+        "author": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/author"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "BusinessNameWithLanguage": {
+      "type": "object",
+      "description": "A name for the artifact that will be meaningful to business or domain experts. One artifact may have different business name translations for each realm and/or language. UML: tagged value on ModelElement. DublinCore: Maps to 'Alternative'",
+      "required": [
+        "language"
+      ],
+      "properties": {
+        "language": {
+          "$ref": "#/definitions/LanguageCode"
+        },
+        "lastTranslated": {
+          "$ref": "#/definitions/TimeStampNoTimezone"
+        },
+        "#text": {
+          "description": "plain text name without markup",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "FreeFormMarkupWithLanguage": {
+      "type": "object",
+      "description": "Allows unconstrained markup to identify the language in which it is expressed and when it was last translated. UML: Handled as 'mixed text' stored as a string, but with parallel tags identifying language",
+      "required": [
+        "language"
+      ],
+      "properties": {
+        "language": {
+          "$ref": "#/definitions/LanguageCode"
+        },
+        "lastTranslated": {
+          "$ref": "#/definitions/TimeStampNoTimezone"
+        },
+        "mimeType": {
+          "$ref": "#/definitions/MimeType"
+        },
+        "#text": {
+          "description": "xhtml encoded but serialized description, suitable for display in a div element",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "LanguageCode": {
+      "type": "string",
+      "description": "Allows both a choice out of the list of selected languages or a language patterend ss-CC where ll is ISO language code and CC is ISO country code",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/LanguageCodeEnum"
+        },
+        {
+          "$ref": "#/definitions/LanguageCodePattern"
+        }
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "LanguageCodeEnum": {
+      "type": "string",
+      "description": "A list of some selected languages en-US = English (United States), nl-NL = Dutch in The Netherlands, de-DE = German (Germany)",
+      "enum": [
+        "en-US",
+        "nl-NL",
+        "de-DE"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "LanguageCodePattern": {
+      "type": "string",
+      "description": "A pattern for languages ll-CC where ll is ISO language code and CC is ISO country code",
+      "pattern": "^[a-z][a-z]-[A-Z][A-Z]$",
+      "xml": {
+        "attribute": true
+      }
+    },
+    "MimeType": {
+      "type": "string",
+      "description": "Used to filter MIME type names",
+      "maxLength": 40,
+      "pattern": "^[a-z]+/[a-z0-9-]+(\\+[a-z0-9-])?$",
+      "xml": {
+        "attribute": true
+      }
+    },
+    "DataSetValueProperty": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "currency": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "minInclude": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "maxInclude": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "fractionDigits": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "timeStampPrecision": {
+          "$ref": "#/definitions/DataSetTimeStampPrecision"
+        },
+        "_default": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "fixed": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "minLength": {
+          "type": "string",
+          "pattern": "^-?\\d+$",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "maxLength": {
+          "type": "string",
+          "pattern": "^-?\\d+$",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "scopedAdditionalProperty.valueDomain.conceptList.concept": {
+      "type": "object",
+      "required": [
+        "name",
+        "code"
+      ],
+      "properties": {
+        "name": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/BusinessNameWithLanguage"
+          },
+          "minItems": 1
+        },
+        "desc": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FreeFormMarkupWithLanguage"
+          },
+          "minItems": 0
+        },
+        "code": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "scopedAdditionalProperty.valueDomain.conceptList": {
+      "type": "object",
+      "properties": {
+        "concept": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/scopedAdditionalProperty.valueDomain.conceptList.concept"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "scopedAdditionalProperty.valueDomain": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "property": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DataSetValueProperty"
+          },
+          "minItems": 0
+        },
+        "conceptList": {
+          "$ref": "#/definitions/scopedAdditionalProperty.valueDomain.conceptList"
+        },
+        "type": {
+          "$ref": "#/definitions/DataSetValueType"
+        }
+      }
+    },
+    "scopedAdditionalProperty": {
+      "type": "object",
+      "required": [
+        "name",
+        "valueDomain",
+        "code"
+      ],
+      "properties": {
+        "name": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/BusinessNameWithLanguage"
+          },
+          "minItems": 1
+        },
+        "desc": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FreeFormMarkupWithLanguage"
+          },
+          "minItems": 0
+        },
+        "valueDomain": {
+          "$ref": "#/definitions/scopedAdditionalProperty.valueDomain"
+        },
+        "code": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "scopedAdditionalProperties": {
+      "type": "object",
+      "description": "List of types to use in additional property type, i.e. the types of additional properties this registry handles. This administration aids in preventing mispellings. You are encouraged to make property types self-explanatory",
+      "properties": {
+        "scopedAdditionalProperty": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/scopedAdditionalProperty"
+          },
+          "minItems": 0
+        }
+      }
+    },
+    "myoidregistry": {
+      "type": "object",
+      "required": [
+        "access",
+        "registry",
+        "name"
+      ],
+      "properties": {
+        "access": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/access"
+          },
+          "maxItems": 1
+        },
+        "scopedAdditionalProperties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/scopedAdditionalProperties"
+          },
+          "maxItems": 1
+        },
+        "registry": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/registry"
+          },
+          "maxItems": 1
+        },
+        "name": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "PQR": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/CD"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QTY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "translation": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/PQR"
+              },
+              "minItems": 0
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "unit": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "codingRationale": {
+              "$ref": "#/definitions/CodingRationale"
+            }
+          }
+        }
+      ]
+    },
+    "COLL_ED": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "BAG_ED": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_ED"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ED"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "GLIST_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "head": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/PQ"
+              },
+              "maxItems": 1
+            },
+            "increment": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QTY"
+              },
+              "maxItems": 1
+            },
+            "denominator": {
+              "type": "string",
+              "pattern": "^-?\\d+$",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "period": {
+              "type": "string",
+              "pattern": "^-?\\d+$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "COLL_ST": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "LIST_ST": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_ST"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ST"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "COLL_CD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "LIST_CD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_CD"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CD"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "COLL_CO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "CO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QTY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CD"
+              },
+              "maxItems": 1
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LIST_CO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_CO"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CO"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "COLL_SC": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "SC": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ST"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CD"
+              },
+              "maxItems": 1
+            }
+          }
+        }
+      ]
+    },
+    "DSET_SC": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_SC"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/SC"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "QSET_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "originalText": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "maxItems": 1
+            }
+          }
+        }
+      ]
+    },
+    "QSD_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_PQ"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "minuend": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QSET_PQ"
+              },
+              "maxItems": 1
+            },
+            "subtrahend": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QSET_PQ"
+              },
+              "maxItems": 1
+            }
+          }
+        }
+      ]
+    },
+    "COLL_CS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "LIST_CS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_CS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CS"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "StrucDocBr": {
+      "type": "object",
+      "properties": {}
+    },
+    "StrucDocFootnoteRef": {
+      "type": "object",
+      "properties": {
+        "IDREF": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "ID": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "language": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "styleCode": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "StrucDocSup": {
+      "type": "object",
+      "properties": {
+        "Content": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "StrucDocSub": {
+      "type": "object",
+      "properties": {
+        "Content": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "StrucDocCaption": {
+      "type": "object",
+      "properties": {
+        "Content": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "xml": {
+                  "attribute": true
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnote": {
+                    "$ref": "#/definitions/StrucDocFootnote"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "linkHtml": {
+                    "$ref": "#/definitions/StrucDocLinkHtml"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sup": {
+                    "$ref": "#/definitions/StrucDocSup"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnoteRef": {
+                    "$ref": "#/definitions/StrucDocFootnoteRef"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sub": {
+                    "$ref": "#/definitions/StrucDocSub"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "ID": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "language": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "styleCode": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "StrucDocCaptioned": {
+      "type": "object",
+      "properties": {
+        "Content": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "xml": {
+                  "attribute": true
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "caption": {
+                    "$ref": "#/definitions/StrucDocCaption"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "ID": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "language": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "styleCode": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "StrucDocParagraph": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/StrucDocCaptioned"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "StrucDocList": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/StrucDocCaptioned"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "listType": {
+              "$ref": "#/definitions/StrucDocListType"
+            }
+          }
+        }
+      ]
+    },
+    "StrucDocRenderMultiMedia": {
+      "type": "object",
+      "properties": {
+        "caption": {
+          "$ref": "#/definitions/StrucDocCaption"
+        },
+        "referencedObject": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "ID": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "language": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "styleCode": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "StrucDocContent": {
+      "type": "object",
+      "properties": {
+        "Content": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "xml": {
+                  "attribute": true
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "br": {
+                    "$ref": "#/definitions/StrucDocBr"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "renderMultiMedia": {
+                    "$ref": "#/definitions/StrucDocRenderMultiMedia"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnoteRef": {
+                    "$ref": "#/definitions/StrucDocFootnoteRef"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnote": {
+                    "$ref": "#/definitions/StrucDocFootnote"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "linkHtml": {
+                    "$ref": "#/definitions/StrucDocLinkHtml"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sub": {
+                    "$ref": "#/definitions/StrucDocSub"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "$ref": "#/definitions/StrucDocContent"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sup": {
+                    "$ref": "#/definitions/StrucDocSup"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "revised": {
+          "$ref": "#/definitions/StrucDocRevised"
+        },
+        "ID": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "language": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "styleCode": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "StrucDocTable": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/StrucDocCaptioned"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "width": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "border": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "frame": {
+              "$ref": "#/definitions/StrucDocFrame"
+            },
+            "rules": {
+              "$ref": "#/definitions/StrucDocRules"
+            },
+            "cellspacing": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "cellpadding": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "StrucDocFootnote": {
+      "type": "object",
+      "properties": {
+        "Content": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "xml": {
+                  "attribute": true
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sup": {
+                    "$ref": "#/definitions/StrucDocSup"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "paragraph": {
+                    "$ref": "#/definitions/StrucDocParagraph"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "list": {
+                    "$ref": "#/definitions/StrucDocList"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sub": {
+                    "$ref": "#/definitions/StrucDocSub"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnoteRef": {
+                    "$ref": "#/definitions/StrucDocFootnoteRef"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "renderMultiMedia": {
+                    "$ref": "#/definitions/StrucDocRenderMultiMedia"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "$ref": "#/definitions/StrucDocContent"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnote": {
+                    "$ref": "#/definitions/StrucDocFootnote"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "br": {
+                    "$ref": "#/definitions/StrucDocBr"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "table": {
+                    "$ref": "#/definitions/StrucDocTable"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "linkHtml": {
+                    "$ref": "#/definitions/StrucDocLinkHtml"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "ID": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "language": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "styleCode": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "StrucDocLinkHtml": {
+      "type": "object",
+      "properties": {
+        "Content": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "xml": {
+                  "attribute": true
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnoteRef": {
+                    "$ref": "#/definitions/StrucDocFootnoteRef"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnote": {
+                    "$ref": "#/definitions/StrucDocFootnote"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "name": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "href": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "rel": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "rev": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "title": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "ID": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "language": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "styleCode": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "StrucDocCMTitle": {
+      "type": "object",
+      "properties": {
+        "Content": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "xml": {
+                  "attribute": true
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "linkHtml": {
+                    "$ref": "#/definitions/StrucDocLinkHtml"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sub": {
+                    "$ref": "#/definitions/StrucDocSub"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnoteRef": {
+                    "$ref": "#/definitions/StrucDocFootnoteRef"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "$ref": "#/definitions/StrucDocCMTitle"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnote": {
+                    "$ref": "#/definitions/StrucDocTitleFootnote"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "br": {
+                    "$ref": "#/definitions/StrucDocBr"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sup": {
+                    "$ref": "#/definitions/StrucDocSup"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "StrucDocTitleFootnote": {
+      "type": "object",
+      "properties": {
+        "Content": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "xml": {
+                  "attribute": true
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "br": {
+                    "$ref": "#/definitions/StrucDocBr"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnote": {
+                    "$ref": "#/definitions/StrucDocTitleFootnote"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "$ref": "#/definitions/StrucDocCMTitle"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sub": {
+                    "$ref": "#/definitions/StrucDocSub"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "linkHtml": {
+                    "$ref": "#/definitions/StrucDocLinkHtml"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sup": {
+                    "$ref": "#/definitions/StrucDocSup"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnoteRef": {
+                    "$ref": "#/definitions/StrucDocFootnoteRef"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "ID": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "language": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "styleCode": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "COLL_BL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "BL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "DSET_BL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_BL"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/BL"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "RTO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QTY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "numerator": {
+              "$ref": "#/definitions/QTY"
+            },
+            "denominator": {
+              "$ref": "#/definitions/QTY"
+            }
+          }
+        }
+      ]
+    },
+    "UVP_RTO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/RTO"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "StrucDocTableItem": {
+      "type": "object",
+      "properties": {
+        "align": {
+          "$ref": "#/definitions/StrucDocAlign"
+        },
+        "_char": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "charoff": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "valign": {
+          "$ref": "#/definitions/StrucDocVAlign"
+        },
+        "ID": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "language": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "styleCode": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "StrucDocColItem": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/StrucDocTableItem"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "span": {
+              "type": "integer",
+              "default": "1"
+            },
+            "width": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "StrucDocCol": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/StrucDocColItem"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "INT": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QTY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^-?\\d+$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SLIST_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "origin": {
+              "$ref": "#/definitions/PQ"
+            },
+            "scale": {
+              "$ref": "#/definitions/QTY"
+            },
+            "digit": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/INT"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "LIST_BL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_BL"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/BL"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "COLL_II": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "SDTITLE": {
+      "type": "object",
+      "properties": {
+        "Content": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "xml": {
+                  "attribute": true
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnoteRef": {
+                    "$ref": "#/definitions/StrucDocFootnoteRef"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sub": {
+                    "$ref": "#/definitions/StrucDocSub"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "linkHtml": {
+                    "$ref": "#/definitions/StrucDocLinkHtml"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sup": {
+                    "$ref": "#/definitions/StrucDocSup"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnote": {
+                    "$ref": "#/definitions/StrucDocTitleFootnote"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "br": {
+                    "$ref": "#/definitions/StrucDocBr"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "$ref": "#/definitions/StrucDocCMTitle"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "ID": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "language": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "styleCode": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "mediaType": {
+          "type": "string",
+          "default": "text/x-hl7-text+xml"
+        }
+      }
+    },
+    "COLL_TEL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "LIST_TEL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_TEL"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TEL"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "COLL_EN": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "BAG_EN": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_EN"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/EN"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "LIST_SC": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_SC"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/SC"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "QSI_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_PQ"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "term": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QSET_PQ"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "COLL_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "LIST_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_PQ"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/PQ"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "HIST_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_PQ"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "HIST_TEL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_TEL"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "COLL_AD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "DSET_AD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_AD"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/AD"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "QSET_MO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "originalText": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    "COLL_INT": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "LIST_INT": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_INT"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/INT"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "LIST_ED": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_ED"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ED"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "BAG_ST": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_ST"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ST"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "BAG_CD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_CD"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CD"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "UVP_TEL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/TEL"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LIST_EN": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_EN"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/EN"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "BAG_SC": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_SC"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/SC"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "MO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QTY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "currency": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "IVL_MO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_MO"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "low": {
+              "$ref": "#/definitions/MO"
+            },
+            "high": {
+              "$ref": "#/definitions/MO"
+            },
+            "width": {
+              "$ref": "#/definitions/QTY"
+            },
+            "any": {
+              "$ref": "#/definitions/MO"
+            },
+            "lowClosed": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            },
+            "highClosed": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BAG_BL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_BL"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/BL"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "HIST_INT": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_INT"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "COLL_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "DSET_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_TS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TS"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "BAG_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_TS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TS"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "LIST_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_TS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TS"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "LIST_AD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_AD"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/AD"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "HIST_AD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_AD"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "DSET_CS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_CS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CS"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "DSET_CO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_CO"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CO"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "BAG_CS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_CS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CS"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "BAG_CO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_CO"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CO"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "UVP_MO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/MO"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_MO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_MO"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "COLL_REAL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "REAL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QTY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "LIST_REAL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_REAL"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/REAL"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "II": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "root": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "extension": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "identifierName": {
+              "type": "string",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "displayable": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            },
+            "scope": {
+              "$ref": "#/definitions/IdentifierScope"
+            },
+            "reliability": {
+              "$ref": "#/definitions/IdentifierReliability"
+            }
+          }
+        }
+      ]
+    },
+    "UVP_II": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/II"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "QSS_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_PQ"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "term": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/PQ"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "DSET_ST": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_ST"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ST"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "DSET_CD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_CD"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CD"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "GLIST_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "head": {
+              "$ref": "#/definitions/TS"
+            },
+            "increment": {
+              "$ref": "#/definitions/QTY"
+            },
+            "denominator": {
+              "type": "string",
+              "pattern": "^-?\\d+$",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "period": {
+              "type": "string",
+              "pattern": "^-?\\d+$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "QSET_REAL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "originalText": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    "IVL_REAL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_REAL"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "low": {
+              "$ref": "#/definitions/REAL"
+            },
+            "high": {
+              "$ref": "#/definitions/REAL"
+            },
+            "width": {
+              "$ref": "#/definitions/QTY"
+            },
+            "any": {
+              "$ref": "#/definitions/REAL"
+            },
+            "lowClosed": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            },
+            "highClosed": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BAG_II": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_II"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/II"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "HIST_SC": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_SC"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "HIST_BL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_BL"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "QSET_INT": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "originalText": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    "IVL_INT": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_INT"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "low": {
+              "$ref": "#/definitions/INT"
+            },
+            "high": {
+              "$ref": "#/definitions/INT"
+            },
+            "width": {
+              "$ref": "#/definitions/QTY"
+            },
+            "any": {
+              "$ref": "#/definitions/INT"
+            },
+            "lowClosed": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            },
+            "highClosed": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "HIST_ST": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_ST"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "HIST_CD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_CD"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "UVP_INT": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/INT"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "UVP_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/PQ"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_PQ"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "QSET_CO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "originalText": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    "IVL_CO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_CO"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "low": {
+              "$ref": "#/definitions/CO"
+            },
+            "high": {
+              "$ref": "#/definitions/CO"
+            },
+            "width": {
+              "$ref": "#/definitions/QTY"
+            },
+            "any": {
+              "$ref": "#/definitions/CO"
+            },
+            "lowClosed": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            },
+            "highClosed": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BAG_REAL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_REAL"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/REAL"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "HIST_CO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_CO"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "BAG_INT": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_INT"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/INT"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "HIST_CS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_CS"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "StrucDocTCell": {
+      "type": "object",
+      "properties": {
+        "Content": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "xml": {
+                  "attribute": true
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "paragraph": {
+                    "$ref": "#/definitions/StrucDocParagraph"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "br": {
+                    "$ref": "#/definitions/StrucDocBr"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "list": {
+                    "$ref": "#/definitions/StrucDocList"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnoteRef": {
+                    "$ref": "#/definitions/StrucDocFootnoteRef"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sub": {
+                    "$ref": "#/definitions/StrucDocSub"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "table": {
+                    "$ref": "#/definitions/StrucDocTable"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnote": {
+                    "$ref": "#/definitions/StrucDocFootnote"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "linkHtml": {
+                    "$ref": "#/definitions/StrucDocLinkHtml"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sup": {
+                    "$ref": "#/definitions/StrucDocSup"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "$ref": "#/definitions/StrucDocContent"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "renderMultiMedia": {
+                    "$ref": "#/definitions/StrucDocRenderMultiMedia"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "abbr": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "axis": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "headers": {
+          "type": "string",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "scope": {
+          "$ref": "#/definitions/StrucDocCellScope"
+        },
+        "rowspan": {
+          "type": "integer",
+          "default": "1",
+          "xml": {
+            "attribute": true
+          }
+        },
+        "colspan": {
+          "type": "integer",
+          "default": "1",
+          "xml": {
+            "attribute": true
+          }
+        }
+      }
+    },
+    "StrucDocTRow": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/StrucDocTableItem"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "thOrtd": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "th": {
+                        "$ref": "#/definitions/StrucDocTCell"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "td": {
+                        "$ref": "#/definitions/StrucDocTCell"
+                      }
+                    }
+                  }
+                ]
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "StrucDocTRowGroup": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/StrucDocTableItem"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tr": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/StrucDocTRow"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "COLL_MO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "HIST_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_TS"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "DSET_MO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_MO"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/MO"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "UVP_BL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/BL"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_BL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_BL"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "UVP_SC": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/SC"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_SC": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_SC"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "HIST_ED": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_ED"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "COLL_RTO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "LIST_RTO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_RTO"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/RTO"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "HIST_RTO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_RTO"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "DSET_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_PQ"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/PQ"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "UVP_ED": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/ED"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "HIST_EN": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_EN"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "IVL_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_PQ"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "low": {
+              "$ref": "#/definitions/PQ"
+            },
+            "high": {
+              "$ref": "#/definitions/PQ"
+            },
+            "width": {
+              "$ref": "#/definitions/QTY"
+            },
+            "any": {
+              "$ref": "#/definitions/PQ"
+            },
+            "lowClosed": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            },
+            "highClosed": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "DSET_RTO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_RTO"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/RTO"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "UVP_EN": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/EN"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "UVP_AD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/AD"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_AD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_AD"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "UVP_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/TS"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BAG_MO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_MO"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/MO"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "UVP_CS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/CS"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "UVP_REAL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/REAL"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_TS"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "SLIST_REAL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "origin": {
+              "$ref": "#/definitions/REAL"
+            },
+            "scale": {
+              "$ref": "#/definitions/QTY"
+            },
+            "digit": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/INT"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "SLIST_INT": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "origin": {
+              "$ref": "#/definitions/INT"
+            },
+            "scale": {
+              "$ref": "#/definitions/QTY"
+            },
+            "digit": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/INT"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "QSP_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_TS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "low": {
+              "$ref": "#/definitions/QSET_TS"
+            },
+            "high": {
+              "$ref": "#/definitions/QSET_TS"
+            }
+          }
+        }
+      ]
+    },
+    "UVP_CO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/CO"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_CO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_CO"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_CS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_CS"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "PIVL_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_TS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "phase": {
+              "$ref": "#/definitions/IVL_TS"
+            },
+            "period": {
+              "$ref": "#/definitions/PQ"
+            },
+            "frequency": {
+              "$ref": "#/definitions/RTO"
+            },
+            "count": {
+              "$ref": "#/definitions/INT"
+            },
+            "alignment": {
+              "$ref": "#/definitions/CalendarCycle"
+            },
+            "isFlexible": {
+              "type": "string",
+              "enum": [
+                "false",
+                "true"
+              ],
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BAG_RTO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_RTO"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/RTO"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_RTO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_RTO"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "QSU_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_TS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "term": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QSET_TS"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "UVP_ST": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/ST"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_ST": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_ST"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "UVP_CD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/definitions/CD"
+            },
+            "probability": {
+              "type": "string",
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_CD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_CD"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "DSET_II": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_II"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/II"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "DSET_TEL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_TEL"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TEL"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "LIST_MO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_MO"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/MO"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "HIST_REAL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_REAL"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "DSET_REAL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_REAL"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/REAL"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "LIST_II": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_II"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/II"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "HIST_II": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_II"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "NPPD_EN": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_EN"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "DSET_INT": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_INT"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/INT"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_ED": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_ED"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "GLIST_REAL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "head": {
+              "$ref": "#/definitions/REAL"
+            },
+            "increment": {
+              "$ref": "#/definitions/QTY"
+            },
+            "denominator": {
+              "type": "string",
+              "pattern": "^-?\\d+$",
+              "xml": {
+                "attribute": true
+              }
+            },
+            "period": {
+              "type": "string",
+              "pattern": "^-?\\d+$",
+              "xml": {
+                "attribute": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BAG_TEL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_TEL"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TEL"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_TEL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_TEL"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "BAG_AD": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_AD"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/AD"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_REAL": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_REAL"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "QSD_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_TS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "minuend": {
+              "$ref": "#/definitions/QSET_TS"
+            },
+            "subtrahend": {
+              "$ref": "#/definitions/QSET_TS"
+            }
+          }
+        }
+      ]
+    },
+    "QSP_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_PQ"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "low": {
+              "$ref": "#/definitions/QSET_PQ"
+            },
+            "high": {
+              "$ref": "#/definitions/QSET_PQ"
+            }
+          }
+        }
+      ]
+    },
+    "SLIST_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "origin": {
+              "$ref": "#/definitions/TS"
+            },
+            "scale": {
+              "$ref": "#/definitions/QTY"
+            },
+            "digit": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/INT"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "DSET_EN": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_EN"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/EN"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_INT": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_INT"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "QSI_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_TS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "term": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QSET_TS"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "DSET_ED": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_ED"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ED"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "StrucDocItem": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/StrucDocCaptioned"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "QSU_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_PQ"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "term": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/QSET_PQ"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "HIST_MO": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/LIST_MO"
+        },
+        {
+          "type": "object",
+          "properties": {}
+        }
+      ]
+    },
+    "StrucDocColGroup": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/StrucDocColItem"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "col": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/StrucDocCol"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "BAG_PQ": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/COLL_PQ"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/PQ"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "SDTEXT": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_PQ"
+        },
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "xml": {
+                  "attribute": true
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sub": {
+                    "$ref": "#/definitions/StrucDocSub"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnote": {
+                    "$ref": "#/definitions/StrucDocFootnote"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "list": {
+                    "$ref": "#/definitions/StrucDocList"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "table": {
+                    "$ref": "#/definitions/StrucDocTable"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "renderMultiMedia": {
+                    "$ref": "#/definitions/StrucDocRenderMultiMedia"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "footnoteRef": {
+                    "$ref": "#/definitions/StrucDocFootnoteRef"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "br": {
+                    "$ref": "#/definitions/StrucDocBr"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "paragraph": {
+                    "$ref": "#/definitions/StrucDocParagraph"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "sup": {
+                    "$ref": "#/definitions/StrucDocSup"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "linkHtml": {
+                    "$ref": "#/definitions/StrucDocLinkHtml"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "$ref": "#/definitions/StrucDocContent"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ID": {
+            "type": "string",
+            "xml": {
+              "attribute": true
+            }
+          }
+        },
+        {
+          "language": {
+            "type": "string",
+            "xml": {
+              "attribute": true
+            }
+          }
+        },
+        {
+          "styleCode": {
+            "type": "string",
+            "xml": {
+              "attribute": true
+            }
+          }
+        },
+        {
+          "mediaType": {
+            "type": "string",
+            "default": "text/x-hl7-text+xml"
+          }
+        }
+      ]
+    },
+    "QSC_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_TS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "#/definitions/CD"
+            }
+          }
+        }
+      ]
+    },
+    "NPPD_II": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/ANY"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/UVP_II"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "EIVL_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_TS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "$ref": "#/definitions/IVL_PQ"
+            },
+            "event": {
+              "$ref": "#/definitions/TimingEvent"
+            }
+          }
+        }
+      ]
+    },
+    "QSS_TS": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/QSET_TS"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "term": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TS"
+              },
+              "minItems": 0
+            }
+          }
+        }
+      ]
+    },
+    "NullFlavor": {
+      "type": "string",
+      "enum": [
+        "NI",
+        "INV",
+        "OTH",
+        "NINF",
+        "PINF",
+        "UNC",
+        "DER",
+        "UNK",
+        "ASKU",
+        "NAV",
+        "NASK",
+        "QS",
+        "TRC",
+        "MSK",
+        "NA"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "UpdateMode": {
+      "type": "string",
+      "enum": [
+        "A",
+        "D",
+        "R",
+        "AR",
+        "N",
+        "U",
+        "K"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "TelecommunicationAddressUse": {
+      "type": "string",
+      "enum": [
+        "H",
+        "HP",
+        "HV",
+        "WP",
+        "DIR",
+        "PUB",
+        "BAD",
+        "TMP",
+        "AS",
+        "EC",
+        "MC",
+        "PG"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "TelecommunicationCapability": {
+      "type": "string",
+      "enum": [
+        "voice",
+        "fax",
+        "data",
+        "tty",
+        "sms"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "Compression": {
+      "type": "string",
+      "enum": [
+        "DF",
+        "GZ",
+        "ZL",
+        "Z",
+        "BZ",
+        "Z7"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "IntegrityCheckAlgorithm": {
+      "type": "string",
+      "enum": [
+        "SHA1",
+        "SHA256"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "UncertaintyType": {
+      "type": "string",
+      "enum": [
+        "U",
+        "N",
+        "LN",
+        "G",
+        "E",
+        "X2",
+        "T",
+        "F",
+        "B"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "EntityNamePartType": {
+      "type": "string",
+      "enum": [
+        "FAM",
+        "GIV",
+        "TITLE",
+        "DEL"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "EntityNamePartQualifier": {
+      "type": "string",
+      "enum": [
+        "LS",
+        "AC",
+        "NB",
+        "PR",
+        "HON",
+        "BR",
+        "AD",
+        "SP",
+        "MID",
+        "CL",
+        "IN",
+        "PFX",
+        "SFX"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "EntityNameUse": {
+      "type": "string",
+      "enum": [
+        "ABC",
+        "SYL",
+        "IDE",
+        "C",
+        "OR",
+        "T",
+        "I",
+        "P",
+        "ANON",
+        "A",
+        "R",
+        "OLD",
+        "DN",
+        "M",
+        "SRCH",
+        "PHON"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "AddressPartType": {
+      "type": "string",
+      "enum": [
+        "AL",
+        "ADL",
+        "UNID",
+        "UNIT",
+        "DAL",
+        "DINST",
+        "DINSTA",
+        "DINSTQ",
+        "DMOD",
+        "DMODID",
+        "SAL",
+        "BNR",
+        "BNN",
+        "BNS",
+        "STR",
+        "STB",
+        "STTYP",
+        "DIR",
+        "INT",
+        "CAR",
+        "CEN",
+        "CNT",
+        "CPA",
+        "CTY",
+        "DEL",
+        "POB",
+        "PRE",
+        "STA",
+        "ZIP",
+        "DPID"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "PostalAddressUse": {
+      "type": "string",
+      "enum": [
+        "H",
+        "HP",
+        "HV",
+        "WP",
+        "DIR",
+        "PUB",
+        "BAD",
+        "PHYS",
+        "PST",
+        "TMP",
+        "ABC",
+        "IDE",
+        "SYL",
+        "SRCH",
+        "SNDX",
+        "PHON"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "CodingRationale": {
+      "type": "string",
+      "enum": [
+        "O",
+        "P",
+        "R",
+        "OR",
+        "PR"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "CommunityRightsType": {
+      "type": "string",
+      "enum": [
+        "r",
+        "rw"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "DataSetTimeStampPrecision": {
+      "type": "string",
+      "enum": [
+        "Y",
+        "Y!",
+        "YM",
+        "YM!",
+        "YMD",
+        "YMD!",
+        "YMDHM"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "DataSetValueType": {
+      "type": "string",
+      "enum": [
+        "count",
+        "code",
+        "ordinal",
+        "identifier",
+        "string",
+        "text",
+        "date",
+        "datetime",
+        "complex",
+        "quantity",
+        "duration",
+        "boolean",
+        "blob",
+        "decimal"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "StrucDocListType": {
+      "type": "string",
+      "enum": [
+        "ordered",
+        "unordered"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "StrucDocRevised": {
+      "type": "string",
+      "enum": [
+        "insert",
+        "delete"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "StrucDocFrame": {
+      "type": "string",
+      "enum": [
+        "void",
+        "above",
+        "below",
+        "hsides",
+        "lhs",
+        "rhs",
+        "vsides",
+        "box",
+        "border"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "StrucDocRules": {
+      "type": "string",
+      "enum": [
+        "none",
+        "groups",
+        "rows",
+        "cols",
+        "all"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "StrucDocAlign": {
+      "type": "string",
+      "enum": [
+        "left",
+        "center",
+        "right",
+        "justify",
+        "char"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "StrucDocVAlign": {
+      "type": "string",
+      "enum": [
+        "top",
+        "middle",
+        "bottom",
+        "baseline"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "IdentifierScope": {
+      "type": "string",
+      "enum": [
+        "BUSN",
+        "OBJ",
+        "VER",
+        "VW"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "IdentifierReliability": {
+      "type": "string",
+      "enum": [
+        "ISS",
+        "VRF",
+        "UNV"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "StrucDocCellScope": {
+      "type": "string",
+      "enum": [
+        "row",
+        "col",
+        "rowgroup",
+        "colgroup"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "CalendarCycle": {
+      "type": "string",
+      "enum": [
+        "CY",
+        "MY",
+        "CM",
+        "CW",
+        "WM",
+        "WY",
+        "DM",
+        "CD",
+        "DY",
+        "DW",
+        "HD",
+        "CH",
+        "NH",
+        "CN",
+        "SN",
+        "CS"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "TimingEvent": {
+      "type": "string",
+      "enum": [
+        "HS",
+        "WAKE",
+        "AC",
+        "ACM",
+        "ACD",
+        "ACV",
+        "IC",
+        "ICM",
+        "ICD",
+        "ICV",
+        "PC",
+        "PCM",
+        "PCD",
+        "PCV",
+        "C",
+        "CM",
+        "CD",
+        "CV"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "TimeStampNoTimezone": {
+      "description": "Expected format yyyy-mm-ddThh:mm:ss",
+      "type": "string",
+      "examples": [
+        "2020-01-02T12:34:56"
+      ],
+      "minLength": 19,
+      "maxLength": 19,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$",
+      "xml": {
+        "attribute": true
+      }
+    },
+    "list_RoleCodes": {
+      "type": "string",
+      "enum": [
+        "PRI",
+        "SEC",
+        "OBO",
+        "CON"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "list_OIDstatusCodes": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed",
+        "retired",
+        "deprecated",
+        "unknown"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "languageCOUNTRY": {
+      "type": "string",
+      "enum": [
+        "en-US",
+        "nl-NL",
+        "de-DE"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "list_RoleStatus": {
+      "type": "string",
+      "enum": [
+        "active",
+        "terminated"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "additionalPropertyValues": {
+      "type": "string",
+      "enum": [
+        "codesystem",
+        "conceptdomain",
+        "conformanceprofile",
+        "documentartifact",
+        "examples",
+        "experimental",
+        "identification",
+        "organization",
+        "templatehl7v3",
+        "valueset"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "additionalPropertyAttributes": {
+      "type": "string",
+      "enum": [
+        "purpose"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "list_ReferenceTypeCodes": {
+      "type": "string",
+      "enum": [
+        "RPLC",
+        "PREF",
+        "LINK",
+        "IDSD",
+        "OTHD"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "list_OIDcategories": {
+      "type": "string",
+      "enum": [
+        "N",
+        "NRA",
+        "NMN",
+        "L",
+        "LIO",
+        "LNS"
+      ],
+      "xml": {
+        "attribute": true
+      }
+    },
+    "OidList": {
+      "type": "object",
+      "description": "List of oids",
+      "required": [
+        "artifact",
+        "current",
+        "total",
+        "all"
+      ],
+      "properties": {
+        "artifact": {
+          "description": "Type of artifact",
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "OID"
+          ],
+          "xml": {
+            "attribute": true
+          }
+        },
+        "current": {
+          "type": "string",
+          "minLength": 1,
+          "xml": {
+            "attribute": true
+          }
+        },
+        "total": {
+          "type": "string",
+          "minLength": 1,
+          "xml": {
+            "attribute": true
+          }
+        },
+        "all": {
+          "type": "string",
+          "minLength": 1,
+          "xml": {
+            "attribute": true
+          }
+        },
+        "oid": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/oid"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "xml": {
+        "name": "list"
+      }
+    },
+    "RegistryList": {
+      "type": "object",
+      "description": "List of registries",
+      "required": [
+        "artifact",
+        "current",
+        "total",
+        "all"
+      ],
+      "properties": {
+        "artifact": {
+          "description": "Type of artifact",
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "REG"
+          ],
+          "xml": {
+            "attribute": true
+          }
+        },
+        "current": {
+          "type": "string",
+          "minLength": 1,
+          "xml": {
+            "attribute": true
+          }
+        },
+        "total": {
+          "type": "string",
+          "minLength": 1,
+          "xml": {
+            "attribute": true
+          }
+        },
+        "all": {
+          "type": "string",
+          "minLength": 1,
+          "xml": {
+            "attribute": true
+          }
+        },
+        "registry": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/registry"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "xml": {
+        "name": "list"
+      }
+    }
+  },
+  "anyOf": [
+    {
+      "properties": {
+        "myoidregistry": {
+          "$ref": "#/definitions/myoidregistry"
+        }
+      }
+    }
+  ],
+  "type": "object"
+}

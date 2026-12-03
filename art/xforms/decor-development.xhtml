@@ -1,0 +1,1385 @@
+<!--
+    Copyright © ART-DECOR Expert Group and ART-DECOR Open Tools
+    see https://docs.art-decor.org/copyright and https://docs.art-decor.org/licenses
+
+    This program is free software; you can redistribute it and/or modify it under the terms of the
+    GNU Lesser General Public License as published by the Free Software Foundation; either version
+    2.1 of the License, or (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+    without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    See the GNU Lesser General Public License for more details.
+
+    The full text of the license is available at http://www.gnu.org/copyleft/lesser.html
+--><?xml-model href="http://www.oxygenxml.com/1999/xhtml/xhtml-xforms.nvdl" schematypens="http://purl.oclc.org/dsdl/nvdl/ns/structure/1.0"?>
+<xhtml:html xmlns:xforms="http://www.w3.org/2002/xforms" xmlns:xi="http://www.w3.org/2001/XInclude" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:widget="http://orbeon.org/oxf/xml/widget" xmlns:f="http://orbeon.org/oxf/xml/formatting" xmlns:svrl="http://purl.oclc.org/dsdl/svrl" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:fr="http://orbeon.org/oxf/xml/form-runner" xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <xhtml:head>
+        <xhtml:title>
+            <xforms:output ref="if (instance('project-instance')/name[@language=$resources/@xml:lang]) then (instance('project-instance')/name[@language=$resources/@xml:lang]) else (instance('project-instance')/name[1])"/> - <xforms:output ref="$resources/development"/>
+        </xhtml:title>
+        <xhtml:style type="text/css" media="all">
+            .msgborder {border : 1px solid #C3C0B2}
+            .msgheader {float:left; padding: 5px;}
+            .msgrow    {padding: 5px;}
+            .spinner   {padding-left:10px; padding-right:10px;}
+            .linked    {background-color:inherit; color:black;}
+            .unlinked  {background-color:inherit; color:gray;}
+            .padinline { padding: 0 2px 0 2px; }
+            .compare-result  { height: 140pt; overflow: scroll; border : 1px solid #C3C0B2; padding: 10px 10px 10px 10px; background-color: #eeeeee; }
+            .xforms-input.short-lang input { width:5em !important; /*Orbeon 4.x default of 2em override*/ margin-bottom:2px; text-align:left; }
+            .xforms-selected, .xforms-deselected { padding-right: 0px !important; }
+            .switchdesc { font-size:10px; padding-top:0px; line-height:12px; }
+            /* validate result boxes similar to IHE Gazelle */
+            .validated   { margin-bottom:0.2em;}
+            .val-fatal   { background-color: #ff787a !important; }
+            .val-error, .val-Error  { background-color: #ffc4c5 !important; }
+            .val-warning, .val-Warning { background-color: #fff3bb !important;}
+            .val-info, .val-hint    { background-color: #c4e2ff !important; }
+            td .val {padding: 0px 6px 0px 6px;}
+            table .val {margin-bottom:0.5em; *border-collapse: collapse; border-spacing: 0; border: 0 !important;}
+            tbody tr.valtop td:first-child {
+            border-radius: 6px 0 0 0;
+            -moz-border-radius: 6px 0 0 0;
+            -webkit-border-radius: 6px 0 0 0;
+            }
+            tbody tr.valtop td:last-child {
+            border-radius: 0 6px 0 0;
+            -moz-border-radius: 0 6px 0 0;
+            -webkit-border-radius: 0 6px 0 0;
+            }
+            tbody tr.valbottom td:first-child {
+            border-radius: 0 0 0 6px;
+            -moz-border-radius: 0 0 0 6px;
+            -webkit-border-radius: 0 0 0 6px;
+            }
+            tbody tr.valbottom td:last-child {
+            border-radius: 0 0 6px 0;
+            -moz-border-radius: 0 0 6px 0;
+            -webkit-border-radius: 0 0 6px 0;
+            }
+        </xhtml:style>
+        <xhtml:style type="text/css">
+            .CodeMirror { }
+        </xhtml:style>
+        <xforms:model id="decor-development">
+            <!-- Variable with path to art-external-exist for use by html -->
+            <xxforms:variable name="art-external-exist" select="xxforms:property('art.external.exist.url')"/>
+            <!-- Variable with path to art-exist -->
+            <xxforms:variable name="art-exist" select="xxforms:property('art.exist.url')"/>
+            <!-- Variable with path to decor-external-exist for use by html -->
+            <xxforms:variable name="decor-external-exist" select="xxforms:property('decor.external.exist.url')"/>
+            <!-- Variable with path to decor-exist-db -->
+            <xxforms:variable name="decor-exist" select="xxforms:property('decor.exist.url')"/>
+            <!-- language -->
+            <xforms:instance id="language">
+                <language/>
+            </xforms:instance>
+            <!-- resources for internationalization -->
+            <xforms:instance id="resources-instance">
+                <dummy/>
+            </xforms:instance>
+            <!-- submission for loading resources -->
+            <xforms:submission id="get-resources-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-form-resources.xquery" replace="instance" instance="resources-instance"/>
+                       
+            <!-- instance for document name -->
+            <xforms:instance id="document">
+                <name>dsexpl1</name>
+            </xforms:instance>
+            
+            <!-- instance for check dates -->
+            <xforms:instance id="decor-check-dates">
+                <dates/>
+            </xforms:instance>
+            
+            <!-- instance for dataset list -->
+            <xforms:instance id="dataset-list-instance">
+                <dummy/>
+            </xforms:instance>
+            <!-- instance for DECOR Schema enumerations -->
+            <xforms:instance id="decor-types">
+                <dummy/>
+            </xforms:instance>
+            <!-- get decor schema submission -->
+            <xforms:submission id="get-decor-schema-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-schema-types.xquery" replace="instance" instance="decor-types" xxforms:readonly="true"/>
+            
+            <!-- instance for decor check -->
+            <xforms:instance id="decor-check">
+                <dummy/>
+            </xforms:instance>
+            <xforms:instance id="decor-check-busy">
+                <processing>false</processing>
+            </xforms:instance>
+            <xforms:bind nodeset="instance('decor-check-busy')" readonly="instance('decor-check-busy')='true'"/>
+            <xforms:instance id="decor-check-compiled">
+                <compile>true</compile>
+            </xforms:instance>
+            <xforms:bind nodeset="instance('decor-check-compiled')" type="xs:boolean"/>
+            <!-- get existing checks -->
+            <xforms:submission id="get-decor-check-dates" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-check-dates.xquery?prefix={instance('document')}" replace="instance" instance="decor-check-dates">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            <!-- get existing checks -->
+            <xforms:submission id="get-checks" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-checks.xquery?prefix={instance('document')}" replace="instance" instance="decor-check">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:setvalue ref="instance('decor-check-compiled')" value="not(instance('decor-check')/@compiled = 'false')"/>
+                </xforms:action>
+            </xforms:submission>
+            <!-- check decor -->
+            <xforms:submission id="check-decor" mode="asynchronous" method="post" ref="instance('publication-parameters')" resource="{$art-exist}/modules/check-decor.xquery?compile={instance('decor-check-compiled')}" replace="instance" xxforms:instance="decor-check" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <!--<xforms:message ev:event="xforms-submit-done" level="modal" close="true">
+                    <xforms:output value="string-join(('Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>-->
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:toggle case="check-case-busy" ev:event="xforms-submit"/>
+                <xforms:toggle case="check-case-done" ev:event="xforms-submit-done"/>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:send submission="get-decor-check-dates"/>
+                </xforms:action>
+                <xforms:setvalue ref="instance('decor-check-busy')" ev:event="xforms-submit-done">false</xforms:setvalue>
+                <xforms:setvalue ref="instance('decor-check-busy')" ev:event="xforms-submit-error">false</xforms:setvalue>
+            </xforms:submission>
+            <!-- Disable the check button when the request is being processed -->
+            <xforms:bind nodeset="instance('decor-check')" readonly="instance('decor-check')/@processing"/>
+            
+            <!-- instance for DECOR project -->
+            <xforms:instance id="project-instance" xxforms:exclude-result-prefixes="#all">
+                <dummy/>
+            </xforms:instance>
+            <!-- instance for DECOR project checks-->
+            <xforms:instance id="project-checks" xxforms:exclude-result-prefixes="#all">
+                <checks/>
+            </xforms:instance>
+            <!-- logo -->
+            <xforms:instance id="logo">
+                <logo/>
+            </xforms:instance>
+            <!--  get project submission -->
+            <xforms:submission id="get-decor-project-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-project.xq?project={instance('document')}&amp;language={instance('language')}&amp;checkadram=true" replace="instance" instance="project-instance">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:setvalue ev:event="xforms-submit-done" ref="instance('logo')" value="instance('project-instance')/reference/@logosrc"/>
+            </xforms:submission>
+            
+            <!--  get project checks -->
+            <xforms:submission id="get-decor-project-checks" serialization="none" method="get" resource="{$art-exist}/modules/get-decor-project-checks.xquery?project={instance('document')}" replace="instance" instance="project-checks">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:setvalue ev:event="xforms-submit-done" ref="instance('logo')" value="instance('project-instance')/reference/@logosrc"/>
+            </xforms:submission>
+            <!-- save project checks -->
+            <xforms:submission id="save-decor-project-checks" serialization="none" method="get" resource="{$art-exist}/modules/save-decor-project-checks.xquery?project={instance('document')}&amp;checks={string-join(instance('project-checks')//pattern[@on='true'][not(@readonly='true')]/@id/string(), ' ')}" replace="none" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            <xforms:instance id="check-filter">
+                <filter>warn warning error</filter>
+            </xforms:instance>
+            
+            <!-- instance for decor compilations of runtime environment -->
+            <xforms:instance id="compiled-results">
+                <dummy/>
+            </xforms:instance>
+            <xforms:instance id="compile-request">
+                <id closed="true" explicitIncludes="true" dieOnRecursion="false" forceRecompile="true"/>
+            </xforms:instance>
+            <xforms:bind nodeset="instance('compile-request')">
+                <xforms:bind nodeset="@closed" type="xs:boolean"/>
+                <xforms:bind nodeset="@explicitIncludes" type="xs:boolean"/>
+                <xforms:bind nodeset="@dieOnRecursion" type="xs:boolean"/>
+                <xforms:bind nodeset="@forceRecompile" type="xs:boolean"/>
+            </xforms:bind>
+            <!-- get compilation parameters from server -->
+            <xforms:submission id="config-compile-development-runtime" serialization="none" method="get" resource="{$art-exist}/modules/compile-development-runtime.xquery?request=config" replace="instance" instance="compile-request" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            <xforms:instance id="request-ref">
+                <id/>
+            </xforms:instance>
+            <xforms:instance id="create-compile-busy">
+                <processing processing="true"/>
+            </xforms:instance>
+            <!-- compile decor -->
+            <xforms:submission id="list-compiled-development-runtime" mode="asynchronous" serialization="none" method="get" resource="{$art-exist}/modules/compile-development-runtime.xquery?prefix={instance('document')}" replace="instance" instance="compiled-results" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:setindex ev:event="xforms-submit-done" repeat="compiledresults" index="1"/>
+            </xforms:submission>
+            <xforms:submission id="create-compiled-development-runtime" mode="asynchronous" method="post" ref="instance('compile-request')" replace="instance" xxforms:instance="compile-request" resource="{$art-exist}/modules/compile-development-runtime.xquery?prefix={instance('document')}&amp;request=compile" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:toggle case="compile-case-busy" ev:event="xforms-submit"/>
+                <xforms:toggle case="compile-case-done" ev:event="xforms-submit-done"/>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:send submission="list-compiled-development-runtime"/>
+                    <xforms:setvalue ref="instance('create-compile-busy')">false</xforms:setvalue>
+                </xforms:action>
+                <xforms:action ev:event="xforms-submit-error">
+                    <xforms:setvalue ref="instance('create-compile-busy')">false</xforms:setvalue>
+                    <xforms:setindex repeat="compiledresults" index="1"/>
+                    <xforms:message level="modal" close="true">
+                        <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                    </xforms:message>
+                </xforms:action>
+            </xforms:submission>
+            <xforms:submission id="download-compiled-development-runtime" serialization="none" method="get" resource="{$art-external-exist}/modules/compile-development-runtime.xquery?prefix={instance('document')}&amp;request=download&amp;ref={instance('request-ref')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            <xforms:submission id="delete-compiled-development-runtime" method="post" replace="none" resource="{$art-exist}/modules/compile-development-runtime.xquery?prefix={instance('document')}&amp;request=delete&amp;ref={instance('request-ref')}" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:send submission="list-compiled-development-runtime"/>
+                </xforms:action>
+            </xforms:submission>
+            <xforms:bind nodeset="instance('compile-request')/development" readonly="not(matches(.,'[1-9][0-9]*(\.[0-9]+)*|([0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12})'))"/>
+            <xforms:bind nodeset="instance('compiled-results')/compiled/@closed" type="xs:boolean" readonly="true()"/>
+            <!-- Disable the check button when the request is being processed -->
+            <xforms:bind nodeset="instance('create-compile-busy')" readonly="instance('create-compile-busy')/@processing"/>
+            <xforms:bind id="patton" nodeset="instance('project-checks')//pattern[not(@readonly='true')]/@on" type="xs:boolean"/>
+            <xforms:bind id="pattro" nodeset="instance('project-checks')//pattern[@readonly='true']/@on" type="xs:boolean" readonly="true()"/>
+            
+            <!-- publication parameters -->
+            <xforms:instance id="publication-parameters" xxforms:cache="false">
+                <dummy/>
+            </xforms:instance>
+            <xforms:instance id="publication-parameters-safe">
+                <data-safe>true</data-safe>
+            </xforms:instance>
+            <xforms:bind nodeset="instance('publication-parameters')/filters/filters/@label" constraint="not(. = '')"/>
+            <xforms:action ev:observer="publication-parameters" ev:event="xxforms-value-changed">
+                <xforms:setvalue ref="instance('publication-parameters-safe')">false</xforms:setvalue>
+            </xforms:action>
+            <xforms:instance id="switches">
+                <switches saveable=""/>
+            </xforms:instance>
+            <!-- button control for save parameters -->
+            <xforms:bind nodeset="instance('publication-parameters-safe')" readonly=". = 'true'"/>
+            <xforms:bind nodeset="instance('switches')" readonly="instance('publication-parameters-safe') = 'true' or instance('publication-parameters')[filters[@filter='on'][filters[@id = ../@filterId][empty(transaction)]]]"/>
+            <xforms:submission id="get-decor-publication-parameters" ref="instance('publication-parameters')" resource="{concat($art-exist, '/modules/get-decor-publication-parameters.xquery?project=', instance('document'))}" method="post" replace="instance" xxforms:cache="false">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:setvalue ref="instance('switches')/@saveable">true</xforms:setvalue>
+                    <xforms:setvalue ref="instance('publication-parameters-safe')">true</xforms:setvalue>
+                </xforms:action>
+            </xforms:submission>
+            <xforms:submission id="save-decor-publication-parameters" ref="instance('publication-parameters')" action="{$art-exist}/modules/save-decor-publication-parameters.xquery" method="post" replace="instance" xxforms:instance="publication-parameters-safe" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            
+            <!-- instance for upload -->
+            <xforms:instance id="upload-instance">
+                <content copyright-repeat="1" mediatype="" filename="" size="">
+                    <data xsi:type="xs:base64Binary"/>
+                </content>
+            </xforms:instance>
+            <xforms:instance id="upload-result-instance">
+                <content mediatype="" filename="" size="">
+                    <data xsi:type="xs:base64Binary"/>
+                </content>
+            </xforms:instance>
+            <xforms:action ev:event="xforms-model-construct-done">
+                <xforms:send submission="get-resources-submission"/>
+                <xforms:send submission="get-decor-project-submission"/>
+                <xforms:setvalue ref="instance('language')" value="if (xxforms:get-request-parameter('language')[string-length(.) gt 0]) then xxforms:get-request-parameter('language')[1] else if (string-length(xxforms:get-session-attribute('language'))&gt;0) then (xxforms:get-session-attribute('language')) else (instance('project-instance')/@defaultLanguage/string())"/>
+                <xforms:send submission="get-decor-schema-submission"/>
+                <xforms:send submission="get-checks"/>
+                <xforms:send submission="get-decor-project-checks"/>
+                <xforms:send submission="get-decor-check-dates"/>
+                <xforms:send if="$editor or $admin" submission="config-compile-development-runtime"/>
+                <xforms:send if="$editor or $admin" submission="list-compiled-development-runtime"/>
+                <!-- start the project versions poll -->
+            </xforms:action>
+            <xforms:action ev:event="xforms-ready">
+                <xforms:dispatch if="xxforms:get-request-parameter('section')='project-check'" name="fr-toggle" target="checkTab"/>
+                <xforms:dispatch if="xxforms:get-request-parameter('section')='project-compile'" name="fr-toggle" target="compileTab"/>
+                <xforms:dispatch if="xxforms:get-request-parameter('section')='artefact-management'" name="fr-toggle" target="managementTab"/>
+                <xforms:send submission="get-decor-publication-parameters"/>
+            </xforms:action>
+            <!-- relevant language is returned as first node, rest should be empty -->
+            <xxforms:variable name="resources" select="instance('resources-instance')//resources[1]"/>
+            <xxforms:variable name="currentUser" select="instance('project-instance')/author[@username=xxforms:get-session-attribute('username')]/@username"/>
+            <xxforms:variable name="author" select="instance('project-instance')/author[not(@active = 'false')][@username = xxforms:get-session-attribute('username')]"/>
+            <xxforms:variable name="editor" select="tokenize(xxforms:get-session-attribute('groups'), '\s') = 'editor' and $author"/>
+            <xxforms:variable name="admin" select="($editor and tokenize(xxforms:get-session-attribute('groups'), '\s') = 'decor-admin') or tokenize(xxforms:get-session-attribute('groups'), '\s') = 'dba'"/>
+            <xforms:bind nodeset="instance('project-instance')">
+                <xforms:bind nodeset=".[$admin]" id="checkTabBind"/>
+                <xforms:bind nodeset=".[$admin]" id="compileTabBind"/>
+                <xforms:bind nodeset=".[$admin]" id="managementTabBind"/>
+            </xforms:bind>
+            <!-- ==== BUTTON CONTROL ==== -->
+            <xforms:instance id="artefact-management">
+                <artefact-management>
+                    <terminology-report lastrundate="" lastresult=""/>
+                    <adids2projectrules lastrundate="" lastresult=""/>
+                </artefact-management>
+            </xforms:instance>
+            <xforms:submission id="add-decor-template-element-ids-submission" method="post" replace="none" resource="{$art-exist}/modules/add-decor-template-element-ids.xquery?prefix={instance('document')}" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:setvalue ref="instance('artefact-management')/adids2projectrules/@lastrundate" value="current-dateTime()"/>
+                    <xforms:setvalue ref="instance('artefact-management')/adids2projectrules/@lastresult" value="'success'"/>
+                </xforms:action>
+            </xforms:submission>
+        </xforms:model>
+    </xhtml:head>
+    <xhtml:body>
+        <xxforms:dialog id="select-checks-dialog" appearance="full" level="modal" close="true" draggable="true" visible="false">
+            <xforms:label ref="$resources/optional-checks"/>
+            <xforms:action ev:event="xxforms-dialog-open">
+                <xforms:send submission="get-decor-project-checks"/>
+            </xforms:action>
+            <xhtml:table width="100%" class="detail spaced" style="margin-top:0.5em;">
+                <xforms:repeat nodeset="instance('project-checks')//pattern">
+                    <xhtml:tr class="not-selectable">
+                        <xhtml:td>
+                            <xhtml:div>
+                                <xforms:input ref="@on">
+                                    <xforms:label ref="title" class="hidden"/>
+                                </xforms:input>
+                            </xhtml:div>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xhtml:div>
+                                <xforms:output ref="title"/>
+                            </xhtml:div>
+                        </xhtml:td>
+                    </xhtml:tr>
+                </xforms:repeat>
+                <xhtml:tr>
+                    <xhtml:td/>
+                    <xhtml:td>
+                        <xhtml:div class="buttons">
+                            <xforms:trigger appearance="compact">
+                                <xforms:label ref="$resources/cancel"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xxforms:hide ev:event="DOMActivate" dialog="select-checks-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                            <xforms:trigger appearance="compact">
+                                <xforms:label ref="$resources/save"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xforms:send submission="save-decor-project-checks"/>
+                                    <xxforms:hide ev:event="DOMActivate" dialog="select-checks-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                        </xhtml:div>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+        </xxforms:dialog>
+        <!--<xxforms:dialog id="select-parameter-dialog" appearance="full" level="modal" close="true" draggable="true" visible="false">
+            <xforms:label ref="$resources/parameters"/>
+            <xhtml:table width="300" class="detail spaced" style="margin-top: 0.5em; margin-bottom: 0.5em;">
+                <xhtml:tr>
+                    <xhtml:td width="20">
+                        <xforms:input ref="instance('compile-request')/@closed">
+                            <xforms:label ref="$resources/schematronclosed" class="hidden"/>
+                        </xforms:input>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xforms:output ref="$resources/schematronclosed"/>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td width="20">
+                        <xforms:input ref="instance('compile-request')/@explicitIncludes">
+                            <xforms:label ref="$resources/explicitIncludes" class="hidden"/>
+                        </xforms:input>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xforms:output ref="$resources/explicitIncludes">
+                            <xforms:help ref="$resources/explicitIncludesHint"/>
+                        </xforms:output>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td width="20">
+                        <xforms:input ref="instance('compile-request')/@dieOnRecursion">
+                            <xforms:label ref="$resources/dieonrecursion" class="hidden"/>
+                        </xforms:input>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xforms:output ref="$resources/dieonrecursion"/>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td width="20">
+                        <xforms:input ref="instance('compile-request')/@forceRecompile">
+                            <xforms:label ref="$resources/force-recompile" class="hidden"/>
+                        </xforms:input>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xforms:output ref="$resources/force-recompile">
+                            <xforms:help ref="$resources/force-recompile-hint"/>
+                        </xforms:output>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+            <xhtml:div class="buttons">
+                <xforms:trigger appearance="compact">
+                    <xforms:label ref="$resources/close"/>
+                    <xforms:action ev:event="DOMActivate">
+                        <xxforms:hide ev:event="DOMActivate" dialog="select-parameter-dialog"/>
+                    </xforms:action>
+                </xforms:trigger>
+                <!-\-<xforms:trigger appearance="compact">
+                    <xforms:label ref="$resources/save"/>
+                    <xforms:action ev:event="DOMActivate">
+                        <xxforms:hide ev:event="DOMActivate" dialog="select-parameter-dialog"/>
+                    </xforms:action>
+                </xforms:trigger>-\->
+            </xhtml:div>
+        </xxforms:dialog>-->
+        <!-- 
+            real life starts here
+        -->
+        <fr:tabview id="alltabs">
+            <!-- project maintenance -->
+            <fr:tab id="checkTab" bind="checkTabBind">
+                <fr:label ref="$resources/check-decor"/>
+                <xhtml:table width="100%" class="detail spaced">
+                    <!-- Check DECOR -->
+                    <xhtml:tr>
+                        <xhtml:td class="item-label" colspan="3">
+                            <xforms:output ref="$resources/check-decor"/>
+                            <xhtml:a href="{concat('/decor-development--',instance('document'),'?section=project-check')}" title="{$resources/direct-link-to-self}">
+                                <xhtml:img src="/img/forattach.png" alt="" class="self-link"/>
+                            </xhtml:a>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <!-- project last modified -->
+                    <xhtml:tr>
+                        <xhtml:td class="item-label" width="25%">
+                            <xforms:output ref="concat($resources/project, ' ', $resources/lastmodified)"/>
+                        </xhtml:td>
+                        <xhtml:td colspan="2">
+                            <xforms:output ref="instance('decor-check-dates')/decor/@lastModified" xxforms:format="if (. castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(.),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (.)"/>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <!-- project last checked -->
+                    <xhtml:tr>
+                        <xhtml:td class="item-label" width="25%">
+                            <xforms:output ref="concat($resources/project, ' ', $resources/lastchecked)"/>
+                        </xhtml:td>
+                        <xhtml:td colspan="2">
+                            <xforms:output ref="instance('decor-check-dates')/decor/@lastChecked" xxforms:format="if (. castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(.),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (.)"/>
+                            <xhtml:i>
+                                <xforms:output ref="if (instance('decor-check')[@compiled = 'false']) then $resources/uncompiled else concat($resources/compiled, ', ', $resources/filter, ': ', if (instance('decor-check')[@filterlabel]) then instance('decor-check')/@filterlabel else $resources/off)"/>
+                            </xhtml:i>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <!-- configure additional options for check -->
+                    <xhtml:tr>
+                        <xhtml:td class="item-label" width="25%">
+                            <xforms:output ref="$resources/optional-checks"/>
+                        </xhtml:td>
+                        <xhtml:td colspan="2">
+                            <xforms:trigger appearance="compact">
+                                <xforms:label>
+                                    <xhtml:img src="/img/gear16.png" alt="" title="{$resources/optional-checks}"/>
+                                </xforms:label>
+                                <xforms:hint ref="$resources/optional-checks"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xxforms:show ev:event="DOMActivate" dialog="select-checks-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <!-- compiled or not -->
+                    <xhtml:tr>
+                        <xhtml:td class="item-label" width="25%">
+                            <xforms:output ref="$resources/compiled"/>
+                        </xhtml:td>
+                        <xhtml:td colspan="2">
+                            <xforms:input ref="instance('decor-check-compiled')">
+                                <xforms:label ref="$resources/compiled" class="hidden"/>
+                            </xforms:input>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <!-- configure filters -->
+                    <xforms:group ref=".[instance('decor-check-compiled') = 'true']">
+                        <xhtml:tr>
+                            <xhtml:td class="zebra-table" colspan="3">
+                                <xi:include href="/db/apps/art/resources/xform-parts.xml" xpointer="xpointer(//part[@id='publication-filters'])">
+                                    <xi:fallback>
+                                        <xhtml:p>Included document /db/apps/art/resources/xform-parts.xml not found!</xhtml:p>
+                                    </xi:fallback>
+                                </xi:include>
+                            </xhtml:td>
+                        </xhtml:tr>
+                    </xforms:group>
+                    <!-- check errors? -->
+                    <xforms:group ref=".[count(instance('decor-check')//checkError) gt 0]">
+                        <xhtml:tr>
+                            <xhtml:td class="item-label" width="25%">
+                                <xhtml:img src="/img/facesolala.png" width="16" alt=""/>
+                                <xforms:output ref="' '"/>
+                                <xforms:output ref="$resources/warnings"/>
+                            </xhtml:td>
+                            <xhtml:td colspan="2">
+                                <xforms:output ref="instance('decor-check')//checkError"/>
+                            </xhtml:td>
+                        </xhtml:tr>
+                    </xforms:group>
+                    <xhtml:tr>
+                        <xhtml:td width="25%">
+                            <xforms:trigger ref="instance('decor-check-busy')" appearance="compact">
+                                <xforms:label>
+                                    <xhtml:img src="/img/check.png" alt=""/>
+                                </xforms:label>
+                                <xforms:hint ref="$resources/check-decor"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xforms:setvalue ref="instance('decor-check-busy')">true</xforms:setvalue>
+                                    <xforms:send submission="check-decor"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                        </xhtml:td>
+                        <xhtml:td colspan="2">
+                            <xforms:switch>
+                                <xforms:case id="check-ready"/>
+                                <xforms:case id="check-case-busy">
+                                    <xhtml:img src="/img/loader.gif" class="spinner" alt="Busy"/>
+                                </xforms:case>
+                                <xforms:case id="check-case-submit-error">
+                                    <xhtml:img src="/img/exclamation.gif" class="spinner" alt="Error"/>
+                                </xforms:case>
+                                <xforms:case id="check-case-done"/>
+                            </xforms:switch>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <!-- Check DECOR Schema -->
+                    <xhtml:tr>
+                        <!-- This svrl attribute is dumb hack to force the namespace svrl to stay declared. Somehow Orbeon thinks it is not under unknown circumstances -->
+                        <xhtml:td colspan="3" svrl:check="true">
+                            <xforms:group ref="instance('decor-check')[*]">
+                                <xxforms:variable name="schemaErrors" select="schema/report/message"/>
+                                <xxforms:variable name="schematronIssues" select="schematron/report/message//*:failed-assert|schematron/report/message//*:successful-report"/>
+                                <fr:accordion class="fr-accordion-lnf">
+                                    <xforms:group ref=".[$schemaErrors | $schematronIssues]">
+                                        <fr:case selected="true">
+                                            <fr:label ref="concat($resources/results-schema-schematron-checks, count($schemaErrors|$schematronIssues), ' ', $resources/item-s)"/>
+                                            <xhtml:div class="detail">
+                                                <xhtml:table width="100%" class="detail spaced">
+                                                    <!-- schema header -->
+                                                    <xhtml:tr class="not-selectable">
+                                                        <xhtml:td class="heading" style="width: 16px;">
+                                                            <xforms:group ref=".[schema/report/status='invalid']">
+                                                                <xhtml:img style="vertical-align:middle;" src="/img/facesad.png" alt="" />
+                                                            </xforms:group>
+                                                            <xforms:group ref=".[schema/report/status='valid']">
+                                                                <xhtml:img style="vertical-align:middle;" src="/img/facehappy.png" alt="" />
+                                                            </xforms:group>
+                                                        </xhtml:td>
+                                                        <xhtml:td class="heading">
+                                                            <xforms:output ref="'Schema Validation'"/>
+                                                            <xforms:output ref="concat(': ', count($schemaErrors) ,' item(s)')"/>
+                                                        </xhtml:td>
+                                                    </xhtml:tr>
+                                                    <xforms:group ref=".[count($schemaErrors) gt 0]">
+                                                        <xhtml:tr class="not-selectable">
+                                                            <xhtml:td colspan="2">
+                                                                <xhtml:table width="100%" class="detail msgborder val">
+                                                                    <xforms:repeat nodeset="$schemaErrors" id="checkResults">
+                                                                        <xhtml:tr class="not-selectable val-{@level}">
+                                                                            <xhtml:td width="1%" class="val">
+                                                                                <xhtml:b>
+                                                                                    <xforms:output ref="$resources/location"/>:</xhtml:b>
+                                                                            </xhtml:td>
+                                                                            <xhtml:td class="val">
+                                                                                <xforms:output ref="concat(@line, ':', @column)"/>
+                                                                            </xhtml:td>
+                                                                        </xhtml:tr>
+                                                                        <xhtml:tr class="not-selectable validated val-{@level}">
+                                                                            <xhtml:td class="val">
+                                                                                <xhtml:b>
+                                                                                    <xforms:output ref="$resources/description"/>:</xhtml:b>
+                                                                            </xhtml:td>
+                                                                            <xhtml:td class="val">
+                                                                                <xforms:output ref="."/>
+                                                                            </xhtml:td>
+                                                                        </xhtml:tr>
+                                                                        <xhtml:tr>
+                                                                            <xhtml:td colspan="2"></xhtml:td>
+                                                                        </xhtml:tr>
+                                                                    </xforms:repeat>
+                                                                </xhtml:table>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                    </xforms:group>
+                                                    <!-- schematron header -->
+                                                    <xforms:group ref=".[count($schematronIssues)&gt;0]">
+                                                        <xhtml:tr class="not-selectable">
+                                                            <xhtml:td class="heading" style="width: 16px;">
+                                                                <xforms:group ref=".[schematron/report/status='invalid']">
+                                                                    <xhtml:img style="vertical-align:middle;" src="/img/facesad.png" alt="" />
+                                                                </xforms:group>
+                                                                <xforms:group ref=".[schematron/report/status='warning']">
+                                                                    <xhtml:img style="vertical-align:middle;" src="/img/facesolala.png" alt="" />
+                                                                </xforms:group>
+                                                                <xforms:group ref=".[schematron/report/status='valid']">
+                                                                    <xhtml:img style="vertical-align:middle;" src="/img/facehappy.png" alt="" />
+                                                                </xforms:group>
+                                                                <xforms:group ref=".[schematron/report/status='info']">
+                                                                    <xhtml:img style="vertical-align:middle;" src="/img/faceinfo.png" alt="" />
+                                                                </xforms:group>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="heading">
+                                                                <xforms:output ref="'Schematron Validation'"/>
+                                                                <xforms:output ref="concat(': ', count($schematronIssues),' item(s), ', schematron/report/status/@rulescnt, ' rule(s)')"/>
+                                                                <xhtml:span style="margin-left: 2em;">
+                                                                    <xforms:select ref="instance('check-filter')" appearance="full" incremental="true" class="auto-width inline">
+                                                                        <xforms:label ref="$resources/filter" class="hidden"/>
+                                                                        <xforms:itemset nodeset="distinct-values($schematronIssues/@role)">
+                                                                            <xforms:label ref="concat(., ' (', count($schematronIssues[@role = current()]), ')')"/>
+                                                                            <xforms:value ref="."/>
+                                                                        </xforms:itemset>
+                                                                    </xforms:select>
+                                                                </xhtml:span>
+                                                                <xforms:group ref=".[schematron/report/schematron/@rulescnt=0]">
+                                                                    <xforms:output ref="' '"/>
+                                                                    <xhtml:img style="vertical-align:middle;" src="/img/exclamation.png" alt="" />
+                                                                    <xforms:output ref="' No rules to check against!'"/>
+                                                                </xforms:group>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                        <xhtml:tr class="not-selectable">
+                                                            <xhtml:td colspan="2">
+                                                                <xhtml:table width="100%" class="detail msgborder val">
+                                                                    <xforms:repeat nodeset="$schematronIssues[@role = tokenize(instance('check-filter'), '\s+') or string-length(@role)=0]" id="checkResultd">
+                                                                        <xxforms:variable name="locationtxt" select="'| Location '"/>
+                                                                        <xxforms:variable name="svrltext" select="if (contains(*:text, $locationtxt)) then substring-before(*:text, $locationtxt) else *:text"/>
+                                                                        <xxforms:variable name="svrllocation" select="if (contains(*:text, $locationtxt)) then substring-after(*:text, $locationtxt) else ''"/>
+                                                                        <xhtml:tr class="not-selectable valtop val-{@role}">
+                                                                            <xhtml:td width="1%" class="val">
+                                                                                <xhtml:b>
+                                                                                    <xforms:output ref="$resources/level"/>:</xhtml:b>
+                                                                            </xhtml:td>
+                                                                            <xhtml:td class="val">
+                                                                                <xforms:output ref="@role"/>
+                                                                            </xhtml:td>
+                                                                        </xhtml:tr>
+                                                                        <xhtml:tr class="not-selectable val-{@role}">
+                                                                            <xhtml:td class="val">
+                                                                                <xhtml:b>
+                                                                                    <xforms:output ref="$resources/location"/>:</xhtml:b>
+                                                                            </xhtml:td>
+                                                                            <xhtml:td class="val">
+                                                                                <xforms:output ref="$svrllocation"/>
+                                                                            </xhtml:td>
+                                                                        </xhtml:tr>
+                                                                        <xhtml:tr class="not-selectable valbottom val-{@role}">
+                                                                            <xhtml:td class="val">
+                                                                                <xhtml:b>
+                                                                                    <xforms:output ref="$resources/description"/>:</xhtml:b>
+                                                                            </xhtml:td>
+                                                                            <xhtml:td class="val">
+                                                                                <xforms:output ref="$svrltext"/>
+                                                                            </xhtml:td>
+                                                                        </xhtml:tr>
+                                                                        <xhtml:tr>
+                                                                            <xhtml:td colspan="2"></xhtml:td>
+                                                                        </xhtml:tr>
+                                                                    </xforms:repeat>
+                                                                </xhtml:table>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                    </xforms:group>
+                                                    <xforms:group ref=".[count(projectSchematron/report/message) gt 0]">
+                                                        <xhtml:tr class="not-selectable">
+                                                            <xhtml:td class="heading" style="width: 16px;">
+                                                                <xforms:group ref=".[projectSchematron/report/status='invalid']">
+                                                                    <xhtml:img style="vertical-align:middle;" src="/img/facesad.png" alt="" />
+                                                                </xforms:group>
+                                                                <xforms:group ref=".[projectSchematron/report/status='warning']">
+                                                                    <xhtml:img style="vertical-align:middle;" src="/img/facesolala.png" alt="" />
+                                                                </xforms:group>
+                                                                <xforms:group ref=".[projectSchematron/report/status='valid']">
+                                                                    <xhtml:img style="vertical-align:middle;" src="/img/facehappy.png" alt="" />
+                                                                </xforms:group>
+                                                                <xforms:group ref=".[projectSchematron/report/status='info']">
+                                                                    <xhtml:img style="vertical-align:middle;" src="/img/faceinfo.png" alt="" />
+                                                                </xforms:group>
+                                                            </xhtml:td>
+                                                            <xhtml:td class="heading">
+                                                                <xforms:output ref="'Project Schematron Validation'"/>
+                                                                <xforms:output ref="concat(': ', count(projectSchematron/report/message//*:failed-assert),' item(s), ', projectSchematron/report/status/@rulescnt, ' rule(s)')"/>
+                                                                <xforms:group ref=".[projectSchematron/report/schematron/@rulescnt=0]">
+                                                                    <xforms:output ref="' '"/>
+                                                                    <xhtml:img style="vertical-align:middle;" src="/img/exclamation.png" alt="" />
+                                                                    <xforms:output ref="' No rules to check against!'"/>
+                                                                </xforms:group>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                        <xforms:group ref=".[count(projectSchematron/report/*)&gt;0]">
+                                                            <xhtml:tr class="not-selectable">
+                                                                <xhtml:td colspan="2">
+                                                                    <xhtml:table width="100%" class="detail msgborder val">
+                                                                        <xforms:repeat nodeset="projectSchematron/report/message//*:failed-assert" id="checkProjectResultd">
+                                                                            <xxforms:variable name="locationtxt" select="'| Location '"/>
+                                                                            <xxforms:variable name="svrltext" select="if (contains(*:text, $locationtxt)) then substring-before(*:text, $locationtxt) else *:text"/>
+                                                                            <xxforms:variable name="svrllocation" select="if (contains(*:text, $locationtxt)) then substring-after(*:text, $locationtxt) else ''"/>
+                                                                            <xhtml:tr class="not-selectable valtop val-{@role}">
+                                                                                <xhtml:td width="1%" class="val">
+                                                                                    <xhtml:b>
+                                                                                        <xforms:output ref="$resources/level"/>:</xhtml:b>
+                                                                                </xhtml:td>
+                                                                                <xhtml:td class="val">
+                                                                                    <xforms:output ref="@role"/>
+                                                                                </xhtml:td>
+                                                                            </xhtml:tr>
+                                                                            <xhtml:tr class="not-selectable val-{@role}">
+                                                                                <xhtml:td class="val">
+                                                                                    <xhtml:b>
+                                                                                        <xforms:output ref="$resources/location"/>:</xhtml:b>
+                                                                                </xhtml:td>
+                                                                                <xhtml:td class="val">
+                                                                                    <xforms:output ref="$svrllocation"/>
+                                                                                </xhtml:td>
+                                                                            </xhtml:tr>
+                                                                            <xhtml:tr class="not-selectable valbottom val-{@role}">
+                                                                                <xhtml:td class="val">
+                                                                                    <xhtml:b>
+                                                                                        <xforms:output ref="$resources/description"/>:</xhtml:b>
+                                                                                </xhtml:td>
+                                                                                <xhtml:td class="val">
+                                                                                    <xforms:output ref="$svrltext"/>
+                                                                                </xhtml:td>
+                                                                            </xhtml:tr>
+                                                                            <xhtml:tr>
+                                                                                <xhtml:td colspan="2"></xhtml:td>
+                                                                            </xhtml:tr>
+                                                                        </xforms:repeat>
+                                                                    </xhtml:table>
+                                                                </xhtml:td>
+                                                            </xhtml:tr>
+                                                        </xforms:group>
+                                                    </xforms:group>
+                                                </xhtml:table>
+                                            </xhtml:div>
+                                        </fr:case>
+                                    </xforms:group>
+                                    <xforms:group ref=".[errors|warnings]">
+                                        <fr:case selected="true">
+                                            <fr:label ref="concat($resources/results-usability-level-checks, count(errors/error/*|warnings/warning/*), ' ', $resources/item-s)"/>
+                                            <xhtml:div class="detail">
+                                                <xhtml:table width="100%" class="detail spaced">
+                                                    <xhtml:tr class="not-selectable">
+                                                        <xhtml:td class="heading">
+                                                            <xforms:output ref="$resources/usability-level-checks"/>
+                                                            <xforms:output ref="concat(': ', count(errors/error/*|warnings/warning/*) ,' item(s)')"/>
+                                                            <xforms:group ref=".[count(errors/error/*|warnings/warning/*)&gt;0]">
+                                                                <xhtml:img style="vertical-align:middle; padding-left: 10px; height:24px;" src="/img/failed.png" alt=""/>
+                                                            </xforms:group>
+                                                            <xforms:group ref=".[count(errors/error/*|warnings/warning/*)=0]">
+                                                                <xhtml:img style="vertical-align:middle; padding-left: 10px; height:24px;" src="/img/passed.png" alt=""/>
+                                                            </xforms:group>
+                                                        </xhtml:td>
+                                                    </xhtml:tr>
+                                                    <xforms:group ref=".[count(errors/error/*|warnings/warning/*)&gt;0]">
+                                                        <xhtml:tr class="not-selectable">
+                                                            <xhtml:td>
+                                                                <xhtml:table width="100%" class="detail validated msgborder">
+                                                                    <xforms:repeat nodeset="(errors/error|warnings/warning)[count(*)&gt;0]" id="checkResultb">
+                                                                        <xhtml:tr class="not-selectable val-{name()}">
+                                                                            <xhtml:td>
+                                                                                <xhtml:b>
+                                                                                    <xforms:output ref="@text"/>
+                                                                                </xhtml:b>
+                                                                            </xhtml:td>
+                                                                        </xhtml:tr>
+                                                                        <xhtml:tr class="not-selectable val-{name()}">
+                                                                            <xhtml:td style="padding: 0px 5px 0px 5px;">
+                                                                                <xhtml:table width="100%" class="detail msgborder" style="margin-bottom:0.5em;">
+                                                                                    <xforms:repeat nodeset="element" id="checkResult1">
+                                                                                        <xhtml:tr class="not-selectable zebra-row-{if (count(preceding-sibling::element) mod 2 = 0) then 'even' else 'odd'}">
+                                                                                            <xhtml:td>
+                                                                                                <xforms:output ref="'Element ID: '"/>
+                                                                                                <xforms:output ref="@id"/>
+                                                                                                <xforms:output ref="' in template '"/>
+                                                                                                <xforms:output ref="@template"/>
+                                                                                            </xhtml:td>
+                                                                                        </xhtml:tr>
+                                                                                    </xforms:repeat>
+                                                                                    <xforms:repeat nodeset="concept" id="checkResult2">
+                                                                                        <xhtml:tr class="not-selectable zebra-row-{if (count(preceding-sibling::concept) mod 2 = 0) then 'even' else 'odd'}">
+                                                                                            <xhtml:td>
+                                                                                                <xforms:output ref="'Concept ID: '"/>
+                                                                                                <xforms:output ref="(@id|@ref)"/>
+                                                                                                <xforms:output ref="if (@type) then concat(' (', @type, ') ') else ' '"/>
+                                                                                                <xforms:output ref="name"/>
+                                                                                            </xhtml:td>
+                                                                                        </xhtml:tr>
+                                                                                    </xforms:repeat>
+                                                                                    <xforms:repeat nodeset="template" id="checkResult3">
+                                                                                        <xhtml:tr class="not-selectable zebra-row-{if (position() mod 2 = 0) then 'even' else 'odd'}">
+                                                                                            <xhtml:td>
+                                                                                                <xforms:output ref="'Template ID: '"/>
+                                                                                                <xforms:output ref="@id"/>
+                                                                                                <xforms:output ref="' '"/>
+                                                                                                <xforms:output ref="@name"/>
+                                                                                                <xforms:group ref=".[@elementId | @missingElementId]">
+                                                                                                    <xforms:output ref="' element ID: '"/>
+                                                                                                    <xforms:output ref="@elementId"/>
+                                                                                                    <xforms:output ref="@missingElementId"/>
+                                                                                                </xforms:group>
+                                                                                                <xforms:output ref="' '"/>
+                                                                                                <xforms:output ref="concept/name"/>
+                                                                                                <!--<fr:code-mirror ref="xxforms:serialize(self::template,'html')"/>-->
+                                                                                            </xhtml:td>
+                                                                                        </xhtml:tr>
+                                                                                    </xforms:repeat>
+                                                                                </xhtml:table>
+                                                                            </xhtml:td>
+                                                                        </xhtml:tr>
+                                                                    </xforms:repeat>
+                                                                </xhtml:table>
+                                                            </xhtml:td>
+                                                        </xhtml:tr>
+                                                    </xforms:group>
+                                                </xhtml:table>
+                                            </xhtml:div>
+                                        </fr:case>
+                                    </xforms:group>
+                                    <xforms:group ref=".[checkError|checkWarning]">
+                                        <fr:case selected="true">
+                                            <fr:label ref="concat($resources/results, ' - ', count(checkError|checkWarning), ' ', $resources/item-s)"/>
+                                            <xhtml:div class="detail">
+                                                <xhtml:table width="100%" class="detail spaced">
+                                                    <xhtml:tr class="not-selectable">
+                                                        <xhtml:td>
+                                                            <xhtml:table width="100%" class="detail validated msgborder">
+                                                                <xforms:repeat nodeset="checkError">
+                                                                    <xhtml:tr class="not-selectable val-error">
+                                                                        <xhtml:td style="padding: 0px 5px 0px 5px;">
+                                                                            <xforms:output ref="."/>
+                                                                        </xhtml:td>
+                                                                    </xhtml:tr>
+                                                                </xforms:repeat>
+                                                                <xforms:repeat nodeset="checkWarning">
+                                                                    <xhtml:tr class="not-selectable val-warning">
+                                                                        <xhtml:td style="padding: 0px 5px 0px 5px;">
+                                                                            <xforms:output ref="."/>
+                                                                        </xhtml:td>
+                                                                    </xhtml:tr>
+                                                                </xforms:repeat>
+                                                            </xhtml:table>
+                                                        </xhtml:td>
+                                                    </xhtml:tr>
+                                                </xhtml:table>
+                                            </xhtml:div>
+                                        </fr:case>
+                                    </xforms:group>
+                                </fr:accordion>
+                            </xforms:group>
+                        </xhtml:td>
+                    </xhtml:tr>
+                </xhtml:table>
+            </fr:tab>
+            <fr:tab id="compileTab" bind="compileTabBind">
+                <fr:label ref="$resources/compile-development"/>
+                <xhtml:table width="100%" class="detail spaced">
+                    <!-- compile runtime results and requests -->
+                    <!-- Compile DECOR -->
+                    <xhtml:tr class="heading">
+                        <xhtml:td class="heading" colspan="4">
+                            <xhtml:div class="heading">
+                                <xforms:output ref="$resources/compile-development"/>
+                                <!-- ... -->
+                            </xhtml:div>
+                            <xhtml:a href="{concat('/decor-development--',instance('document'),'?section=project-compile')}" title="{$resources/direct-link-to-self}">
+                                <xhtml:img src="/img/forattach.png" alt="" class="self-link"/>
+                            </xhtml:a>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <!-- Transaction selection -->
+                    <xhtml:tr>
+                        <xhtml:td class="item-label" width="25%">
+                            <xforms:output ref="$resources/transactions"/>
+                        </xhtml:td>
+                        <xhtml:td colspan="3">
+                            <xxforms:variable name="selectedTransactions" select="instance('compile-request')/transaction"/>
+                            <xxforms:variable name="allTransactions" select="instance('compiled-results')/transaction[@ref]"/>
+                            <fr:accordion class="fr-accordion-lnf">
+                                <fr:case selected="false">
+                                    <fr:label ref="concat($resources/transactions, if (count($selectedTransactions) = 0 or count($selectedTransactions) = count($allTransactions)) then concat(': ', $resources/all) else concat(' (', count($selectedTransactions), ' / ', count(instance('compiled-results')//transaction[@ref]), ')'))"/>
+                                    <!--<fr:label ref="concat($resources/transactions, ' (', count($selectedTransactions), ' / ', count(instance('compiled-results')//transaction[@ref]), ')')"/>-->
+                                    <xhtml:table class="zebra-table" width="100%">
+                                        <xforms:repeat nodeset="$allTransactions">
+                                            <xxforms:variable name="trid" select="@id"/>
+                                            <xxforms:variable name="tred" select="@effectiveDate"/>
+                                            <xxforms:variable name="trsc" select="@statusCode"/>
+                                            <xxforms:variable name="trnm" select="(name[@language = $resources/xml:lang], name)[1]"/>
+                                            <xxforms:variable name="selectedTransaction" select="instance('compile-request')/transaction[@ref = $trid][@flexibility = $tred]"/>
+                                            <xhtml:tr class="not-selectable zebra-row-{if (position() mod 2 = 0) then 'even' else 'odd'}" style="font-weight: {if ($selectedTransaction) then 'bold' else 'inherit'};">
+                                                <xhtml:td>
+                                                    <!-- add to filter -->
+                                                    <xforms:trigger ref="instance('compile-request')[not($selectedTransaction)]" appearance="minimal">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/itemadd.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:insert ev:event="DOMActivate" context="." origin="xxforms:element('transaction', (xxforms:attribute('ref', $trid), xxforms:attribute('flexibility', $tred), $trsc, xxforms:attribute('name', $trnm)))"/>
+                                                    </xforms:trigger>
+                                                    <!-- remove from filter -->
+                                                    <xforms:trigger ref="$selectedTransaction" appearance="minimal">
+                                                        <xforms:label>
+                                                            <xhtml:img src="/img/itemdelete.png" alt=""/>
+                                                        </xforms:label>
+                                                        <xforms:delete ev:event="DOMActivate" nodeset="."/>
+                                                    </xforms:trigger>
+                                                </xhtml:td>
+                                                <xhtml:td>
+                                                    <xforms:output ref="$trnm"/>
+                                                </xhtml:td>
+                                                <xhtml:td>
+                                                    <xforms:output ref="instance('decor-types')/ItemStatusCodeLifeCycle/enumeration[@value=$trsc]/label[@language=$resources/@xml:lang]" class="{concat('node-s', $trsc)}"/>
+                                                </xhtml:td>
+                                                <xhtml:td>
+                                                    <xforms:output ref="$trid"/>
+                                                </xhtml:td>
+                                                <xhtml:td>
+                                                    <xforms:output ref="$tred" xxforms:format="if (. castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(.),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (.)"/>
+                                                </xhtml:td>
+                                                <xhtml:td>
+                                                    <xforms:output ref="if (@versionLabel) then concat(' (', @versionLabel,')') else ''"/>
+                                                </xhtml:td>
+                                            </xhtml:tr>
+                                        </xforms:repeat>
+                                    </xhtml:table>
+                                </fr:case>
+                            </fr:accordion>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <!-- Parameters -->
+                    <xhtml:tr>
+                        <xhtml:td class="item-label" width="25%">
+                            <xforms:output ref="$resources/parameters"/>
+                        </xhtml:td>
+                        <xhtml:td colspan="3">
+                            <xforms:group ref="instance('compile-request')">
+                                <xhtml:table class="detail">
+                                    <xhtml:tr>
+                                        <xhtml:td width="20">
+                                            <xforms:input ref="@closed">
+                                                <xforms:label ref="$resources/schematronclosed" class="hidden"/>
+                                            </xforms:input>
+                                        </xhtml:td>
+                                        <xhtml:td>
+                                            <xforms:output ref="$resources/schematronclosed"/>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                    <xhtml:tr>
+                                        <xhtml:td width="20">
+                                            <xforms:input ref="@explicitIncludes">
+                                                <xforms:label ref="$resources/explicitIncludes" class="hidden"/>
+                                            </xforms:input>
+                                        </xhtml:td>
+                                        <xhtml:td>
+                                            <xforms:output ref="$resources/explicitIncludes">
+                                                <xforms:help ref="$resources/explicitIncludesHint"/>
+                                            </xforms:output>
+                                        </xhtml:td>
+                                    </xhtml:tr>
+                                </xhtml:table>
+                            </xforms:group>
+                            <!--<xhtml:div class="buttons" style="float:left;">
+                                <xforms:trigger appearance="compact">
+                                    <xforms:label>
+                                        <xhtml:img src="/img/gear16.png" alt="" title="{$resources/parameters}"/>
+                                    </xforms:label>
+                                    <xforms:hint ref="$resources/parameters"/>
+                                    <xforms:action ev:event="DOMActivate">
+                                        <xxforms:show ev:event="DOMActivate" dialog="select-parameter-dialog"/>
+                                    </xforms:action>
+                                </xforms:trigger>
+                            </xhtml:div>-->
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <!-- Start compilation button -->
+                    <xhtml:tr>
+                        <xhtml:td colspan="4">
+                            <!-- show button -->
+                            <xforms:trigger id="development" appearance="compact">
+                                <xforms:label>
+                                    <xhtml:img src="/img/development.png" alt=""/>
+                                </xforms:label>
+                                <xforms:hint ref="$resources/compile-development"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xforms:insert origin="instance('decor-compile-busy')" nodeset="instance('decor-compile')"/>
+                                    <xforms:send submission="create-compiled-development-runtime"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                            <xforms:switch>
+                                <xforms:case id="compile-case-ready"/>
+                                <xforms:case id="compile-case-busy">
+                                    <xhtml:img src="/img/loader.gif" class="spinner" alt="Busy"/>
+                                </xforms:case>
+                                <xforms:case id="compile-case-submit-error">
+                                    <xhtml:img src="/img/exclamation.gif" class="spinner" alt="Error"/>
+                                </xforms:case>
+                                <xforms:case id="compile-case-done"/>
+                            </xforms:switch>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <!-- Compilation list -->
+                    <xhtml:tr>
+                        <xhtml:td colspan="4">
+                            <xforms:group ref="instance('compiled-results')[compiled]">
+                                <fr:accordion class="fr-accordion-lnf">
+                                    <fr:case selected="true">
+                                        <fr:label ref="concat($resources/results, ': ', count(instance('compiled-results')/compiled), ' item(s)')"/>
+                                        <xhtml:div class="detail">
+                                            <xhtml:table width="100%" class="detail zebra-table">
+                                                <xhtml:tr>
+                                                    <!-- date -->
+                                                    <xhtml:td class="heading" width="10%">
+                                                        <xforms:output ref="$resources/date"/>
+                                                    </xhtml:td>
+                                                    <!-- status -->
+                                                    <xhtml:td class="heading" width="10%">
+                                                        <xforms:output ref="$resources/status"/>
+                                                    </xhtml:td>
+                                                    <!-- by -->
+                                                    <xhtml:td class="heading" width="10%">
+                                                        <xforms:output ref="$resources/by"/>
+                                                    </xhtml:td>
+                                                    <!-- transactions -->
+                                                    <xhtml:td class="heading" width="1%">
+                                                        <xforms:output ref="$resources/transactions"/>
+                                                    </xhtml:td>
+                                                    <!-- download -->
+                                                    <xhtml:td class="heading" width="20%">
+                                                        <xforms:output ref="$resources/download-schematron-package"/>
+                                                    </xhtml:td>
+                                                    <!-- validate -->
+                                                    <xhtml:td class="heading">
+                                                        <xforms:output ref="$resources/validate-instance"/>
+                                                    </xhtml:td>
+                                                    <!-- delete -->
+                                                    <xhtml:td class="heading">
+                                                        <xforms:output ref="$resources/delete"/>
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                                <xforms:repeat nodeset="instance('compiled-results')/compiled" id="compiledresults">
+                                                    <xxforms:variable name="cstatus" select="@status"/>
+                                                    <xhtml:tr class="zebra-row-{if (position() mod 2 = 0) then 'even' else 'odd'}">
+                                                        <!-- date -->
+                                                        <xhtml:td>
+                                                            <xforms:output ref="@on" xxforms:format="if (. castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(.),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (.)"/>
+                                                        </xhtml:td>
+                                                        <!-- status -->
+                                                        <xhtml:td>
+                                                            <xforms:output ref="instance('decor-types')/ReleaseStatusCodeLifeCycle/enumeration[@value=$cstatus]/label[@language=$resources/@xml:lang]" class="node-s{$cstatus}"/>
+                                                        </xhtml:td>
+                                                        <!-- by -->
+                                                        <xhtml:td>
+                                                            <xforms:output ref="@by"/>
+                                                        </xhtml:td>
+                                                        <!-- all -->
+                                                        <xhtml:td>
+                                                            <!--
+                                                            <xforms:output ref="$resources/all"/>
+                                                            -->
+                                                            <xforms:output ref="count(dir/resource)"/>
+                                                            <xforms:group ref=".[count(dir/resource)=0]">
+                                                                <xforms:output ref="' '"/>
+                                                                <xhtml:img src="/img/error.png" alt=""/>
+                                                                <xforms:help ref="$resources/zero-transactions"/>
+                                                            </xforms:group>
+                                                        </xhtml:td>
+                                                        <xforms:group ref=".[@status='active']">
+                                                            <!-- download button -->
+                                                            <xhtml:td>
+                                                                <xhtml:div class="buttons" style="float: left; margin-right: 5px;">
+                                                                    <xforms:trigger appearance="compact" id="download">
+                                                                        <xforms:label class="control-label">
+                                                                            <xhtml:img src="/img/download.png" alt="" />
+                                                                            <xhtml:img src="/img/zip.gif" alt="" />
+                                                                        </xforms:label>
+                                                                        <xforms:hint ref="$resources/download"/>
+                                                                        <xforms:action ev:event="DOMActivate">
+                                                                            <xforms:setvalue ref="instance('request-ref')" value="context()/@as"/>
+                                                                            <xforms:send submission="download-compiled-development-runtime"/>
+                                                                        </xforms:action>
+                                                                    </xforms:trigger>
+                                                                </xhtml:div>
+                                                                <xforms:group ref=".[@closed='true']">
+                                                                    <xhtml:div class="buttons" style="margin-right: 5px;">
+                                                                        <xforms:output ref="$resources/schematronclosed"/>
+                                                                    </xhtml:div>
+                                                                </xforms:group>
+                                                                <xforms:group ref=".[@explicitIncludes='true']">
+                                                                    <xhtml:div class="buttons" style="margin-right: 5px;">
+                                                                        <xforms:output ref="$resources/explicitIncludes"/>
+                                                                    </xhtml:div>
+                                                                </xforms:group>
+                                                            </xhtml:td>
+                                                            <!-- validate button -->
+                                                            <xhtml:td>
+                                                                <xhtml:div class="buttons" style="float:left;">
+                                                                    <xforms:trigger appearance="compact" id="validate">
+                                                                        <xforms:label class="control-label">
+                                                                            <xhtml:img src="/img/check.png" width="16" alt="" />
+                                                                        </xforms:label>
+                                                                        <xforms:hint ref="$resources/validate-instance"/>
+                                                                        <xforms:action ev:event="DOMActivate">
+                                                                            <xforms:load resource="{concat('single-validation?prefix=', @for, '&amp;from=', @as)}" show="new"/>
+                                                                        </xforms:action>
+                                                                    </xforms:trigger>
+                                                                </xhtml:div>
+                                                            </xhtml:td>
+                                                        </xforms:group>
+                                                        <xforms:group ref=".[not(@status='active')]">
+                                                            <xhtml:td colspan="2">
+                                                                <xforms:group ref=".[string-length(@error)&gt;0]">
+                                                                    <xforms:output mediatype="image/*" value="'/img/exclamation.png'" style="float:left;">
+                                                                        <xforms:hint ref="$resources/error"/>
+                                                                    </xforms:output>
+                                                                    <xforms:output ref="replace(@error, '([\S\s])(\+\+\+)', '$1&lt;br/&gt;$2')" mediatype="text/html"/>
+                                                                    <xhtml:div style="color: #F08080;">
+                                                                        <xforms:output ref="@lastsurvivormessage"/>
+                                                                    </xhtml:div>
+                                                                </xforms:group>
+                                                            </xhtml:td>
+                                                        </xforms:group>
+                                                        <!-- delete -->
+                                                        <xhtml:td>
+                                                            <xforms:trigger appearance="compact" id="delete">
+                                                                <xforms:label class="control-label">
+                                                                    <xhtml:img src="/img/cross.png" width="16" alt="" />
+                                                                </xforms:label>
+                                                                <xforms:hint ref="$resources/delete"/>
+                                                                <xforms:action ev:event="DOMActivate">
+                                                                    <xforms:setvalue ref="instance('request-ref')" value="context()/@as"/>
+                                                                    <xforms:send submission="delete-compiled-development-runtime"/>
+                                                                </xforms:action>
+                                                            </xforms:trigger>
+                                                        </xhtml:td>
+                                                    </xhtml:tr>
+                                                    <xforms:action ev:event="xxforms-index-changed xxforms-nodeset-changed">
+                                                        <xforms:delete nodeset="instance('compile-request')/*"/>
+                                                        <xforms:setvalue ref="instance('compile-request')/@closed" value="context()/@closed = 'true'"/>
+                                                        <xforms:setvalue ref="instance('compile-request')/@explicitIncludes" value="context()/@explicitIncludes = 'true'"/>
+                                                        <xforms:setvalue ref="instance('compile-request')/@dieOnRecursion" value="context()/@dieOnRecursion = 'true'"/>
+                                                        <xforms:setvalue ref="instance('compile-request')/@forceRecompile" value="context()/@forceRecompile = 'true'"/>
+                                                        <xforms:action xxforms:iterate="context()/tokenize(@transactions, '\s')">
+                                                            <xxforms:variable name="trid" select="substring-before(., '--')"/>
+                                                            <xxforms:variable name="tred" select="substring-after(., '--')"/>
+                                                            <!--<xforms:message>Transaction id=<xforms:output ref="$trid"/> effectiveDate=<xforms:output ref="$tred"/></xforms:message>-->
+                                                            <xxforms:variable name="tr" select="instance('compiled-results')/transaction[@id = $trid][@effectiveDate = $tred][@ref]"/>
+                                                            <xxforms:variable name="trsc" select="$tr/@statusCode"/>
+                                                            <xxforms:variable name="trnm" select="$tr/(name[@language = $resources/xml:lang], name)[1]"/>
+                                                            <xforms:insert if="$tr" context="instance('compile-request')" origin="xxforms:element('transaction', (xxforms:attribute('ref', $trid), xxforms:attribute('flexibility', $tred), $trsc, xxforms:attribute('name', $trnm)))"/>
+                                                        </xforms:action>
+                                                    </xforms:action>
+                                                </xforms:repeat>
+                                            </xhtml:table>
+                                        </xhtml:div>
+                                    </fr:case>
+                                </fr:accordion>
+                            </xforms:group>
+                        </xhtml:td>
+                    </xhtml:tr>
+                </xhtml:table>
+            </fr:tab>
+            <fr:tab id="managementTab" bind="managementTabBind">
+                <fr:label ref="$resources/artefact-management"/>
+                <xhtml:table width="100%" class="detail spaced" style="margin-top:0.5em;">
+                    <xhtml:tr class="heading">
+                        <xhtml:td class="heading" colspan="2">
+                            <xhtml:div class="heading">
+                                <xforms:output ref="$resources/artefact-management"/>
+                                <!-- ... -->
+                            </xhtml:div>
+                            <xhtml:a href="{concat('/decor-development--',instance('document'),'?section=artefact-management')}" title="{$resources/direct-link-to-self}">
+                                <xhtml:img src="/img/forattach.png" alt="" class="self-link"/>
+                            </xhtml:a>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <!-- spacer -->
+                    <!--<xhtml:tr class="heading">
+                        <xhtml:td class="heading" colspan="2">
+                            <xhtml:div class="heading">
+                                <xforms:output ref="$resources/newdataset"/>
+                            </xhtml:div>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr>
+                        <xhtml:td width="100">
+                            <xhtml:div class="buttons" style="float:left;">
+                                <xforms:trigger id="datasetnew" appearance="compact">
+                                    <xforms:label>
+                                        <xhtml:img src="/img/plus32.png" alt=""/>
+                                    </xforms:label>
+                                    <xforms:hint ref="$resources/newdataset"/>
+                                </xforms:trigger>
+                            </xhtml:div>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xforms:output ref="$resources/notyetimplemented"/>
+                        </xhtml:td>
+                    </xhtml:tr>-->
+                    <!-- spacer -->
+                    <!--<xhtml:tr>
+                        <xhtml:td colspan="2">
+                            <xhtml:div style="height:7px;"/>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr class="heading">
+                        <xhtml:td class="heading" colspan="2">
+                            <xhtml:div class="heading">
+                                <xforms:output ref="$resources/copydataset"/>
+                            </xhtml:div>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr>
+                        <xhtml:td>
+                            <xhtml:div class="buttons" style="float:left;">
+                                <xforms:trigger id="datasetcopy" appearance="compact">
+                                    <xforms:label>
+                                        <xhtml:img src="/img/datasetcopy.png" alt=""/>
+                                    </xforms:label>
+                                    <xforms:hint ref="$resources/copydataset"/>
+                                </xforms:trigger>
+                            </xhtml:div>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xforms:output ref="$resources/notyetimplemented"/>
+                        </xhtml:td>
+                    </xhtml:tr>-->
+                    <!-- spacer -->
+                    <xhtml:tr>
+                        <xhtml:td colspan="2">
+                            <xhtml:div style="height:7px;"/>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr class="heading">
+                        <xhtml:td class="heading" colspan="2">
+                            <xhtml:div class="heading">
+                                <xforms:output ref="$resources/terminologyreport"/>
+                            </xhtml:div>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr>
+                        <xhtml:td width="100">
+                            <xhtml:div class="buttons" style="float:left;">
+                                <xforms:trigger id="terminologyReport" appearance="compact">
+                                    <xforms:label>
+                                        <xhtml:img src="/img/pill-cd.png" alt="" width="32" height="32"/>
+                                    </xforms:label>
+                                    <xforms:hint ref="$resources/terminologyreport"/>
+                                    <xforms:action ev:event="DOMActivate">
+                                        <xforms:setvalue ref="instance('artefact-management')/terminology-report/@lastrundate" value="current-dateTime()"/>
+                                        <xforms:load resource="{concat($decor-external-exist, '/services/TerminologyReport?prefix=', instance('document'))}" show="new"/>
+                                    </xforms:action>
+                                </xforms:trigger>
+                            </xhtml:div>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xforms:group ref="instance('artefact-management')/terminology-report/@lastrundate[string-length() gt 0]">
+                                <xhtml:img src="/img/tick.png" alt="ready"/>
+                                <xforms:output ref="concat(' ',$resources/as-of,' ')"/>
+                                <xforms:output ref="." xxforms:format="if (. castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(.),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (.)"/>
+                            </xforms:group>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <!-- spacer -->
+                    <xhtml:tr>
+                        <xhtml:td colspan="2">
+                            <xhtml:div style="height:7px;"/>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr class="heading">
+                        <xhtml:td class="heading" width="100" colspan="2">
+                            <xhtml:div class="heading">
+                                <xforms:output ref="$resources/adids2projectrules"/>
+                            </xhtml:div>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr>
+                        <xhtml:td>
+                            <xhtml:div class="buttons" style="float:left;">
+                                <xforms:trigger id="adids2projectrules" appearance="compact">
+                                    <xforms:label>
+                                        <xhtml:img src="/img/adids.png" alt="" />
+                                    </xforms:label>
+                                    <xforms:hint ref="$resources/adids2projectrules"/>
+                                    <xforms:action ev:event="DOMActivate">
+                                        <xforms:setvalue ref="instance('artefact-management')/adids2projectrules/@lastrundate" value="''"/>
+                                        <xforms:send submission="add-decor-template-element-ids-submission"/>
+                                    </xforms:action>
+                                </xforms:trigger>
+                            </xhtml:div>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xforms:group ref="instance('artefact-management')/adids2projectrules/@lastrundate[string-length() gt 0]">
+                                <xhtml:img src="/img/tick.png" alt="ready"/>
+                                <xforms:output ref="concat(' ',$resources/as-of,' ')"/>
+                                <xforms:output ref="." xxforms:format="if (. castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(.),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (.)"/>
+                            </xforms:group>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <!-- spacer -->
+                    <!--<xhtml:tr>
+                        <xhtml:td colspan="2">
+                            <xhtml:div style="height:7px;"/>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr class="heading">
+                        <xhtml:td class="heading" colspan="2">
+                            <xhtml:div class="heading">
+                                <xforms:output ref="$resources/propagatetobbr"/>
+                                <!-\- ... -\->
+                            </xhtml:div>
+                        </xhtml:td>
+                    </xhtml:tr>
+                    <xhtml:tr>
+                        <xhtml:td>
+                            <xhtml:div class="buttons" style="float:left;">
+                                <!-\- show copy dataset button -\->
+                                <xforms:trigger id="propagatetobbr" appearance="compact">
+                                    <xforms:label>
+                                        <xhtml:img src="/img/tobbr.png" alt=""/>
+                                    </xforms:label>
+                                    <xforms:hint ref="$resources/propagatetobbr"/>
+                                </xforms:trigger>
+                            </xhtml:div>
+                        </xhtml:td>
+                        <xhtml:td>
+                            <xforms:output ref="$resources/notyetimplemented"/>
+                        </xhtml:td>
+                    </xhtml:tr>-->
+                    <!-- spacer -->
+                    <!--<xhtml:tr>
+                        <xhtml:td colspan="2">
+                            <xhtml:div style="height:7px;"/>
+                        </xhtml:td>
+                    </xhtml:tr>-->
+                </xhtml:table>
+            </fr:tab>
+        </fr:tabview>
+        <xforms:group ref=".[not($admin)]">
+            <xhtml:img src="/img/exclamation.gif" alt="Error" />
+            <xforms:output ref="$resources/available-for-admins-only"/>
+        </xforms:group>
+    </xhtml:body>
+</xhtml:html>

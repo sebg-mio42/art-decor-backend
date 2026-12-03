@@ -1,0 +1,857 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+   <xs:annotation>
+      <xs:documentation>Schema for transaction: 2.16.840.1.113883.3.1937.99.62.3.4.2</xs:documentation>
+   </xs:annotation>
+   <xs:simpleType name="empty_string">
+      <xs:annotation>
+         <xs:documentation>Type for empty value-strings on non-mandatory concepts</xs:documentation>
+      </xs:annotation>
+      <xs:restriction base="xs:string">
+         <xs:maxLength value="0"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:element name="measurement_message" type="measurement_message_type"/>
+   <xs:complexType name="measurement_message_type">
+      <xs:sequence>
+         <xs:element name="measurement-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.1"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="measurement"
+                     type="measurement_type_2_16_840_1_113883_3_1937_99_62_3_2_1"
+                     minOccurs="0"
+                     maxOccurs="unbounded"/>
+         <xs:element name="person-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.6"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="person"
+                     type="person_type_2_16_840_1_113883_3_1937_99_62_3_2_6"
+                     minOccurs="1"
+                     maxOccurs="1"/>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="id" type="xs:string"/>
+      <xs:attribute name="app" type="xs:string"/>
+      <xs:attribute name="shortName" type="xs:string" use="optional"/>
+      <xs:attribute name="formName" type="xs:string" use="optional"/>
+      <xs:attribute name="transactionRef" type="xs:string"/>
+      <xs:attribute name="transactionEffectiveDate" type="xs:dateTime"/>
+      <xs:attribute name="versionDate" type="xs:string"/>
+      <xs:attribute name="language" type="xs:string"/>
+      <xs:attribute name="prefix" type="xs:string"/>
+      <xs:attribute name="adaVersion" type="xs:decimal"/>
+      <xs:attribute name="title" type="xs:string"/>
+      <xs:attribute name="desc" type="xs:string"/>
+      <xs:attribute name="rights" type="xs:string"/>
+      <xs:attribute name="owner" type="xs:string"/>
+   </xs:complexType>
+   <xs:complexType name="measurement_type_2_16_840_1_113883_3_1937_99_62_3_2_1">
+      <xs:annotation>
+         <xs:documentation>Type for concept group: Measurement</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="weight-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.3"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="weight"
+                     type="weight_type_2_16_840_1_113883_3_1937_99_62_3_2_3"
+                     minOccurs="1"
+                     maxOccurs="1"/>
+         <xs:element name="weight_gain-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.13"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="weight_gain"
+                     type="weight_gain_type_2_16_840_1_113883_3_1937_99_62_3_2_13"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+         <xs:element name="weight_gain_data-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.18"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="weight_gain_data"
+                     type="weight_gain_data_type_2_16_840_1_113883_3_1937_99_62_3_2_18"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+         <xs:element name="length-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.15"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="length"
+                     type="length_type_2_16_840_1_113883_3_1937_99_62_3_2_15"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+         <xs:element name="datetime-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.2"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="datetime"
+                     type="datetime_type_2_16_840_1_113883_3_1937_99_62_3_2_2"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+         <xs:element name="measured_by-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.5"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="measured_by"
+                     type="measured_by_type_2_16_840_1_113883_3_1937_99_62_3_2_5"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+         <xs:element name="comments-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.17"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="comments"
+                     type="comments_type_2_16_840_1_113883_3_1937_99_62_3_2_17"
+                     minOccurs="0"
+                     maxOccurs="unbounded"/>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.1"/>
+      <xs:attribute name="comment" type="xs:string" use="optional"/>
+   </xs:complexType>
+   <xs:complexType name="weight_gain_data_type_2_16_840_1_113883_3_1937_99_62_3_2_18">
+      <xs:annotation>
+         <xs:documentation>Type for concept group: Weight gain data</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="size_weight_gain-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.19"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="size_weight_gain"
+                     type="size_weight_gain_type_2_16_840_1_113883_3_1937_99_62_3_2_19"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+         <xs:element name="cause_weight_gain-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.20"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="cause_weight_gain"
+                     type="cause_weight_gain_type_2_16_840_1_113883_3_1937_99_62_3_2_20"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.18"/>
+      <xs:attribute name="comment" type="xs:string" use="optional"/>
+   </xs:complexType>
+   <xs:complexType name="person_type_2_16_840_1_113883_3_1937_99_62_3_2_6">
+      <xs:annotation>
+         <xs:documentation>Type for concept group: Person</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="name-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.4"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="name"
+                     type="name_type_2_16_840_1_113883_3_1937_99_62_3_2_4"
+                     minOccurs="1"
+                     maxOccurs="1"/>
+         <xs:element name="bsn-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.7"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="bsn"
+                     type="bsn_type_2_16_840_1_113883_3_1937_99_62_3_2_7"
+                     minOccurs="1"
+                     maxOccurs="1"/>
+         <xs:element name="date_of_birth-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.8"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="date_of_birth"
+                     type="date_of_birth_type_2_16_840_1_113883_3_1937_99_62_3_2_8"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+         <xs:element name="number_of_children-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.14"/>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="number_of_children"
+                     type="number_of_children_type_2_16_840_1_113883_3_1937_99_62_3_2_14"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.6"/>
+      <xs:attribute name="id" type="xs:ID"/>
+      <xs:attribute name="comment" type="xs:string" use="optional"/>
+   </xs:complexType>
+   <xs:annotation>
+      <xs:documentation>Type for concept item: Weight - 1..1 M</xs:documentation>
+   </xs:annotation>
+   <xs:complexType name="weight_type_2_16_840_1_113883_3_1937_99_62_3_2_3">
+      <xs:sequence>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.3"/>
+      <xs:attribute name="value" use="required">
+         <xs:simpleType>
+            <xs:union memberTypes="weight_1_datatype_2_16_840_1_113883_3_1937_99_62_3_2_3 "/>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="datatype" type="ComplexDatatypes" fixed="quantity"/>
+      <xs:attribute name="unit">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:enumeration value="kg"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+   </xs:complexType>
+   <xs:annotation>
+      <xs:documentation>simpleType for valueDomain: Weight: quantity</xs:documentation>
+   </xs:annotation>
+   <xs:simpleType name="weight_1_datatype_2_16_840_1_113883_3_1937_99_62_3_2_3">
+      <xs:restriction base="xs:decimal">
+         <xs:minInclusive value="25"/>
+         <xs:maxInclusive value="240"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:annotation>
+      <xs:documentation>Type for concept item: Weight gain - 0..1 </xs:documentation>
+   </xs:annotation>
+   <xs:complexType name="weight_gain_type_2_16_840_1_113883_3_1937_99_62_3_2_13">
+      <xs:sequence>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.13"/>
+      <xs:attribute name="value">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:annotation>
+                  <xs:documentation>non-mandatory boolean</xs:documentation>
+               </xs:annotation>
+               <xs:enumeration value="">
+                  <xs:annotation>
+                     <xs:documentation>Empty</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+               <xs:enumeration value="true">
+                  <xs:annotation>
+                     <xs:documentation>Yes</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+               <xs:enumeration value="false">
+                  <xs:annotation>
+                     <xs:documentation>No</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+               <xs:enumeration value="UNK">
+                  <xs:annotation>
+                     <xs:documentation>Unknown</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="datatype" type="ComplexDatatypes" fixed="boolean"/>
+      <xs:attribute name="nullFlavor" type="NullFlavorNoInformation"/>
+   </xs:complexType>
+   <xs:annotation>
+      <xs:documentation>Type for concept item: Size weight gain - 0..1 </xs:documentation>
+   </xs:annotation>
+   <xs:complexType name="size_weight_gain_type_2_16_840_1_113883_3_1937_99_62_3_2_19">
+      <xs:sequence>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.19"/>
+      <xs:attribute name="value">
+         <xs:simpleType>
+            <xs:union memberTypes="size_weight_gain_1_datatype_2_16_840_1_113883_3_1937_99_62_3_2_19 size_weight_gain_2_datatype_2_16_840_1_113883_3_1937_99_62_3_2_19 empty_string"/>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="datatype" type="ComplexDatatypes" fixed="quantity"/>
+      <xs:attribute name="unit">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:enumeration value="g"/>
+               <xs:enumeration value="kg"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="nullFlavor" type="NullFlavorNoInformation"/>
+   </xs:complexType>
+   <xs:annotation>
+      <xs:documentation>simpleType for valueDomain: Size weight gain: quantity</xs:documentation>
+   </xs:annotation>
+   <xs:simpleType name="size_weight_gain_1_datatype_2_16_840_1_113883_3_1937_99_62_3_2_19">
+      <xs:restriction base="xs:decimal"/>
+   </xs:simpleType>
+   <xs:annotation>
+      <xs:documentation>simpleType for valueDomain: Size weight gain: quantity</xs:documentation>
+   </xs:annotation>
+   <xs:simpleType name="size_weight_gain_2_datatype_2_16_840_1_113883_3_1937_99_62_3_2_19">
+      <xs:restriction base="xs:decimal"/>
+   </xs:simpleType>
+   <xs:annotation>
+      <xs:documentation>Type for concept item: Cause weight gain - 0..1 C</xs:documentation>
+   </xs:annotation>
+   <xs:complexType name="cause_weight_gain_type_2_16_840_1_113883_3_1937_99_62_3_2_20">
+      <xs:sequence>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.20"/>
+      <xs:attribute name="value" type="xs:string"/>
+      <xs:attribute name="datatype" type="ComplexDatatypes" fixed="string"/>
+      <xs:attribute name="nullFlavor" type="NullFlavorNoInformation"/>
+   </xs:complexType>
+   <xs:annotation>
+      <xs:documentation>Type for concept item: Length - 0..1 </xs:documentation>
+   </xs:annotation>
+   <xs:complexType name="length_type_2_16_840_1_113883_3_1937_99_62_3_2_15">
+      <xs:sequence>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.15"/>
+      <xs:attribute name="value">
+         <xs:simpleType>
+            <xs:union memberTypes="length_1_datatype_2_16_840_1_113883_3_1937_99_62_3_2_15 length_2_datatype_2_16_840_1_113883_3_1937_99_62_3_2_15 empty_string"/>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="datatype" type="ComplexDatatypes" fixed="quantity"/>
+      <xs:attribute name="unit">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:enumeration value="m"/>
+               <xs:enumeration value="cm"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="nullFlavor" type="NullFlavorNoInformation"/>
+   </xs:complexType>
+   <xs:annotation>
+      <xs:documentation>simpleType for valueDomain: Length: quantity</xs:documentation>
+   </xs:annotation>
+   <xs:simpleType name="length_1_datatype_2_16_840_1_113883_3_1937_99_62_3_2_15">
+      <xs:restriction base="xs:decimal">
+         <xs:minInclusive value="0"/>
+         <xs:maxInclusive value="3"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:annotation>
+      <xs:documentation>simpleType for valueDomain: Length: quantity</xs:documentation>
+   </xs:annotation>
+   <xs:simpleType name="length_2_datatype_2_16_840_1_113883_3_1937_99_62_3_2_15">
+      <xs:restriction base="xs:decimal">
+         <xs:minInclusive value="0"/>
+         <xs:maxInclusive value="300"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:annotation>
+      <xs:documentation>Type for concept item: Datetime - 0..1 </xs:documentation>
+   </xs:annotation>
+   <xs:complexType name="datetime_type_2_16_840_1_113883_3_1937_99_62_3_2_2">
+      <xs:sequence>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.2"/>
+      <xs:attribute name="value" type="xs:dateTime"/>
+      <xs:attribute name="datatype" type="ComplexDatatypes" fixed="datetime"/>
+      <xs:attribute name="nullFlavor" type="NullFlavorNoInformation"/>
+   </xs:complexType>
+   <xs:annotation>
+      <xs:documentation>Type for concept item: Measured by - 0..1 </xs:documentation>
+   </xs:annotation>
+   <xs:complexType name="measured_by_type_2_16_840_1_113883_3_1937_99_62_3_2_5">
+      <xs:sequence>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.5"/>
+      <xs:attribute name="value">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:annotation>
+                  <xs:documentation>valueSet/conceptList/concept</xs:documentation>
+               </xs:annotation>
+               <xs:enumeration value="">
+                  <xs:annotation>
+                     <xs:documentation>Empty</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+               <xs:enumeration value="1">
+                  <xs:annotation>
+                     <xs:documentation>Patiënt</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+               <xs:enumeration value="2">
+                  <xs:annotation>
+                     <xs:documentation>Zorgaanbieder</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+               <xs:enumeration value="3">
+                  <xs:annotation>
+                     <xs:documentation>Thuiszorg</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+               <xs:enumeration value="4">
+                  <xs:annotation>
+                     <xs:documentation>Zorgverlener</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+               <xs:enumeration value="5">
+                  <xs:annotation>
+                     <xs:documentation>Huisarts</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+               <xs:enumeration value="6">
+                  <xs:annotation>
+                     <xs:documentation>Mantelzorg</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+               <xs:enumeration value="7">
+                  <xs:annotation>
+                     <xs:documentation>Anders</xs:documentation>
+                  </xs:annotation>
+               </xs:enumeration>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="datatype" type="ComplexDatatypes" fixed="code"/>
+      <xs:attribute name="code" type="cs"/>
+      <xs:attribute name="codeSystem" type="uid"/>
+      <xs:attribute name="codeSystemName" type="xs:string"/>
+      <xs:attribute name="codeSystemVersion" type="xs:string"/>
+      <xs:attribute name="displayName" type="xs:string"/>
+      <xs:attribute name="preferred" type="BooleanOrEmpty"/>
+      <xs:attribute name="originalText" type="xs:string"/>
+   </xs:complexType>
+   <xs:annotation>
+      <xs:documentation>Type for concept item: Comments - 0..* </xs:documentation>
+   </xs:annotation>
+   <xs:complexType name="comments_type_2_16_840_1_113883_3_1937_99_62_3_2_17">
+      <xs:sequence>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.17"/>
+      <xs:attribute name="value" type="xs:string"/>
+      <xs:attribute name="datatype" type="ComplexDatatypes" fixed="text"/>
+      <xs:attribute name="nullFlavor" type="NullFlavorNoInformation"/>
+   </xs:complexType>
+   <xs:annotation>
+      <xs:documentation>Type for concept item: Name - 1..1 M</xs:documentation>
+   </xs:annotation>
+   <xs:complexType name="name_type_2_16_840_1_113883_3_1937_99_62_3_2_4">
+      <xs:sequence>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.4"/>
+      <xs:attribute name="value" use="required">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:annotation>
+                  <xs:documentation>@conformance='M'</xs:documentation>
+               </xs:annotation>
+               <xs:minLength value="1"/>
+               <xs:pattern value=".*[^\s].*"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="datatype" type="ComplexDatatypes" default="complex"/>
+      <xs:attribute name="root" type="uid"/>
+      <xs:attribute name="unit" type="cs"/>
+      <xs:attribute name="code" type="cs"/>
+      <xs:attribute name="codeSystem" type="uid"/>
+      <xs:attribute name="codeSystemName" type="xs:string"/>
+      <xs:attribute name="codeSystemVersion" type="xs:string"/>
+      <xs:attribute name="displayName" type="xs:string"/>
+      <xs:attribute name="ordinal" type="xs:decimal"/>
+      <xs:attribute name="preferred" type="BooleanOrEmpty"/>
+      <xs:attribute name="originalText" type="xs:string"/>
+   </xs:complexType>
+   <xs:annotation>
+      <xs:documentation>Type for concept item: BSN - 1..1 M</xs:documentation>
+   </xs:annotation>
+   <xs:complexType name="bsn_type_2_16_840_1_113883_3_1937_99_62_3_2_7">
+      <xs:sequence>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.7"/>
+      <xs:attribute name="value" use="required">
+         <xs:simpleType>
+            <xs:restriction base="xs:string">
+               <xs:annotation>
+                  <xs:documentation>@conformance='M'</xs:documentation>
+               </xs:annotation>
+               <xs:minLength value="1"/>
+               <xs:pattern value=".*[^\s].*"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="datatype" type="ComplexDatatypes" fixed="identifier"/>
+      <xs:attribute name="root" type="uid" default="2.16.840.1.113883.4.1"/>
+   </xs:complexType>
+   <xs:annotation>
+      <xs:documentation>Type for concept item: Date of birth - 0..1 </xs:documentation>
+   </xs:annotation>
+   <xs:complexType name="date_of_birth_type_2_16_840_1_113883_3_1937_99_62_3_2_8">
+      <xs:sequence>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.8"/>
+      <xs:attribute name="value" type="xs:date"/>
+      <xs:attribute name="datatype" type="ComplexDatatypes" fixed="date"/>
+      <xs:attribute name="nullFlavor" type="NullFlavorNoInformation"/>
+   </xs:complexType>
+   <xs:annotation>
+      <xs:documentation>Type for concept item: Number of children - 0..1 </xs:documentation>
+   </xs:annotation>
+   <xs:complexType name="number_of_children_type_2_16_840_1_113883_3_1937_99_62_3_2_14">
+      <xs:sequence>
+         <xs:element name="adaextension-start" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+               <xs:attribute name="hidden" fixed="true"/>
+            </xs:complexType>
+         </xs:element>
+         <xs:element name="adaextension"
+                     type="adaextension_type"
+                     minOccurs="0"
+                     maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="conceptId" fixed="2.16.840.1.113883.3.1937.99.62.3.2.14"/>
+      <xs:attribute name="value" type="xs:nonNegativeInteger"/>
+      <xs:attribute name="datatype" type="ComplexDatatypes" fixed="count"/>
+      <xs:attribute name="nullFlavor" type="NullFlavorNoInformation"/>
+   </xs:complexType>
+   <xs:complexType name="adaextension_type">
+      <xs:sequence>
+         <xs:any processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:anyAttribute processContents="skip"/>
+   </xs:complexType>
+   <xs:simpleType name="NullFlavorNoInformation">
+      <xs:restriction base="xs:string">
+         <xs:enumeration value=""/>
+         <xs:enumeration value="NI"/>
+         <xs:enumeration value="UNK"/>
+         <xs:enumeration value="OTH"/>
+         <xs:enumeration value="MSK"/>
+         <xs:enumeration value="UNC"/>
+         <xs:enumeration value="NA"/>
+         <xs:enumeration value="NAV"/>
+         <xs:enumeration value="ASKU"/>
+         <xs:enumeration value="NASK"/>
+         <xs:enumeration value="INV"/>
+         <xs:enumeration value="DER"/>
+         <xs:enumeration value="NINF"/>
+         <xs:enumeration value="PINF"/>
+         <xs:enumeration value="QS"/>
+         <xs:enumeration value="TRC"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="ComplexDatatypes">
+      <xs:restriction base="xs:string">
+         <xs:enumeration value="string"/>
+         <xs:enumeration value="code"/>
+         <xs:enumeration value="identifier"/>
+         <xs:enumeration value="date"/>
+         <xs:enumeration value="datetime"/>
+         <xs:enumeration value="time"/>
+         <xs:enumeration value="quantity"/>
+         <xs:enumeration value="duration"/>
+         <xs:enumeration value="boolean"/>
+         <xs:enumeration value="count"/>
+         <xs:enumeration value="ordinal"/>
+         <xs:enumeration value="text"/>
+         <xs:enumeration value="decimal"/>
+         <xs:enumeration value="blob"/>
+         <xs:enumeration value="complex"/>
+         <xs:enumeration value="reference"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="VariableDate">
+      <xs:union memberTypes="xs:date RelativeDate"/>
+   </xs:simpleType>
+   <xs:simpleType name="VariableDateTime">
+      <xs:union memberTypes="xs:dateTime xs:date RelativeDateTime RelativeDate"/>
+   </xs:simpleType>
+   <xs:simpleType name="VariableVagueDate">
+      <xs:union memberTypes="xs:date RelativeDate DateYearOptionalMonthNoDays"/>
+   </xs:simpleType>
+   <xs:simpleType name="VariableVagueDateTime">
+      <xs:union memberTypes="xs:dateTime xs:date RelativeDateTime DateYearOptionalMonthNoDays DateTimeOptionalMinutesSeconds"/>
+   </xs:simpleType>
+   <xs:simpleType name="VagueDate">
+      <xs:union memberTypes="xs:date DateYearOptionalMonthNoDays"/>
+   </xs:simpleType>
+   <xs:simpleType name="VagueDateTime">
+      <xs:union memberTypes="xs:dateTime xs:date DateYearOptionalMonthNoDays DateTimeOptionalMinutesSeconds"/>
+   </xs:simpleType>
+   <xs:simpleType name="RelativeDate">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="(T|DOB)([+\-](\d+(\.\d+)?[YMD]){1,3})?"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="RelativeDateTime">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="(T|DOB)([+\-](\d+(\.\d+)?[YMD]){1,3})?(\{([01]\d|2[0-3]):(0\d|[1-5]\d)(:(0\d|[1-5]\d))?\})?"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="DateYear">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="\d{4}"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="DateYearMonth">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="\d{4}-(0[1-9]|1[012])"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="DateYearOptionalMonthNoDays">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="\d{4}(-(0[1-9]|1[012]))?"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="DateTimeOptionalMinutesSeconds">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="\d{4}-(0[1-9]|1[012])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3])(:(0\d|[1-5]\d)(:(0\d|[1-5]\d))?)?"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="VariableVagueTime">
+      <xs:union memberTypes="xs:time RelativeTime TimeHourOptionalMinutesSeconds"/>
+   </xs:simpleType>
+   <xs:simpleType name="VariableTime">
+      <xs:union memberTypes="xs:time RelativeTime"/>
+   </xs:simpleType>
+   <xs:simpleType name="VagueTime">
+      <xs:union memberTypes="xs:time TimeHourOptionalMinutesSeconds"/>
+   </xs:simpleType>
+   <xs:simpleType name="RelativeTime">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="(T|DOB)(([+\-]\d+(\.\d+)?[HMS])?(\{:(0\d|[1-5]\d)(:(0\d|[1-5]\d))?\})?)?"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="TimeHourOptionalMinutesSeconds">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="([01]\d|2[0-3])(:(0\d|[1-5]\d)(:(0\d|[1-5]\d))?)?"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="TimeHour">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="[01]\d|2[0-3]"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="TimeHourMinute">
+      <xs:restriction base="xs:string">
+         <xs:pattern value="([01]\d|2[0-3]):(0\d|[1-5]\d)"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="BooleanOrEmpty">
+      <xs:restriction base="xs:string">
+         <xs:enumeration value=""/>
+         <xs:enumeration value="true"/>
+         <xs:enumeration value="true"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="cs">
+      <xs:annotation>
+         <xs:documentation>
+                            Coded data in its simplest form, consists of a code.
+                            The code system and code system version is fixed by
+                            the context in which the  value occurs.  is used
+                            for coded attributes that have a single HL7-defined
+                            value set.
+                        </xs:documentation>
+      </xs:annotation>
+      <xs:restriction base="xs:token">
+         <xs:pattern value="[^\s]+"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="uid">
+      <xs:annotation>
+         <xs:documentation>
+                            A unique identifier string is a character string which
+                            identifies an object in a globally unique and timeless
+                            manner. The allowable formats and values and procedures
+                            of this data type are strictly controlled by HL7. At this
+                            time, user-assigned identifiers may be certain character
+                            representations of ISO Object Identifiers ()
+                            and DCE
+                            Universally Unique Identifiers ().
+                            HL7 also reserves
+                            the right to assign other forms of UIDs (,
+                            such as mnemonic
+                            identifiers for code systems.
+                        </xs:documentation>
+      </xs:annotation>
+      <xs:union memberTypes="oid"/>
+   </xs:simpleType>
+   <xs:simpleType name="oid">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:restriction base="xs:string">
+         <xs:pattern value="[0-2](\.(0|[1-9][0-9]*))*"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="uuid">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:restriction base="xs:string">
+         <xs:pattern value="[0-9a-zA-Z]8-[0-9a-zA-Z]4-[0-9a-zA-Z]4-[0-9a-zA-Z]4-[0-9a-zA-Z]12"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="ruid">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:restriction base="xs:string">
+         <xs:pattern value="[A-Za-z][A-Za-z0-9\-]*"/>
+      </xs:restriction>
+   </xs:simpleType>
+</xs:schema>

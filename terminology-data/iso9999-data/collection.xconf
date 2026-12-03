@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<collection xmlns="http://exist-db.org/collection-config/1.0">
+    <index xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mods="http://www.loc.gov/mods/v3">
+        <fulltext default="none" attributes="false"/>
+        <lucene>
+            <analyzer class="org.apache.lucene.analysis.standard.StandardAnalyzer">
+                <param name="stopwords" type="org.apache.lucene.analysis.util.CharArraySet"/>
+            </analyzer>
+            <text qname="title"/>
+            <text qname="desc"/>
+        </lucene>
+        <!-- eXist-db 2.2 -->
+        <range>
+            <create qname="@code" type="xs:string"/>
+            <create qname="@termRef" type="xs:string"/>
+        </range>
+        <!-- eXist-db 2.1 -->
+        <create qname="@code" type="xs:string"/>
+        <create qname="@termRef" type="xs:string"/>
+    </index>
+</collection>

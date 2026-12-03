@@ -1,0 +1,20 @@
+<project default="xar" name="terminology-orpha-data">
+    <property name="project.title" value="Terminology Data - ORPHA"/>
+    <property name="project.version" value="1.1"/>
+    <property name="project.abbrev" value="orpha-data"/>
+    <property name="project.app" value="terminology-orpha-data"/>
+    <property name="project.uri" value="http://art-decor.org/ns/terminology-data/orpha-data"/>
+    <property name="build.dir" value="build"/>
+    <target name="xar">
+        <mkdir dir="${build.dir}"/>
+        <copy file="expath-pkg.xml.tmpl" tofile="expath-pkg.xml" filtering="true" overwrite="true">
+            <filterset>
+                <filter token="project.title" value="${project.title}"/>
+                <filter token="project.version" value="${project.version}"/>
+                <filter token="project.abbrev" value="${project.abbrev}"/>
+                <filter token="project.uri" value="${project.uri}"/>
+            </filterset>
+        </copy>
+        <zip basedir="." destfile="${build.dir}/${project.app}-${project.version}.xar" excludes="${build.dir}/* expath-pkg.xml.tmpl"/>
+    </target>
+</project>

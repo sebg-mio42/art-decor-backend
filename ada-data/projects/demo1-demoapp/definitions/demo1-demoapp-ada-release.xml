@@ -1,0 +1,274 @@
+<!--ADA release generator version 1, 2026-06-19T14:02:18.481025+02:00-->
+<ada adaVersion="1" release="2026-06-19T14:02:18.481025+02:00" app="demo1-demoapp">
+    <project prefix="demo1-" language="en-US" versionDate="">
+        <release baseUri="https://art-decor.org/decor/services/RetrieveTransaction"/>
+    </project>
+    <applications>
+        <application version="1">
+            <views>
+                <view id="1" type="index" target="xforms">
+                    <indexOf ref="2" shortName="measurement_form"/>
+                    <name>Measurement Index</name>
+                    <implementation shortName="measurement_index"/>
+                </view>
+                <view id="2" type="crud" target="xforms" transactionId="2.16.840.1.113883.3.1937.99.62.3.4.2" transactionEffectiveDate="2012-09-05T16:59:35">
+                    <name>Measurement Form</name>
+                    <implementation shortName="measurement_form"/>
+                    <dataset id="2.16.840.1.113883.3.1937.99.62.3.1.1" effectiveDate="2012-05-30T11:32:36" statusCode="draft" prefix="demo1-" transactionId="2.16.840.1.113883.3.1937.99.62.3.4.2" transactionEffectiveDate="2012-09-05T16:59:35" transactionStatusCode="draft" transactionType="initial" transactionIddisplay="demo1-transactions-2" templateId="2.16.840.1.113883.3.1937.99.62.3.10.16" templateEffectiveDate="dynamic" defaultLanguage="en-US" shortName="measurement_message" iddisplay="demo1-1" url="http://decor.nictiz.nl/decor/services/" ident="demo1-">
+                        <concept id="2.16.840.1.113883.3.1937.99.62.3.2.1" statusCode="draft" effectiveDate="2012-05-30T11:32:36" lastModifiedDate="2023-05-09T22:12:47" type="group" minimumMultiplicity="0" maximumMultiplicity="*" isMandatory="false" iddisplay="demo1-dataelement-1" shortName="measurement" widget="collapse" initial="open">
+                            <implementation shortName="measurement" markdown="Metingen die op locatie bij de patiënt, veelal door de patiënt zelf, worden uitgevoerd."/>
+                            <name language="en-US">Measurement</name>
+                            <desc language="en-US">Measurement of body weight on a specific date</desc>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.3" statusCode="draft" effectiveDate="2011-01-28T00:00:00" type="item" minimumMultiplicity="1" maximumMultiplicity="1" conformance="M" isMandatory="true" iddisplay="demo1-dataelement-3" shortName="weight" widget="radio">
+                                <implementation shortName="weight" markdown="Lichaamsgewicht"/>
+                                <name language="en-US">Weight</name>
+                                <desc language="en-US">Weight measurement</desc>
+                                <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.3" code="27113001" codeSystem="2.16.840.1.113883.6.96" displayName="Body weight" codeSystemName="SNOMED Clinical Terms">
+                                    <designation language="en-US" displayName="Body weight (observable entity)" type="fsn"/>
+                                </terminologyAssociation>
+                                <valueDomain type="quantity">
+                                    <property unit="kg" minInclude="25" maxInclude="240"/>
+                                    <example type="valid">25kg</example>
+                                </valueDomain>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.13" statusCode="draft" effectiveDate="2011-01-28T00:00:00" type="item" minimumMultiplicity="0" maximumMultiplicity="1" isMandatory="false" iddisplay="demo1-dataelement-13" shortName="weight_gain">
+                                <implementation shortName="weight_gain" markdown="Is er sprake van gewichtstoename?"/>
+                                <name language="en-US">Weight gain</name>
+                                <desc language="en-US">Is there a weight gain?</desc>
+                                <valueDomain type="boolean">
+                                    <example type="neutral">true</example>
+                                </valueDomain>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.18" statusCode="draft" effectiveDate="2011-01-28T00:00:00" type="group" minimumMultiplicity="0" maximumMultiplicity="1" conformance="C" isMandatory="false" iddisplay="demo1-dataelement-18" shortName="weight_gain_data" notPresentWhen="../weight_gain/@value='false'">
+                                <implementation shortName="weight_gain_data" markdown="Gegevens gewichtstoename"/>
+                                <context language="en-US">Extra context information</context>
+                                <condition minimumMultiplicity="1" maximumMultiplicity="1" conformance="M" isMandatory="true">
+                                    <desc language="en-US">If there is weight gain</desc>
+                                    <desc language="nl-NL">Bij gewichtstoename</desc>
+                                </condition>
+                                <condition minimumMultiplicity="0" maximumMultiplicity="0" conformance="NP" isMandatory="false">
+                                    <desc language="en-US">Otherwise</desc>
+                                    <desc language="nl-NL">Anders</desc>
+                                </condition>
+                                <name language="en-US">Weight gain data</name>
+                                <desc language="en-US">Weight gain data</desc>
+                                <concept id="2.16.840.1.113883.3.1937.99.62.3.2.19" statusCode="draft" effectiveDate="2011-01-28T00:00:00" type="item" minimumMultiplicity="0" maximumMultiplicity="1" isMandatory="false" iddisplay="demo1-dataelement-19" shortName="size_weight_gain">
+                                    <implementation shortName="size_weight_gain" markdown="-"/>
+                                    <name language="en-US">Size weight gain</name>
+                                    <desc language="en-US">-</desc>
+                                    <valueDomain type="quantity">
+                                        <property unit="g"/>
+                                        <property unit="kg"/>
+                                    </valueDomain>
+                                </concept>
+                                <concept id="2.16.840.1.113883.3.1937.99.62.3.2.20" statusCode="draft" effectiveDate="2011-01-28T00:00:00" type="item" minimumMultiplicity="0" maximumMultiplicity="1" conformance="C" isMandatory="false" enableBehavior="any" iddisplay="demo1-dataelement-20" shortName="cause_weight_gain">
+                                    <implementation shortName="cause_weight_gain" markdown="-"/>
+                                    <context language="en-US">If weight gain is more than 3 kg or less than/equal 3 kg please state the reason</context>
+                                    <condition minimumMultiplicity="0" maximumMultiplicity="1" isMandatory="false">
+                                        <desc language="en-US" lastTranslated="2023-03-22T16:10:20">Weight gain &gt; 3 kg</desc>
+                                    </condition>
+                                    <condition minimumMultiplicity="0" maximumMultiplicity="1" isMandatory="false">
+                                        <desc language="en-US" lastTranslated="2023-03-22T16:10:20">Weight gain &lt;= 3 kg</desc>
+                                    </condition>
+                                    <condition minimumMultiplicity="0" maximumMultiplicity="0" conformance="NP" isMandatory="false">
+                                        <desc language="en-US" lastTranslated="2023-05-19T11:42:29">Otherwise</desc>
+                                    </condition>
+                                    <enableWhen question="2.16.840.1.113883.3.1937.99.62.3.2.19" operator="&gt;">
+                                        <answerQuantity unit="kg" value="3.0"/>
+                                    </enableWhen>
+                                    <enableWhen question="2.16.840.1.113883.3.1937.99.62.3.2.19" operator="&lt;=">
+                                        <answerQuantity unit="kg" value="3.0"/>
+                                    </enableWhen>
+                                    <name language="en-US">Cause weight gain</name>
+                                    <desc language="en-US">-</desc>
+                                    <valueDomain type="string"/>
+                                </concept>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.15" statusCode="draft" effectiveDate="2011-01-28T00:00:00" type="item" minimumMultiplicity="0" maximumMultiplicity="1" isMandatory="false" iddisplay="demo1-dataelement-15" shortName="length">
+                                <implementation shortName="length" markdown="Lichaamslengte"/>
+                                <name language="en-US">Length</name>
+                                <desc language="en-US">Body length</desc>
+                                <valueDomain type="quantity">
+                                    <property unit="m" minInclude="0" maxInclude="3" fractionDigits="2"/>
+                                    <property unit="cm" minInclude="0" maxInclude="300" fractionDigits="0!"/>
+                                </valueDomain>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.2" statusCode="draft" effectiveDate="2011-01-28T00:00:00" type="item" minimumMultiplicity="0" maximumMultiplicity="1" isMandatory="false" iddisplay="demo1-dataelement-2" shortName="datetime">
+                                <implementation shortName="datetime" markdown="Date of the measurement"/>
+                                <name language="en-US">Datetime</name>
+                                <desc language="en-US">Date of the measurement</desc>
+                                <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.2" code="DM" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.2" displayName="Datum meting" codeSystemName="cs-measured-by">
+                                    <designation language="en-US" displayName="Date measurement" type="preferred"/>
+                                </terminologyAssociation>
+                                <valueDomain type="datetime"/>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5" statusCode="draft" effectiveDate="2011-01-28T00:00:00" type="item" minimumMultiplicity="0" maximumMultiplicity="1" isMandatory="false" iddisplay="demo1-dataelement-5" shortName="measured_by" widget="radio" notPresentWhen="string-length(../lengte/@value)&gt;0" default="4">
+                                <implementation shortName="measured_by" markdown="Persoon die de meting verricht heeft"/>
+                                <context language="en-US">Code here is MD2 instead of MD</context>
+                                <name language="en-US">Measured by</name>
+                                <desc language="en-US">Person who performed the measurement</desc>
+                                <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5" code="MD2" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.2" displayName="Meting door2" codeSystemName="cs-measured-by" transactionId="2.16.840.1.113883.3.1937.99.62.3.4.2" transactionEffectiveDate="2012-09-05T16:59:35" transactionStatusCode="draft">
+                                    <designation language="en-US" displayName="Measured by 2" type="preferred"/>
+                                </terminologyAssociation>
+                                <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.0" valueSet="2.16.840.1.113883.3.1937.99.62.3.11.5" flexibility="dynamic" valueSetName="vs-measured-by" valueSetStatusCode="draft" valueSetEffectiveDate="2012-07-25T15:22:56"/>
+                                <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.1" code="P" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Patiënt" codeSystemName="cs-measured-by">
+                                    <designation language="en-US" displayName="Patient" type="preferred"/>
+                                </terminologyAssociation>
+                                <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.2" code="ZA" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Zorgaanbieder" codeSystemName="cs-measured-by">
+                                    <designation language="en-US" displayName="Care Provider" type="preferred"/>
+                                </terminologyAssociation>
+                                <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.3" code="T" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Thuiszorg" codeSystemName="cs-measured-by">
+                                    <designation language="en-US" displayName="Homecare" type="preferred"/>
+                                </terminologyAssociation>
+                                <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.4" code="ZV" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Zorgverlener" codeSystemName="cs-measured-by">
+                                    <designation language="en-US" displayName="Physician" type="preferred"/>
+                                </terminologyAssociation>
+                                <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.5" code="H" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Huisarts" codeSystemName="cs-measured-by">
+                                    <designation language="en-US" displayName="General Practitioner" type="preferred"/>
+                                </terminologyAssociation>
+                                <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.6" code="M" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Mantelzorg" codeSystemName="cs-measured-by">
+                                    <designation language="en-US" displayName="Family care" type="preferred"/>
+                                </terminologyAssociation>
+                                <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.7" code="OTH" codeSystem="2.16.840.1.113883.5.1008" displayName="Anders" codeSystemName="Null Flavor">
+                                    <designation language="en-US" displayName="other" type="preferred"/>
+                                </terminologyAssociation>
+                                <community name="ada">
+                                    <data type="widget">collapse</data>
+                                    <data type="notPresentWhen">string-length(../lengte/@value)&gt;0</data>
+                                </community>
+                                <valueDomain type="code">
+                                    <conceptList id="2.16.840.1.113883.3.1937.99.62.3.2.5.0">
+                                        <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5.1" level="0" type="L">
+                                            <name language="en-US">Patient</name>
+                                        </concept>
+                                        <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5.2" level="0" type="A">
+                                            <name language="en-US">Care Provider</name>
+                                        </concept>
+                                        <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5.3" level="1" type="L">
+                                            <name language="en-US">Home care provider</name>
+                                        </concept>
+                                        <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5.4" level="0" type="A">
+                                            <name language="en-US">Physician</name>
+                                        </concept>
+                                        <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5.5" level="1" type="L">
+                                            <name language="en-US">General Practitioner</name>
+                                            <synonym language="en-US">Family Doctor</synonym>
+                                        </concept>
+                                        <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5.6" level="0" type="S">
+                                            <name language="en-US">Personal network</name>
+                                            <desc language="en-US">This could be anyone e.g. <ul>
+                                                    <li>a family member</li>
+                                                    <li>a neighbour</li>
+                                                    <li>a friend</li>
+                                                    <li>religious affiliation</li>
+                                                </ul> etc.</desc>
+                                        </concept>
+                                        <concept id="2.16.840.1.113883.3.1937.99.62.3.2.5.7" level="1" type="D" exception="true">
+                                            <name language="en-US">Other</name>
+                                        </concept>
+                                    </conceptList>
+                                    <example type="neutral">GP</example>
+                                </valueDomain>
+                                <valueSet id="2.16.840.1.113883.3.1937.99.62.3.11.5" effectiveDate="2012-07-25T15:22:56" name="vs-measured-by" displayName="vs-measured-by" statusCode="draft">
+                                    <terminologyAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.5.0" valueSet="2.16.840.1.113883.3.1937.99.62.3.11.5" flexibility="dynamic" valueSetName="vs-measured-by" valueSetStatusCode="draft" valueSetEffectiveDate="2012-07-25T15:22:56"/>
+                                    <sourceCodeSystem id="2.16.840.1.113883.3.1937.99.62.3.5.1" identifierName="cs-measured-by" canonicalUri="urn:oid:2.16.840.1.113883.3.1937.99.62.3.5.1" canonicalUriDSTU2="urn:oid:2.16.840.1.113883.3.1937.99.62.3.5.1" canonicalUriSTU3="urn:oid:2.16.840.1.113883.3.1937.99.62.3.5.1" canonicalUriR4="urn:oid:2.16.840.1.113883.3.1937.99.62.3.5.1" canonicalUriR4B="urn:oid:2.16.840.1.113883.3.1937.99.62.3.5.1" canonicalUriR5="urn:oid:2.16.840.1.113883.3.1937.99.62.3.5.1" context="projects/demo1-/cs-measured-by-2.16.840.1.113883.3.1937.99.62.3.5.1"/>
+                                    <sourceCodeSystem id="2.16.840.1.113883.5.1008" identifierName="Null Flavor" canonicalUri="http://terminology.hl7.org/CodeSystem/v3-NullFlavor" canonicalUriDSTU2="http://hl7.org/fhir/v3/NullFlavor" canonicalUriSTU3="http://hl7.org/fhir/v3/NullFlavor" canonicalUriR4="http://terminology.hl7.org/CodeSystem/v3-NullFlavor" canonicalUriR4B="http://terminology.hl7.org/CodeSystem/v3-NullFlavor" canonicalUriR5="http://terminology.hl7.org/CodeSystem/v3-NullFlavor" hl7v2table0396="NULLFL" context="external/hl7intl/v3/v3-NullFlavor"/>
+                                    <publishingAuthority name="The ART-DECOR Expert Group" inherited="project">
+                                        <addrLine>The ART-DECOR Expert Group</addrLine>
+                                        <addrLine type="email">info@art-decor.org</addrLine>
+                                        <addrLine type="email">contact@art-decor.org</addrLine>
+                                        <addrLine type="uri">https://art-decor.org</addrLine>
+                                        <addrLine type="linkedin">https://www.linkedin.com/company/art-decor-org</addrLine>
+                                        <addrLine type="twitter">https://twitter.com/artdecortool</addrLine>
+                                    </publishingAuthority>
+                                    <conceptList id="2.16.840.1.113883.3.1937.99.62.3.2.5.0">
+                                        <concept localId="1" code="P" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Patiënt" level="0" type="L">
+                                            <name language="en-US">Patient</name>
+                                            <designation displayName="Patient" language="en-US" type="preferred"/>
+                                        </concept>
+                                        <concept localId="2" code="ZA" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Zorgaanbieder" level="0" type="A">
+                                            <name language="en-US">Care Provider</name>
+                                            <designation displayName="Care Provider" language="en-US" type="preferred"/>
+                                        </concept>
+                                        <concept localId="3" code="T" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Thuiszorg" level="1" type="L">
+                                            <name language="en-US">Home care provider</name>
+                                            <designation displayName="Homecare" language="en-US" type="preferred"/>
+                                        </concept>
+                                        <concept localId="4" code="ZV" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Zorgverlener" level="0" type="A">
+                                            <name language="en-US">Physician</name>
+                                            <designation displayName="Physician" language="en-US" type="preferred"/>
+                                        </concept>
+                                        <concept localId="5" code="H" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Huisarts" level="1" type="L">
+                                            <name language="en-US">General Practitioner</name>
+                                            <designation language="en-US" type="synonym" displayName="Family Doctor"/>
+                                            <designation displayName="General Practitioner" language="en-US" type="preferred"/>
+                                        </concept>
+                                        <concept localId="6" code="M" codeSystem="2.16.840.1.113883.3.1937.99.62.3.5.1" displayName="Mantelzorg" level="0" type="S">
+                                            <name language="en-US">Personal network</name>
+                                            <designation displayName="Family care" language="en-US" type="preferred"/>
+                                        </concept>
+                                        <exception localId="7" code="OTH" codeSystem="2.16.840.1.113883.5.1008" displayName="Anders" level="0" type="D">
+                                            <name language="en-US">Other</name>
+                                            <designation displayName="Other" language="en-US" type="preferred"/>
+                                        </exception>
+                                    </conceptList>
+                                </valueSet>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.17" statusCode="draft" effectiveDate="2012-09-09T16:06:28" type="item" minimumMultiplicity="0" maximumMultiplicity="*" isMandatory="false" iddisplay="demo1-dataelement-17" shortName="comments">
+                                <implementation shortName="comments" markdown="-"/>
+                                <name language="en-US">Comments</name>
+                                <desc language="en-US">-</desc>
+                                <valueDomain type="text">
+                                    <example type="neutral">Basic remarks</example>
+                                </valueDomain>
+                            </concept>
+                        </concept>
+                        <concept id="2.16.840.1.113883.3.1937.99.62.3.2.6" statusCode="draft" effectiveDate="2012-05-30T14:18:23" type="group" minimumMultiplicity="1" maximumMultiplicity="1" conformance="M" isMandatory="true" iddisplay="demo1-dataelement-6" shortName="person" adaId="true" widget="collapse" initial="open">
+                            <implementation shortName="person" markdown="Person"/>
+                            <name language="en-US">Person</name>
+                            <desc language="en-US">Person</desc>
+                            <community name="ada">
+                                <data type="adaId">true</data>
+                            </community>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.4" statusCode="draft" effectiveDate="2012-05-30T14:18:23" type="item" minimumMultiplicity="1" maximumMultiplicity="1" conformance="M" isMandatory="true" iddisplay="demo1-dataelement-4" shortName="name" default="Marc">
+                                <implementation shortName="name" markdown="Name of the person"/>
+                                <name language="en-US">Name</name>
+                                <desc language="en-US">Name of the person</desc>
+                                <valueDomain type="complex"/>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.7" statusCode="draft" effectiveDate="2012-05-30T14:18:23" type="item" minimumMultiplicity="1" maximumMultiplicity="1" conformance="M" isMandatory="true" iddisplay="demo1-dataelement-7" shortName="bsn">
+                                <implementation shortName="bsn" markdown="Dutch Social Security Number"/>
+                                <context language="en-US">Identification system here is 2.16.840.1.113883.4.1 (US SSN) instead of 2.16.840.1.113883.2.4.6.3 (BSN)</context>
+                                <name language="en-US">BSN</name>
+                                <desc language="en-US">Dutch Social Security Number</desc>
+                                <identifierAssociation conceptId="2.16.840.1.113883.3.1937.99.62.3.2.7" conceptFlexibility="2012-05-30T14:18:23" ref="2.16.840.1.113883.4.1" refdisplay="United States of America Social Security Numbers" transactionId="2.16.840.1.113883.3.1937.99.62.3.4.2" transactionEffectiveDate="2012-09-05T16:59:35" transactionStatusCode="draft"/>
+                                <valueDomain type="identifier">
+                                    <example type="neutral">123456782</example>
+                                </valueDomain>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.8" statusCode="draft" effectiveDate="2012-05-30T14:18:23" type="item" minimumMultiplicity="0" maximumMultiplicity="1" isMandatory="false" iddisplay="demo1-dataelement-8" shortName="date_of_birth">
+                                <implementation shortName="date_of_birth" markdown="Date of birth of the person"/>
+                                <name language="en-US">Date of birth</name>
+                                <desc language="en-US">Date of birth of the person</desc>
+                                <community name="ada">
+                                    <data type="valueDomainType">date</data>
+                                </community>
+                                <valueDomain type="date" originaltype="date">
+                                    <example type="neutral">08-09-1973</example>
+                                </valueDomain>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.62.3.2.14" statusCode="draft" effectiveDate="2012-05-30T14:18:23" type="item" minimumMultiplicity="0" maximumMultiplicity="1" isMandatory="false" iddisplay="demo1-dataelement-14" shortName="number_of_children">
+                                <implementation shortName="number_of_children" markdown="Number of children"/>
+                                <name language="en-US">Number of children</name>
+                                <desc language="en-US">Number of children</desc>
+                                <valueDomain type="count">
+                                    <example type="neutral">2</example>
+                                </valueDomain>
+                            </concept>
+                        </concept>
+                    </dataset>
+                </view>
+            </views>
+        </application>
+    </applications>
+</ada>

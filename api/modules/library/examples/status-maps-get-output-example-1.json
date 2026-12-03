@@ -1,0 +1,39 @@
+{
+  "description" : "Maps for helping to decide if a status transition is allowable. IssueStatusCodeLifeCycle is for issues, TemplateStatusCodeLifeCycle is for templates, ReleaseStatusCodeLifeCycle is for DECOR project releases and ItemStatusCodeLifeCycle is for almost anything else (dataset, scenario,m transaction, valueSet, codeSystem)",
+  "value" : {
+    "IssueStatusCodeLifeCycle" : {
+      "" : "new",
+      "inprogress" : [ "inprogress", "feedback", "closed", "rejected", "deferred", "cancelled" ],
+      "closed" : [ "closed", "inprogress", "feedback", "rejected", "deferred", "cancelled" ],
+      "deferred" : [ "deferred", "inprogress", "feedback", "closed", "rejected", "cancelled" ],
+      "feedback" : [ "feedback", "inprogress", "closed", "rejected", "deferred", "cancelled" ],
+      "open" : [ "open", "inprogress", "feedback", "closed", "rejected", "deferred", "cancelled" ],
+      "new" : "open",
+      "rejected" : [ "rejected", "inprogress", "feedback", "closed", "deferred", "cancelled" ],
+      "cancelled" : [ "cancelled", "inprogress" ]
+    },
+    "ReleaseStatusCodeLifeCycle" : {
+      "" : "draft",
+      "active" : [ "active", "retired" ],
+      "draft" : [ "draft", "pending", "active", "cancelled", "failed" ],
+      "failed" : "failed",
+      "retired" : "retired",
+      "pending" : [ "pending", "draft", "active", "cancelled", "retired", "failed" ],
+      "cancelled" : "cancelled"
+    },
+    "TemplateStatusCodeLifeCycle" : {
+      "" : "draft",
+      "review" : [ "review", "active", "retired" ],
+      "active" : [ "active", "review", "retired" ],
+      "pending" : [ "pending", "draft", "active", "rejected" ],
+      "draft" : [ "draft", "pending", "active", "cancelled", "rejected" ]
+    },
+    "ItemStatusCodeLifeCycle" : {
+      "" : [ "new", "draft" ],
+      "final" : [ "final", "deprecated" ],
+      "pending" : [ "draft", "pending", "final" ],
+      "draft" : [ "draft", "pending", "final", "cancelled", "rejected" ],
+      "new" : [ "new", "draft", "cancelled" ]
+    }
+  }
+}

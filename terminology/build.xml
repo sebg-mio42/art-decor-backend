@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project default="xar" name="terminology">
+    <property name="project.title" value="Terminology Applications"/>
+    <property name="project.version" value="2.1.32"/>
+    <property name="project.abbrev" value="terminology"/>
+    <property name="project.app" value="terminology"/>
+    <property name="project.uri" value="http://art-decor.org/ns/terminology"/>
+    <property name="project.description" value="Terminology explorers for terminology data packages"/>
+    <property name="project.author" value="ART-DECOR Expert Group"/>
+    <property name="project.website" value="https://art-decor.org"/>
+    <property name="project.status" value="stable"/>
+    <property name="project.license" value="GNU-LGPL"/>
+    <property name="project.copyright" value="true"/>
+    <property name="repo.type" value="application"/>
+    <property name="repo.target" value="terminology"/>
+    <property name="repo.prepare.script" value="pre-install.xql"/>
+    <property name="repo.finish.script" value="post-install.xql"/>
+    <!-- Do not forget to uncomment the <note>..</note> line in repo.xml.tmpl if you want to use this variable -->
+    <property name="repo.finish.note" value=""/>
+    <property name="project.uri.releasenotes" value="Note: the index definition for data packages has been updated in v2.1.22. Installation includes reindex and can take significant amonuts of time depending on how many packages you have installed and the hardware you are running on."/>
+    <property name="build.dir" value="build"/>
+    <!-- ART 1.3.37 and up contains the xform-parts for the LOINC browser -->
+    <!-- ART 2.0.12 contains relevant getCurrentUser() function -->
+    <!--<property name="dependency.art.version" value="2.0.12"/>-->
+    <property name="dependency.api.version" value="3.10.1"/>
+    <target name="xar">
+        <mkdir dir="${build.dir}"/>
+        <copy file="expath-pkg.xml.tmpl" tofile="expath-pkg.xml" filtering="true" overwrite="true">
+            <filterset>
+                <filter token="project.title" value="${project.title}"/>
+                <filter token="project.version" value="${project.version}"/>
+                <filter token="project.abbrev" value="${project.abbrev}"/>
+                <filter token="project.uri" value="${project.uri}"/>
+                <filter token="dependency.api.version" value="${dependency.api.version}"/>
+            </filterset>
+        </copy>
+        <copy file="repo.xml.tmpl" tofile="repo.xml" filtering="true" overwrite="true">
+            <filterset>
+                <filter token="project.version" value="${project.version}"/>
+                
+                <filter token="project.description" value="${project.description}"/>
+                <filter token="project.author" value="${project.author}"/>
+                <filter token="project.website" value="${project.website}"/>
+                <filter token="project.status" value="${project.status}"/>
+                <filter token="project.license" value="${project.license}"/>
+                <filter token="project.copyright" value="${project.copyright}"/>
+                <filter token="repo.type" value="${repo.type}"/>
+                <filter token="repo.target" value="${repo.target}"/>
+                <filter token="repo.prepare.script" value="${repo.prepare.script}"/>
+                <filter token="repo.finish.script" value="${repo.finish.script}"/>
+                <filter token="repo.finish.note" value="${repo.finish.note}"/>
+                <!--<filter token="project.changelog" value="${project.changelog}"/>-->
+                <filter token="project.version" value="${project.version}"/>
+                <filter token="project.uri.releasenotes" value="${project.uri.releasenotes}"/>
+            </filterset>
+        </copy>
+        <zip basedir="." destfile="${build.dir}/${project.app}-${project.version}.xar" excludes="${build.dir}/* *.tmpl"/>
+    </target>
+</project>

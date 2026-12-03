@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ClaML version="2.0.0">
+   <Meta name="statusCode" value="active"/>
+   <Meta name="hl7CoreMifPackage" value="DEFN=UV=VO=1360-20160323"/>
+   <Meta name="releaseDate" value="2016-03-23"/>
+   <Meta name="publisherVersionId" value="311"/>
+   <Meta name="hl7MaintainedIndicator" value="true"/>
+   <Meta name="completeCodesIndicator" value="true"/>
+   <Meta name="hl7ApprovedIndicator" value="true"/>
+   <Meta name="custodianOrganisation" value="HL7"/>
+   <Meta name="custodianOrganisationLogo" value="HL7NL-logo40.png"/>
+   <Meta name="custodianOrganisationUrl" value="http://www.hl7.nl"/>
+   <Identifier authority="hl7.org" uid="2.16.840.1.113883.5.1096"/>
+   <Title name="QueryParameterValue" date="2016-03-23" version="1.000">The domain of coded values used as parameters within QueryByParameter queries.</Title>
+   <Authors>
+      <Author name="Responsible">HL7</Author>
+      <Author name="Sponsor">HL7 Modeling and Methodology Workgroup</Author>
+   </Authors>
+   <ClassKinds>
+      <ClassKind name="abstract"/>
+      <ClassKind name="concept"/>
+   </ClassKinds>
+   <RubricKinds>
+      <RubricKind name="definition"/>
+      <RubricKind name="description"/>
+      <RubricKind name="header"/>
+      <RubricKind name="preferred"/>
+      <RubricKind name="short"/>
+   </RubricKinds>
+   <Class code="_DispenseQueryFilterCode" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="23299"/>
+      <SubClass code="ALLDISP"/>
+      <SubClass code="LASTDISP"/>
+      <SubClass code="NODISP"/>
+      <Rubric id="d1e201834" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Filter codes used to manage volume of dispenses returned by a parameter-based queries.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e201850-1" kind="short">
+         <Label xml:lang="en-US">dispense query filter code</Label>
+      </Rubric>
+      <Rubric id="d1e201850-2" kind="preferred">
+         <Label xml:lang="en-US">dispense query filter code</Label>
+      </Rubric>
+   </Class>
+   <Class code="_OrderFilterCode" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="23616"/>
+      <SubClass code="AO"/>
+      <SubClass code="ONR"/>
+      <SubClass code="OWR"/>
+      <Rubric id="d1e201862" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Filter codes used to manage types of orders being returned by a parameter-based query.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e201875-1" kind="short">
+         <Label xml:lang="en-US">_OrderFilterCode</Label>
+      </Rubric>
+      <Rubric id="d1e201875-2" kind="preferred">
+         <Label xml:lang="en-US">_OrderFilterCode</Label>
+      </Rubric>
+   </Class>
+   <Class code="_PrescriptionDispenseFilterCode" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="21537"/>
+      <SubClass code="C"/>
+      <SubClass code="N"/>
+      <SubClass code="R"/>
+      <Rubric id="d1e201886" kind="definition">
+         <Label xml:lang="en-US">
+            <p>A "helper" vocabulary used to construct complex query filters based on how and whether a prescription has been dispensed.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e201899-1" kind="short">
+         <Label xml:lang="en-US">Prescription Dispense Filter Code</Label>
+      </Rubric>
+      <Rubric id="d1e201899-2" kind="preferred">
+         <Label xml:lang="en-US">Prescription Dispense Filter Code</Label>
+      </Rubric>
+   </Class>
+   <Class code="_QueryParameterValue" kind="abstract">
+      <Meta name="isSelectable" value="false"/>
+      <Meta name="internalId" value="21986"/>
+      <SubClass code="ISSFA"/>
+      <SubClass code="ISSFI"/>
+      <SubClass code="ISSFU"/>
+      <Rubric id="d1e201910" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Indicates how result sets should be filtered based on whether they have associated issues.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e201926-1" kind="short">
+         <Label xml:lang="en-US">QueryParameterValue</Label>
+      </Rubric>
+      <Rubric id="d1e201926-2" kind="preferred">
+         <Label xml:lang="en-US">QueryParameterValue</Label>
+      </Rubric>
+   </Class>
+   <Class code="ALLDISP" kind="concept">
+      <Meta name="internalId" value="23300"/>
+      <SuperClass code="_DispenseQueryFilterCode"/>
+      <Rubric id="d1e201937" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Returns all dispenses to date for a prescription.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e201958-1" kind="short">
+         <Label xml:lang="en-US">all dispenses</Label>
+      </Rubric>
+      <Rubric id="d1e201958-2" kind="preferred">
+         <Label xml:lang="en-US">all dispenses</Label>
+      </Rubric>
+   </Class>
+   <Class code="LASTDISP" kind="concept">
+      <Meta name="internalId" value="23301"/>
+      <SuperClass code="_DispenseQueryFilterCode"/>
+      <Rubric id="d1e201969" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Returns the most recent dispense for a prescription.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e201990-1" kind="short">
+         <Label xml:lang="en-US">last dispense</Label>
+      </Rubric>
+      <Rubric id="d1e201990-2" kind="preferred">
+         <Label xml:lang="en-US">last dispense</Label>
+      </Rubric>
+   </Class>
+   <Class code="NODISP" kind="concept">
+      <Meta name="internalId" value="23302"/>
+      <SuperClass code="_DispenseQueryFilterCode"/>
+      <Rubric id="d1e202001" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Returns no dispense for a prescription.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e202022-1" kind="short">
+         <Label xml:lang="en-US">no dispense</Label>
+      </Rubric>
+      <Rubric id="d1e202022-2" kind="preferred">
+         <Label xml:lang="en-US">no dispense</Label>
+      </Rubric>
+   </Class>
+   <Class code="AO" kind="concept">
+      <Meta name="internalId" value="23617"/>
+      <SuperClass code="_OrderFilterCode"/>
+      <Rubric id="d1e202034" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Return all orders.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e202052-1" kind="short">
+         <Label xml:lang="en-US">all orders</Label>
+      </Rubric>
+      <Rubric id="d1e202052-2" kind="preferred">
+         <Label xml:lang="en-US">all orders</Label>
+      </Rubric>
+   </Class>
+   <Class code="ONR" kind="concept">
+      <Meta name="internalId" value="23619"/>
+      <SuperClass code="_OrderFilterCode"/>
+      <Rubric id="d1e202063" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Return only those orders that do not have results.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e202081-1" kind="short">
+         <Label xml:lang="en-US">orders without results</Label>
+      </Rubric>
+      <Rubric id="d1e202081-2" kind="preferred">
+         <Label xml:lang="en-US">orders without results</Label>
+      </Rubric>
+   </Class>
+   <Class code="OWR" kind="concept">
+      <Meta name="internalId" value="23618"/>
+      <SuperClass code="_OrderFilterCode"/>
+      <Rubric id="d1e202092" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Return only those orders that have results.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e202110-1" kind="short">
+         <Label xml:lang="en-US">orders with results</Label>
+      </Rubric>
+      <Rubric id="d1e202110-2" kind="preferred">
+         <Label xml:lang="en-US">orders with results</Label>
+      </Rubric>
+   </Class>
+   <Class code="C" kind="concept">
+      <Meta name="internalId" value="21540"/>
+      <SuperClass code="_PrescriptionDispenseFilterCode"/>
+      <Rubric id="d1e202121" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Filter to only include SubstanceAdministration orders which have no remaining quantity authorized to be dispensed.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e202139-1" kind="short">
+         <Label xml:lang="en-US">Completely dispensed</Label>
+      </Rubric>
+      <Rubric id="d1e202139-2" kind="preferred">
+         <Label xml:lang="en-US">Completely dispensed</Label>
+      </Rubric>
+   </Class>
+   <Class code="N" kind="concept">
+      <Meta name="internalId" value="21538"/>
+      <SuperClass code="_PrescriptionDispenseFilterCode"/>
+      <Rubric id="d1e202150" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Filter to only include SubstanceAdministration orders which have no fulfilling supply events performed.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e202168-1" kind="short">
+         <Label xml:lang="en-US">Never Dispensed</Label>
+      </Rubric>
+      <Rubric id="d1e202168-2" kind="preferred">
+         <Label xml:lang="en-US">Never Dispensed</Label>
+      </Rubric>
+   </Class>
+   <Class code="R" kind="concept">
+      <Meta name="internalId" value="21539"/>
+      <SuperClass code="_PrescriptionDispenseFilterCode"/>
+      <Rubric id="d1e202179" kind="definition">
+         <Label xml:lang="en-US">
+            <p>Filter to only include SubstanceAdministration orders which have had at least one fulfilling supply event, but which still have outstanding quantity remaining to be authorized.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e202197-1" kind="short">
+         <Label xml:lang="en-US">Dispensed with remaining fills</Label>
+      </Rubric>
+      <Rubric id="d1e202197-2" kind="preferred">
+         <Label xml:lang="en-US">Dispensed with remaining fills</Label>
+      </Rubric>
+   </Class>
+   <Class code="ISSFA" kind="concept">
+      <Meta name="internalId" value="21987"/>
+      <SuperClass code="_QueryParameterValue"/>
+      <Rubric id="d1e202209" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Result set should not be filtered based on the presence of issues.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e202230-1" kind="short">
+         <Label xml:lang="en-US">all</Label>
+      </Rubric>
+      <Rubric id="d1e202230-2" kind="preferred">
+         <Label xml:lang="en-US">all</Label>
+      </Rubric>
+   </Class>
+   <Class code="ISSFI" kind="concept">
+      <Meta name="internalId" value="21988"/>
+      <SuperClass code="_QueryParameterValue"/>
+      <Rubric id="d1e202241" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Result set should be filtered to only include records with associated issues.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e202262-1" kind="short">
+         <Label xml:lang="en-US">with issues</Label>
+      </Rubric>
+      <Rubric id="d1e202262-2" kind="preferred">
+         <Label xml:lang="en-US">with issues</Label>
+      </Rubric>
+   </Class>
+   <Class code="ISSFU" kind="concept">
+      <Meta name="internalId" value="21989"/>
+      <SuperClass code="_QueryParameterValue"/>
+      <Rubric id="d1e202273" kind="definition">
+         <Label xml:lang="en-US">
+            <p>
+               <b>Description:</b>Result set should be filtered to only include records with associated unmanaged issues.</p>
+         </Label>
+      </Rubric>
+      <Rubric id="d1e202294-1" kind="short">
+         <Label xml:lang="en-US">with unmanaged issues</Label>
+      </Rubric>
+      <Rubric id="d1e202294-2" kind="preferred">
+         <Label xml:lang="en-US">with unmanaged issues</Label>
+      </Rubric>
+   </Class>
+</ClaML>

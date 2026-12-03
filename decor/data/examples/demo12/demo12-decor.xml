@@ -1,0 +1,697 @@
+<?xml-model href="https://assets.art-decor.org/ADAR/rv/DECOR.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<?xml-stylesheet type="text/xsl" href="https://assets.art-decor.org/ADAR/rv/DECOR2schematron.xsl"?>
+<decor xmlns:f="http://hl7.org/fhir" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://assets.art-decor.org/ADAR/rv/DECOR.xsd" f:dummy-0="http://hl7.org/fhir">
+    <project id="2.16.840.1.113883.3.1937.99.60.12" prefix="demo12-" experimental="true" defaultLanguage="en-US">
+        <name language="en-US" lastTranslated="2022-06-27T19:06:39">Demo 12: Examples of European Datasets</name>
+        <name language="de-DE" lastTranslated="2022-06-27T19:06:39">Demo 12: Beispiele Europäischer Datensätze</name>
+        <desc language="en-US" lastTranslated="2022-06-27T19:06:39"><p>This is a demo project with examples of European Datasets for the purpose to generate Scenarios out of it and utilize derived Questionnaire/QuestionnaireResponse (FHIR artefacts, managed by the Questionnaires Panel).</p><div class="__artdecor_box aswarning"><p><strong>DISCLAIMER</strong></p><p><strong>For Testing and
+                        Demonstration Purposes Only</strong></p><p>This project is a technical demonstration created for the ART-DECOR Open Source Tool Suite. Its content is not intended for clinical use and must not be relied upon as a source of medical information or guidance. Clinical data, codes, and value sets included in this project are illustrative only, are not maintained or kept up to
+                    date, and may not reflect current medical knowledge or best practice. For authoritative healthcare information, please consult qualified healthcare professionals or recognised clinical reference sources.</p><p><strong>Terminology Licence Notices</strong></p><p>This project references content from the terminologies, each of which is subject to its own licence terms. The
+                    inclusion of coded content from these terminology systems in this demonstration project does not imply any licence grant beyond what the respective rights holders provide independently.</p></div><p/></desc>
+        <desc language="de-DE" lastTranslated="2026-05-06T20:02:23"><p>Dies ist ein Demoprojekt mit Beispielen europäischer Datensätze, um daraus Szenarien zu generieren und abgeleitete Fragebögen/Fragebogenantworten (FHIR-Artefakte, verwaltet vom Fragebogen-Panel) zu verwenden.</p><div class="__artdecor_box aswarning"><p><strong>HAFTUNGSAUSSCHLUSS</strong></p><p><strong>Nur zu Test- und
+                        Demonstrationszwecken</strong></p><p>Dieses Projekt ist eine technische Demonstration, die für die ART-DECOR Open-Source-Tool-Suite erstellt wurde. Sein Inhalt ist nicht für den klinischen Gebrauch bestimmt und darf nicht als Quelle für medizinische Informationen oder als Leitfaden herangezogen werden. Die in diesem Projekt enthaltenen klinischen Daten, Codes und
+                    Wertemengen dienen lediglich der Veranschaulichung, werden nicht gepflegt oder auf dem neuesten Stand gehalten und spiegeln möglicherweise nicht den aktuellen medizinischen Wissensstand oder bewährte Verfahren wider. Für verbindliche Informationen zum Gesundheitswesen wenden Sie sich bitte an qualifiziertes medizinisches Fachpersonal oder anerkannte klinische
+                    Referenzquellen.</p><p><strong>Hinweise zur Terminologielizenz</strong></p><p>Dieses Projekt bezieht Inhalte aus Terminologien ein, die jeweils eigenen Lizenzbedingungen unterliegen. Die Einbindung kodierter Inhalte aus diesen Terminologiesystemen in dieses Demonstrationsprojekt impliziert keine Lizenzgewährung, die über das hinausgeht, was die jeweiligen Rechteinhaber
+                    unabhängig voneinander gewähren.</p></div></desc>
+        <copyright years="2023-" by="The ART-DECOR Expert Group" logo="art-decor-logo2.png" type="author">
+            <addrLine>The ART-DECOR Expert Group</addrLine>
+            <addrLine type="email">info@art-decor.org</addrLine>
+            <addrLine type="email">contact@art-decor.org</addrLine>
+            <addrLine type="uri">https://art-decor.org</addrLine>
+            <addrLine type="linkedin">https://www.linkedin.com/company/art-decor-org</addrLine>
+            <addrLine type="twitter">https://twitter.com/artdecortool</addrLine>
+        </copyright>
+        <copyright years="2021-" by="ART-DECOR Open Tools GmbH" logo="art-decor-open-tools.jpg" type="reviewer">
+            <addrLine>ART-DECOR Open Tools GmbH</addrLine>
+            <addrLine type="email">info@art-decor-open-tools.net</addrLine>
+            <addrLine type="uri">https://art-decor-open-tools.net</addrLine>
+            <addrLine type="linkedin">https://www.linkedin.com/company/art-decor-open-tools</addrLine>
+        </copyright>
+        <author id="1" username="admin" notifier="off">Admin</author>
+        <author id="2" username="kai" email="info@kheitmann.de" notifier="on" effectiveDate="2022-06-27T19:06:39">dr Kai Heitmann</author>
+        <reference url="https://examples.art-decor.pub/demo12/"/>
+        <restURI for="FHIR" format="4.0">http://localhost:8877/exist/apps/fhir/4.0/</restURI>
+        <buildingBlockRepository url="http://art-decor.org/decor/services/" ident="ad2bbr-"/>
+        <buildingBlockRepository url="http://art-decor.org/decor/services/" ident="ad1bbr-"/>
+        <buildingBlockRepository url="http://art-decor.org/decor/services/" ident="ad3bbr-"/>
+        <buildingBlockRepository url="http://art-decor.org/decor/services/" ident="hl7ips-"/>
+    </project>
+    <datasets>
+        <dataset id="2.16.840.1.113883.3.1937.99.60.12.1.6" effectiveDate="2024-05-17T00:00:00" statusCode="draft" versionLabel="v1" lastModifiedDate="2026-01-27T14:51:00">
+            <name language="de-DE">Registrierung Seltener Erkrankungen</name>
+            <name language="en-US">Rare Disease Registration</name>
+            <desc language="de-DE">Europäische Plattform für die Registrierung Seltener Erkrankungen (EU-SK-Plattform) <p/> Set of Common Data Elements for Rare Disease Registration</desc>
+            <desc language="en-US">European Platform on Rare Disease Registration - EU RD Platform <p/> Set of Common Data Elements for Rare Disease Registration </desc>
+            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.1" effectiveDate="2024-05-24T15:18:18" statusCode="draft" type="group" lastModifiedDate="2023-11-20T16:55:00">
+                <name language="de-DE">Pseudonym</name>
+                <name language="en-US">Pseudonym</name>
+                <desc language="de-DE">Pseudonym</desc>
+                <desc language="en-US">Pseudonym</desc>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.11" effectiveDate="2024-05-17T17:34:59" statusCode="draft" type="item" lastModifiedDate="2023-11-20T16:55:00">
+                    <name language="de-DE">Pseudonym</name>
+                    <name language="en-US">Pseudonym</name>
+                    <desc language="en-US">Patient's pseudonym</desc>
+                    <desc language="de-DE">Pseudonym des Patienten</desc>
+                    <valueDomain type="string"/>
+                </concept>
+            </concept>
+            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.2" effectiveDate="2024-05-24T15:20:25" statusCode="draft" type="group" lastModifiedDate="2023-12-05T18:04:03">
+                <name language="de-DE">Persönliche Angaben</name>
+                <name language="en-US">Personal information</name>
+                <desc language="de-DE"/>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.21" effectiveDate="2024-05-24T15:21:04" statusCode="draft" type="item" lastModifiedDate="2024-05-24T15:21:42">
+                    <name language="de-DE">Geburtsdatum</name>
+                    <name language="en-US">Date of birth</name>
+                    <desc language="de-DE">Geburtsdatum des Patienten</desc>
+                    <desc language="en-US">Patient's date of birth</desc>
+                    <valueDomain type="date">
+                        <property timeStampPrecision="YMD"/>
+                        <example type="neutral">Date (dd/mm/yyyy)</example>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.22" effectiveDate="2024-05-24T15:21:51" statusCode="draft" type="item" lastModifiedDate="2023-12-05T18:04:03">
+                    <name language="en-US">Sex</name>
+                    <name language="de-DE">Geschlecht</name>
+                    <desc language="en-US">Patient's sex at birth</desc>
+                    <desc language="de-DE">Geschlecht des Patienten bei der Geburt</desc>
+                    <valueDomain type="code">
+                        <conceptList id="2.16.840.1.113883.3.1937.99.60.12.2.6.22.20240524152151.0">
+                            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.22.20240524152151.1" exception="false">
+                                <name language="de-DE">Weiblich</name>
+                                <name language="en-US">Female</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.22.20240524152151.2" exception="false">
+                                <name language="de-DE">Männlich</name>
+                                <name language="en-US">Male</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.22.20240524152151.3" exception="false">
+                                <name language="de-DE">Unbestimmt</name>
+                                <name language="en-US">Undetermined</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.22.20240524152151.4" exception="false">
+                                <name language="de-DE">Fötus (unbekannt)</name>
+                                <name language="en-US">Foetus (Unknown)</name>
+                            </concept>
+                        </conceptList>
+                    </valueDomain>
+                </concept>
+            </concept>
+            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.3" effectiveDate="2024-05-24T15:26:31" statusCode="draft" type="group" lastModifiedDate="2023-12-08T14:50:20">
+                <name language="de-DE">Patientenstatus</name>
+                <name language="en-US">Patient Status</name>
+                <desc language="de-DE">Patientenstatus</desc>
+                <desc language="en-US">Patient Status</desc>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.31" effectiveDate="2024-05-24T15:20:20" statusCode="draft" type="item" lastModifiedDate="2023-12-08T14:50:20">
+                    <name language="de-DE">Patientenstatus</name>
+                    <name language="en-US">Patient's status</name>
+                    <desc language="de-DE">Lebender oder toter Patient</desc>
+                    <desc language="en-US">Patient alive or dead</desc>
+                    <operationalization language="de-DE">Falls tot, Frage 'Todeszeitpunkt' beantworten.</operationalization>
+                    <operationalization language="en-US">If dead then answer question 'Date of death'</operationalization>
+                    <valueDomain type="code">
+                        <conceptList id="2.16.840.1.113883.3.1937.99.60.12.2.6.1646.20240524152020.0">
+                            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.1646.20240524152020.1">
+                                <name language="en-US">Alive</name>
+                                <name language="de-DE">Lebend</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.1646.20240524152020.2">
+                                <name language="en-US">Dead</name>
+                                <name language="de-DE">Tot</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.1646.20240524152020.3">
+                                <name language="en-US">Lost in follow-up</name>
+                                <name language="de-DE">Nicht weiterverfolgt</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.1646.20240524152020.4">
+                                <name language="en-US">Opted-out</name>
+                                <name language="de-DE">Verweigert</name>
+                            </concept>
+                        </conceptList>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.32" effectiveDate="2024-05-24T15:29:58" statusCode="draft" type="item" lastModifiedDate="2024-05-25T09:07:41">
+                    <name language="de-DE">Todeszeitpunkt</name>
+                    <name language="en-US">Date of death</name>
+                    <desc language="de-DE">Sterbedatum des Patienten</desc>
+                    <desc language="en-US">Patient's date of death</desc>
+                    <valueDomain type="date">
+                        <property timeStampPrecision="YMD"/>
+                    </valueDomain>
+                </concept>
+            </concept>
+            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.4" effectiveDate="2024-05-24T15:31:31" statusCode="draft" type="group" lastModifiedDate="2023-12-08T14:57:29">
+                <name language="de-DE">Behandlungsverlauf</name>
+                <name language="en-US">Care pathway</name>
+                <desc language="de-DE">Behandlungsverlauf</desc>
+                <desc language="en-US">Care pathway</desc>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.41" effectiveDate="2024-05-24T15:31:59" statusCode="draft" type="item" lastModifiedDate="2024-05-30T12:17:15">
+                    <name language="de-DE">Erstkontakt mit dem Fachzentrum</name>
+                    <name language="en-US">First contact with specialised centre</name>
+                    <desc language="de-DE">Datum des ersten Kontakts mit dem Fachzentrum</desc>
+                    <desc language="en-US">Date of first contact with specialised centre</desc>
+                    <valueDomain type="date">
+                        <property timeStampPrecision="YMD"/>
+                    </valueDomain>
+                </concept>
+            </concept>
+            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.5" effectiveDate="2024-05-24T15:31:31" statusCode="draft" type="group" lastModifiedDate="2023-12-08T14:57:29">
+                <name language="de-DE">Behandlungsverlauf</name>
+                <name language="en-US">Disease history</name>
+                <desc language="de-DE">Behandlungsverlauf</desc>
+                <desc language="en-US">Disease history</desc>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.51" effectiveDate="2024-05-24T15:34:44" statusCode="draft" type="item" lastModifiedDate="2023-12-08T14:55:47">
+                    <name language="de-DE">Alter bei Krankheitsbeginn</name>
+                    <name language="en-US">Age at onset</name>
+                    <desc language="en-US">Age at which symptoms/signs first appeared</desc>
+                    <desc language="de-DE">Alter bei Auftreten der ersten Symptome/Anzeichen</desc>
+                    <valueDomain type="code">
+                        <conceptList id="2.16.840.1.113883.3.1937.99.60.12.2.6.51.20240524153444.0">
+                            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.51.20240524153444.1">
+                                <name language="de-DE">Pränatal</name>
+                                <name language="en-US">Antenatal</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.51.20240524153444.2">
+                                <name language="de-DE">Bei Geburt</name>
+                                <name language="en-US">At birth</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.51.20240524153444.3">
+                                <name language="de-DE">Unbestimmt</name>
+                                <name language="en-US">Undetermined</name>
+                            </concept>
+                        </conceptList>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.53" effectiveDate="2024-05-24T15:34:44" statusCode="draft" type="item" lastModifiedDate="2023-12-08T14:55:47">
+                    <name language="de-DE">Datum Krankheitsbeginn</name>
+                    <name language="en-US">Date onset</name>
+                    <desc language="en-US">Date at which symptoms/signs first appeared</desc>
+                    <desc language="de-DE">Datum des Auftreten der ersten Symptome/Anzeichen</desc>
+                    <valueDomain type="date">
+                        <example type="neutral">Date (dd/mm/yyyy)</example>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.52" effectiveDate="2024-05-24T15:36:43" statusCode="draft" type="item" lastModifiedDate="2023-12-08T14:57:29">
+                    <name language="en-US">Age at diagnosis</name>
+                    <name language="de-DE">Alter bei Diagnose</name>
+                    <desc language="en-US">Age at which diagnosis was made</desc>
+                    <desc language="de-DE">Alter, in dem die Diagnose gestellt wurde</desc>
+                    <valueDomain type="code">
+                        <conceptList id="2.16.840.1.113883.3.1937.99.60.12.2.6.52.20240524153444.0">
+                            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.52.20240524153444.1">
+                                <name language="de-DE">Pränatal</name>
+                                <name language="en-US">Antenatal</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.52.20240524153444.2">
+                                <name language="de-DE">Bei Geburt</name>
+                                <name language="en-US">At birth</name>
+                            </concept>
+                            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.52.20240524153444.3">
+                                <name language="de-DE">Unbestimmt</name>
+                                <name language="en-US">Undetermined</name>
+                            </concept>
+                        </conceptList>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.54" effectiveDate="2024-05-24T15:34:44" statusCode="draft" type="item" lastModifiedDate="2023-12-08T14:55:47">
+                    <name language="de-DE">Datum der Diagnose</name>
+                    <name language="en-US">Date of diagnosis</name>
+                    <desc language="en-US">Date at which diagnosis was made</desc>
+                    <desc language="de-DE">Datum an dem die Diagnose gestellt wurde</desc>
+                    <valueDomain type="date">
+                        <example type="neutral">Date (dd/mm/yyyy)</example>
+                    </valueDomain>
+                </concept>
+            </concept>
+            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.6" effectiveDate="2024-05-24T15:37:53" statusCode="draft" type="group" lastModifiedDate="2024-05-25T09:06:23">
+                <name language="de-DE">Diagnose</name>
+                <name language="en-US">Diagnosis</name>
+                <desc language="de-DE">Diagnose</desc>
+                <desc language="en-US">Diagnosis</desc>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.61" effectiveDate="2024-05-24T15:39:09" statusCode="draft" type="item" lastModifiedDate="2024-05-25T09:05:54">
+                    <name language="de-DE">Diagnose der seltenen Krankheit</name>
+                    <name language="en-US">Diagnosis of rare disease</name>
+                    <desc language="de-DE">Diagnose des Fachzentrums</desc>
+                    <desc language="en-US">Diagnosis retained by the specialised centre</desc>
+                    <operationalization language="de-DE">Orpha-Code (dringend empfohlen – siehe http://www.orphadata.org/cgi-bin/inc/product1.inc.php) / Alpha-Code / ICD-9-Code / ICD-9-CM-Code / ICD-10-Code</operationalization>
+                    <operationalization language="en-US">Orpha code (strongly recommended – see http://www.orphadata.org/cgi-bin/inc/product1.inc.php) / Alpha code/ ICD-9 code/ ICD-9-CM code / ICD-10 code</operationalization>
+                    <valueDomain type="code">
+                        <conceptList id="2.16.840.1.113883.3.1937.99.60.12.2.6.1659.20240524153909.0"/>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.62" effectiveDate="2024-05-24T17:06:59" statusCode="draft" type="item" lastModifiedDate="2024-05-25T09:06:12">
+                    <name language="de-DE">Genetische Diagnose</name>
+                    <name language="en-US">Genetic diagnosis</name>
+                    <desc language="de-DE">Genetische Diagnose des Fachzentrums</desc>
+                    <desc language="en-US">Genetic diagnosis retained by the specialised centre</desc>
+                    <operationalization language="de-DE">Internationale Klassifikation der Genmutationen (HGVS) (dringend empfohlen – siehe http://www.hgvs.org/) / HGNC-/OMIM-Code</operationalization>
+                    <operationalization language="en-US">International classification of mutations (HGVS) (strongly recommended – see http://www.hgvs.org/) / HGNC / OMIM code</operationalization>
+                    <valueDomain type="code">
+                        <conceptList id="2.16.840.1.113883.3.1937.99.60.12.2.6.62.20240524170659.0"/>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.63" effectiveDate="2024-05-24T17:08:01" statusCode="draft" type="item" lastModifiedDate="2024-05-25T09:06:23">
+                    <name language="de-DE">Nicht diagnostizierter Fall</name>
+                    <name language="en-US">Undiagnosed case</name>
+                    <desc language="de-DE">Wie wird der nicht diagnostizierte Fall definiert?</desc>
+                    <desc language="en-US">How the undiagnosed case is defined</desc>
+                    <operationalization language="de-DE">
+                        <ul>
+                            <li>
+                                <p>Phenotype (HPO)</p>
+                            </li>
+                            <li>
+                                <p>Genotype (HGVS)</p>
+                            </li>
+                        </ul>
+                    </operationalization>
+                    <operationalization language="en-US">
+                        <ul>
+                            <li>
+                                <p>Phenotype (HPO)</p>
+                            </li>
+                            <li>
+                                <p>Genotype (HGVS)</p>
+                            </li>
+                        </ul>
+                    </operationalization>
+                    <valueDomain type="code">
+                        <conceptList id="2.16.840.1.113883.3.1937.99.60.12.2.6.1661.20240524170801.0"/>
+                    </valueDomain>
+                </concept>
+            </concept>
+            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.7" effectiveDate="2024-05-24T15:38:21" statusCode="draft" type="group" lastModifiedDate="2024-05-31T19:00:35">
+                <name language="de-DE">Forschung</name>
+                <name language="en-US">Research</name>
+                <desc language="de-DE">Forschung</desc>
+                <desc language="en-US">Research</desc>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.71" effectiveDate="2024-05-24T17:10:49" statusCode="draft" type="item" lastModifiedDate="2024-05-25T09:05:14">
+                    <name language="de-DE">Zustimmung zur Kontaktaufnahme zu Forschungszwecken</name>
+                    <name language="en-US">Agreement to be contacted for research purposes</name>
+                    <desc language="de-DE">Erlaubnis des Patienten, zu Forschungszwecken kontaktiert zu werden</desc>
+                    <desc language="en-US">Patient's permission exists for being contacted for research purposes</desc>
+                    <valueDomain type="boolean">
+                        <example type="neutral">YES / NO</example>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.72" effectiveDate="2024-05-24T17:11:51" statusCode="draft" type="item" lastModifiedDate="2024-05-25T09:04:24">
+                    <name language="de-DE">Zustimmung zur Weiterverwendung von Daten</name>
+                    <name language="en-US">Consent to the reuse of data</name>
+                    <desc language="de-DE">Erlaubnis des Patienten zur Weiterverwendung seiner Daten für andere Forschungszwecke liegt vor</desc>
+                    <desc language="en-US">Patient's consent exists for his/her data to be reused for other research purposes</desc>
+                    <valueDomain type="boolean">
+                        <example type="neutral">YES / NO</example>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.73" effectiveDate="2024-05-24T17:13:00" statusCode="draft" type="item" lastModifiedDate="2024-05-24T17:14:08">
+                    <name language="de-DE">Biologische Probe</name>
+                    <name language="en-US">Biological sample</name>
+                    <desc language="de-DE">Biologische Probe des Patienten ist für die Forschung verfügbar</desc>
+                    <desc language="en-US">Patient's biological sample available for research</desc>
+                    <operationalization language="de-DE">Falls JA, Frage 'Link zu einer Biobank?' beantworten.</operationalization>
+                    <operationalization language="en-US">If YES answer question 'Link to a biobank?'</operationalization>
+                    <valueDomain type="boolean">
+                        <example type="neutral">YES / NO</example>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.74" effectiveDate="2024-05-24T17:14:11" statusCode="draft" type="item" lastModifiedDate="2024-05-24T17:16:39">
+                    <name language="de-DE">Link zu einer Biobank?</name>
+                    <name language="en-US">Link to a biobank?</name>
+                    <desc language="de-DE">Biologische Probe wird in einer Biobank aufbewahrt?</desc>
+                    <desc language="en-US">Biological sample stored in a biobank?</desc>
+                    <operationalization language="de-DE">Falls Link vorhanden, 'Link zur Biobank' ausfüllen</operationalization>
+                    <operationalization language="en-US">If link available, populate 'Link to biobank'</operationalization>
+                    <valueDomain type="boolean">
+                        <example type="neutral">YES / NO</example>
+                    </valueDomain>
+                </concept>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.75" effectiveDate="2024-05-24T17:14:11" statusCode="draft" type="item" lastModifiedDate="2024-05-31T19:00:35">
+                    <name language="en-US" lastTranslated="2024-05-31T19:00:23">Biobank (link)</name>
+                    <name language="de-DE" lastTranslated="2024-05-31T19:00:23">Biobank (Link)</name>
+                    <desc language="en-US" lastTranslated="2024-05-31T19:00:23">Biological sample stored in a biobank</desc>
+                    <desc language="de-DE" lastTranslated="2024-05-31T19:00:23">Biologische Probe wird in einer Biobank aufbewahrt</desc>
+                    <operationalization language="en-US" lastTranslated="2024-05-31T19:00:23">if appropriate use https://directory.bbmri-eric.eu/</operationalization>
+                    <operationalization language="de-DE" lastTranslated="2024-05-31T19:00:23">gegebenenfalls Link nutzen: https://directory.bbmri-eric.eu/</operationalization>
+                    <valueDomain type="string">
+                        <example type="neutral">bbmri-eric:ID:CY_ALLBIO</example>
+                    </valueDomain>
+                </concept>
+            </concept>
+            <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.8" effectiveDate="2024-05-24T15:38:35" statusCode="draft" type="group" lastModifiedDate="2024-05-25T09:05:26">
+                <name language="de-DE">Behinderung</name>
+                <name language="en-US">Disability</name>
+                <desc language="de-DE"/>
+                <concept id="2.16.840.1.113883.3.1937.99.60.12.2.6.81" effectiveDate="2024-05-24T17:19:30" statusCode="draft" type="item" lastModifiedDate="2024-05-25T09:04:24">
+                    <name language="de-DE">Einstufung der Funktionsfähigkeit/ Behinderung</name>
+                    <name language="en-US">Classification of functioning/disability</name>
+                    <desc language="de-DE">Behinderungsprofil des Patienten gemäß der Internationalen Klassifizierung der Funktionsfähigkeit, Behinderung und Gesundheit (ICF)</desc>
+                    <desc language="en-US">Patient's disability profile according to International Classification of Functioning and Disability (ICF)</desc>
+                    <operationalization language="de-DE">siehe http://www.who.int/classifications/icf/whodasii/en/</operationalization>
+                    <operationalization language="en-US">see http://www.who.int/classifications/icf/whodasii/en/</operationalization>
+                    <valueDomain type="code">
+                        <conceptList id="2.16.840.1.113883.3.1937.99.60.12.2.6.81.20240524171930.0"/>
+                    </valueDomain>
+                </concept>
+            </concept>
+        </dataset>
+    </datasets>
+    <scenarios>
+        <actors>
+            <actor id="2.16.840.1.113883.3.1937.99.60.12.7.1" type="person">
+                <name language="de-DE">Behandelnde Person</name>
+                <name language="en-US">Care Giver</name>
+                <desc language="de-DE">Behandelnde Person, die Daten eines Patienten mit einer seltenen Erkrankungen eingibt</desc>
+                <desc language="en-US">Care Giver entering data of a patienrt with a rare disease</desc>
+            </actor>
+            <actor id="2.16.840.1.113883.3.1937.99.60.12.7.2" type="organization">
+                <name language="en-US" lastTranslated="2024-05-31T18:52:42">Registry</name>
+                <name language="de-DE" lastTranslated="2024-05-31T18:52:42">Register</name>
+                <desc language="en-US" lastTranslated="2024-05-31T18:52:42">Registry for Rare Diseases</desc>
+                <desc language="de-DE" lastTranslated="2024-05-31T18:52:42">Register für Seltene Erkrankungen</desc>
+            </actor>
+        </actors>
+        <scenario id="2.16.840.1.113883.3.1937.99.60.12.3.1" effectiveDate="2024-05-31T00:00:00" statusCode="draft" lastModifiedDate="2024-05-31T18:59:35">
+            <name language="en-US">Rare Disease Registration</name>
+            <desc language="en-US" lastTranslated="2024-05-31T18:52:25"><p>Rare Disease Registration </p></desc>
+            <transaction id="2.16.840.1.113883.3.1937.99.60.12.4.1" effectiveDate="2024-05-31T00:00:00" statusCode="draft" type="group" lastModifiedDate="2024-05-31T18:59:35">
+                <name language="en-US" lastTranslated="2024-05-31T18:52:25">Rare Disease Registration</name>
+                <transaction id="2.16.840.1.113883.3.1937.99.60.12.4.2" effectiveDate="2024-05-31T00:00:00" statusCode="draft" type="initial" lastModifiedDate="2024-05-31T18:59:35">
+                    <name language="en-US" lastTranslated="2024-05-31T18:52:25">Rare Disease Registration</name>
+                    <name language="de-DE" lastTranslated="2024-05-31T20:57:29">Registrierung Seltener Erkrankungen</name>
+                    <actors>
+                        <actor id="2.16.840.1.113883.3.1937.99.60.12.7.1" role="sender"/>
+                        <actor id="2.16.840.1.113883.3.1937.99.60.12.7.2" role="receiver"/>
+                    </actors>
+                    <representingTemplate sourceDataset="2.16.840.1.113883.3.1937.99.60.12.1.6" sourceDatasetFlexibility="2024-05-17T00:00:00">
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.1" flexibility="2024-05-24T15:18:18" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--group 1 :: Pseudonym--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.11" flexibility="2024-05-17T17:34:59" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 11 :: Pseudonym--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.2" flexibility="2024-05-24T15:20:25" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--group 2 :: Persönliche Angaben--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.21" flexibility="2024-05-24T15:21:04" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 21 :: Geburtsdatum--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.22" flexibility="2024-05-24T15:21:51" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 22 :: Sex--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.3" flexibility="2024-05-24T15:26:31" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--group 3 :: Patientenstatus--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.31" flexibility="2024-05-24T15:20:20" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 31 :: Patientenstatus--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.32" flexibility="2024-05-24T15:29:58" conformance="C" isMandatory="false">
+                            <!--item 32 :: Todeszeitpunkt-->
+                            <enableWhen question="2.16.840.1.113883.3.1937.99.60.12.2.6.31" operator="=">
+                                <answerBoolean value="true"/>
+                            </enableWhen>
+                        </concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.4" flexibility="2024-05-24T15:31:31" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--group 4 :: Behandlungsverlauf--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.41" flexibility="2024-05-24T15:31:59" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 41 :: Erstkontakt mit dem Fachzentrum--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.5" flexibility="2024-05-24T15:31:31" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--group 5 :: Behandlungsverlauf--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.51" flexibility="2024-05-24T15:34:44" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 51 :: Alter bei Krankheitsbeginn--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.53" flexibility="2024-05-24T15:34:44" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 53 :: Datum Krankheitsbeginn--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.52" flexibility="2024-05-24T15:36:43" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 52 :: Age at diagnosis--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.54" flexibility="2024-05-24T15:34:44" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 54 :: Datum der Diagnose--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.6" flexibility="2024-05-24T15:37:53" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--group 6 :: Diagnose--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.61" flexibility="2024-05-24T15:39:09" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 61 :: Diagnose der seltenen Krankheit--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.62" flexibility="2024-05-24T17:06:59" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 62 :: Genetische Diagnose--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.63" flexibility="2024-05-24T17:08:01" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 63 :: Nicht diagnostizierter Fall--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.7" flexibility="2024-05-24T15:38:21" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--group 7 :: Forschung--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.71" flexibility="2024-05-24T17:10:49" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 71 :: Zustimmung zur Kontaktaufnahme zu Forschungszwecken--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.72" flexibility="2024-05-24T17:11:51" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 72 :: Zustimmung zur Weiterverwendung von Daten--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.73" flexibility="2024-05-24T17:13:00" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 73 :: Biologische Probe--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.74" flexibility="2024-05-24T17:14:11" conformance="C" isMandatory="false">
+                            <!--item 74 :: Link zu einer Biobank?-->
+                            <enableWhen question="2.16.840.1.113883.3.1937.99.60.12.2.6.73" operator="=">
+                                <answerBoolean value="true"/>
+                            </enableWhen>
+                        </concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.75" flexibility="2024-05-24T17:14:11" conformance="C" isMandatory="false">
+                            <!--item 75 :: Biobank (link)-->
+                            <enableWhen question="2.16.840.1.113883.3.1937.99.60.12.2.6.74" operator="=">
+                                <answerBoolean value="true"/>
+                            </enableWhen>
+                        </concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.8" flexibility="2024-05-24T15:38:35" minimumMultiplicity="1" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--group 8 :: Behinderung--></concept>
+                        <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.81" flexibility="2024-05-24T17:19:30" minimumMultiplicity="0" maximumMultiplicity="1" conformance="R" isMandatory="false"><!--item 81 :: Einstufung der Funktionsfähigkeit/ Behinderung--></concept>
+                    </representingTemplate>
+                </transaction>
+            </transaction>
+        </scenario>
+    </scenarios>
+    <ids>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.1" type="DS" prefix="demo12-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.2" type="DE" prefix="demo12-dataelement-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.3" type="SC" prefix="demo12-scenario-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.4" type="TR" prefix="demo12-transactions-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.5" type="CS" prefix="demo12-codesystem-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.6" type="IS" prefix="demo12-issue-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.7" type="AC" prefix="demo12-actors-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.8" type="CL" prefix="demo12-conceptlist-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.9" type="EL" prefix="demo12-element-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.10" type="TM" prefix="demo12-template-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.11" type="VS" prefix="demo12-valueset-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.12" type="RL" prefix="demo12-regel-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.17" type="SX" prefix="demo12-example-scenario-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.18" type="TX" prefix="demo12-example-transaction-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.19" type="EX" prefix="demo12-example-instance-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.20" type="QX" prefix="demo12-qualification-test-instances-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.22" type="CM" prefix="demo12-mycommunity-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.24" type="MP" prefix="demo12-mapping-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.26" type="SD" prefix="demo12-structuredefinition-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.27" type="QQ" prefix="demo12-questionnaire-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.28" type="QR" prefix="demo12-questionnaire-response-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.29" type="IG" prefix="demo12-implementationguide-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.32" type="QE" prefix="demo12-questionnaire(enriched)-"/>
+        <baseId id="2.16.840.1.113883.3.1937.99.60.12.33" type="BC" prefix="demo12-browsercodesystem-"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.1" type="DS"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.2" type="DE"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.3" type="SC"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.4" type="TR"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.5" type="CS"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.6" type="IS"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.7" type="AC"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.8" type="CL"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.9" type="EL"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.10" type="TM"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.11" type="VS"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.12" type="RL"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.17" type="SX"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.18" type="TX"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.19" type="EX"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.20" type="QX"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.22" type="CM"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.24" type="MP"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.26" type="SD"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.27" type="QQ"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.28" type="QR"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.29" type="IG"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.30" type="QE"/>
+        <defaultBaseId id="2.16.840.1.113883.3.1937.99.60.12.31" type="BC"/>
+    </ids>
+    <terminology>
+        <codeSystem ref="2.16.840.1.113883.6.1" name="LOINC" displayName="LOINC"/>
+        <codeSystem ref="2.16.840.1.113883.6.96" name="SNOMED-CT" displayName="SNOMED-CT"/>
+    </terminology>
+    <rules>
+        <!-- Rare Disease Registration -->
+        <questionnaireAssociation questionnaireId="2.16.840.1.113883.3.1937.99.60.12.27.1" questionnaireEffectiveDate="2024-05-31T21:47:49">
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.1" effectiveDate="2024-05-24T15:18:18" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.1"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.11" effectiveDate="2024-05-17T17:34:59" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.11"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.2" effectiveDate="2024-05-24T15:20:25" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.2"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.21" effectiveDate="2024-05-24T15:21:04" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.21"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.22" effectiveDate="2024-05-24T15:21:51" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.22"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.3" effectiveDate="2024-05-24T15:26:31" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.3"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.31" effectiveDate="2024-05-24T15:20:20" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.31"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.32" effectiveDate="2024-05-24T15:29:58" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.32"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.4" effectiveDate="2024-05-24T15:31:31" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.4"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.41" effectiveDate="2024-05-24T15:31:59" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.41"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.5" effectiveDate="2024-05-24T15:31:31" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.5"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.51" effectiveDate="2024-05-24T15:34:44" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.51"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.53" effectiveDate="2024-05-24T15:34:44" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.53"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.52" effectiveDate="2024-05-24T15:36:43" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.52"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.54" effectiveDate="2024-05-24T15:34:44" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.54"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.6" effectiveDate="2024-05-24T15:37:53" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.6"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.61" effectiveDate="2024-05-24T15:39:09" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.61"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.62" effectiveDate="2024-05-24T17:06:59" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.62"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.63" effectiveDate="2024-05-24T17:08:01" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.63"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.7" effectiveDate="2024-05-24T15:38:21" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.7"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.71" effectiveDate="2024-05-24T17:10:49" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.71"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.72" effectiveDate="2024-05-24T17:11:51" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.72"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.73" effectiveDate="2024-05-24T17:13:00" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.73"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.74" effectiveDate="2024-05-24T17:14:11" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.74"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.75" effectiveDate="2024-05-24T17:14:11" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.75"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.8" effectiveDate="2024-05-24T15:38:35" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.8"/>
+            <concept ref="2.16.840.1.113883.3.1937.99.60.12.2.6.81" effectiveDate="2024-05-24T17:19:30" elementId="2.16.840.1.113883.3.1937.99.60.12.2.6.81"/>
+        </questionnaireAssociation>
+        <questionnaire id="2.16.840.1.113883.3.1937.99.60.12.27.1" effectiveDate="2024-05-31T21:47:49" statusCode="draft" canonicalUri="https://art-decor.org/fhir/Questionnaire/2.16.840.1.113883.3.1937.99.60.12.27.1--20240531214749">
+            <name language="en-US" lastTranslated="2024-05-31T18:52:25">Rare Disease Registration</name>
+            <name language="de-DE" lastTranslated="2024-05-31T20:57:29">Registrierung Seltener Erkrankungen</name>
+            <relationship type="DRIV" ref="2.16.840.1.113883.3.1937.99.60.12.4.2" flexibility="2024-05-31T00:00:00"/>
+            <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.1" type="group" required="true" repeats="false" readOnly="false">
+                <text language="de-DE">Pseudonym</text>
+                <text language="en-US">Pseudonym</text>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.11" type="string" required="true" repeats="false" readOnly="false">
+                    <text language="de-DE">Pseudonym</text>
+                    <text language="en-US">Pseudonym</text>
+                </item>
+            </item>
+            <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.2" type="group" required="true" repeats="false" readOnly="false">
+                <text language="de-DE">Persönliche Angaben</text>
+                <text language="en-US">Personal information</text>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.21" type="date" required="false" repeats="false" readOnly="false">
+                    <text language="de-DE">Geburtsdatum</text>
+                    <text language="en-US">Date of birth</text>
+                </item>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.22" type="string" required="false" repeats="false" readOnly="false">
+                    <text language="en-US">Sex</text>
+                    <text language="de-DE">Geschlecht</text>
+                    <answerOption>
+                        <valueString language="de-DE" value="Weiblich"/>
+                        <valueString language="en-US" value="Female"/>
+                    </answerOption>
+                    <answerOption>
+                        <valueString language="de-DE" value="Männlich"/>
+                        <valueString language="en-US" value="Male"/>
+                    </answerOption>
+                    <answerOption>
+                        <valueString language="de-DE" value="Unbestimmt"/>
+                        <valueString language="en-US" value="Undetermined"/>
+                    </answerOption>
+                    <answerOption>
+                        <valueString language="de-DE" value="Fötus (unbekannt)"/>
+                        <valueString language="en-US" value="Foetus (Unknown)"/>
+                    </answerOption>
+                </item>
+            </item>
+            <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.3" type="group" required="true" repeats="false" readOnly="false">
+                <text language="de-DE">Patientenstatus</text>
+                <text language="en-US">Patient Status</text>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.31" type="string" required="true" repeats="false" readOnly="false">
+                    <text language="de-DE">Patientenstatus</text>
+                    <text language="en-US">Patient's status</text>
+                    <answerOption>
+                        <valueString language="en-US" value="Alive"/>
+                        <valueString language="de-DE" value="Lebend"/>
+                    </answerOption>
+                    <answerOption>
+                        <valueString language="en-US" value="Dead"/>
+                        <valueString language="de-DE" value="Tot"/>
+                    </answerOption>
+                    <answerOption>
+                        <valueString language="en-US" value="Lost in follow-up"/>
+                        <valueString language="de-DE" value="Nicht weiterverfolgt"/>
+                    </answerOption>
+                    <answerOption>
+                        <valueString language="en-US" value="Opted-out"/>
+                        <valueString language="de-DE" value="Verweigert"/>
+                    </answerOption>
+                </item>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.32" type="date" required="false" repeats="true" readOnly="false">
+                    <text language="de-DE">Todeszeitpunkt</text>
+                    <text language="en-US">Date of death</text>
+                    <enableWhen question="2.16.840.1.113883.3.1937.99.60.12.2.6.31" operator="=">
+                        <answerBoolean value="true"/>
+                    </enableWhen>
+                </item>
+            </item>
+            <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.4" type="group" required="true" repeats="false" readOnly="false">
+                <text language="de-DE">Behandlungsverlauf</text>
+                <text language="en-US">Care pathway</text>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.41" type="date" required="false" repeats="false" readOnly="false">
+                    <text language="de-DE">Erstkontakt mit dem Fachzentrum</text>
+                    <text language="en-US">First contact with specialised centre</text>
+                </item>
+            </item>
+            <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.5" type="group" required="true" repeats="false" readOnly="false">
+                <text language="de-DE">Behandlungsverlauf</text>
+                <text language="en-US">Disease history</text>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.51" type="string" required="false" repeats="false" readOnly="false">
+                    <text language="de-DE">Alter bei Krankheitsbeginn</text>
+                    <text language="en-US">Age at onset</text>
+                    <answerOption>
+                        <valueString language="de-DE" value="Pränatal"/>
+                        <valueString language="en-US" value="Antenatal"/>
+                    </answerOption>
+                    <answerOption>
+                        <valueString language="de-DE" value="Bei Geburt"/>
+                        <valueString language="en-US" value="At birth"/>
+                    </answerOption>
+                    <answerOption>
+                        <valueString language="de-DE" value="Unbestimmt"/>
+                        <valueString language="en-US" value="Undetermined"/>
+                    </answerOption>
+                </item>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.53" type="date" required="false" repeats="false" readOnly="false">
+                    <text language="de-DE">Datum Krankheitsbeginn</text>
+                    <text language="en-US">Date onset</text>
+                </item>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.52" type="string" required="false" repeats="false" readOnly="false">
+                    <text language="en-US">Age at diagnosis</text>
+                    <text language="de-DE">Alter bei Diagnose</text>
+                    <answerOption>
+                        <valueString language="de-DE" value="Pränatal"/>
+                        <valueString language="en-US" value="Antenatal"/>
+                    </answerOption>
+                    <answerOption>
+                        <valueString language="de-DE" value="Bei Geburt"/>
+                        <valueString language="en-US" value="At birth"/>
+                    </answerOption>
+                    <answerOption>
+                        <valueString language="de-DE" value="Unbestimmt"/>
+                        <valueString language="en-US" value="Undetermined"/>
+                    </answerOption>
+                </item>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.54" type="date" required="false" repeats="false" readOnly="false">
+                    <text language="de-DE">Datum der Diagnose</text>
+                    <text language="en-US">Date of diagnosis</text>
+                </item>
+            </item>
+            <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.6" type="group" required="true" repeats="false" readOnly="false">
+                <text language="de-DE">Diagnose</text>
+                <text language="en-US">Diagnosis</text>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.61" type="string" required="false" repeats="false" readOnly="false">
+                    <text language="de-DE">Diagnose der seltenen Krankheit</text>
+                    <text language="en-US">Diagnosis of rare disease</text>
+                </item>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.62" type="string" required="false" repeats="false" readOnly="false">
+                    <text language="de-DE">Genetische Diagnose</text>
+                    <text language="en-US">Genetic diagnosis</text>
+                </item>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.63" type="string" required="false" repeats="false" readOnly="false">
+                    <text language="de-DE">Nicht diagnostizierter Fall</text>
+                    <text language="en-US">Undiagnosed case</text>
+                </item>
+            </item>
+            <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.7" type="group" required="true" repeats="false" readOnly="false">
+                <text language="de-DE">Forschung</text>
+                <text language="en-US">Research</text>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.71" type="boolean" required="false" repeats="false" readOnly="false">
+                    <text language="de-DE">Zustimmung zur Kontaktaufnahme zu Forschungszwecken</text>
+                    <text language="en-US">Agreement to be contacted for research purposes</text>
+                </item>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.72" type="boolean" required="false" repeats="false" readOnly="false">
+                    <text language="de-DE">Zustimmung zur Weiterverwendung von Daten</text>
+                    <text language="en-US">Consent to the reuse of data</text>
+                </item>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.73" type="boolean" required="false" repeats="false" readOnly="false">
+                    <text language="de-DE">Biologische Probe</text>
+                    <text language="en-US">Biological sample</text>
+                </item>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.74" type="boolean" required="false" repeats="true" readOnly="false">
+                    <text language="de-DE">Link zu einer Biobank?</text>
+                    <text language="en-US">Link to a biobank?</text>
+                    <enableWhen question="2.16.840.1.113883.3.1937.99.60.12.2.6.73" operator="=">
+                        <answerBoolean value="true"/>
+                    </enableWhen>
+                </item>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.75" type="string" required="false" repeats="true" readOnly="false">
+                    <text language="en-US" lastTranslated="2024-05-31T19:00:23">Biobank (link)</text>
+                    <text language="de-DE" lastTranslated="2024-05-31T19:00:23">Biobank (Link)</text>
+                    <enableWhen question="2.16.840.1.113883.3.1937.99.60.12.2.6.74" operator="=">
+                        <answerBoolean value="true"/>
+                    </enableWhen>
+                </item>
+            </item>
+            <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.8" type="group" required="true" repeats="false" readOnly="false">
+                <text language="de-DE">Behinderung</text>
+                <text language="en-US">Disability</text>
+                <item linkId="2.16.840.1.113883.3.1937.99.60.12.2.6.81" type="string" required="false" repeats="false" readOnly="false">
+                    <text language="de-DE">Einstufung der Funktionsfähigkeit/ Behinderung</text>
+                    <text language="en-US">Classification of functioning/disability</text>
+                </item>
+            </item>
+        </questionnaire>
+    </rules>
+    <issues/>
+</decor>

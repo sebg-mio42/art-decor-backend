@@ -1,0 +1,1349 @@
+<!--
+    Copyright © ART-DECOR Expert Group and ART-DECOR Open Tools
+    see https://docs.art-decor.org/copyright and https://docs.art-decor.org/licenses
+    
+    This program is free software; you can redistribute it and/or modify it under the terms of the
+    GNU Lesser General Public License as published by the Free Software Foundation; either version
+    2.1 of the License, or (at your option) any later version.
+    
+    This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+    without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    See the GNU Lesser General Public License for more details.
+    
+    The full text of the license is available at http://www.gnu.org/copyleft/lesser.html
+--><?xml-model href="http://www.oxygenxml.com/1999/xhtml/xhtml-xforms.nvdl" schematypens="http://purl.oclc.org/dsdl/nvdl/ns/structure/1.0"?>
+<xhtml:html xmlns:xforms="http://www.w3.org/2002/xforms" xmlns:atp="urn:nictiz.atp" atp:dummy-1="" xmlns:hl7="urn:hl7-org:v3" hl7:dummy-2="" xmlns:xis="http://art-decor.org/ns/xis" xis:dummy-3="" xmlns:widget="http://orbeon.org/oxf/xml/widget" xmlns:f="http://orbeon.org/oxf/xml/formatting" xmlns:fr="http://orbeon.org/oxf/xml/form-runner" xmlns:xxforms="http://orbeon.org/oxf/xml/xforms" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xi="http://www.w3.org/2001/XInclude" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xhtml:head>
+        <xhtml:title>
+            <xforms:output ref="$resources/test-accounts"/>
+        </xhtml:title>
+        <xhtml:style type="text/css">
+            .xforms-select1.auto-width,
+            .xforms-select1.auto-width select {
+                max-width: 37em; important!;
+            }
+        </xhtml:style>
+        <xhtml:style type="text/css">
+            .CodeMirror { max-width: 100% !important; height: 100% !important; }
+        </xhtml:style>
+        <xforms:model id="test-accounts">
+            <!-- Variable with path to art-exist for use by form -->
+            <xxforms:variable name="art-exist" select="xxforms:property('art.exist.url')"/>
+            <!-- Variable with path to xis-eXist -->
+            <xxforms:variable name="xis-exist" select="xxforms:property('xis.exist.url')"/>
+            <!-- Variable with path to xis-external-exist used to pass to client as link for images -->
+            <xxforms:variable name="xis-external-exist" select="xxforms:property('xis.external.exist.url')"/>
+            <!-- resources for internationalization -->
+            <xforms:instance id="resources-instance">
+                <dummy/>
+            </xforms:instance>
+            <!-- submission for loading resources -->
+            <xforms:submission id="get-resources-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-form-resources.xquery?packageRoot=xis" replace="instance" instance="resources-instance"/>
+            
+            <!-- language -->
+            <xforms:instance id="language">
+                <language/>
+            </xforms:instance>
+            <!-- organization RoleCodeNL for AORTA messages -->
+            <xforms:instance id="role-code">
+                <codeSystem>
+                    <code code="V4" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Ziekenhuis</displayName>
+                    </code>
+                    <code code="V5" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Universitair Medisch Centrum</displayName>
+                    </code>
+                    <code code="V6" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Algemeen ziekenhuis</displayName>
+                    </code>
+                    <code code="Z4" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Zelfstandig behandelcentrum</displayName>
+                    </code>
+                    <code code="Z5" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Diagnostisch centrum</displayName>
+                    </code>
+                    <code code="B1" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Beeldvormende diagnostiek</displayName>
+                    </code>
+                    <code code="B2" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Echocentrum</displayName>
+                    </code>
+                    <code code="X3" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Verplegings- of verzorgingsinstelling</displayName>
+                    </code>
+                    <code code="R5" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Verpleeghuis</displayName>
+                    </code>
+                    <code code="M1" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Verzorgingstehuis</displayName>
+                    </code>
+                    <code code="J8" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Openbare apotheek</displayName>
+                    </code>
+                    <code code="K9" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Zelfstandig opererende ziekenhuisapotheek</displayName>
+                    </code>
+                    <code code="Z3" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Huisartspraktijk (zelfstandig of groepspraktijk)</displayName>
+                    </code>
+                    <code code="K3" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Apotheekhoudende huisartspraktijk</displayName>
+                    </code>
+                    <code code="N6" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Huisartsenpost (t.b.v. dienstwaarneming)</displayName>
+                    </code>
+                    <code code="L1" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Laboratorium</displayName>
+                    </code>
+                    <code code="P4" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Polikliniek (als onderdeel van een ziekenhuis)</displayName>
+                    </code>
+                    <code code="R8" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Revalidatiecentrum</displayName>
+                    </code>
+                    <code code="P6" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Preventieve gezondheidszorg (waaronder Bevolkingsonderzoek)</displayName>
+                    </code>
+                    <code code="G5" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Geestelijke Gezondheidszorg</displayName>
+                    </code>
+                    <code code="G6" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Verstandelijk gehandicaptenzorg</displayName>
+                    </code>
+                    <code code="T2" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Thuiszorg</displayName>
+                    </code>
+                    <code code="JGZ" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Jeugdgezondheidszorg</displayName>
+                    </code>
+                    <code code="G3" codeSystem="2.16.840.1.113883.2.4.15.1060">
+                        <displayName language="nl-NL">Verloskundigenpraktijk</displayName>
+                    </code>
+                </codeSystem>
+            </xforms:instance>
+            <!-- instance for users -->
+            <xforms:instance id="users-instance">
+                <users/>
+            </xforms:instance>
+            <!-- submission for retrieving user info -->
+            <xforms:submission id="get-users-submission" mode="asynchronous" method="post" resource="{$art-exist}/modules/get-user-list.xquery" replace="instance" instance="users-instance" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <!--<xforms:message ev:event="xforms-submit-done" level="modal" close="true">
+                    <xforms:output value="string-join(('Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>-->
+            </xforms:submission>
+            <xforms:instance id="user-search-instance">
+                <search/>
+            </xforms:instance>
+            <xforms:submission id="search-users-list-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-user-list.xquery?searchString={encode-for-uri(instance('user-search-instance'))}" replace="instance" instance="users-instance" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            
+            <!-- instance for navigating accounts -->
+            <xforms:instance id="account-navigation">
+                <id/>
+            </xforms:instance>
+            <!-- event observer for account changes -->
+            <xforms:action ev:observer="account-navigation" ev:event="xforms-insert xxforms-value-changed">
+                <xforms:send if="xxforms:get-session-attribute('username')[not(.=('','guest'))]" submission="save-account-selection"/>
+                <xforms:dispatch name="fr-visit-all" targetid="error-summary-general"/>
+                <xforms:refresh/>
+                <xforms:dispatch name="fr-update" targetid="error-summary-general"/>
+                <xforms:send submission="get-message-type-list-submission"/>
+            </xforms:action>
+            <!-- instance for accounts -->
+            <xforms:instance id="accounts">
+                <accounts/>
+            </xforms:instance>
+            <!-- event observer for account changes -->
+            <xforms:action ev:observer="accounts" ev:event="xforms-insert xforms-delete xxforms-value-changed">
+                <xforms:dispatch name="fr-visit-all" targetid="error-summary-general"/>
+                <xforms:refresh/>
+                <xforms:dispatch name="fr-update" targetid="error-summary-general"/>
+            </xforms:action>
+            <!-- instance for new account -->
+            <xforms:instance xmlns="http://art-decor.org/ns/xis" id="new-account" xxforms:exclude-result-prefixes="#all">
+                <testAccount id="" name="" displayName="" effectiveDate="">
+                    <new/>
+                    <application id="" name="" url="" organizationRegisterId=""/>
+                    <organization>
+                        <name/>
+                        <contact>
+                            <name/>
+                            <email/>
+                        </contact>
+                    </organization>
+                    <xis>
+                        <applicationId>1</applicationId>
+                        <name>X Information System test</name>
+                        <systemCertificateId>000000509</systemCertificateId>
+                        <organizationRegisterId>00000509</organizationRegisterId>
+                        <organizationRoleCode code="J8" displayName="Openbare apotheek"/>
+                        <organizationCity>Maastricht</organizationCity>
+                        <xmlResourcesPath default="true"/>
+                        <xmlValidation>true</xmlValidation>
+                        <getMessageXml>true</getMessageXml>
+                    </xis>
+                    <members>
+                        <user id="admin">Administrator</user>
+                        <user id="xis-webservice">xis-webservice</user>
+                    </members>
+                </testAccount>
+            </xforms:instance>
+            <!-- instance for new application -->
+            <xforms:instance xmlns="http://art-decor.org/ns/xis" id="new-application" xxforms:exclude-result-prefixes="#all">
+                <application id="" name="" url="" organizationRegisterId=""/>
+            </xforms:instance>
+            <!-- instance for new account user -->
+            <xforms:instance xmlns="http://art-decor.org/ns/xis" id="new-user" xxforms:exclude-result-prefixes="#all">
+                <user id=""/>
+            </xforms:instance>
+            <!-- submission for retrieving accounts -->
+            <xforms:submission id="get-accounts" serialization="none" method="get" resource="{$xis-exist}/modules/get-test-accounts.xquery" replace="instance" instance="accounts" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <!--<xforms:action ev:event="xforms-submit-done">
+                    <xforms:setvalue if="not(instance('accounts')/xis:testAccount[@id = instance('account-navigation')])" ref="instance('account-navigation')" value="instance('accounts')/xis:testAccount[1]/@id"/>
+                </xforms:action>-->
+                <xforms:action ev:event="xforms-submit-done">
+                    <xxforms:variable name="accounts" select="instance('accounts')/xis:testAccount"/>
+                    <xforms:action if="not($accounts[@id = instance('account-navigation')])">
+                        <!-- Select the last visited account or just the first account; if here is only one, it won't be set, and Orbeon won't trigger a setvalue in a dropdown with only one item -->
+                        <xxforms:variable name="lastAccount" select="$accounts[xis:members/xis:user[@id=xxforms:get-session-attribute('username')][@lastSelected='true']]/@id"/>
+                        <xforms:setvalue ref="instance('account-navigation')" value="if (string-length($lastAccount[1]) gt 0) then $lastAccount[1] else ($accounts/@id)[1]"/>
+                        <!--<xforms:message>Setting account to: <xforms:output ref="$lastAccount"/> (<xforms:output ref="$lastAccount/../@name"/>). Account-navigation = <xforms:output ref="instance('account-navigation')"/>. There are <xforms:output ref="count($accounts)"/> accounts.</xforms:message>-->
+                    </xforms:action>
+                </xforms:action>
+            </xforms:submission>
+            <!-- submission for saving the last selected account -->
+            <xforms:submission id="save-account-selection" method="post" resource="{$xis-exist}/modules/save-account-selection.xquery?account={instance('accounts')/xis:testAccount[@id = instance('account-navigation')]/@name}" replace="none" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <!---<xforms:message ev:event="xforms-submit-error" level="modal">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>-->
+            </xforms:submission>
+            <!-- submission for saving accounts -->
+            <xforms:submission id="save-accounts" method="post" ref="instance('accounts')" resource="{$xis-exist}/modules/save-accounts.xquery" replace="none" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:send submission="get-accounts"/>
+                </xforms:action>
+            </xforms:submission>
+            <!-- submission for removing test account -->
+            <xforms:submission id="delete-account" serialization="none" method="get" resource="{$xis-exist}/modules/delete-account.xquery?accountId={instance('account-navigation')}" replace="none" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <xforms:action ev:event="xforms-submit-done">
+                    <xforms:send submission="get-accounts"/>
+                </xforms:action>
+            </xforms:submission>
+
+            <!-- bindings for account requirements -->
+            <xforms:bind nodeset="instance('accounts')" readonly="not($editor)">
+                <!--<xforms:bind nodeset="xis:testAccount[xis:new]/@name" required="true()" constraint="not(.=instance('groups-instance')//group)"/>-->
+                <xforms:bind nodeset="xis:testAccount" readonly="not(*:edit | *:new)">
+                    <xforms:bind nodeset=".[*:edit | *:new]/@name" required="true()" constraint="not(../*:new and . = instance('groups-instance')//group)"/>
+                    <xforms:bind nodeset=".[*:edit | *:new]/@displayName" required="true()"/>
+                    <xforms:bind nodeset=".[*:edit | *:new]/xis:application">
+                        <xforms:bind nodeset="@id" required="true()"/>
+                        <xforms:bind nodeset="@name" required="true()"/>
+                    </xforms:bind>
+                    <xforms:bind nodeset=".[*:edit | *:new]/xis:xis">
+                        <xforms:bind nodeset="xis:xmlResourcesPath" constraint=".=instance('xml-sets-instance')/version/@uriString and not(.='') and count(../xis:xmlResourcesPath[@default='true'])=1" required="true()"/>
+                        <xforms:bind nodeset="xis:xmlResourcesPath/@default" type="xs:boolean" required="true()" readonly="count(ancestor::xis:xis[1]/xis:xmlResourcesPath) = 1"/>
+                        <xforms:bind nodeset="xis:xmlValidation" type="xs:boolean"/>
+                        <xforms:bind nodeset="xis:getMessageXml" type="xs:boolean"/>
+                    </xforms:bind>
+                    <xforms:bind nodeset=".[not(*:edit | *:new)]/xis:xis">
+                        <xforms:bind nodeset="xis:xmlResourcesPath/@default" type="xs:boolean"/>
+                        <xforms:bind nodeset="xis:xmlValidation" type="xs:boolean"/>
+                        <xforms:bind nodeset="xis:getMessageXml" type="xs:boolean"/>
+                    </xforms:bind>
+                </xforms:bind>
+            </xforms:bind>
+
+            <!-- instance for groups -->
+            <xforms:instance id="groups-instance">
+                <auth/>
+            </xforms:instance>
+            <xforms:submission id="get-groups-submission" serialization="none" method="get" resource="{$art-exist}/modules/get-groups.xq" replace="instance" instance="groups-instance" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}"/>
+
+            <!-- instance for selected xml (HL7) set -->
+            <xforms:instance id="xml-set-navigation">
+                <uriString/>
+            </xforms:instance>
+            <!-- instance for xml (HL7) set list -->
+            <xforms:instance id="xml-sets-instance">
+                <dummy/>
+            </xforms:instance>
+            <!-- get xml (AORTA) set list -->
+            <xforms:submission id="get-xml-set-submission" serialization="none" method="get" resource="{$xis-exist}/modules/get-hl7-package-list.xquery" replace="instance" instance="xml-sets-instance"/>
+            
+            <!-- instance for avaialble message type -->
+            <xforms:instance id="message-type-list-instance">
+                <dummy/>
+            </xforms:instance>
+            <!-- delete account data -->
+            <xforms:submission id="get-message-type-list-submission" serialization="none" method="get" resource="{$xis-exist}/modules/get-message-type-list.xquery?account={instance('accounts')/*[@id = instance('account-navigation')]/@name}" replace="instance" instance="message-type-list-instance" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            
+            <!-- instance for delete account options -->
+            <xforms:instance id="delete-account-data-instance">
+                <delete-type>
+                    <file/>
+                    <xpath/>
+                    <rootelement/>
+                    <beforedate/>
+                    <type>validation-only</type>
+                </delete-type>
+            </xforms:instance>
+            <xforms:bind nodeset="instance('delete-account-data-instance')">
+                <xforms:bind nodeset="beforedate" type="xforms:date"/>
+            </xforms:bind>
+            <!-- instance for storing the result of the deletion -->
+            <xforms:instance id="delete-account-data-result">
+                <dummy/>
+            </xforms:instance>
+            <!-- delete account data -->
+            <xforms:submission id="delete-account-data-submission" method="post" ref="instance('delete-account-data-instance')" resource="{$xis-exist}/modules/delete-account-data.xquery?account={instance('accounts')/*[@id = instance('account-navigation')]/@name}" replace="instance" xxforms:instance="delete-account-data-result" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+                <!--<xforms:message ev:event="xforms-submit-done" level="modal" close="true">
+                    <xforms:output value="string-join(('Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>-->
+                <xforms:message ev:event="xforms-submit-done" level="modal" close="true" if="instance('delete-account-data-result') != 'OK'">
+                    <xforms:output ref="instance('delete-account-data-result')"/>
+                </xforms:message>
+                <xforms:send ev:event="xforms-submit-done" submission="get-message-type-list-submission"/>
+            </xforms:submission>
+        
+            <!-- (re)index account or all accounts -->
+            <xforms:submission id="reindex-selected-account" method="post" resource="{$xis-exist}/modules/fix-index.xquery?account={instance('accounts')/xis:testAccount[@id=instance('account-navigation')]/@name}" replace="none" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            <xforms:submission id="reindex-all-accounts" method="post" resource="{$xis-exist}/modules/fix-index.xquery" replace="none" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            <!-- fix all permissions -->
+            <xforms:submission id="fix-all-permissions" method="post" resource="{$xis-exist}/modules/fix-permissions.xquery" replace="none" xxforms:username="{xxforms:get-session-attribute('username')}" xxforms:password="{xxforms:get-session-attribute('password')}">
+                <xforms:message ev:event="xforms-submit-error" level="modal" close="true">
+                    <xforms:output value="string-join(('A submission error occurred: ',string(event('error-type')),'; Status: ',string(event('response-status-code')),'; URI: ',event('resource-uri'),'; Headers: ',event('response-headers'),'; Body: ',event('response-body')),' ')"/>
+                </xforms:message>
+            </xforms:submission>
+            
+            <!-- instance for checking if accounts are valid -->
+            <xforms:instance id="valid-accounts">
+                <accounts-valid>true</accounts-valid>
+            </xforms:instance>
+            <!-- event observer for account validity -->
+            <xforms:action ev:event="xxforms-invalid" ev:observer="accounts">
+                <xforms:setvalue ref="instance('valid-accounts')" value="'false'"/>
+            </xforms:action>
+            <xforms:action ev:event="xxforms-valid" ev:observer="accounts">
+                <xforms:setvalue ref="instance('valid-accounts')" value="'true'"/>
+            </xforms:action>
+            <xforms:bind nodeset="instance('valid-accounts')" readonly=".='false'"/>
+            
+            <!-- instance for filtering account list based on hl7-materials -->
+            <xforms:instance id="show-hl7-materials">
+                <selected/>
+            </xforms:instance>
+            
+            <!-- startup actions -->
+            <xforms:action ev:event="xforms-model-construct-done">
+                <xxforms:variable name="session-language" select="xxforms:get-session-attribute('language')"/>
+                <xforms:setvalue ref="instance('language')" value="if (string-length($session-language) gt 0) then $session-language/string() else ('nl-NL')"/>
+                <xforms:insert context="." origin="xxforms:set-session-attribute('language', instance('language'))"/>
+                <xforms:send submission="get-resources-submission"/>
+                <xforms:send submission="get-groups-submission"/>
+                <!--<xforms:send submission="get-users-submission"/>-->
+                <xforms:send submission="get-xml-set-submission"/>
+                <xforms:send submission="get-accounts"/>
+                <xxforms:variable name="accountName" select="xxforms:get-request-parameter('name')[not(. = '')]"/>
+                <xxforms:variable name="accountId" select="instance('accounts')/xis:testAccount[@name = $accountName]/@id"/>
+                <xforms:setvalue ref="instance('account-navigation')" value="$accountId[1]" if="string-length($accountId[1]) gt 0"/>
+            </xforms:action>
+            <xxforms:script ev:event="xforms-ready">
+                window.onbeforeunload = function() {
+                    if (ORBEON.xforms.Document.getValue('data-safe-input') != 'true')
+                    return ORBEON.xforms.Document.getValue('data-safe-input-warning');
+                }
+            </xxforms:script>
+            <xxforms:variable name="resources" select="instance('resources-instance')//resources[1]"/>
+            <xxforms:variable name="editor" select="contains(xxforms:get-session-attribute('groups'),'dba')"/>
+        </xforms:model>
+    </xhtml:head>
+   <!-- Start of XForm body -->
+    <xhtml:body>
+      <!-- special output used to give warning if user leaves page -->
+        <xforms:output ref="instance('accounts')/xis:testAccount[*:new | *:edit][1]/@id" id="data-safe-input" style="display: none"/>
+        <xforms:output ref="$resources/unsaved-data" id="data-safe-input-warning" style="display: none"/>
+        <xxforms:variable name="account" select="instance('accounts')/xis:testAccount[@id = instance('account-navigation')]"/>
+        <xxforms:variable name="accountReadOnly" select="$account[not($editor)]"/>
+        <xxforms:variable name="accountForEdit" select="$account[$editor]"/>
+        
+        <!-- Dialog for deleting account data -->
+        <xi:include href="/db/apps/xis/resources/xform-parts.xml" xpointer="xpointer(//part[@id='delete-account-data-dialog']/xxforms:dialog)">
+            <xi:fallback>
+                <xhtml:p>Included document /db/apps/xis/resources/xform-parts.xml not found!</xhtml:p>
+            </xi:fallback>
+        </xi:include>
+        
+        <!-- dialog for selecting Art user -->
+        <xxforms:dialog id="select-user-dialog" appearance="full" level="modeless" close="false" draggable="true" visible="false">
+            <xforms:action ev:event="xxforms-dialog-open">
+                <xforms:send submission="get-users-submission"/>
+            </xforms:action>
+            <xforms:label ref="$resources/select-user"/>
+            <xhtml:table width="250">
+                <xhtml:tr class="heading">
+                    <xhtml:td class="heading" colspan="2">
+                        <xforms:output ref="$resources/select-user"/>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <!-- search term field and filter -->
+                    <xhtml:td class="item-label" style="padding-right: 10px;padding-left: 10px;">
+                        <xhtml:img src="/img/search16.png" alt="" align="right" title="{$resources/search}"/>
+                    </xhtml:td>
+                    <xhtml:td>
+                        <xforms:input class="top" ref="instance('user-search-instance')" id="search-user" incremental="true">
+                            <xforms:label ref="$resources/search" class="hidden"/>
+                            <xforms:action ev:event="xforms-value-changed">
+                                <xxforms:variable name="search-value" select="."/>
+                                <xforms:action if="string-length($search-value) &gt;= 2">
+                                    <xforms:send submission="search-users-list-submission"/>
+                                </xforms:action>
+                                <xforms:action if="string-length($search-value) = 0">
+                                    <xforms:send submission="get-users-submission"/>
+                                </xforms:action>
+                            </xforms:action>
+                        </xforms:input>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td colspan="2">
+                        <xhtml:div class="navigate-small no-overflow">
+                            <xforms:select1 ref="instance('new-user')/@id" appearance="compact" id="user-select">
+                                <xforms:label ref="$resources/user" class="hidden"/>
+                                <xforms:itemset nodeset="instance('users-instance')/user">
+                                    <xforms:label ref="displayName"/>
+                                    <xforms:value ref="@name"/>
+                                </xforms:itemset>
+                                <xforms:action ev:event="xforms-value-changed">
+                                    <xforms:setvalue ref="instance('new-user')" value="instance('users-instance')/user[@name=instance('new-user')/@id]/displayName"/>
+                                </xforms:action>
+                            </xforms:select1>
+                        </xhtml:div>
+                    </xhtml:td>
+                </xhtml:tr>
+                <xhtml:tr>
+                    <xhtml:td colspan="2">
+                        <xhtml:div class="buttons">
+                            <xforms:trigger appearance="compact">
+                                <xforms:label ref="$resources/cancel"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xxforms:hide ev:event="DOMActivate" dialog="select-user-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                            <xforms:trigger appearance="compact">
+                                <xforms:label ref="$resources/add"/>
+                                <xforms:action ev:event="DOMActivate">
+                                    <xforms:insert context="$account/xis:members" nodeset="xis:user" at="index('userList')" position="after" origin="instance('new-user')"/>
+                                    <xxforms:hide ev:event="DOMActivate" dialog="select-user-dialog"/>
+                                </xforms:action>
+                            </xforms:trigger>
+                        </xhtml:div>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+        </xxforms:dialog>
+        <!-- dialog for removing testsuites -->
+        <xxforms:dialog id="delete-account-dialog" appearance="full" level="modal" close="true" draggable="true" visible="false">
+            <xforms:label ref="concat($resources/delete-account,' ',$account/@displayName)"/>
+            <xhtml:table width="400" class="spaced">
+                <xhtml:tr>
+                    <xhtml:td>
+                        <xxforms:variable name="lastmodified" select="$account/@lastmodified"/>
+                        <xforms:output ref="concat($resources/lastmodified,': ')"/>
+                        <xforms:output ref="$lastmodified" xxforms:format="if (. castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(.),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (.)"/>
+                        <xforms:output ref="concat('. ', $resources/delete-account-hint)"/>
+                    </xhtml:td>
+                </xhtml:tr>
+            </xhtml:table>
+            <xhtml:p/>
+            <xhtml:div class="buttons">
+                <xforms:trigger appearance="compact">
+                    <xforms:label ref="$resources/cancel"/>
+                    <xforms:action ev:event="DOMActivate">
+                        <xxforms:hide dialog="delete-account-dialog"/>
+                    </xforms:action>
+                </xforms:trigger>
+                <xforms:trigger appearance="compact">
+                    <xforms:label ref="$resources/delete-account"/>
+                    <xforms:action ev:event="DOMActivate">
+                        <xforms:send submission="delete-account"/>
+                        <xxforms:hide dialog="delete-account-dialog"/>
+                    </xforms:action>
+                </xforms:trigger>
+            </xhtml:div>
+        </xxforms:dialog>
+        <!-- test accounts -->
+        <xxforms:variable name="accounts" value="instance('accounts')/xis:testAccount[$editor or .//xis:user/@id=instance('users-instance')/@user-instance]"/>
+        <xxforms:variable name="accountsWithXmlResourcesErrors" value="$accounts[not(xis:xis/xis:xmlResourcesPath) or not(count(xis:xis/xis:xmlResourcesPath[@default = 'true']) = 1) or xis:xis/xis:xmlResourcesPath[not(. = instance('xml-sets-instance')/version/@uriString) or . = '']]"/>
+        <xxforms:variable name="accountList" value="if (instance('show-hl7-materials')='') then $accounts else if (instance('show-hl7-materials')='-1') then ($accountsWithXmlResourcesErrors) else $accounts[.//xis:xmlResourcesPath=instance('show-hl7-materials')]"/>
+        <xhtml:table width="100%">
+            <xhtml:tr>
+                <!-- account navigation -->
+                <xhtml:td width="20%">
+                    <xhtml:table class="spaced" width="100%">
+                        <!-- row with heading for select controls	-->
+                        <xhtml:tr class="heading">
+                            <xhtml:td class="heading" colspan="2">
+                                <xhtml:div class="heading">
+                                    <xforms:output ref="$resources/test-accounts"/>
+                                </xhtml:div>
+                                <xhtml:div class="buttons">
+                                    <xforms:group ref=".[$editor]">
+                                        <xforms:trigger appearance="compact" ref=".[not($account/@name = 'art-decor')]">
+                                            <xforms:label>
+                                                <xhtml:img src="/img/remove.gif" alt=""/>
+                                            </xforms:label>
+                                            <xforms:hint>
+                                                <xforms:output ref="concat($resources/lastmodified,': ')"/>
+                                                <xforms:output ref="if (@lastmodified castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(@lastmodified),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (@lastmodified)"/>
+                                                <xforms:output ref="concat('. ', $resources/delete-account-hint)"/>
+                                            </xforms:hint>
+                                            <xforms:action ev:event="DOMActivate">
+                                                <xxforms:show dialog="delete-account-dialog"/>
+                                            </xforms:action>
+                                        </xforms:trigger>
+                                        <xforms:trigger appearance="compact" ref=".[instance('valid-accounts')='true']" id="add-accounts">
+                                            <xforms:label>
+                                                <xhtml:img src="/img/plus.png" alt=""/>
+                                            </xforms:label>
+                                            <xforms:hint>
+                                                <xforms:output ref="$resources/add-account"/>
+                                            </xforms:hint>
+                                            <xforms:action ev:event="DOMActivate">
+                                                <xforms:setvalue ref="instance('new-account')/@id" value="max(instance('accounts')//xis:testAccount/@id) + 1"/>
+                                                <xforms:setvalue ref="instance('new-account')/@effectiveDate" value="current-dateTime()"/>
+                                                <xforms:insert context="instance('accounts')" nodeset="xis:testAccount" at="last()" position="after" origin="instance('new-account')"/>
+                                                <xforms:setvalue ref="instance('account-navigation')" value="instance('new-account')/@id"/>
+                                                <xforms:setfocus control="account-name"/>
+                                            </xforms:action>
+                                        </xforms:trigger>
+                                    </xforms:group>
+                                </xhtml:div>
+                            </xhtml:td>
+                        </xhtml:tr>
+                        <xhtml:tr>
+                            <xhtml:td class="item-label" style="padding-right: 10px;padding-left: 10px;">
+                                <xhtml:img src="/img/filter.png" alt="" align="right" title="{$resources/hl7-resources}"/>
+                            </xhtml:td>
+                            <xhtml:td>
+                                <xforms:select1 ref="instance('show-hl7-materials')" appearance="minimal" class="auto-width">
+                                    <xforms:label ref="$resources/hl7-resources" class="hidden"/>
+                                    <xforms:item>
+                                        <xforms:label ref="concat('-- ',$resources/all,' (',count($accounts),')')"/>
+                                        <xforms:value/>
+                                    </xforms:item>
+                                    <xforms:item>
+                                        <xforms:label ref="concat('-- ',$resources/errors,' (',count($accountsWithXmlResourcesErrors),')')"/>
+                                        <xforms:value>-1</xforms:value>
+                                    </xforms:item>
+                                    <xforms:itemset nodeset="xxforms:sort(instance('xml-sets-instance')/version,lower-case(@displayName),'text','ascending')">
+                                        <xforms:label ref="concat(@displayName,' (',count($accounts[.//*:xmlResourcesPath=context()/@uriString]),')')"/>
+                                        <xforms:value ref="@uriString"/>
+                                    </xforms:itemset>
+                                    <xforms:setvalue ev:event="xforms-value-changed" ref="instance('account-navigation')" value="$accountList[1]/@id"/>
+                                </xforms:select1>
+                            </xhtml:td>
+                        </xhtml:tr>
+                        <xhtml:tr>
+                            <xhtml:td colspan="2">
+                                <xhtml:div class="navigate">
+                                    <xforms:select1 ref="instance('account-navigation')" appearance="xxforms:tree">
+                                        <xforms:itemset nodeset="xxforms:sort($accountList, lower-case(@displayName), 'text', 'ascending')" class="{if (*:new | *:edit) then 'node-edited' else ()}">
+                                            <xforms:label ref="concat(' ', @displayName, ' (', @filecount, ')')"/>
+                                            <xforms:value ref="@id"/>
+                                        </xforms:itemset>
+                                    </xforms:select1>
+                                </xhtml:div>
+                            </xhtml:td>
+                        </xhtml:tr>
+                    </xhtml:table>
+                </xhtml:td>
+                <!-- account details -->
+                <xhtml:td>
+                    <xhtml:table class="detail spaced" width="100%">
+                        <xforms:group ref="$accountsWithXmlResourcesErrors">
+                            <xhtml:tr class="heading">
+                                <xhtml:td class="heading" colspan="4">
+                                    <xhtml:div class="heading" style="color: red;">
+                                        <xforms:output ref="concat($resources/errors, ': ', count($accountsWithXmlResourcesErrors))"/>
+                                    </xhtml:div>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <xforms:repeat nodeset="xxforms:sort($accountsWithXmlResourcesErrors, lower-case((@displayName, @name)[1]), 'text', 'ascending')">
+                                <xhtml:tr>
+                                    <xhtml:td>
+                                        <xforms:trigger appearance="minimal">
+                                            <xforms:label ref="(ancestor-or-self::xis:testAccount/@displayName, ancestor-or-self::xis:testAccount/@name)[1]"/>
+                                            <xforms:setvalue ev:event="DOMActivate" ref="instance('account-navigation')" value="context()/ancestor-or-self::xis:testAccount/@id"/>
+                                        </xforms:trigger>
+                                    </xhtml:td>
+                                    <xhtml:td colspan="3">
+                                        <xforms:group ref="self::xis:testAccount[not(xis:xis/xis:xmlResourcesPath)]">
+                                            <xhtml:div>account shall have at least one set of materials</xhtml:div>
+                                        </xforms:group>
+                                        <xforms:group ref="self::xis:testAccount/xis:xis[not(count(xis:xmlResourcesPath[@default = 'true']) = 1)]">
+                                            <xhtml:div>account shall have at least one default set of materials. Found <xforms:output ref="count(xis:xmlResourcesPath[@default = 'true'])"/> default sets</xhtml:div>
+                                        </xforms:group>
+                                        <xforms:repeat nodeset="xis:xis/xis:xmlResourcesPath[not(. = instance('xml-sets-instance')/version/@uriString)]">
+                                            <xhtml:div class="not-selectable">
+                                                <xforms:output ref="."/> is not in the set of installed HL7 packages (anymore)</xhtml:div>
+                                        </xforms:repeat>
+                                        <xforms:repeat nodeset="xis:xis/xis:xmlResourcesPath[. = '']">
+                                            <xhtml:div class="not-selectable">
+                                                <xforms:output ref="$resources/hl7-validation"/> shall not be an empty string</xhtml:div>
+                                        </xforms:repeat>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                            </xforms:repeat>
+                        </xforms:group>
+                        
+                        <!-- account EDITOR -->
+                        <xforms:group id="alltabs" ref="$accountForEdit">
+                            <xhtml:tr class="heading">
+                                <xhtml:td class="heading" colspan="4">
+                                    <xhtml:div class="heading">
+                                        <xforms:output ref="concat(@displayName, ' (', $resources/files, ': ', @filecount, ')')"/>
+                                        <xhtml:a href="/test-accounts?name={instance('accounts')/xis:testAccount[@id = instance('account-navigation')]/@name}" title="{$resources/direct-link-to-self}">
+                                            <xhtml:img src="/img/forattach.png" alt="" class="self-link"/>
+                                        </xhtml:a>
+                                    </xhtml:div>
+                                    <xhtml:div class="buttons">
+                                        <!-- Save and Cancel buttons -->
+                                        <xforms:group ref=".[instance('accounts')/xis:testAccount[*:new | *:edit]]">
+                                            <xforms:trigger appearance="compact">
+                                                <xforms:label ref="$resources/cancel"/>
+                                                <xforms:action ev:event="DOMActivate">
+                                                    <xforms:send submission="get-accounts"/>
+                                                </xforms:action>
+                                            </xforms:trigger>
+                                            <xforms:trigger ref="instance('valid-accounts')" appearance="compact">
+                                                <xforms:label ref="$resources/save"/>
+                                                <xforms:action ev:event="DOMActivate">
+                                                    <xforms:dispatch name="fr-visit-all" targetid="error-summary-general"/>
+                                                    <xforms:refresh/>
+                                                    <xforms:dispatch name="fr-update" targetid="error-summary-general"/>
+                                                    <xforms:send submission="save-accounts"/>
+                                                </xforms:action>
+                                            </xforms:trigger>
+                                        </xforms:group>
+                                        <!-- All other buttons -->
+                                        <xforms:group ref=".[not(*:new | *:edit)]">
+                                            <xforms:trigger appearance="compact">
+                                                <xforms:label>
+                                                    <xhtml:img src="/img/write.png" alt=""/>
+                                                </xforms:label>
+                                                <xforms:hint ref="$resources/edit"/>
+                                                <xforms:action ev:event="DOMActivate">
+                                                    <xforms:insert context="$account" origin="xxforms:element('edit',(xxforms:attribute('mode','edit')))"/>
+                                                </xforms:action>
+                                            </xforms:trigger>
+                                        </xforms:group>
+                                        <xforms:group ref=".[not(instance('accounts')/xis:testAccount[*:new | *:edit])]">
+                                            <xforms:trigger appearance="compact">
+                                                <xforms:label>
+                                                    <xhtml:img src="/img/trash.png" alt=""/>
+                                                </xforms:label>
+                                                <xforms:hint ref="$resources/delete-account-data-open-dialog"/>
+                                                <xforms:action ev:event="DOMActivate">
+                                                    <xforms:setvalue ref="instance('delete-account-data-instance')/file" value="''"/>
+                                                    <xforms:setvalue ref="instance('delete-account-data-instance')/xpath" value="''"/>
+                                                    <xxforms:show dialog="delete-account-data-dialog"/>
+                                                </xforms:action>
+                                            </xforms:trigger>
+                                            <xforms:trigger appearance="compact">
+                                                <xforms:label>
+                                                    <xhtml:img src="/img/refreshorange.png" alt="" style="width: 16px; height: 16px;"/>
+                                                    <xforms:output ref="$resources/reindex-selected"/>
+                                                </xforms:label>
+                                                <xforms:hint ref="$resources/reindex-selected-account"/>
+                                                <xforms:action ev:event="DOMActivate">
+                                                    <xforms:send submission="reindex-selected-account"/>
+                                                </xforms:action>
+                                            </xforms:trigger>
+                                            <xforms:trigger appearance="compact">
+                                                <xforms:label>
+                                                    <xhtml:img src="/img/refreshorange.png" alt="" style="width: 16px; height: 16px;"/>
+                                                    <xforms:output ref="$resources/reindex-all"/>
+                                                </xforms:label>
+                                                <xforms:hint ref="$resources/reindex-all-accounts"/>
+                                                <xforms:action ev:event="DOMActivate">
+                                                    <xforms:send submission="reindex-all-accounts"/>
+                                                </xforms:action>
+                                            </xforms:trigger>
+                                            <xforms:trigger appearance="compact">
+                                                <xforms:label>
+                                                    <xhtml:img src="/img/refreshorange.png" alt="" style="width: 16px; height: 16px;"/>
+                                                    <xforms:output ref="$resources/fix-permissions"/>
+                                                </xforms:label>
+                                                <xforms:hint ref="$resources/fix-all-permissions"/>
+                                                <xforms:action ev:event="DOMActivate">
+                                                    <xforms:send submission="fix-all-permissions"/>
+                                                </xforms:action>
+                                            </xforms:trigger>
+                                            <xforms:trigger appearance="compact">
+                                                <xforms:label>
+                                                    <xhtml:img src="/img/download.png" alt=""/>
+                                                    <xforms:output ref="$resources/download-messages"/>
+                                                </xforms:label>
+                                                <xforms:hint ref="$resources/download-messages"/>
+                                                <xforms:action ev:event="DOMActivate">
+                                                    <xforms:load resource="{$xis-external-exist}/CreateZippedAccount?account={$account/@name}" show="new"/>
+                                                </xforms:action>
+                                            </xforms:trigger>
+                                        </xforms:group>
+                                    </xhtml:div>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <xhtml:tr>
+                                <xhtml:td colspan="4">
+                                    <fr:error-summary observer="alltabs" id="error-summary-general">
+                                        <fr:label ref="$resources/please-handle-validation-errors"/>
+                                        <!--<fr:errors nodeset="instance('errors')/error">
+                                            <fr:label ref="label"/>
+                                            <fr:alert ref="alert"/>
+                                        </fr:errors>-->
+                                    </fr:error-summary>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <xhtml:tr>
+                                <xhtml:td class="item-label">
+                                    <xforms:output ref="$resources/lastmodified"/>
+                                </xhtml:td>
+                                <xhtml:td colspan="3">
+                                    <xforms:output ref="if (@lastmodified castable as xs:dateTime) then replace(format-dateTime(xs:dateTime(@lastmodified),'[Y0001]-[M01]-[D01] [H01]:[m01]:[s01]', (), (), ()),' 00:00:00','') else (@lastmodified)"/>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- account name and displayName -->
+                            <xhtml:tr>
+                                <xhtml:td class="item-label">
+                                    <xforms:output ref="$resources/account-name"/>
+                                </xhtml:td>
+                                <xhtml:td>
+                                    <xforms:group ref=".[xis:new]">
+                                        <xforms:input ref="@name" incremental="true" id="account-name">
+                                            <xforms:label ref="$resources/account-name" class="hidden"/>
+                                            <xforms:alert>
+                                                <xforms:output ref="if (string-length($account/@name)=0) then $resources/required-field else($resources/already-exists)"/>
+                                            </xforms:alert>
+                                        </xforms:input>
+                                    </xforms:group>
+                                    <xforms:group ref=".[not(xis:new)]">
+                                        <xforms:output ref="@name"/>
+                                    </xforms:group>
+                                </xhtml:td>
+                                <xhtml:td class="item-label">
+                                    <xforms:output ref="$resources/display-name"/>
+                                </xhtml:td>
+                                <xhtml:td>
+                                    <xforms:input ref="@displayName" incremental="true">
+                                        <xforms:label ref="$resources/display-name" class="hidden"/>
+                                        <xforms:alert>
+                                            <xforms:output ref="$resources/required-field"/>
+                                        </xforms:alert>
+                                    </xforms:input>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- account organization -->
+                            <xhtml:tr>
+                                <xhtml:td class="item-label">
+                                    <xforms:output ref="$resources/organization"/>
+                                </xhtml:td>
+                                <xhtml:td colspan="3">
+                                    <xforms:input ref="xis:organization/xis:name" incremental="true"/>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- account contact and email -->
+                            <xhtml:tr>
+                                <xhtml:td class="item-label">
+                                    <xforms:output ref="$resources/contact-person"/>
+                                </xhtml:td>
+                                <xhtml:td>
+                                    <xforms:input ref="xis:organization/xis:contact/xis:name" incremental="true">
+                                        <xforms:label ref="$resources/contact-person" class="hidden"/>
+                                    </xforms:input>
+                                </xhtml:td>
+                                <xhtml:td class="item-label">
+                                    <xforms:output ref="$resources/email"/>
+                                </xhtml:td>
+                                <xhtml:td>
+                                    <xforms:input ref="xis:organization/xis:contact/xis:email" incremental="true">
+                                        <xforms:label ref="$resources/email" class="hidden"/>
+                                    </xforms:input>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- row with applications for this account -->
+                            <xhtml:tr>
+                                <xhtml:td colspan="4">
+                                    <xhtml:table width="100%" class="detail spaced">
+                                        <!-- row with application header and buttons -->
+                                        <xhtml:tr class="heading">
+                                            <xhtml:td class="heading" colspan="4">
+                                                <xhtml:div class="heading">
+                                                    <xforms:output ref="$resources/applications"/>
+                                                </xhtml:div>
+                                                <!-- div with buttons -->
+                                                <xhtml:div class="buttons">
+                                                    <xforms:group ref=".[$editor][*:new | *:edit]">
+                                                        <xforms:trigger appearance="compact" id="add-application">
+                                                            <xforms:label>
+                                                                <xhtml:img src="/img/plus.png" alt=""/>
+                                                            </xforms:label>
+                                                            <xforms:hint>
+                                                                <xforms:output ref="$resources/add"/>
+                                                            </xforms:hint>
+                                                            <xforms:action ev:event="DOMActivate">
+                                                                <xforms:insert context="$account" nodeset="xis:application" at="index('applicationList')" position="after" origin="instance('new-application')"/>
+                                                            </xforms:action>
+                                                        </xforms:trigger>
+                                                        <xforms:group ref=".[count(xis:application)&gt;1]">
+                                                            <xforms:trigger appearance="compact" id="delete-application">
+                                                                <xforms:label>
+                                                                    <xhtml:img src="/img/remove.gif" alt=""/>
+                                                                </xforms:label>
+                                                                <xforms:hint>
+                                                                    <xforms:output ref="$resources/delete"/>
+                                                                </xforms:hint>
+                                                                <xforms:action ev:event="DOMActivate">
+                                                                    <xforms:delete context="$account" nodeset="xis:application" at="index('applicationList')"/>
+                                                                </xforms:action>
+                                                            </xforms:trigger>
+                                                        </xforms:group>
+                                                    </xforms:group>
+                                                </xhtml:div>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                        <xhtml:tr>
+                                            <xhtml:td class="item-label">
+                                                <xforms:output ref="$resources/application-id"/>
+                                            </xhtml:td>
+                                            <xhtml:td class="item-label">
+                                                <xforms:output ref="$resources/name"/>
+                                            </xhtml:td>
+                                            <xhtml:td class="item-label">
+                                                <xforms:output ref="$resources/url"/>
+                                            </xhtml:td>
+                                            <xhtml:td class="item-label">
+                                                <xforms:output ref="$resources/organization-register-id"/>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                        <xforms:repeat nodeset="xis:application" id="applicationList">
+                                            <xhtml:tr class="zebra-row-{if (position() mod 2 = 0) then 'even' else 'odd'}">
+                                                <xhtml:td>
+                                                    <xforms:input ref="@id" incremental="true" class="short-text">
+                                                        <xforms:label ref="$resources/application-id" class="hidden"/>
+                                                        <xforms:alert ref="$resources/required-field"/>
+                                                    </xforms:input>
+                                                </xhtml:td>
+                                                <xhtml:td>
+                                                    <xforms:input ref="@name" incremental="true">
+                                                        <xforms:label ref="$resources/name" class="hidden"/>
+                                                        <xforms:alert ref="$resources/required-field"/>
+                                                    </xforms:input>
+                                                </xhtml:td>
+                                                <xhtml:td>
+                                                    <xforms:input ref="@url" incremental="true">
+                                                        <xforms:label ref="$resources/url" class="hidden"/>
+                                                        <xforms:alert ref="$resources/required-field"/>
+                                                    </xforms:input>
+                                                </xhtml:td>
+                                                <xhtml:td>
+                                                    <xforms:input ref="@organizationRegisterId" incremental="true">
+                                                        <xforms:label ref="$resources/organization-register-id" class="hidden"/>
+                                                        <xforms:alert ref="$resources/required-field"/>
+                                                    </xforms:input>
+                                                </xhtml:td>
+                                            </xhtml:tr>
+                                        </xforms:repeat>
+                                    </xhtml:table>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- XIS configuration -->
+                            <xforms:group ref="xis:xis">
+                                <xhtml:tr class="heading">
+                                    <xhtml:td class="heading" colspan="4">
+                                        <xhtml:div class="heading">
+                                            <xforms:output ref="$resources/xis-hl7-configuration"/>
+                                        </xhtml:div>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                                <!-- organization name and role code -->
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/name"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:input ref="xis:name" incremental="true">
+                                            <xforms:label ref="$resources/name" class="hidden"/>
+                                        </xforms:input>
+                                    </xhtml:td>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/role-code"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:select1 ref="xis:organizationRoleCode/@code" appearance="minimal" class="auto-width">
+                                            <xforms:label ref="$resources/role-code" class="hidden"/>
+                                            <xforms:itemset nodeset="instance('role-code')/code">
+                                                <xforms:label ref="if (displayName[@language=$resources/@xml:lang]) then displayName[@language=$resources/@xml:lang] else displayName[1]"/>
+                                                <xforms:value ref="@code"/>
+                                            </xforms:itemset>
+                                            <xforms:action ev:event="xforms-value-changed">
+                                                <xxforms:variable name="code" select="context()"/>
+                                                <xforms:setvalue ref="context()/../@displayName" value="instance('role-code')/code[@code=$code]/displayName[1]"/>
+                                            </xforms:action>
+                                        </xforms:select1>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                                <!-- organizationId and City -->
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/organization-register-id"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:input ref="xis:organizationRegisterId" incremental="true">
+                                            <xforms:label ref="$resources/organization-register-id" class="hidden"/>
+                                        </xforms:input>
+                                    </xhtml:td>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/city"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:input ref="xis:organizationCity" incremental="true">
+                                            <xforms:label ref="$resources/city" class="hidden"/>
+                                        </xforms:input>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                                <!-- application id and certificateId -->
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/application-id"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:input ref="xis:applicationId" incremental="true">
+                                            <xforms:label ref="$resources/application-id" class="hidden"/>
+                                        </xforms:input>
+                                    </xhtml:td>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/system-certificate-id"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:input ref="xis:systemCertificateId" incremental="true">
+                                            <xforms:label ref="$resources/system-certificate-id" class="hidden"/>
+                                        </xforms:input>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                                <!-- aorta version and URL -->
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/url"/>
+                                    </xhtml:td>
+                                    <xhtml:td colspan="3">
+                                        <xforms:output ref="$xis-external-exist"/>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/hl7-resources"/>
+                                    </xhtml:td>
+                                    <xhtml:td colspan="3">
+                                        <xforms:repeat nodeset="xis:xmlResourcesPath">
+                                            <xxforms:variable name="otherResources" select="preceding-sibling::xis:xmlResourcesPath | following-sibling::xis:xmlResourcesPath"/>
+                                            <xhtml:div class="not-selectable">
+                                                <xforms:select1 ref="." appearance="minimal" class="auto-width">
+                                                    <xforms:label ref="$resources/hl7-resources" class="hidden"/>
+                                                    <xforms:alert ref="concat($resources/required-field,' - ',$resources/unique-field)"/>
+                                                    <xforms:item>
+                                                        <xforms:label ref="if (. = '') then $resources/not-set else $resources/unknown"/>
+                                                        <xforms:value/>
+                                                    </xforms:item>
+                                                    <xforms:itemset nodeset="xxforms:sort(instance('xml-sets-instance')/version[not($otherResources = @uriString)],lower-case(@displayName),'text','ascending')">
+                                                        <xforms:label ref="@displayName"/>
+                                                        <xforms:value ref="@uriString"/>
+                                                        <xforms:hint ref="@name"/>
+                                                    </xforms:itemset>
+                                                </xforms:select1>
+                                                <xforms:input ref=".[string-length()&gt;0]/@default" incremental="true" class="auto-width">
+                                                    <xforms:hint ref="$resources/default"/>
+                                                    <xforms:alert ref="concat($resources/required-field,' - ',$resources/unique-field)"/>
+                                                    <xforms:action ev:event="xforms-value-changed" if=".='true'">
+                                                        <xforms:action xxforms:iterate="context()/ancestor::xis:xmlResourcesPath/preceding-sibling::xis:xmlResourcesPath">
+                                                            <xforms:setvalue ref="@default" value="false()"/>
+                                                        </xforms:action>
+                                                        <xforms:action xxforms:iterate="context()/ancestor::xis:xmlResourcesPath/following-sibling::xis:xmlResourcesPath">
+                                                            <xforms:setvalue ref="@default" value="false()"/>
+                                                        </xforms:action>
+                                                    </xforms:action>
+                                                </xforms:input>
+                                                <xhtml:div class="buttons">
+                                                    <xforms:group ref=".[$account[*:new | *:edit]]">
+                                                        <xforms:trigger appearance="minimal">
+                                                            <xforms:label>
+                                                                <xhtml:img src="/img/itemadd.png" alt=""/>
+                                                            </xforms:label>
+                                                            <xforms:hint>
+                                                                <xforms:output ref="$resources/add"/>
+                                                            </xforms:hint>
+                                                            <xforms:action ev:event="DOMActivate">
+                                                                <xforms:insert nodeset="context()" position="after" origin="xxforms:element('xis:xmlResourcesPath',xxforms:attribute('default','false'))"/>
+                                                            </xforms:action>
+                                                        </xforms:trigger>
+                                                        <xforms:trigger ref=".[count(../xis:xmlResourcesPath)&gt;1][not(@default = 'true')]" appearance="minimal">
+                                                            <xforms:label>
+                                                                <xhtml:img src="/img/itemdelete.png" alt=""/>
+                                                            </xforms:label>
+                                                            <xforms:hint>
+                                                                <xforms:output ref="$resources/remove"/>
+                                                            </xforms:hint>
+                                                            <xforms:action ev:event="DOMActivate">
+                                                                <xforms:delete context="context()"/>
+                                                            </xforms:action>
+                                                        </xforms:trigger>
+                                                    </xforms:group>
+                                                </xhtml:div>
+                                                <xhtml:div style="margin-left: 2em;">
+                                                    <xforms:output ref="(instance('xml-sets-instance')/version[@uriString = current()]/@name, current())[1]"/>
+                                                </xhtml:div>
+                                            </xhtml:div>
+                                        </xforms:repeat>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                                <!-- do we switch validation off? only useful for really intensive accounts -->
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/hl7-validation"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:input ref="xis:xmlValidation" incremental="true">
+                                            <xforms:label ref="$resources/hl7-validation" class="hidden"/>
+                                            <xforms:hint ref="$resources/hl7-validatin-hint"/>
+                                        </xforms:input>
+                                    </xhtml:td>
+                                    <!-- do we switch XML-display off for messages? only useful for really intensive accounts -->
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/getMessageXml"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:input ref="xis:getMessageXml" incremental="true">
+                                            <xforms:label ref="$resources/getMessageXml" class="hidden"/>
+                                            <xforms:hint ref="$resources/getMessageXml-hint"/>
+                                        </xforms:input>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                            </xforms:group>
+                            <!-- row with account users -->
+                            <xhtml:tr>
+                                <xhtml:td colspan="4">
+                                    <xhtml:table width="100%" class="detail spaced">
+                                        <!-- row with authors header and buttons -->
+                                        <xhtml:tr class="heading">
+                                            <xhtml:td class="heading">
+                                                <xhtml:div class="heading">
+                                                    <xforms:output ref="$resources/users"/>
+                                                </xhtml:div>
+                                                <!-- div with buttons -->
+                                                <xforms:group ref=".[$editor][*:new | *:edit]">
+                                                    <xhtml:div class="buttons">
+                                                        <xforms:trigger appearance="compact" id="add-author">
+                                                            <xforms:label>
+                                                                <xhtml:img src="/img/plus.png" alt=""/>
+                                                            </xforms:label>
+                                                            <xforms:hint>
+                                                                <xforms:output ref="$resources/add-user"/>
+                                                            </xforms:hint>
+                                                            <xforms:action ev:event="DOMActivate">
+                                                                <xxforms:show dialog="select-user-dialog"/>
+                                                            </xforms:action>
+                                                        </xforms:trigger>
+                                                        <!-- always keep admin and xis-webservice -->
+                                                        <xforms:group ref=".[count(xis:members/xis:user)&gt;1 and not(xis:members/xis:user[index('userList')][@id=('admin','xis-webservice')])]">
+                                                            <xforms:trigger appearance="compact" id="delete-author">
+                                                                <xforms:label>
+                                                                    <xhtml:img src="/img/remove.gif" alt=""/>
+                                                                </xforms:label>
+                                                                <xforms:hint>
+                                                                    <xforms:output ref="$resources/delete-user"/>
+                                                                </xforms:hint>
+                                                                <xforms:action ev:event="DOMActivate">
+                                                                    <xforms:delete context="$account/xis:members" nodeset="xis:user" at="index('userList')"/>
+                                                                </xforms:action>
+                                                            </xforms:trigger>
+                                                        </xforms:group>
+                                                    </xhtml:div>
+                                                </xforms:group>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                        <xforms:group ref="xis:members">
+                                            <xforms:repeat nodeset="xis:user" id="userList">
+                                                <xhtml:tr class="zebra-row-{if (position() mod 2 = 0) then 'even' else 'odd'}">
+                                                    <xhtml:td>
+                                                        <xforms:output ref="."/>
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                            </xforms:repeat>
+                                        </xforms:group>
+                                    </xhtml:table>
+                                </xhtml:td>
+                            </xhtml:tr>
+                        </xforms:group>
+                        <!-- account READONLY -->
+                        <xforms:group ref="$accountReadOnly">
+                            <xhtml:tr class="heading">
+                                <xhtml:td class="heading" colspan="4">
+                                    <xhtml:div class="heading">
+                                        <xforms:output ref="concat(@displayName, ' (', $resources/files, ': ', @filecount, ')')"/>
+                                        <xhtml:a href="/test-accounts?name={instance('accounts')/xis:testAccount[@id = instance('account-navigation')]/@name}" title="{$resources/direct-link-to-self}">
+                                            <xhtml:img src="/img/forattach.png" alt="" class="self-link"/>
+                                        </xhtml:a>
+                                    </xhtml:div>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- account name and displayName -->
+                            <xhtml:tr>
+                                <xhtml:td class="item-label">
+                                    <xforms:output ref="$resources/account-name"/>
+                                </xhtml:td>
+                                <xhtml:td>
+                                    <xforms:output ref="@name"/>
+                                </xhtml:td>
+                                <xhtml:td class="item-label">
+                                    <xforms:output ref="$resources/display-name"/>
+                                </xhtml:td>
+                                <xhtml:td>
+                                    <xforms:output ref="@displayName"/>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- account organization -->
+                            <xhtml:tr>
+                                <xhtml:td class="item-label">
+                                    <xforms:output ref="$resources/organization"/>
+                                </xhtml:td>
+                                <xhtml:td colspan="3">
+                                    <xforms:output ref="xis:organization/xis:name"/>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- account contact and email -->
+                            <xhtml:tr>
+                                <xhtml:td class="item-label">
+                                    <xforms:output ref="$resources/contact-person"/>
+                                </xhtml:td>
+                                <xhtml:td>
+                                    <xforms:output ref="xis:organization/xis:contact/xis:name"/>
+                                </xhtml:td>
+                                <xhtml:td class="item-label">
+                                    <xforms:output ref="$resources/email"/>
+                                </xhtml:td>
+                                <xhtml:td>
+                                    <xforms:output ref="xis:organization/xis:contact/xis:email"/>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- row with applications for this account -->
+                            <xhtml:tr>
+                                <xhtml:td colspan="4">
+                                    <xhtml:table width="100%" class="detail spaced">
+                                        <!-- row with application header and buttons -->
+                                        <xhtml:tr class="heading">
+                                            <xhtml:td class="heading" colspan="4">
+                                                <xhtml:div class="heading">
+                                                    <xforms:output ref="$resources/applications"/>
+                                                </xhtml:div>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                        <xhtml:tr>
+                                            <xhtml:td class="item-label">
+                                                <xforms:output ref="$resources/application-id"/>
+                                            </xhtml:td>
+                                            <xhtml:td class="item-label">
+                                                <xforms:output ref="$resources/name"/>
+                                            </xhtml:td>
+                                            <xhtml:td class="item-label">
+                                                <xforms:output ref="$resources/url"/>
+                                            </xhtml:td>
+                                            <xhtml:td class="item-label">
+                                                <xforms:output ref="$resources/organization-register-id"/>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                        <xforms:repeat nodeset="xis:application">
+                                            <xhtml:tr class="not-selectable">
+                                                <xhtml:td>
+                                                    <xforms:output ref="@id"/>
+                                                </xhtml:td>
+                                                <xhtml:td>
+                                                    <xforms:output ref="@name"/>
+                                                </xhtml:td>
+                                                <xhtml:td>
+                                                    <xforms:output ref="@url"/>
+                                                </xhtml:td>
+                                                <xhtml:td>
+                                                    <xforms:output ref="@organizationRegisterId"/>
+                                                </xhtml:td>
+                                            </xhtml:tr>
+                                        </xforms:repeat>
+                                    </xhtml:table>
+                                </xhtml:td>
+                            </xhtml:tr>
+                            <!-- XIS configuration -->
+                            <xforms:group ref="xis:xis">
+                                <xhtml:tr class="heading">
+                                    <xhtml:td class="heading" colspan="4">
+                                        <xhtml:div class="heading">
+                                            <xforms:output ref="$resources/xis-hl7-configuration"/>
+                                        </xhtml:div>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                                <!-- organization name and role code -->
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/name"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:output ref="xis:name"/>
+                                    </xhtml:td>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/role-code"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xxforms:variable name="roleCode" select="xis:organizationRoleCode/@code"/>
+                                        <xforms:output ref="instance('role-code')/code[@code=$roleCode]/displayName[1]"/>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                                <!-- organizationId and City -->
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/organization-register-id"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:output ref="xis:organizationRegisterId"/>
+                                    </xhtml:td>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/city"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:output ref="xis:organizationCity"/>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                                <!-- application id and certificateId -->
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/application-id"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:output ref="xis:applicationId"/>
+                                    </xhtml:td>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/system-certificate-id"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:output ref="xis:systemCertificateId"/>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                                <!-- aorta version and URL -->
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/hl7-resources"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xxforms:variable name="hl7Path" select="xis:xmlResourcesPath"/>
+                                        <xforms:output ref="instance('xml-sets-instance')/version[@uriString = $hl7Path]/@displayName">
+                                            <xforms:label ref="$resources/hl7-resources" class="hidden"/>
+                                            <xforms:hint ref="context()/../@name"/>
+                                        </xforms:output>
+                                    </xhtml:td>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/url"/>
+                                    </xhtml:td>
+                                    <xhtml:td>
+                                        <xforms:output ref="$xis-exist"/>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                                <!-- do we switch validation off? only useful for really intensive accounts -->
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/hl7-validation"/>
+                                    </xhtml:td>
+                                    <xhtml:td colspan="3">
+                                        <xforms:input ref="xis:xmlValidation" appearance="minimal">
+                                            <xforms:label ref="$resources/hl7-validation" class="hidden"/>
+                                            <xforms:hint ref="$resources/hl7-validatin-hint"/>
+                                        </xforms:input>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                                <!-- do we switch XML-display off for messages? only useful for really intensive accounts -->
+                                <xhtml:tr>
+                                    <xhtml:td class="item-label">
+                                        <xforms:output ref="$resources/getMessageXml"/>
+                                    </xhtml:td>
+                                    <xhtml:td colspan="3">
+                                        <xforms:input ref="xis:getMessageXml" incremental="true">
+                                            <xforms:label ref="$resources/getMessageXml" class="hidden"/>
+                                            <xforms:hint ref="$resources/getMessageXml-hint"/>
+                                        </xforms:input>
+                                    </xhtml:td>
+                                </xhtml:tr>
+                            </xforms:group>
+                            <!-- row with account users -->
+                            <xhtml:tr>
+                                <xhtml:td colspan="4">
+                                    <xhtml:table width="100%" class="detail spaced">
+                              <!-- row with authors header and buttons -->
+                                        <xhtml:tr class="heading">
+                                            <xhtml:td class="heading">
+                                                <xhtml:div class="heading">
+                                                    <xforms:output ref="$resources/users"/>
+                                                </xhtml:div>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                        <xhtml:tr>
+                                            <xhtml:td class="item-label">
+                                                <xforms:output ref="$resources/art-user"/>
+                                            </xhtml:td>
+                                        </xhtml:tr>
+                                        <xforms:group ref="xis:members">
+                                            <xforms:repeat nodeset="xis:user">
+                                                <xhtml:tr class="not-selectable">
+                                                    <xhtml:td>
+                                                        <xforms:output ref="(., @id)[1]"/>
+                                                    </xhtml:td>
+                                                </xhtml:tr>
+                                            </xforms:repeat>
+                                        </xforms:group>
+                                    </xhtml:table>
+                                </xhtml:td>
+                            </xhtml:tr>
+                        </xforms:group>
+                    </xhtml:table>
+                </xhtml:td>
+            </xhtml:tr>
+        </xhtml:table>
+      <!--      <fr:xforms-inspector/>-->
+    </xhtml:body>
+</xhtml:html>
