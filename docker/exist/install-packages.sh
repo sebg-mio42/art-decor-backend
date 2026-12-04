@@ -9,7 +9,17 @@
 set -eu
 
 EXIST_HOME=/opt/exist
-REST=http://localhost:8877/exist/rest/db
+
+# A port of its own: the build runs on the host network (for a build proxy on
+# the host's 127.0.0.1), where a running ART-DECOR server may have 8877.
+PORT=18877
+REST=http://localhost:$PORT/exist/rest/db
+JAVA_OPTS="${JAVA_OPTS:-} -Djetty.port=$PORT"
+export JAVA_OPTS
+if curl -s --noproxy '*' -o /dev/null "http://localhost:$PORT/"; then
+    echo "Port $PORT is in use on the build host" >&2
+    exit 1
+fi
 
 # eXist-db downloads the packages; Java ignores http(s)_proxy, so pass the
 # build proxy (if any) as system properties
